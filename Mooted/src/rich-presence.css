@@ -1,0 +1,50 @@
+/* Rich presence ("Playing X"): see rich-presence.jsx. */
+/* Lists style their own <b>/<svg> (the DM list makes <b> a block), so these rules insist. */
+:root .rich-presence-line{display:flex!important;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap}
+:root .rich-presence-line>:is(svg,img){display:block!important;flex:none;width:14px!important;height:14px!important;margin:0!important;opacity:.85}
+:root .rich-presence-line>span{display:block!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root .rich-presence-line b{display:inline!important;font-size:inherit!important;font-weight:700;line-height:inherit;color:inherit}
+.rich-presence-card{display:flex;flex-direction:column;gap:8px;margin:10px 0;padding:10px 12px;border-radius:8px;background:var(--ct-hover,rgb(255 255 255 / 4%))}
+.rich-presence-card h3{margin:0;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ct-muted,#b5afc0)}
+.rich-presence-card>div{display:flex;align-items:center;gap:10px;min-width:0}
+.rich-presence-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:9px;background:linear-gradient(135deg,#625bea,#8b5cf6);color:#fff}
+.rich-presence-icon svg{width:24px;height:24px}
+.rich-presence-card>div>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rich-presence-card b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--ct-text,#f3f0f7)}
+.rich-presence-card small{font-size:12px;color:var(--ct-muted,#b5afc0)}
+.rich-presence-line>img.rich-presence-game-icon{object-fit:contain;opacity:1!important}
+:root .rich-presence-icon.has-icon{background:none!important;box-shadow:none!important}
+.rich-presence-icon img.rich-presence-game-icon{display:block;width:100%;height:100%;border-radius:inherit;object-fit:contain}
+.rich-presence-icon.has-art{position:relative;width:56px;height:56px;background:rgb(0 0 0 / 28%)}
+.rich-presence-art{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+
+/* Keep game artwork square, including inside profile and account-card themes. */
+:root .rich-presence-card{border:1px solid var(--ct-border,rgb(255 255 255 / 12%));border-radius:6px}
+:root .rich-presence-card h3{font-size:10px;line-height:1.3;letter-spacing:.04em}
+:root .rich-presence-card .rich-presence-icon{width:60px;height:60px;aspect-ratio:1;border-radius:4px}
+:root .rich-presence-card .rich-presence-icon .rich-presence-art{display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:1;border-radius:4px;object-fit:cover;object-position:center top}
+.rich-presence-icon.has-icon,.rich-presence-icon.has-icon>img{border-radius:0!important}
+/* A 48px icon stays sharp only at its own size, so it isn't stretched. */
+:root .rich-presence-card .rich-presence-icon.is-small{width:48px;height:48px}
+:root .rich-presence-line>img.rich-presence-game-icon{border-radius:0!important}
+:root .account-name .account-activity{margin:0;font-size:11px;line-height:16px;color:inherit;max-width:100%}
+:root .account-name .account-activity>span{font-size:inherit;line-height:inherit}
+
+/* Live on Twitch. */
+:root .rich-presence-line.is-streaming>svg{color:#a970ff!important;fill:currentColor!important;stroke:none!important;opacity:1}
+:root .stream-card>header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+:root .stream-card>header>b{font-size:12px!important;font-weight:650;line-height:16px;color:inherit}
+:root .stream-card>header>svg{flex:none;width:16px;height:16px;color:#a970ff}
+:root .stream-card strong{display:-webkit-box;overflow:hidden;overflow-wrap:anywhere;font-size:14px;font-weight:700;line-height:18px;color:inherit;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+:root .stream-card .stream-card-game{overflow:hidden;font-size:13px;line-height:17px;text-overflow:ellipsis;white-space:nowrap}
+:root .stream-card .rich-presence-icon:not(.has-art){background:#9146ff}
+:root .stream-card .rich-presence-icon .rich-presence-art{object-position:center}
+:root .stream-card-watch{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:8px;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit!important;font-size:13px;font-weight:650;text-decoration:none!important;transition:background .14s ease}
+:root .stream-card-watch:hover{background:color-mix(in srgb,currentColor 20%,transparent)}
+:root .stream-card-watch:focus-visible{outline:2px solid #8f88ff;outline-offset:2px}
+/* The small profile strips its sections of their padding. */
+:root .stream-card{gap:10px;padding:12px}
+:root body .mooted-app .note-author-card.community-member-profile>section.rich-presence-card{gap:10px!important;padding:12px!important}
+:root .stream-card>div{gap:12px}
+:root .stream-card>div>span:last-child{display:grid;gap:2px;min-width:0}
+:root .stream-card .rich-presence-icon{border-radius:8px}

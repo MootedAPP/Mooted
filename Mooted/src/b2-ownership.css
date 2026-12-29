@@ -1,0 +1,60 @@
+/* Bug batch 2 (22 Nov 2026): ownership */
+
+/* Transfer Ownership confirmation (members page ⋮ menu, Image 3). */
+.transfer-ownership-shade{position:fixed;z-index:24000;inset:0;padding:20px;background:rgba(0,0,0,.72);display:grid;place-items:center}
+.transfer-ownership-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;padding:22px 24px 24px;border:1px solid #3f3c46;border-radius:12px;background:#2b2a31;color:#f2f0f5;box-shadow:0 24px 80px rgba(0,0,0,.6);font-family:inherit}
+.transfer-ownership-dialog>header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.transfer-ownership-dialog>header h2{flex:1;margin:0;font-size:20px;line-height:1.25;font-weight:800;color:inherit}
+.transfer-ownership-dialog>header button{display:grid;place-items:center;width:32px;height:32px;margin:-6px -8px -6px 0;padding:0;border:0;border-radius:6px;background:transparent;color:#b5b0bc;cursor:pointer}
+.transfer-ownership-dialog>header button:hover{background:#38363f;color:#fff}
+.transfer-ownership-dialog>header button svg{width:22px;height:22px}
+.transfer-ownership-copy{margin:0 auto;max-width:390px;text-align:center;font-size:13.5px;line-height:1.5;color:#dcd8e1}
+.transfer-ownership-copy b,.transfer-ownership-ack b{font-weight:800;color:#fff}
+
+/* Server icon + overlapping user avatar, with a dashed bracket arrow from the server to the user. */
+.transfer-ownership-graphic{position:relative;display:flex;justify-content:center;align-items:flex-end;width:136px;height:106px;margin:18px auto 22px}
+.transfer-ownership-arrow{position:absolute;top:0;left:0;color:#c9c5cf;overflow:visible}
+.transfer-ownership-server,.transfer-ownership-user{box-sizing:border-box;display:grid;place-items:center;width:80px;height:80px;flex:none;overflow:hidden;font-weight:800;color:#fff}
+.transfer-ownership-server{border-radius:22px;background:#4b4593;font-size:24px}
+.transfer-ownership-user{margin-left:-24px;border:5px solid #2b2a31;border-radius:50%;background:#625bea;font-size:28px;position:relative;z-index:1}
+.transfer-ownership-server img,.transfer-ownership-user img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Acknowledgement checkbox row. */
+.transfer-ownership-ack{position:relative;display:flex;align-items:flex-start;gap:12px;margin:0 0 20px;font-size:14.5px;line-height:1.45;color:#e6e2ea;cursor:pointer}
+.transfer-ownership-ack>input{position:absolute!important;top:0;left:0;opacity:0!important;width:22px!important;height:22px!important;min-width:0!important;margin:0!important;padding:0!important;cursor:pointer}
+.transfer-ownership-ack>i{box-sizing:border-box;display:grid;place-items:center;width:22px;height:22px;flex:none;margin-top:1px;border:1.5px solid #77727e;border-radius:5px;background:transparent}
+.transfer-ownership-ack>input:checked+i{border-color:#625bea;background:#625bea}
+.transfer-ownership-ack>input:focus-visible+i{outline:2px solid #8d85ff;outline-offset:2px}
+.transfer-ownership-ack>i svg{width:15px;height:15px;color:#fff}
+.transfer-ownership-error{margin:-6px 0 16px}
+/* Authentication code, shown when the owner has two-factor authentication. */
+.transfer-ownership-code{display:grid;gap:6px;margin:0 0 20px;font-size:12px;font-weight:700;color:#dcd8e1}
+.transfer-ownership-code input{box-sizing:border-box;width:100%;height:42px;padding:0 12px;border:1px solid #45434c;border-radius:8px;background:#1f1e24;color:#fff;font:inherit;font-size:16px;font-weight:600;letter-spacing:.2em}
+.transfer-ownership-code input:focus-visible{outline:2px solid #8d85ff;outline-offset:1px}
+
+/* Two equal buttons: grey Cancel, red Transfer (dimmed until acknowledged). */
+.transfer-ownership-dialog>footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:none;margin:0;padding:0;border:0;background:none}
+.transfer-ownership-dialog>footer button{height:42px;padding:0 14px;border:0;border-radius:8px;font:700 15px/1 inherit;font-family:inherit;color:#fff;cursor:pointer}
+.transfer-ownership-cancel{background:#45434c}
+.transfer-ownership-cancel:hover:not(:disabled){background:#514f58}
+.transfer-ownership-confirm{background:#d83d48}
+.transfer-ownership-confirm:hover:not(:disabled){background:#e14a55}
+.transfer-ownership-confirm:disabled{opacity:.5;cursor:not-allowed}
+.transfer-ownership-cancel:disabled{opacity:.6;cursor:default}
+
+:root[data-theme="light"] .transfer-ownership-dialog{background:#fff;border-color:#d6d3dc;color:#1c1a21;box-shadow:0 20px 60px rgba(48,35,65,.2)}
+:root[data-theme="light"] .transfer-ownership-copy,:root[data-theme="light"] .transfer-ownership-ack{color:#3a3741}
+:root[data-theme="light"] .transfer-ownership-copy b,:root[data-theme="light"] .transfer-ownership-ack b{color:#1c1a21}
+:root[data-theme="light"] .transfer-ownership-dialog>header button{color:#6b6672}
+:root[data-theme="light"] .transfer-ownership-dialog>header button:hover{background:#f0eef4;color:#1c1a21}
+:root[data-theme="light"] .transfer-ownership-arrow{color:#6b6672}
+:root[data-theme="light"] .transfer-ownership-user{border-color:#fff}
+:root[data-theme="light"] .transfer-ownership-ack>i{border-color:#a29dab}
+:root[data-theme="light"] .transfer-ownership-cancel{background:#ecebf0;color:#1c1a21}
+:root[data-theme="light"] .transfer-ownership-cancel:hover:not(:disabled){background:#e0dee6}
+
+/* Phone: the shade becomes a bottom sheet (mobile-sheet-motion.js), so drop the desktop card chrome. */
+@media (max-width:767px){
+  .transfer-ownership-dialog{width:100%;border-radius:16px 16px 0 0;padding-left:18px;padding-right:18px}
+  .transfer-ownership-dialog>footer button{height:46px}
+}

@@ -1,0 +1,220 @@
+/* Settings › Profile › Decoration studio (src/decorations.jsx). Buttons use strong selectors
+   because profile settings style every button generically. */
+.profile-decorations-page .deco-studio{margin-top:6px}
+.deco-studio{--deco-line:var(--ct-border,#ffffff18);--deco-muted:var(--ct-muted,#aca3b9);--deco-accent:#6f86ff;margin:24px 0;border:1px solid var(--deco-line);border-radius:14px;background:var(--ct-hover,#ffffff04);overflow:hidden}
+.deco-studio button{font:inherit;cursor:pointer}
+:root body .deco-studio button:disabled{cursor:default;opacity:.55}
+
+/* Header */
+.deco-studio-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px}
+.deco-studio-title{display:flex;align-items:center;gap:10px;min-width:0}
+.deco-studio-title>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.deco-studio-title b{font-size:15px}
+.deco-studio-title small{font-size:12px;color:var(--deco-muted)}
+.deco-studio-actions{display:flex;gap:6px}
+:root body .deco-studio .deco-ghost-button{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:32px!important;width:auto!important;margin:0!important;padding:0 11px!important;border:1px solid var(--deco-line)!important;border-radius:8px!important;background:transparent!important;color:inherit!important;font-size:12.5px!important;font-weight:600!important;box-shadow:none!important}
+:root body .deco-studio .deco-ghost-button:not(:disabled):hover{border-color:var(--deco-accent)!important;background:#6f86ff14!important}
+.deco-ghost-button svg{width:14px;height:14px}
+
+/* Stage */
+.deco-stage{position:relative;isolation:isolate;display:flex;gap:18px;align-items:center;padding:22px 18px;border-block:1px solid var(--deco-line);background:radial-gradient(120% 140% at 0% 0%,#4b65f122,transparent 55%),radial-gradient(120% 140% at 100% 100%,#2f9be81a,transparent 55%),#0d0c12;color:#f3f0f5;flex-wrap:wrap;justify-content:center}
+.deco-stage-ribbon{position:absolute;top:10px;right:12px;display:flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#18151fe6;border:1px solid #6f86ff66;color:#dbe4ff;font-size:11px;font-weight:700;z-index:40}
+.deco-stage-ribbon svg{width:12px;height:12px}
+.deco-stage-card{position:relative;flex:none;width:210px;height:268px;border-radius:14px;background:#1c1a22;overflow:hidden;border:1px solid #ffffff14;box-shadow:0 14px 40px #0008}
+.deco-stage-banner{display:block;height:74px;background:linear-gradient(135deg,#1e2a63,#4b65f1 55%,#2f9be8)}
+.deco-stage-card-avatar{position:absolute;left:14px;top:40px;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:#1c1a22}
+.deco-stage-name{display:block;margin:46px 16px 0;font-size:17px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deco-stage-handle{display:block;margin:2px 16px 0;font-size:12px;color:#a49fb2}
+.deco-stage-lines{display:flex;flex-direction:column;gap:8px;padding:16px 16px 0}
+.deco-stage-lines i{display:block;height:8px;width:56%;border-radius:5px;background:#ffffff26}
+.deco-stage-lines i+i{width:86%;background:#ffffff14}
+.deco-stage-lines i+i+i{width:68%}
+.deco-stage-scenes{flex:1 1 220px;min-width:200px;max-width:320px;display:flex;flex-direction:column;gap:8px}
+.deco-stage-caption{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a49fb2;margin-top:4px}
+.deco-stage-row{position:relative;display:flex;align-items:center;gap:10px;height:46px;padding:0 10px;border-radius:9px;background:#1c1a22;overflow:hidden}
+.deco-stage-row>span:last-child{display:flex;flex-direction:column;gap:1px;min-width:0}
+.deco-stage-row b{font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deco-stage-row small{font-size:11px;color:#e4e0ec}
+.deco-stage-row.ghost{height:38px;opacity:.5}
+.deco-ghost-dot{width:28px;height:28px;border-radius:50%;background:#ffffff1c;flex:none}
+.deco-stage-row.ghost i{display:block;width:90px;height:8px;border-radius:5px;background:#ffffff1c}
+.deco-stage-message{display:flex;gap:11px;align-items:flex-start;padding:10px;border-radius:9px;background:#1c1a22}
+.deco-stage-message>span{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:13px;color:#d8d3e3}
+.deco-stage-message b{font-size:13.5px;color:#fff}
+.deco-stage-message time{margin-left:4px;font-size:10.5px;font-weight:400;color:#8f899e}
+
+/* Shared avatar used in stage and swatches */
+.deco-avatar{position:relative;display:grid;place-items:center;flex:none;width:var(--deco-size);height:var(--deco-size);border-radius:50%;background:linear-gradient(135deg,#4b65f1,#2f9be8);color:#fff;font-weight:700;font-size:calc(var(--deco-size) * .38);overflow:hidden}
+.deco-avatar>img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+/* Stage card: crests rise above it, so it doesn't clip; the banner rounds its own corners. */
+.deco-stage{padding-top:54px}
+.deco-stage-ribbon{top:auto;bottom:10px}
+.deco-stage-card{overflow:visible}
+.deco-stage-card>.deco-stage-banner{border-radius:13px 13px 0 0}
+.deco-stage-row.ghost{height:34px}
+.deco-wearing{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.deco-wearing-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:28px;box-sizing:border-box;padding:3px 4px 3px 9px;border-radius:8px;border:1px solid #ffffff14;background:#ffffff0b;font-size:11.5px}
+.deco-wearing-chip small{color:#a49fb2;font-size:10.5px;white-space:nowrap}
+.deco-wearing-chip b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.deco-wearing-chip.empty{padding-right:9px;opacity:.55}
+:root body .deco-studio .deco-wearing-chip button{display:grid!important;place-items:center!important;flex:none!important;width:20px!important;height:20px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#a49fb2!important;box-shadow:none!important}
+:root body .deco-studio .deco-wearing-chip button:hover{background:#ffffff17!important;color:#fff!important}
+.deco-wearing-chip svg{width:12px;height:12px}
+:root body .deco-studio .deco-shuffle-button{display:inline-flex!important;align-items:center!important;gap:7px!important;min-height:32px!important;width:auto!important;margin:0!important;padding:0 15px!important;border:0!important;border-radius:99px!important;background:linear-gradient(135deg,#4b65f1,#2f9be8)!important;color:#fff!important;font-size:12.5px!important;font-weight:800!important;box-shadow:0 4px 14px #4b65f155!important}
+:root body .deco-studio .deco-shuffle-button:not(:disabled):hover{filter:brightness(1.1)}
+.deco-shuffle-button svg{width:14px;height:14px}
+
+/* Shop bar: categories, filters and sorting */
+.deco-shop-bar{display:flex;flex-direction:column;gap:10px;padding:14px 16px 12px}
+.deco-categories{display:flex;flex-wrap:wrap;gap:6px}
+:root body .deco-studio .deco-category{min-height:32px!important;width:auto!important;margin:0!important;padding:0 14px!important;border:1px solid var(--deco-line)!important;border-radius:99px!important;background:transparent!important;color:inherit!important;font-size:12.5px!important;font-weight:650!important;box-shadow:none!important}
+:root body .deco-studio .deco-category:hover{background:#ffffff0b!important}
+:root body .deco-studio .deco-category.active{border-color:#4b65f1!important;background:#4b65f1!important;color:#fff!important}
+.deco-shop-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--deco-muted)}
+.deco-sort{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-weight:600}
+:root body .deco-studio .deco-sort :is(select,.mooted-select){height:30px!important;width:auto!important;min-width:0!important;margin:0!important;padding:0 8px!important;border:1px solid var(--deco-line)!important;border-radius:8px!important;background:#15141b!important;color:var(--ct-text,#f3f0f5)!important;font:inherit!important;font-weight:700!important;color-scheme:dark;cursor:pointer}
+
+/* Tiles */
+.deco-shop-grid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;padding:0 16px 16px}
+:root body .deco-studio .deco-tile{position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:1px solid var(--deco-line)!important;border-radius:14px!important;background:#16151c!important;color:inherit!important;text-align:left!important;overflow:hidden!important;box-shadow:none!important;transform:none!important}
+:root body .deco-studio .deco-tile:hover{border-color:#6f86ff99!important;box-shadow:0 10px 26px #0008!important}
+:root body .deco-studio .deco-tile:focus-visible{outline:2px solid var(--deco-accent)!important;outline-offset:2px}
+:root body .deco-studio .deco-tile.equipped{border-color:var(--deco-accent)!important;box-shadow:0 0 0 1px var(--deco-accent),0 8px 22px #6f86ff2e!important}
+.deco-tile-bundle{grid-column:span 2}
+.deco-tile-art{position:relative;display:grid;place-items:center;height:170px;overflow:hidden;color:#f3f0f5;background:radial-gradient(90% 75% at 50% 0%,#4b65f130,transparent 70%),linear-gradient(#1c1b26,#0d0c12)}
+.deco-tile-avatar .deco-tile-art{background:radial-gradient(60% 60% at 50% 50%,#2f9be82a,transparent 70%),linear-gradient(#1c1b26,#0d0c12)}
+.deco-tile-nameplate .deco-tile-art{background:linear-gradient(#1a1922,#111017)}
+.deco-tile-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 11px}
+.deco-tile-meta>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.deco-tile-meta .deco-tag{position:static;flex:none;box-shadow:none}
+.deco-tile-meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.deco-tile-meta small{font-size:11px;color:var(--deco-muted)}
+.deco-tag{position:absolute;top:8px;right:8px;z-index:40;display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:99px;box-shadow:0 2px 6px #0006;font-style:normal;font-size:10px;font-weight:800;line-height:1.4}
+.deco-tag svg{width:10px;height:10px}
+.deco-tag.equipped{background:var(--deco-accent);color:#0d1030}
+.deco-tag.free{background:#1f4d39;color:#d6ffe9}
+.deco-tag.new{left:8px;right:auto;background:#f8fafc;color:#111827;letter-spacing:.04em;text-transform:uppercase;font-size:9px}
+
+/* Previews inside tiles */
+.deco-mini-scale{position:relative;display:block;flex:none;width:112px;height:146px}
+.deco-mini-card{position:absolute;left:0;top:0;display:block;width:160px;height:208px;scale:.7;transform-origin:0 0;border-radius:12px;background:#1c1a22;box-shadow:0 10px 24px #0009}
+.deco-mini-card>.deco-stage-banner{height:58px;border-radius:12px 12px 0 0}
+.deco-mini-card-avatar{position:absolute;left:12px;top:28px;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#1c1a22}
+.deco-mini-card .deco-stage-lines{padding-top:44px}
+.deco-tile-rows{display:flex;flex-direction:column;gap:5px;width:100%;padding:0 10px;box-sizing:border-box}
+.deco-member-row{position:relative;display:flex;align-items:center;gap:9px;height:42px;padding:0 9px;box-sizing:border-box;border-radius:8px;background:#1f1d27;overflow:hidden}
+.deco-member-row>span:last-child{display:flex;flex-direction:column;min-width:0}
+.deco-member-row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#fff}
+.deco-member-row small{font-size:10.5px;color:#e4e0ec}
+.deco-member-row.ghost{height:30px;background:transparent;opacity:.45}
+.deco-member-row.ghost i{display:block;width:70px;height:7px;border-radius:4px;background:#ffffff26}
+.deco-member-row .deco-ghost-dot{width:22px;height:22px}
+.deco-tile-bundle .deco-tile-art{place-items:stretch}
+/* Leave headroom above mini cards for crests that rise over the card. */
+:is(.deco-tile-frame,.deco-tile-effect) .deco-tile-art{align-items:end;box-sizing:border-box;padding-bottom:10px}
+:is(.deco-tile-frame,.deco-tile-effect) .deco-tile-art,.deco-tile-bundle .deco-tile-art{height:186px}
+.deco-tile-bundle .deco-mini-scale{align-self:flex-end;margin-bottom:10px}
+.deco-tile-bundle .deco-tile-art>span{display:flex;align-items:center;gap:16px;padding:0 18px}
+.deco-tile-bundle .deco-member-row{flex:1;min-width:0;height:46px}
+.deco-empty{grid-column:1/-1;margin:6px 0;font-size:12px;color:var(--deco-muted)}
+@media(max-width:560px){.deco-tile-bundle{grid-column:auto}.deco-tile-bundle .deco-tile-art>span{flex-direction:column;justify-content:center;gap:8px;padding:12px}.deco-tile-bundle .deco-tile-art{height:auto;min-height:170px}.deco-tile-bundle .deco-member-row{flex:none;width:100%}}
+
+/* Unlock bar */
+
+/* Light theme: the stage and art stay dark (the decorations are drawn for dark cards). */
+
+
+/* Settings › Profile › Customise: Change/Remove buttons and the picker dialog (DecorationPicker). */
+.profile-settings .deco-media-editor{margin-top:8px}
+.deco-picker-shade{position:fixed;inset:0;z-index:100600;display:grid;place-items:center;padding:16px;background:#000000b3}
+.deco-picker{--deco-line:#ffffff17;--deco-muted:#a8a2b4;--deco-accent:#6f86ff;display:flex;flex-direction:column;width:min(760px,100%);height:min(600px,calc(100dvh - 32px));border:1px solid #ffffff14;border-radius:12px;background:#1e1d24;color:#f1eef5;box-shadow:0 24px 70px #000b;overflow:hidden}
+.deco-picker>header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+.deco-picker h2{margin:0;font-size:18px;font-weight:800}
+.deco-picker h3{margin:14px 0 8px;font-size:12px;font-weight:800;color:#e4e0ec}
+.deco-picker h3:first-child{margin-top:4px}
+:root body .deco-picker button{font:inherit;cursor:pointer}
+:root body .deco-picker .deco-picker-close{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#b8b2c4!important;box-shadow:none!important}
+:root body .deco-picker .deco-picker-close:hover{background:#ffffff12!important;color:#fff!important}
+.deco-picker-close svg{width:20px;height:20px}
+.deco-picker-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;flex:1;min-height:0;padding:0 18px}
+.deco-picker-list{min-height:0;overflow-y:auto;padding:2px 6px 16px 2px;scrollbar-width:thin}
+.deco-picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.deco-picker-list.kind-nameplate .deco-picker-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+:root body .deco-picker .deco-pick-tile{position:relative!important;display:grid!important;place-items:center!important;width:auto!important;height:auto!important;min-width:0!important;aspect-ratio:1;margin:0!important;padding:0!important;border:2px solid transparent!important;border-radius:9px!important;background:#2b2a33!important;color:inherit!important;overflow:hidden!important;box-shadow:none!important;transform:none!important}
+.deco-picker-list.kind-nameplate .deco-pick-tile{aspect-ratio:auto!important;height:58px!important;padding:0 8px!important;justify-items:stretch!important}
+:root body .deco-picker .deco-pick-tile:hover{background:#34333d!important}
+:root body .deco-picker .deco-pick-tile.selected{border-color:var(--deco-accent)!important;background:#2e3150!important}
+:root body .deco-picker .deco-pick-tile:focus-visible{outline:2px solid var(--deco-accent)!important;outline-offset:1px}
+.deco-pick-icon{display:flex;flex-direction:column;align-items:center;gap:5px;color:#d8d3e3}
+.deco-pick-icon svg{width:24px;height:24px}
+.deco-pick-icon small{font-size:11px;font-weight:700}
+.deco-pick-card-scale{position:relative;display:block;width:62px;height:81px;margin-top:10px}
+.deco-pick-card-scale .deco-mini-card{scale:.39;box-shadow:none}
+.deco-picker-list.kind-nameplate .deco-member-row{width:100%}
+/* Preview */
+.deco-picker-preview{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;padding:46px 2px 16px;scrollbar-width:none}
+.deco-picker-card{position:relative;flex:none;display:flex;flex-direction:column;border-radius:12px;background:#121117;border:1px solid #ffffff12;box-shadow:0 10px 30px #0007}
+.deco-picker-card>.deco-stage-banner{height:96px;border-radius:11px 11px 0 0}
+.deco-picker-card-avatar{position:absolute;left:14px;top:52px;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#121117}
+.deco-picker-card>b{margin:50px 16px 0;font-size:17px}
+.deco-picker-card>small{margin:2px 16px 0;font-size:12px;color:#a49fb2}
+.deco-picker-preview .deco-picker-card{background:var(--profile-theme-bg,#121117);color:var(--profile-theme-text,#f3f0f7)}
+.deco-picker-preview .deco-picker-card-avatar{background:var(--profile-theme-bg-end,#121117)}
+.deco-picker-card>.deco-preview-name{display:flex;align-items:center;flex-wrap:wrap;gap:8px;overflow-wrap:anywhere}
+.deco-preview-name .profile-badges{display:inline-flex;gap:5px}
+.deco-preview-name .profile-badges img{width:19px;height:19px;object-fit:contain}
+.deco-preview-details{margin:12px 16px 20px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.deco-preview-details section+section{margin-top:16px}
+.deco-preview-details h3{margin:0 0 5px;font-size:11px;text-transform:uppercase;color:var(--profile-theme-muted,#b5afc0)}
+.deco-preview-details p{margin:0}
+.deco-preview-status{margin-bottom:12px!important;color:var(--profile-theme-muted,#b5afc0)}
+.deco-picker-example{display:block;margin:14px 16px 16px;padding:8px;border-radius:7px;background:#4b65f1;color:#fff;text-align:center;font-size:12.5px;font-weight:700}
+.deco-picker-rows{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:10px;background:#16151b}
+.deco-picker-caption{display:flex;flex-direction:column;gap:3px;margin:0;font-size:12px;color:var(--deco-muted)}
+.deco-picker-caption b{font-size:13px;color:#fff}
+/* Footer */
+.deco-picker>footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #ffffff0f;background:#19181e}
+:root body .deco-picker :is(.deco-picker-cancel,.deco-picker-apply){min-height:36px!important;width:auto!important;margin:0!important;padding:0 18px!important;border:0!important;border-radius:7px!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}
+:root body .deco-picker .deco-picker-cancel{background:#34323b!important;color:#f1eef5!important}
+:root body .deco-picker .deco-picker-cancel:hover{background:#3f3c47!important}
+:root body .deco-picker .deco-picker-apply{background:#4b65f1!important;color:#fff!important}
+:root body .deco-picker .deco-picker-apply:hover:not(:disabled){background:#3f57d9!important}
+:root body .deco-picker .deco-picker-apply:disabled{opacity:.5;cursor:default}
+@media(max-width:640px){.deco-picker{height:calc(100dvh - 32px)}.deco-picker-body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.deco-picker-preview{order:-1;padding-top:34px;max-height:44%}.deco-picker-list{padding-bottom:8px}}
+
+/* Scrolling cost: tiles off screen skip style/paint entirely, and the animated stage paints into
+   its own layer so its motion doesn't repaint the scrolling grid every frame. */
+:root body .deco-studio .deco-tile{content-visibility:auto;contain-intrinsic-size:auto 236px}
+.deco-stage{contain:paint;will-change:transform}
+.deco-tile:is(:hover,:focus-visible) .deco-tile-art{will-change:transform}
+/* Decoration dialogs are body portals above the mobile Settings sheet. */
+body:has(.mobile-app-sheet-backdrop)>.deco-picker-shade{z-index:1100020}
+.deco-picker-mobile-tabs{display:none}
+/* One scrollable panel at a time keeps previews from squeezing mobile choices. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body>.deco-picker-shade{z-index:1100020;box-sizing:border-box;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));height:100dvh;overflow:hidden}
+ :root body .deco-picker{box-sizing:border-box;width:100%;max-width:620px;height:100%;max-height:100%;min-height:0;border-radius:16px}
+ :root body .deco-picker>header{flex:none;gap:12px;padding:12px 14px 8px}
+ :root body .deco-picker h2{min-width:0;font-size:17px;line-height:1.3}
+ :root body .deco-picker .deco-picker-close{width:44px!important;height:44px!important;flex:0 0 44px}
+ :root body .deco-picker-mobile-tabs{display:flex;flex:none;gap:6px;margin:0 14px 12px;padding:4px;border-radius:10px;background:#11101766}
+ :root body .deco-picker-mobile-tabs>button{flex:1;min-height:40px;padding:8px 12px;border:0;border-radius:7px;background:transparent;color:#bdb8cb;font-size:13px;font-weight:700}
+ :root body .deco-picker-mobile-tabs>button[aria-pressed=true]{background:#ffffff12;color:#fff}
+ :root body .deco-picker-body{display:flex;flex:1;min-height:0;min-width:0;gap:0;padding:0 14px;overflow:hidden}
+ :root body .deco-picker-list{flex:1;min-width:0;min-height:0;padding:2px 3px 18px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ :root body .deco-picker-preview{flex:1;min-width:0;min-height:0;max-height:none;order:0;padding:24px 12px 20px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ :root body .deco-picker[data-mobile-panel=browse] .deco-picker-preview,:root body .deco-picker[data-mobile-panel=preview] .deco-picker-list{display:none}
+ :root body .deco-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ :root body .deco-picker-list:is(.kind-frame,.kind-effect) .deco-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root body .deco-picker-list.kind-nameplate .deco-picker-grid{grid-template-columns:minmax(0,1fr)}
+ :root body .deco-picker .kind-nameplate .deco-pick-tile{min-height:66px!important;height:66px!important}
+ :root body .deco-picker>footer{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;flex:none;box-sizing:border-box;padding:12px 14px;border-top:1px solid var(--deco-line);background:#1e1d24}
+ :root body .deco-picker :is(.deco-picker-cancel,.deco-picker-apply){width:100%!important;min-width:0!important;min-height:44px!important;padding:8px 10px!important;white-space:normal;line-height:1.3}
+ :root body .deco-picker-card{width:100%;max-width:360px;align-self:center;box-sizing:border-box}
+ :root body .deco-picker-rows{width:100%;box-sizing:border-box;padding-inline:0}
+ :root body .deco-picker-caption{overflow-wrap:anywhere}
+}
+
+/* Older footer rules narrowed this bar to its buttons. */
+@media(min-width:768px){:root:root body .deco-picker>footer:not(#_p){display:flex;justify-content:flex-end;box-sizing:border-box;width:100%;max-width:none;margin:0;background:none}}

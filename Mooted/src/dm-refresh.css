@@ -1,0 +1,52 @@
+/* Direct messages: chat start, clearer presence rings, calmer selected row. */
+
+/* Start of a one-to-one chat */
+:root body .dm-view-rich:not(#_d) .dm-welcome{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:24px 7px 28px;text-align:left}
+:root body .dm-view-rich:not(#_d) .dm-welcome>.dm-avatar{width:80px;height:80px;flex:none;margin:0}
+:root body .dm-view-rich:not(#_d) .dm-welcome>.dm-avatar>img{width:100%;height:100%}
+:root body .dm-view-rich:not(#_d) .dm-welcome>h1{display:flex;align-items:center;justify-content:flex-start;gap:8px;max-width:100%;margin:16px 0 0;font-size:24px;line-height:30px;font-weight:600;letter-spacing:0;overflow-wrap:anywhere}
+:root body .dm-view-rich:not(#_d) .dm-welcome>.dm-intro-username{margin:2px 0 0;font-size:15px;line-height:22px}
+:root body .dm-view-rich:not(#_d) .dm-welcome>p{max-width:520px;margin:16px 0 0;color:var(--ct-text,var(--theme-text,#f4f4f6));font-size:17px;line-height:26px}
+:root body .dm-view-rich:not(#_d) .dm-welcome>p>strong{font-weight:600}
+:root body .dm-view-rich:not(#_d) .dm-welcome>.dm-intro-actions{justify-content:flex-start;gap:8px;margin-top:16px}
+:root body .dm-view-rich:not(#_d) .dm-intro-actions>.mini-profile-mutual-servers{margin:0 8px 0 0!important;font-size:15px!important}
+:root body .dm-view-rich:not(#_d) .dm-intro-actions .mutual-servers-trigger{font-size:15px!important}
+:root body .dm-view-rich:not(#_d) .mutual-servers-none>span{font-size:15px}
+:root body .dm-view-rich:not(#_d) .dm-intro-actions>button{min-height:34px;padding:6px 12px;border-radius:8px;font-size:13px;line-height:18px}
+
+:root[data-theme=light]:not([data-colour-theme=true]) body .dm-view-rich:not(#_d) .dm-intro-actions>button:not(.dm-intro-primary){border-color:#d5d9e2;background:#fff}
+:root[data-theme=light]:not([data-colour-theme=true]) body .dm-view-rich:not(#_d) .dm-intro-actions>button:not(.dm-intro-primary):hover{background:#eceef4}
+
+/* Presence, sized to the picture it sits on; the ring takes the colour behind it */
+:root{--dm-ring:#1e1d23;--dm-ring-side:#1a181e}
+:root[data-theme=light]{--dm-ring:var(--theme-bg);--dm-ring-side:var(--theme-bg);--dm-ring-head:var(--theme-panel)}
+:root[data-theme=midnight]{--dm-ring:#0d0d13;--dm-ring-side:#17171d;--dm-ring-head:#101018}
+:root[data-colour-theme=true]{--dm-ring:var(--ct-avatar-ring,var(--ct-raised,#1e1d23));--dm-ring-side:var(--dm-ring);--dm-ring-head:var(--dm-ring)}
+:root body .mooted-app:not(#_d) .dm-welcome>.dm-avatar>i:not(.status-typing):not(.status-mobile){right:1px;bottom:1px;width:22px;height:22px;box-sizing:border-box;border:4px solid var(--dm-ring)}
+
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:not(#_d) :is(.dm-header-avatars,.dm-conversation-list) .dm-avatar:only-child>i:not(.status-typing):not(.status-mobile){right:-3px;bottom:-3px;width:14px;height:14px;box-sizing:border-box;border:2px solid var(--dm-ring-side)}
+ /* The list's pictures sit on a busy background, so their status icons get a thicker outline around the same size of colour. */
+ :root body .mooted-app:not(#_d) .dm-conversation-list .dm-avatar:only-child>i:not(.status-typing):not(.status-mobile){right:-4px;bottom:-4px;width:16px;height:16px;border-width:3px}
+ :root body.has-mooted-app .mooted-app:not(#_d) .dm-conversation-list .dm-avatar:only-child>i.status-mobile:not(.status-typing){height:19px!important;border-width:3px!important;border-color:var(--dm-ring-side)!important}
+ :root body .mooted-app:not(#_d) .dm-header-avatars .dm-avatar:only-child>i:not(.status-typing):not(.status-mobile){border-color:var(--dm-ring-head,var(--dm-ring))}
+ :root body .dm-view.dm-view-rich:not(#_d)>header>.dm-header-avatars,
+ :root body .dm-view.dm-view-rich:not(#_d)>header>.dm-header-avatars>.dm-avatar:only-child{width:32px!important;height:32px!important}
+ :root body .dm-view.dm-view-rich:not(#_d)>header>.dm-header-avatars>.dm-avatar:only-child>img{width:32px;height:32px}
+ :root body .dm-view.dm-view-rich:not(#_d)>header>.dm-header-profile-name{margin-left:3px!important;font-weight:600}
+ /* The open chat matches the selected Friends row. */
+ :root body .mooted-app:not(#_d) .dm-panel .dm-conversation-list>button.active{background:var(--ct-hover,var(--theme-hover,#ffffff0b))}
+ :root body .mooted-app:not(#_d) .dm-panel .dm-conversation-list>button.active>.dm-close{color:var(--ct-text,var(--theme-text,#f4f4f6))}
+}
+
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .dm-view-rich:not(#_d) .dm-welcome{padding:20px 12px 22px}
+ :root body .dm-view-rich:not(#_d) .dm-welcome>p{font-size:15px;line-height:22px}
+}
+
+/* Their profile banner, faint and fading out, behind the start of the chat. */
+.dm-view-rich .dm-messages:has(>.dm-welcome.has-banner){overflow-x:hidden}
+.dm-view-rich .dm-welcome.has-banner{position:relative;isolation:isolate}
+.dm-welcome>.dm-welcome-banner{position:absolute;z-index:-1;inset:-14px -12px 0;pointer-events:none;opacity:.24;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(#000 25%,#0000);mask-image:linear-gradient(#000 25%,#0000)}
+/* A small picture stretched this wide looks blocky, so it is blurred. */
+.dm-welcome>.dm-welcome-banner.from-picture{inset:-60px -60px 0;filter:blur(22px) saturate(1.2)}

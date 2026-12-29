@@ -1,0 +1,104 @@
+{
+  "name": "mooted-desktop",
+  "productName": "Mooted",
+  "version": "1.0.1",
+  "description": "Mooted for Linux",
+  "author": {
+    "name": "Mooted",
+    "email": "contact@mooted.app"
+  },
+  "homepage": "https://mooted.app",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "main": "src/main.js",
+  "desktopName": "mooted.desktop",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --linux --x64 --publish never && node scripts/check-build.js",
+    "pack": "electron-builder --linux dir --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12",
+    "uiohook-napi": "1.5.5"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.mooted.desktop",
+    "productName": "Mooted",
+    "copyright": "Copyright © 2026 Mooted",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!node_modules/uiohook-napi/prebuilds/{darwin,win32,linux-arm64,linux-loong64}*/**",
+      "!node_modules/uiohook-napi/{src,libuiohook}/**"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/prebuilds/linux-x64/**"
+    ],
+    "npmRebuild": false,
+    "toolsets": {
+      "appimage": "1.0.3"
+    },
+    "protocols": [
+      {
+        "name": "Mooted link",
+        "schemes": [
+          "mooted"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icons",
+      "executableName": "mooted",
+      "syncDesktopName": true,
+      "category": "Network;InstantMessaging;Chat",
+      "synopsis": "Chat, call and hang out with friends and communities",
+      "description": "Mooted is a free chat app for friends, groups and communities.",
+      "artifactName": "Mooted-Linux-${version}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "Mooted",
+          "GenericName": "Chat",
+          "Keywords": "chat;voice;video;call;community;"
+        }
+      }
+    },
+    "deb": {
+      "packageName": "mooted",
+      "maintainer": "Mooted <contact@mooted.app>"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://mooted.app/desktop/",
+        "channel": "latest"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MootedAPP/Mooted.git",
+    "directory": "Mooted-Linux"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "semver": "^7.8.6",
+      "tar": "^8.2.3"
+    },
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+img.mooted-twemoji{display:inline-block!important;width:1.25em!important;height:1.25em!important;max-width:none!important;margin:0 .04em!important;vertical-align:-.22em;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.mooted-emoji-browser button>img.mooted-twemoji{width:28px!important;height:28px!important;margin:0!important;vertical-align:middle}
+.mooted-emoji-preview img.mooted-twemoji{width:32px!important;height:32px!important}
+/* Twemoji inside the message composer */
+.community-composer-rich img.composer-twemoji{width:1.3em!important;height:1.3em!important;vertical-align:-.25em;cursor:text}
+/* Emoji-only messages: larger emoji */
+.message-markdown.message-jumbo-emoji img.mooted-twemoji,.message-markdown.message-jumbo-emoji img.custom-emoji,.message-markdown.message-jumbo-emoji .message-custom-emoji img{width:48px!important;height:48px!important;vertical-align:middle}
+.message-markdown.message-jumbo-emoji .inline-custom-emoji,.message-markdown.message-jumbo-emoji .inline-custom-emoji img{width:48px!important;height:48px!important;max-width:none!important;max-height:none!important}

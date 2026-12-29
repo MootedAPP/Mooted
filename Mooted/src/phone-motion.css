@@ -1,0 +1,66 @@
+/* Phones: movement and touch feedback. quiet-motion.css switches every animation and transition off, so the rules here
+ * use :not(#…) to win over it, and sit behind html:not(.reduce-motion) so "Reduce motion" still turns them all off.
+ * Only scale, opacity and colours move; anything that slides is done in script (mobile-drawer-motion.js, mobile-sheet-motion.js). */
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+ html.has-mooted-app{--pm-press:#ffffff12;--pm-ease:cubic-bezier(.22,.9,.24,1)}
+ html.has-mooted-app[data-theme=light]{--pm-press:#1b172614}
+
+ /* Pressing. Quick to go down, softer coming back. */
+ html.has-mooted-app:not(.reduce-motion) body :is(button,[role=button],[role=tab],[role=menuitem],label):not(#_m):not(#_n):not(#_o){transition:scale .22s var(--pm-ease),background-color .18s ease-out,color .18s ease-out,opacity .18s ease-out,box-shadow .18s ease-out!important}
+ html.has-mooted-app:not(.reduce-motion) body :is(button,[role=tab]):active:not(:disabled,.activity-panel *,.act-stage *,.image-lightbox):not(#_m):not(#_n):not(#_o){scale:.95!important;transition-duration:.07s!important}
+ html.has-mooted-app:not(.reduce-motion) body :is(.server-button,.mobile-compose-dm,.mobile-send-message,.mobile-navigation-toggle,.mobile-you-settings,.mobile-bottom-navigation>button):active:not(#_m):not(#_n):not(#_o):not(#_q){scale:.88!important}
+ /* Full-width rows: a light tint and hardly any shrink. The tint stays with reduced motion, it does not move. */
+ html.has-mooted-app body :is(.dm-conversation-list>button,.community-channel-row>button:first-child,.mobile-settings-group>button,.mobile-inbox-item,.server-context-menu>button,.friend-row):active:not(#_m):not(#_n):not(#_o):not(#_q){box-shadow:inset 0 0 0 200px var(--pm-press)!important}
+ html.has-mooted-app:not(.reduce-motion) body :is(.dm-conversation-list>button,.community-channel-row>button:first-child,.mobile-settings-group>button,.mobile-inbox-item,.server-context-menu>button):active:not(#_m):not(#_n):not(#_o):not(#_q){scale:.985!important}
+
+ /* The tab you land on gives a small bounce. */
+ html.has-mooted-app:not(.reduce-motion) body>.mobile-bottom-navigation>button[aria-current=page]>:is(svg,.mobile-nav-avatar):not(#_m):not(#_n):not(#_o){animation:pm-tab .34s var(--pm-ease)!important}
+
+ /* Switches slide instead of jumping. */
+ html.has-mooted-app:not(.reduce-motion) body :is([role=switch],input[type=checkbox]):not(#_m):not(#_n):not(#_o),
+ html.has-mooted-app:not(.reduce-motion) body :is([role=switch]>:is(span,i),input[type=checkbox]+i,input[type=checkbox]+i>svg):not(#_m):not(#_n):not(#_o),
+ html.has-mooted-app:not(.reduce-motion) body :is([role=switch],[role=switch]>i,input[type=checkbox]):not(#_m):not(#_n):not(#_o)::before,
+ html.has-mooted-app:not(.reduce-motion) body :is([role=switch],[role=switch]>i,input[type=checkbox]):not(#_m):not(#_n):not(#_o)::after{transition:transform .22s var(--pm-ease),translate .22s var(--pm-ease),left .22s var(--pm-ease),margin-left .22s var(--pm-ease),background-color .22s ease-out!important}
+
+ /* Lists that open with their page come in one after another. */
+ html.has-mooted-app:not(.reduce-motion) body :is(.friend-row,.mobile-inbox-item):not(#_m):not(#_n):not(#_o){animation:pm-rise .28s var(--pm-ease) backwards!important}
+ html.has-mooted-app:not(.reduce-motion) body :is(.friend-row,.mobile-inbox-item):nth-child(2):not(#_m):not(#_n):not(#_o){animation-delay:.03s!important}
+ html.has-mooted-app:not(.reduce-motion) body :is(.friend-row,.mobile-inbox-item):nth-child(3):not(#_m):not(#_n):not(#_o){animation-delay:.06s!important}
+ html.has-mooted-app:not(.reduce-motion) body :is(.friend-row,.mobile-inbox-item):nth-child(n+4):not(#_m):not(#_n):not(#_o){animation-delay:.09s!important}
+
+ /* Taps answer straight away, with no double-tap zoom wait and no grey flash. */
+ html.has-mooted-app body :is(button,a,label,[role=button],[role=tab]):not(#_m){-webkit-tap-highlight-color:transparent}
+ html.has-mooted-app body :is(button,a,label,[role=tab]){touch-action:manipulation}
+}
+@keyframes pm-tab{0%{scale:.78}55%{scale:1.12}100%{scale:1}}
+@keyframes pm-rise{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+
+/* Bigger, tidier targets. Small round buttons keep their look and get an invisible edge that also counts as the button. */
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m) .mooted-app .community-channel-list .community-channel-row,
+ :root body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m) .mooted-app .community-channel-list .community-channel-row>button:first-child,
+ :root body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m) .mooted-app .community-channel-list>.events-shortcut{min-height:42px!important}
+ :root body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m) .mooted-app .community-channel-list .community-channel-row>button:first-child,
+ :root body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m) .mooted-app .community-channel-list>.events-shortcut{height:42px!important}
+ :root body.mobile-drawer-open:not(#_p):not(#_m) .community-channel-list section>header{height:38px!important;min-height:38px!important}
+ :root body.mobile-drawer-open:not(#_p):not(#_m) .community-channel-list section>header>.category-collapse{height:38px!important}
+ :root body.mobile-drawer-open:not(#_p):not(#_m) .community-channel-list section>header>button:not(.category-collapse){width:38px!important;min-width:38px!important;height:38px!important;margin:0 -6px 0 0!important;display:grid!important;place-items:center!important}
+ :root body.mobile-drawer-open:not(#_p):not(#_m) .voice-channel-members .voice-member-draggable{min-height:36px!important}
+ :root body.mobile-drawer-open:not(#_p):not(#_m) .voice-channel-members .voice-member-draggable :is(span,b):not(.dm-avatar *,[class*=avatar]){font-size:13.5px!important}
+ :root body:not(#_p):not(#_m) :is(.community-message-reactions,.dm-reactions,.note-reactions)>button{min-height:32px!important;padding-inline:9px!important}
+ :root body:not(#_p):not(#_m) :is(.community-message-reactions,.dm-reactions,.note-reactions)>.community-add-reaction{min-width:36px!important}
+ :root body:not(#_p):not(#_m) .mooted-app :is(.channel-favourite-star,.channel-bell>button,.mobile-search-launch,.mobile-messages-search,.dm-header-actions>button){position:relative!important}
+ :root body:not(#_p):not(#_m) .mooted-app :is(.channel-favourite-star,.channel-bell>button,.mobile-search-launch,.mobile-messages-search,.dm-header-actions>button)::after{content:"";position:absolute;inset:-6px -4px}
+ /* The + menu: every icon in front of its words ("Send voice message" had its icon behind). */
+ :root body:not(#_p):not(#_m) :is(.server-composer-menu,.notes-plus-menu,.dm-composer-popover)[data-phone-popup]:not(#_n) button>svg{order:-1!important;margin:0!important}
+ :root body:not(#_p):not(#_m) :is(.server-composer-menu,.dm-composer-popover)[data-phone-popup]:not(#_n) button:not(:disabled){color:var(--ct-text,var(--theme-text,#f2eef7))!important}
+
+ /* Light mode: readable channel names, a light selected row, the logo, and no white box inside rounded fields. */
+ :root[data-theme=light]:not([data-colour-theme=true]) body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button:first-child:not(#_o),
+ :root[data-theme=light]:not([data-colour-theme=true]) body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button:first-child:not(#_o) :is(.channel-row-name,.community-channel-icon,.community-channel-icon *){color:#4d4959!important}
+ :root[data-theme=light]:not([data-colour-theme=true]) body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button.active:first-child:not(#_o){background:#e2e1ec!important}
+ :root[data-theme=light]:not([data-colour-theme=true]) body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button.active:first-child:not(#_o) :is(.channel-row-name,.community-channel-icon,.community-channel-icon *){color:#1d1a26!important}
+ :root[data-theme=light]:not([data-colour-theme=true]) body:not(#_p):not(#_m):not(#_n) .server-rail>.server-button.home:not(.active)>.mark:not(#_o){background:#5247e6!important}
+ :root[data-theme=light]:not([data-colour-theme=true]) body:not(#_p):not(#_m):not(#_n) :is(.dm-message-date,.community-message-date):not(#_o){background:none!important}
+ :root[data-theme=light]:not([data-colour-theme=true]) body:not(#_p):not(#_m):not(#_n) :is(.friends-view .friends-search input,.friends-search input,.community-composer [contenteditable=true],.community-composer textarea):not(#_o){background:transparent!important;box-shadow:none!important}
+}

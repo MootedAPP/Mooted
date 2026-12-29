@@ -1,0 +1,31 @@
+/* Passkey row stays visible but locked until 2FA is enabled. */
+.setting-passkeys.is-locked > span small { color: #c9a86a; }
+:root body .settings-mooted .setting-action.setting-passkeys > button:disabled,
+:root:has(.mooted-app) body .settings-mooted .setting-action.setting-passkeys > button:disabled,
+:root:has(.mooted-app) body .settings-mooted .setting-action.setting-passkeys > button:disabled:hover {
+  opacity: .45 !important; filter: grayscale(1); cursor: not-allowed !important;
+}
+
+/* One-time backup code dialog. */
+.backup-code-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 0; padding: 16px 18px 16px 38px; border: 1px solid #45404d; border-radius: 9px; background: #25232b; }
+.backup-code-list li { color: #8e8996; font-size: 12px; }
+.backup-code-list code { color: #f4f2f6; font: 700 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; user-select: all; }
+.backup-codes-modal > footer button { display: inline-flex; align-items: center; gap: 7px; }
+.backup-codes-modal > footer button svg { width: 15px; height: 15px; }
+.backup-codes-modal > footer button:first-child { margin-right: auto; }
+.backup-codes-modal .username-error { margin-top: 12px; }
+@media (max-width: 480px) { .backup-code-list { grid-template-columns: 1fr; } }
+:root[data-theme="light"] .backup-code-list { background: #f6f3fa; border-color: #ddd5e8; }
+:root[data-theme="light"] .backup-code-list code { color: #1f1b26; }
+
+/* Saved passkeys: rows of the Security card, under the Passkeys row. */
+:root body .settings-mooted .setting-action.passkey-item{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}
+.setting-action.passkey-item>svg{flex:none;width:18px;height:18px;color:var(--set-muted,#aaa5b3)}
+.setting-action.passkey-item>span{flex:1;min-width:0}
+.setting-action.passkey-item b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root:not(#_x) body .settings-mooted .setting-action.passkey-item>button{display:grid!important;place-items:center;flex:none;width:36px!important;min-width:0!important;height:36px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:8px!important;background:none!important;color:var(--set-muted,#aaa5b3)!important}
+:root:not(#_x) body .settings-mooted .setting-action.passkey-item>button+button{margin-left:-8px}
+:root:not(#_x) body .settings-mooted .setting-action.passkey-item>button:hover{background:var(--set-hover,#ffffff14)!important;color:var(--set-text,#fff)!important}
+:root:not(#_x) body .settings-mooted .setting-action.passkey-item>button.passkey-remove:hover{color:#ff7c87!important}
+.passkey-item button svg{width:16px;height:16px}
+.settings-popout-layer .security-modal>footer>button.danger-button{background:#d83c4a!important;border-color:transparent!important;color:#fff!important}

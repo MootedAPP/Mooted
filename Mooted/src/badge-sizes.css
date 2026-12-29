@@ -1,0 +1,12 @@
+/* Every badge gets the same box in a row, and pictures with empty edges are enlarged to fill it. */
+:root:root body .profile-badges.profile-badges>.profile-badge-item:not(#_p):not(#_q){display:inline-flex!important;flex:0 0 20px!important;align-items:center!important;justify-content:center!important;box-sizing:border-box;width:20px!important;min-width:20px!important;height:20px!important;min-height:20px!important;margin:0!important;padding:0!important}
+:root:root body .profile-badges.profile-badges>.profile-badge-item:not(#_p):not(#_q)>img{position:static!important;flex:none!important;width:18px!important;height:18px!important;max-width:none!important;margin:0!important;object-fit:contain!important;transform:none!important}
+:is(.profile-badges,.badge-list,.mooted-badge-tooltip,.badge-settings) img{&[src="/plus-badge.png"]{scale:1.5}&[src="/bug-hunter-green.png"]{scale:1.38}}
+:is(.badge-list,.badge-settings) img[src="/plus-badge.png"]{scale:1.7}
+
+/* A channel link in a message is the same size as a person's ping beside it. */
+:root:root body .message-channel-mention.message-channel-mention:not(#_p){display:inline!important;height:auto!important;min-height:0!important;margin:0!important;padding:0 2px!important;border-radius:3px!important;color:#c8c3ff!important;font:inherit!important;font-weight:750!important;line-height:1.334!important;vertical-align:baseline!important;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root:root body .message-channel-mention:not(#_p)>:is(.channel-ping-icon,img,.cross-server-initial){display:inline-grid!important;width:.85em!important;height:.85em!important;margin:0 .2em 0 .1em!important;vertical-align:-.08em!important}
+:root:root body .message-channel-mention:not(#_p)>.channel-ping-icon>svg:not(.channel-ping-lock){width:.85em!important;height:.85em!important}
+:root[data-theme="light"]:root body .message-channel-mention.message-channel-mention:not(#_p){background:#e3e1ff!important;color:#302a9b!important}
+:root:root body .message-channel-mention:not(#_p)>svg{display:inline-block!important;width:.85em!important;height:.85em!important;margin:0 .1em!important;vertical-align:-.1em!important}

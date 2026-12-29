@@ -1,0 +1,2 @@
+.member-list-more{display:grid;gap:9px;margin-top:-8px;padding:0 7px 12px}
+.member-list-more>i{display:block;height:36px;background:radial-gradient(circle at 18px 50%,rgb(140 136 152 / 28%) 17.5px,transparent 18px),linear-gradient(rgb(140 136 152 / 22%) 0 0) 48px 50%/54% 12px no-repeat}

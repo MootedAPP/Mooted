@@ -1,0 +1,70 @@
+/* Settings › Subscriptions and Gifts. */
+.billing-page{--bl-line:var(--ct-border,#ffffff14);--bl-card:var(--ct-hover,#ffffff0a);--bl-text:var(--ct-text,#f3f0f7);--bl-muted:var(--ct-muted,#b1adbb);--bl-hero:#3931a6;max-width:720px;margin:0 auto;padding-top:24px;color:var(--bl-text);font-size:14px;line-height:1.5;container:billing/inline-size}
+:root[data-theme=light]:not([data-colour-theme=true]) .billing-page{--bl-line:#dcdfe8;--bl-card:#fff;--bl-text:#20232b;--bl-muted:#5f6878}
+:root[data-colour-theme=true] .billing-page{--bl-hero:color-mix(in srgb,var(--ct-accent) 58%,#0f0b20)}
+:root:root body .billing-page:not(#_p) :is(h2,p,b,small,strong,ul){margin:0;padding:0;font-family:inherit}
+:root:root body .billing-page:not(#_p)>:is(h2,p){margin-bottom:8px}
+
+.billing-hero{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:28px;overflow:hidden;border-radius:18px;background:var(--bl-hero);color:#fff}
+/* The homepage's wave, lighter, along the bottom. */
+.billing-hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:64px;background:#ffffff12;clip-path:polygon(0 45%,5% 50%,10% 53%,15% 50%,20% 42%,25% 31%,30% 22%,35% 17%,40% 17%,45% 22%,50% 30%,55% 41%,60% 50%,65% 56%,70% 58%,75% 53%,80% 45%,85% 36%,90% 30%,95% 29%,100% 32%,100% 100%,0 100%)}
+.billing-hero.free{background:#35323f}
+.billing-hero-art{display:grid;flex:none;place-items:center;width:72px;height:72px;border-radius:20px;background:#fff;color:#4c43d6}
+.billing-hero-art svg{width:36px;height:36px}.billing-hero-art img{width:62px;height:62px;object-fit:contain}
+.billing-hero.free .billing-hero-art{background:#ffffff1c}.billing-hero.free .billing-hero-art img{filter:grayscale(1) brightness(1.9)}
+.billing-hero>div{flex:1 1 240px;min-width:0}
+:root:root body .billing-page:not(#_p) .billing-hero :is(h2,strong,p){color:#fff!important}
+:root:root body .billing-page:not(#_p) .billing-hero h2{font:800 24px/1.2 Manrope,'DM Sans',sans-serif;letter-spacing:-.03em}
+:root:root body .billing-page:not(#_p) .billing-hero.membership h2{font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:0;opacity:.85}
+.billing-hero strong{display:block;font:800 28px/1.2 Manrope,'DM Sans',sans-serif!important;letter-spacing:-.03em}
+:root:root body .billing-page:not(#_p) .billing-hero p{margin-top:4px;font-size:14px;opacity:.9}
+.billing-hero form{display:flex;flex:1 0 100%;gap:8px}
+:root:root body .billing-page:not(#_p) .billing-hero input{box-sizing:border-box;flex:1;min-width:0;height:44px!important;margin:0;padding:0 14px;border:1px solid #ffffff2e!important;border-radius:11px;outline:0;background:#0000003d!important;color:#fff!important;font-family:inherit;font-weight:500;font-size:15px}
+.billing-hero input::placeholder{color:#ffffffb0}
+:root:root body .billing-page:not(#_p) .billing-hero input:focus{border-color:#fff!important}
+
+:root:root body .billing-page:not(#_p) button{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;width:auto;min-height:38px!important;margin:0;padding:0 15px;border:0!important;border-radius:10px;background:var(--bl-card)!important;background:color-mix(in srgb,currentColor 11%,transparent)!important;color:var(--bl-text)!important;font:650 14px/1 'DM Sans','Segoe UI',sans-serif;white-space:nowrap;cursor:pointer}
+:root:root body .billing-page:not(#_p) button:hover:not(:disabled){background:color-mix(in srgb,currentColor 19%,transparent)!important}
+:root:root body .billing-page:not(#_p) button.main{background:#625bea!important;color:#fff!important}
+:root:root body .billing-page:not(#_p) button.main:hover:not(:disabled){background:#746df5!important}
+:root:root body .billing-page:not(#_p) button.danger{background:#c9374a!important;color:#fff!important}
+:root:root body .billing-page:not(#_p) button.danger:hover:not(:disabled){background:#dc4a5d!important}
+:root:root body .billing-page:not(#_p) .billing-hero button{color:#fff!important;background:#ffffff24!important}
+:root:root body .billing-page:not(#_p) .billing-hero button:hover:not(:disabled){background:#ffffff38!important}
+:root:root body .billing-page:not(#_p) .billing-hero :is(button.main,form button){background:#fff!important;color:#2c2587!important}
+:root:root body .billing-page:not(#_p) .billing-hero :is(button.main,form button):hover:not(:disabled){background:#e9e7ff!important}
+:root:root body .billing-page:not(#_p) .billing-hero form button{min-height:44px!important;padding:0 20px}
+:root:root body .billing-page:not(#_p) button:disabled{opacity:.6;cursor:default}
+.billing-page :is(button,input):focus-visible{outline:2px solid #a99bff!important;outline-offset:2px}
+.billing-page button svg{width:16px;height:16px}
+.billing-actions{display:flex;flex:none;flex-wrap:wrap;gap:8px}
+
+.billing-heading{margin:32px 0 14px}
+:root:root body .billing-page:not(#_p) .billing-heading h2{color:inherit;font-size:19px;font-weight:750}
+:root:root body .billing-page:not(#_p) :is(.billing-heading p,small,.billing-confirm p,.billing-empty p){color:var(--bl-muted)!important;font-size:14px}
+.billing-list{overflow:hidden;border:1px solid var(--bl-line);border-radius:16px;background:var(--bl-card);list-style:none}
+.billing-list.plain{margin-top:16px!important}
+.billing-list>li{display:flex;align-items:center;gap:16px;padding:16px 18px}.billing-list>li+li{border-top:1px solid var(--bl-line)}
+.billing-list>li>div{flex:1;min-width:0}.billing-list b{display:block;font-size:15px;font-weight:650}.billing-list small{display:block}
+.billing-length{display:grid;flex:none;place-content:center;box-sizing:border-box;width:56px;height:56px;border-radius:14px;background:var(--bl-hero);color:#fff;font-size:12px;line-height:1.2;text-align:center}
+:root:root body .billing-page:not(#_p) .billing-length b{color:#fff;font:800 21px/1.05 Manrope,'DM Sans',sans-serif}
+:root:root body .billing-page:not(#_p) .billing-list input{display:block;width:100%;height:auto!important;min-height:0!important;margin:1px 0;padding:0;overflow:hidden;border:0!important;border-radius:3px;background:none!important;color:var(--bl-muted)!important;font-family:inherit;font-weight:500;font-size:14px!important;text-overflow:ellipsis}
+.billing-list>li.off .billing-length{background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;opacity:.6}
+:root:root body .billing-page:not(#_p) .billing-list>li.off .billing-length b{color:inherit}
+.billing-empty{display:grid;justify-items:center;gap:4px;padding:36px 20px;border:1px solid var(--bl-line);border-radius:16px;background:var(--bl-card);text-align:center}
+.billing-empty>svg{width:34px;height:34px;margin-bottom:8px;color:var(--bl-muted)}.billing-empty b{font-size:16px}
+.billing-confirm{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:16px;padding:18px;border:1px solid #c9374a80;border-radius:16px;background:#c9374a14}.billing-confirm>div{flex:1 1 240px}.billing-confirm b{font-size:16px}
+:root:root body .billing-page:not(#_p) .billing-message{display:flex;align-items:center;gap:9px;margin:16px 0 0;padding:12px 16px;border-radius:12px;background:#23976b26;color:inherit!important;font-size:14px}
+:root:root body .billing-page:not(#_p) .billing-message.error{background:#c9374a26}.billing-message svg{flex:none;width:18px;color:#35b98a}.billing-message button{margin-left:auto!important}
+.billing-more{display:flex;justify-content:center;margin-top:14px}
+
+@container billing (max-width:520px){
+ .billing-hero{gap:16px;padding:22px 18px}.billing-hero>.billing-actions{flex:1 0 100%}.billing-hero>.billing-actions button{flex:1}
+ .billing-hero>div{flex-basis:160px}.billing-hero-art{width:60px;height:60px;border-radius:17px}.billing-hero-art img{width:52px;height:52px}
+ .billing-list>li{flex-wrap:wrap;padding:16px}.billing-list:not(.plain) .billing-actions{flex:1 0 100%}.billing-list:not(.plain) .billing-actions button{flex:1}
+ :root:root body .billing-page:not(#_p) button{min-height:44px!important}:root:root body .billing-page:not(#_p) .billing-hero input{font-size:16px!important}
+}
+:root:root body .billing-page:not(#_p) li:not(.off)>.billing-length:not(#_q),:root:root body .billing-page:not(#_p) li:not(.off)>.billing-length>b:not(#_q){color:#fff!important}
+:root:root body .billing-page:not(#_p) .billing-hero-art svg{color:#4c43d6!important}
+
+.billing-buy{margin-top:14px}

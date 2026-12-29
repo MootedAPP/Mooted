@@ -1,0 +1,63 @@
+/* The timestamp editor, and the chip a timestamp becomes in the chat bar. Colours come from .chset (channel-settings.css). */
+:root body .chset.chset .ts-editor{display:flex;flex-direction:column;box-sizing:border-box;width:min(480px,100%);max-height:100%;margin:0;padding:22px 24px 24px;border:1px solid var(--cs-line);border-radius:12px;background:var(--cs-page);color:var(--cs-text);box-shadow:0 24px 80px #0008;outline:0}
+:root body .chset.chset .ts-editor>header{display:flex;align-items:center;justify-content:space-between;height:auto;min-height:0;margin:0 0 16px;padding:0;border:0;background:none}
+:root body .chset.chset .ts-editor h2{margin:0;color:var(--cs-text);font-size:20px;font-weight:700}
+:root body .chset.chset .ts-editor .ts-body{min-height:0;overflow:auto;margin:0 -8px;padding:2px 8px;scrollbar-width:thin}
+.ts-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ts-field{position:relative;min-width:0}
+:root body .chset.chset .ts-label{display:block;margin:0 0 8px;padding:0;color:var(--cs-text);font-size:14px;font-weight:650}
+.ts-label>i{color:var(--cs-bad);font-style:normal}
+:root body .chset.chset .ts-input{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;width:100%;height:44px;min-height:0;margin:0;padding:0 12px 0 14px;border:1px solid var(--cs-line);border-radius:8px;background:var(--cs-field);color:var(--cs-text);font-size:15px;font-weight:500;text-align:left}
+:root body .chset.chset .ts-input:is(:focus-within,[aria-expanded=true]){border-color:#7a73ff}
+:root body .chset.chset .ts-input.invalid{border-color:var(--cs-bad)}
+.ts-input>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root body .ts-input svg{flex:none;width:19px;height:19px;color:var(--cs-muted)}
+:root body .chset.chset .ts-input>input{flex:1;width:0;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;color:inherit;font-size:15px;font-weight:500}
+:root body .chset.chset .ts-input>button{display:grid;place-items:center;flex:none;width:28px;height:28px;min-width:0;min-height:0;margin:0 -6px 0 0;padding:0;border:0;border-radius:6px;background:none}
+:root body .chset.chset .ts-input>button:hover{background:var(--cs-hover)}
+:root body .chset.chset .ts-note{margin:10px 0 20px;color:var(--cs-muted);font-size:13px;line-height:1.45}
+:root body .chset.chset .ts-note.ts-error{color:var(--cs-bad)}
+
+:root body .chset.chset .ts-formats{min-width:0;margin:0;padding:0;border:0}
+:root body .chset.chset .ts-formats>legend{margin:0 0 6px;padding:0;color:var(--cs-text);font-size:14px;font-weight:650;letter-spacing:0;text-transform:none}
+:root body .chset.chset .ts-formats>label{position:relative;display:flex;align-items:center;gap:12px;height:36px;margin:0 -8px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--cs-text);font-size:15px;font-weight:450;cursor:pointer}
+:root body .chset.chset .ts-formats>label:hover{background:var(--cs-hover)}
+:root body .chset.chset .ts-formats input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ts-formats i{flex:none;box-sizing:border-box;width:20px;height:20px;border:2px solid var(--cs-muted);border-radius:50%}
+.ts-formats input:checked+i{border:6px solid var(--cs-accent);background:#fff}
+.ts-formats input:focus-visible+i{outline:2px solid #8c86ff;outline-offset:2px}
+:root body .chset.chset .ts-editor>footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:auto;min-height:0;margin:18px 0 0;padding:0;border:0;background:none}
+:root body .chset.chset .ts-editor>footer>button{width:100%;height:42px}
+
+:root body .chset.chset .ts-menu{position:absolute;z-index:3;top:calc(100% + 6px);box-sizing:border-box;border:1px solid var(--cs-line);border-radius:10px;background:var(--cs-side);box-shadow:0 14px 40px #0008}
+.ts-calendar{left:0;width:292px;padding:12px}
+.ts-times{right:0;scrollbar-color:var(--cs-active) transparent;left:0;max-height:264px;padding:6px;overflow-y:auto;scrollbar-width:thin}
+:root body .chset.chset .ts-menu button{display:grid;place-items:center;width:100%;height:34px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:7px;background:none;color:var(--cs-text);font-size:14px;font-weight:500}
+:root body .chset.chset .ts-menu button:hover{background:var(--cs-hover)}
+:root body .chset.chset .ts-menu button.outside{color:var(--cs-muted);opacity:.6}
+:root body .chset.chset .ts-menu button.today{box-shadow:inset 0 0 0 1px var(--cs-muted)}
+:root body .chset.chset .ts-menu button.selected{background:var(--cs-accent);color:#fff;opacity:1}
+:root body .chset.chset .ts-times>button{place-items:center start;padding:0 10px}
+.ts-month{display:flex;align-items:center;gap:2px;margin:0 0 8px}
+:root body .chset.chset .ts-month>b{flex:1;color:var(--cs-text);font-size:14px;font-weight:650;text-align:center}
+:root body .chset.chset .ts-month>button{display:flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;color:var(--cs-muted)}
+.ts-month svg{flex:none;width:16px;height:16px}
+.ts-month svg+svg{margin-left:-10px}
+.ts-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.ts-days>small{padding:4px 0;color:var(--cs-muted);font-size:12px;font-weight:600;text-align:center}
+
+/* In the chat bar */
+.composer-timestamp{display:inline-block;padding:0 5px;border-radius:4px;background:#8883;color:inherit;cursor:pointer;user-select:all}
+.composer-timestamp:hover{background:#8885}
+:root body .mooted-app form>.composer-timestamp-button>svg{display:block;width:21px!important;height:21px!important;margin:0!important;stroke-width:2.2}
+@media (hover:hover) and (pointer:fine){:root body .mooted-app.mooted-app :is(form.community-composer,form.dm-composer)>.composer-timestamp-button+.composer-gif-button{margin-inline-start:-5px!important}}
+@media(min-width:1024px),(min-width:768px) and (pointer:fine){:root body .timestamp-menu-item.timestamp-menu-item{display:none!important}}
+@media(max-width:560px){
+ :root body .chset.chset.ts-shade{padding:12px}
+ :root body .chset.chset .ts-editor{padding:18px 16px}
+ .ts-fields{gap:10px}
+}
+:root body .ts-calendar-icon.ts-calendar-icon{fill:currentColor!important;stroke:none!important}
+/* The window is a lighter grey than the page behind it. */
+:root:not([data-theme=light]) body .chset.chset .ts-editor{background:linear-gradient(#ffffff0a,#ffffff0a),var(--cs-page)}
+:root:not([data-theme=light]) body .chset.chset .ts-menu{background:linear-gradient(#ffffff14,#ffffff14),var(--cs-page)}

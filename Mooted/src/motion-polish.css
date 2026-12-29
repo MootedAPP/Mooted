@@ -1,0 +1,130 @@
+/* Shared motion language: quick, restrained, and consistent. */
+@keyframes mooted-backdrop-in {
+  from { opacity: 0; backdrop-filter: blur(0); }
+  to { opacity: 1; backdrop-filter: blur(4px); }
+}
+
+@keyframes mooted-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(.975); }
+  70% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mooted-profile-in {
+  from { opacity: 0; transform: translateY(8px) scale(.965); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes mooted-panel-in {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes mooted-item-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mooted-orbit-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+:is(.mooted-event-shade,.community-events-shade,.full-profile-shade,.community-settings-shade,.delete-channel-shade,.community-modal-shade,.dm-modal-shade) {
+  animation: mooted-backdrop-in 180ms ease-out both;
+}
+
+:is(.mooted-events-modal,.mooted-event-wizard,.mooted-event-success,.community-events-modal,.community-modal,.invite-dialog,.invite-manager,.delete-channel-dialog,.dm-create-modal,.dm-leave-modal,.dm-group-edit-modal,.dm-group-invite-modal,.report-dialog,.report-wizard,.pin-message-modal,.external-link-modal,.embed-remove-modal) {
+  transform-origin: 50% 42%;
+  animation: mooted-dialog-in 230ms cubic-bezier(.2,.82,.25,1.08) both;
+}
+
+:is(.full-profile-modal,.note-author-card,.community-member-profile,.dm-profile-card,.dm-sidebar-profile,.moot-user-card) {
+  transform-origin: top center;
+  animation: mooted-profile-in 190ms cubic-bezier(.2,.85,.25,1.08) both !important;
+}
+
+:is(.community-dropdown,.server-community-menu,.server-context-menu,.member-context-menu,.message-context-menu,.image-context-menu,.notes-plus-menu,.emoji-popout,.gif-picker,.community-search-panel,.community-pins-panel,.mooted-event-menu) {
+  transform-origin: top right;
+  animation: mooted-profile-in 145ms cubic-bezier(.2,.8,.25,1.04) both;
+}
+
+:is(.event-create-panel,.channel-settings-host,.community-forward-dialog) {
+  animation: mooted-panel-in 190ms cubic-bezier(.2,.8,.25,1) both;
+}
+
+.mooted-event-card,
+.community-event-card {
+  animation: mooted-item-in 210ms ease-out both;
+  transition: transform 170ms ease, border-color 170ms ease, background-color 170ms ease, box-shadow 170ms ease;
+}
+
+.mooted-event-card:nth-child(2),.community-event-card:nth-child(2){animation-delay:25ms}
+.mooted-event-card:nth-child(3),.community-event-card:nth-child(3){animation-delay:50ms}
+.mooted-event-card:nth-child(4),.community-event-card:nth-child(4){animation-delay:75ms}
+
+.mooted-event-card:hover,
+.community-event-card:hover {
+  border-color: #706a86;
+  box-shadow: 0 9px 24px rgba(0,0,0,.22);
+}
+
+.mooted-event-orbit,
+.events-empty > svg {
+  animation: mooted-orbit-float 3.2s ease-in-out infinite;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:is(.mooted-app,.community-settings-shade,.mooted-event-shade,.community-events-shade) button:not(:disabled) {
+  transition: transform 140ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+:is(.mooted-app,.community-settings-shade,.mooted-event-shade,.community-events-shade) button:not(:disabled):hover {
+  filter: brightness(1.07);
+}
+
+:is(.mooted-events-modal,.mooted-event-wizard,.community-events-modal,.community-settings-shade,.full-profile-modal) button:not(:disabled):focus-visible {
+  outline: 2px solid color-mix(in srgb, #8179ff 78%, white);
+  outline-offset: 2px;
+}
+
+.community-channel-row,
+.dm-conversation-list > button,
+.friends-row,
+.community-member-row {
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.community-channel-row:hover,
+.dm-conversation-list > button:hover,
+.friends-row:hover,
+.community-member-row:hover {
+}
+
+.profile-badges img,
+.full-profile-avatar,
+.note-author-avatar,
+.dm-profile-card > .dm-avatar,
+.dm-sidebar-profile > .dm-avatar {
+  transition: transform 180ms cubic-bezier(.2,.8,.25,1.15), filter 160ms ease;
+}
+
+.profile-badges img:hover { }
+.full-profile-avatar:hover,
+.note-author-avatar:hover,
+.dm-profile-card > .dm-avatar:hover,
+.dm-sidebar-profile > .dm-avatar:hover { }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

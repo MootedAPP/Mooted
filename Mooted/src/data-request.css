@@ -1,0 +1,16 @@
+.data-request-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--ct-border,var(--theme-border,#393643));border-radius:14px;background:var(--ct-solid,var(--theme-panel,#201e27));color:var(--ct-text,var(--theme-text,#efedf6));overflow:auto}
+.data-request-dialog::backdrop{background:#000a}
+.data-request-dialog form{padding:24px}
+.data-request-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.data-request-dialog h2{font-size:21px;margin:0}
+.data-request-dialog p,.data-request-dialog small{color:var(--ct-muted,var(--theme-muted,#b5b0c2));line-height:1.5}
+.data-request-dialog fieldset{display:grid;gap:16px;padding:12px 0 24px;border:0;margin:0;min-width:0}
+.data-request-dialog label{display:flex;align-items:center;gap:12px;cursor:pointer}
+.data-request-dialog input{width:19px;height:19px;margin:0;accent-color:#625bea;flex:none}
+.data-request-dialog label span{display:grid;gap:2px}
+.data-request-dialog footer{display:flex;gap:8px}
+.data-request-dialog button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;color:inherit}
+.data-request-dialog .data-request-close{display:grid;place-items:center;padding:6px;background:transparent}
+.data-request-dialog footer button{flex:1;min-height:42px;padding:8px;background:var(--ct-raised,var(--theme-panel-alt,#302d39))}
+.data-request-dialog footer button[type=submit]{background:#625bea;color:#fff}
+.data-request-dialog button:disabled{opacity:.5;cursor:default}

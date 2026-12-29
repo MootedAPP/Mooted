@@ -1,0 +1,42 @@
+/* Arrows beside the microphone and speaker, and the menus above them. */
+.account-voice-more{display:none}
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:not(#_r) .account-strip.account-strip>button.account-voice-more.account-voice-more:not(.account-identity){display:grid;place-items:center;width:18px!important;height:32px!important;flex:0 0 18px;margin-inline-start:-4px;border-radius:0 6px 6px 0!important}
+ :root body .mooted-app:not(#_r) .account-strip.account-strip>button.account-voice-more.account-voice-more:not(.account-identity)>svg{width:14px!important;height:14px!important;transition:rotate .15s ease}
+ :root body .account-voice-more.open>svg{rotate:180deg}
+ :root body .mooted-app:not(#_r) .account-strip.account-strip>button:has(+.account-voice-more):not(.account-identity){width:28px!important;flex-basis:28px;border-radius:6px 0 0 6px!important}
+}
+.voice-pop{--vp-bg:#26242c;--vp-hover:#383540;--vp-line:#ffffff17;--vp-text:#f4f2f7;--vp-muted:#b3afbe;position:fixed;z-index:16000;width:244px;color:var(--vp-text);font:500 14px/1.35 ui-sans-serif,-apple-system,"Segoe UI Variable Text",system-ui,"Segoe UI",sans-serif}
+:root[data-theme=light] .voice-pop{--vp-bg:#fff;--vp-hover:#ececf5;--vp-line:#dcdce7;--vp-text:#1b1b25;--vp-muted:#5b5d6d}
+:root[data-theme=midnight] .voice-pop{--vp-bg:#12121a;--vp-hover:#22222e}
+:root[data-colour-theme=true] .voice-pop{--vp-bg:var(--ct-solid,#26242c);--vp-hover:var(--ct-hover,#383540);--vp-line:var(--ct-border,#ffffff17);--vp-text:var(--ct-text,#f4f2f7);--vp-muted:var(--ct-muted,#b3afbe)}
+.voice-pop-main,.voice-pop-list{box-sizing:border-box;padding:8px;border:1px solid var(--vp-line);border-radius:13px;background:var(--vp-bg);box-shadow:0 14px 40px #0007}
+.voice-pop-list{position:absolute;bottom:0;left:calc(100% + 6px);width:272px;max-height:min(420px,70vh);overflow-y:auto;scrollbar-width:thin}
+.voice-pop-list::before{content:"";position:absolute;inset:0 100% 0 -8px}
+:root body .voice-pop button{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:40px;height:auto;margin:0;padding:8px 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:root body .voice-pop button:is(:hover,:focus-visible,.on){background:var(--vp-hover)}
+.voice-pop button:focus-visible{outline:2px solid #8c86ff;outline-offset:-2px}
+.voice-pop button>span{flex:1;min-width:0}
+:root body .voice-pop b{display:block;color:var(--vp-text);font-size:14px;font-weight:600}
+:root body .voice-pop small{display:block;margin-top:1px;overflow-wrap:anywhere;color:var(--vp-muted);font-size:12px;font-weight:400}
+.voice-pop svg{width:18px;height:18px;flex:none;color:var(--vp-muted)}
+.voice-pop [aria-checked=true] svg{color:#8c86ff}
+.voice-pop hr{height:1px;margin:7px 4px;border:0;background:var(--vp-line)}
+.voice-pop p{margin:4px 10px 8px;color:var(--vp-muted);font-size:12.5px}
+.voice-pop p[role=alert]{color:#f2616b}
+.voice-pop-volume{display:block;padding:8px 10px 10px}
+.voice-pop-volume>span{display:flex;justify-content:space-between;margin-bottom:9px}
+.voice-pop-volume output{color:var(--vp-muted);font-size:13px;font-variant-numeric:tabular-nums}
+:root body .voice-pop input[type=range]{display:block;box-sizing:border-box;width:100%;height:18px;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+:root body .voice-pop input[type=range]::-webkit-slider-runnable-track{height:5px;border:0;border-radius:3px;background:linear-gradient(#6c63ff,#6c63ff) 0/var(--at) 100% no-repeat,var(--vp-hover)}
+:root body .voice-pop input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(#6c63ff,#6c63ff) 0/var(--at) 100% no-repeat,var(--vp-hover)}
+:root body .voice-pop input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-5.5px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0007;-webkit-appearance:none}
+:root body .voice-pop input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0007}
+.voice-pop input:focus-visible{outline:2px solid #8c86ff;outline-offset:3px;border-radius:6px}
+/* On a nameplate the controls get their own dark backing, so the artwork never hides them. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:not(#_r):not(#_s) .account-strip.has-account-nameplate>button:not(.account-identity){background:#100d18a8!important;color:#fff!important}
+ :root body .mooted-app:not(#_r):not(#_s) .account-strip.has-account-nameplate>button:not(.account-identity):is(:hover,:focus-visible){background:#100d18e0!important}
+ :root body .mooted-app:not(#_r):not(#_s) .account-strip.has-account-nameplate>button.voice-control-active:not(.account-identity){background:#3a0f17d9!important;color:#ff8f95!important}
+ :root body .mooted-app:not(#_r):not(#_s) .account-strip.has-account-nameplate>button.voice-control-active:not(.account-identity):is(:hover,:focus-visible){background:#4d141ef2!important}
+}

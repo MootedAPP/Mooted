@@ -1,0 +1,112 @@
+/* The voice call page. The bar at the bottom is in voice-bar.css and the activity cards in d2-activities.css. */
+.vc-page{--vc-canvas:#08080a;--vc-tile:#212027;--vc-line:#ffffff1f;--vc-text:#f4f2f7;--vc-muted:#aaa5b3;--vc-pill:#000000c9;--vc-good:#30c871}
+:root[data-theme=light] .vc-page{--vc-canvas:#eceef5;--vc-tile:#d5d8e5;--vc-line:#c5cad9;--vc-text:#1c1d26;--vc-muted:#5b5e70;--vc-good:#159a53}
+:root[data-theme=midnight] .vc-page{--vc-canvas:#000;--vc-tile:#15151d}
+:root[data-colour-theme=true] .vc-page{--vc-canvas:var(--ct-solid,#08080a);--vc-tile:var(--ct-raised,#212027);--vc-line:var(--ct-border,#ffffff1f);--vc-text:var(--ct-text,#f4f2f7);--vc-muted:var(--ct-muted,#aaa5b3)}
+:root body .vc-page:not(#_x)>.vc-main{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box;min-height:0!important;padding:16px 16px 14px!important;overflow:hidden!important;background:var(--vc-canvas)!important;color:var(--vc-text)!important}
+.vc-page>.vc-main>*{flex:none}
+:root body .vc-page:not(#_x) .vc-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:auto;height:32px;min-width:0;min-height:0;margin:0;padding:0 12px 0 9px;border:1px solid var(--vc-line);border-radius:9px;background:transparent;color:var(--vc-text);font-family:inherit;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
+:root body .vc-page:not(#_x) .vc-back:hover{background:#8883}
+:root body .vc-page:not(#_x) .vc-back>svg{width:16px;height:16px}
+.vc-page>header>.vc-status{flex:none;padding:4px 10px;border:1px solid currentColor;border-radius:99px;color:#e9b44c;font-size:12px;font-weight:600;line-height:1.2}
+.vc-page>header>.vc-status[data-bad]{color:#ff6b63}
+
+/* Tiles */
+:root body .vc-page:not(#_x)>.vc-main>:is(.vc-grid,.vc-focus,.vc-activity){flex:1 1 0;width:100%;min-width:0;min-height:0}
+.vc-grid{display:flex;overflow:auto;scrollbar-width:thin}
+.vc-grid>div{display:flex;flex-wrap:wrap;place-content:center;gap:var(--tile-gap,12px);width:100%;min-height:min-content;margin:auto}
+.vc-grid .vc-tile{flex:none;width:var(--tile-w,320px);height:var(--tile-h,180px)}
+.vc-focus{display:grid;place-items:center;container-type:size}
+.vc-focus>.vc-tile{width:min(100cqw,100cqh*16/9);height:min(100cqh,100cqw*9/16)}
+.vc-tile{position:relative;display:grid;place-items:center;box-sizing:border-box;min-width:0;margin:0;padding:0;overflow:hidden;border:0;border-radius:12px;background:color-mix(in srgb,var(--who,var(--vc-tile)) 26%,var(--vc-tile));container-type:size}
+.vc-tile.screen{background:#000}
+.vc-tile::after{content:"";position:absolute;inset:0;border:0 solid var(--vc-good);border-radius:inherit;pointer-events:none}
+.vc-tile.speaking::after{border-width:3px}
+.vc-tile>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vc-tile.screen>video,.vc-focus>.vc-tile>video{object-fit:contain}
+:root body .vc-tile>.vc-avatar{--size:clamp(36px,min(38cqw,44cqh),190px);display:grid;place-items:center;box-sizing:border-box;width:var(--size)!important;height:var(--size)!important;min-width:0;margin:0;overflow:hidden;border:0;border-radius:50%!important;font-size:calc(var(--size)*.36)!important}
+:root body .vc-tile>.vc-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.vc-tile-wait{display:flex;flex-direction:column;align-items:center;gap:8px;color:#c9c5d1;font-size:13px}
+.vc-tile-wait>svg{width:28px;height:28px}
+:root body .vc-page:not(#_x) .vc-tile-open{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:inherit;background:none;box-shadow:none;cursor:pointer}
+:root body .vc-page:not(#_x) .vc-tile-open:focus-visible{outline:2px solid #8c86ff;outline-offset:-2px}
+.vc-name{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:5px;box-sizing:border-box;max-width:calc(100% - 16px);height:26px;padding:0 9px;border:1px solid #ffffff1a;border-radius:8px;background:var(--vc-pill);color:#fff;font-size:13px;font-weight:600;line-height:1;pointer-events:none}
+.vc-name>span{min-width:0;overflow:hidden;padding:2px 0;text-overflow:ellipsis;white-space:nowrap}
+.vc-name>svg{flex:none;width:14px;height:14px}
+.vc-name>.off{color:#ff6b63}
+@container (max-width:200px){.vc-name{left:5px;bottom:5px;height:22px;padding:0 7px;font-size:12px}}
+.vc-tile-tools{position:absolute;top:8px;right:8px;display:flex;overflow:hidden;border:1px solid #ffffff1a;border-radius:9px;background:var(--vc-pill);opacity:0}
+.vc-tile:is(:hover,:focus-within)>.vc-tile-tools{opacity:1}
+:root body .vc-page:not(#_x) .vc-tile-tools>button{display:grid;place-items:center;width:30px;height:28px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:#fff;cursor:pointer}
+:root body .vc-page:not(#_x) .vc-tile-tools>button+button{border-left:1px solid #ffffff1a}
+:root body .vc-page:not(#_x) .vc-tile-tools>button:hover{background:#ffffff26}
+:root body .vc-page:not(#_x) .vc-tile-tools>button.danger{color:#ff6b63}
+.vc-tile-tools svg{width:15px;height:15px}
+
+/* The other people, below an enlarged tile or a game */
+:root body .vc-page:not(#_x) .vc-strip-toggle{display:inline-flex;align-items:center;gap:6px;width:auto;height:28px;min-height:0;margin:0;padding:0 12px;border:1px solid var(--vc-line);border-radius:99px;background:transparent;color:var(--vc-muted);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+:root body .vc-page:not(#_x) .vc-strip-toggle:hover{color:var(--vc-text);background:#8882}
+.vc-strip-toggle>svg{width:14px;height:14px}
+.vc-strip{width:100%;overflow:auto hidden;scrollbar-width:thin}
+.vc-strip>div{display:flex;gap:8px;width:max-content;margin:0 auto}
+.vc-strip .vc-tile{flex:none;width:152px;height:86px;border-radius:9px}
+
+/* A game: its own top line always has the way back and the way out */
+.vc-activity{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:#121116;container-type:size;--vc-line:#ffffff24;--vc-text:#f4f2f7}
+.vc-activity>:first-child{flex:1;min-height:0}
+.vc-activity .act-stage-head{padding:0 10px}
+.vc-activity .act-head-actions{display:flex;gap:8px;margin-left:auto}
+:root body .vc-page:not(#_x) .vc-exit{display:inline-flex;align-items:center;gap:6px;width:auto;height:32px;min-height:0;margin:0;padding:0 12px;border:0;border-radius:9px;background:#ffffff17;color:#f4f2f7;font-family:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+:root body .vc-page:not(#_x) .vc-exit:hover{background:#ffffff29}
+:root body .vc-page:not(#_x) .vc-exit.danger{background:#ff453a29;color:#ff8179}
+:root body .vc-page:not(#_x) .vc-exit.danger:hover{background:#ff453a40}
+.vc-exit>svg{width:15px;height:15px}
+.vc-ask{position:relative;display:inline-flex}
+.vc-ask-box{position:absolute;z-index:20;top:calc(100% + 8px);right:0;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;width:248px;padding:14px;border:1px solid #ffffff24;border-radius:11px;background:#26242c;color:#f4f2f7;font-size:14px;line-height:1.4;box-shadow:0 14px 40px #000a}
+.vc-ask-box>span:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root body .vc-page:not(#_x) .vc-ask-box button{height:34px;min-height:0;margin:0;padding:0 8px;border:0;border-radius:8px;background:#ffffff17;color:#f4f2f7;font-family:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+:root body .vc-page:not(#_x) .vc-ask-box button.danger{background:#d92d3a;color:#fff}
+.vc-exit em{font-style:normal}
+@container (max-width:640px){.act-stage-head>:is(.act-stage-title,svg,.act-game-icon),.vc-exit em{display:none}}
+
+/* A microphone or connection problem, with the way to fix it */
+.vc-notice{display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:min(720px,100%);margin:0;padding:8px 8px 8px 14px;border:1px solid #ff453a4d;border-radius:10px;background:#ff453a1a;color:var(--vc-text);font-size:13px;line-height:1.4}
+.vc-notice>svg{flex:none;width:17px;height:17px;color:#ff6b63}
+:root body .vc-page:not(#_x) .vc-notice>button{display:inline-flex;align-items:center;gap:6px;flex:none;width:auto;height:32px;min-height:0;margin:0;padding:0 12px;border:0;border-radius:8px;background:#8884;color:var(--vc-text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+:root body .vc-page:not(#_x) .vc-notice>button:hover{background:#8886}
+.vc-notice>button>svg{width:14px;height:14px}
+
+/* The connection dropped */
+:root body .vc-page:not(#_x)>.vc-main>.vc-lost{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 1 0;box-sizing:border-box;max-width:420px;padding:16px;text-align:center}
+.vc-lost>i{display:grid;place-items:center;width:64px;height:64px;margin:0 0 18px;border-radius:50%;background:#ff453a24;color:#ff6b63}
+.vc-lost>i>svg{width:28px;height:28px}
+:root body .vc-page:not(#_x) .vc-lost>h2{margin:0 0 6px;color:var(--vc-text);font-size:21px;font-weight:700}
+:root body .vc-page:not(#_x) .vc-lost>p{margin:0 0 22px;color:var(--vc-muted);font-size:14px;line-height:1.5}
+.vc-lost>div{display:flex;gap:10px}
+:root body .vc-page:not(#_x) .vc-lost button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:40px;min-height:0;margin:0;padding:0 18px;border:1px solid var(--vc-line);border-radius:10px;background:transparent;color:var(--vc-text);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+:root body .vc-page:not(#_x) .vc-lost button:hover{background:#8883}
+:root body .vc-page:not(#_x) .vc-lost button.primary{border-color:transparent;background:#625bea;color:#fff}
+:root body .vc-page:not(#_x) .vc-lost button.primary:hover{background:#6158f0}
+.vc-lost button>svg{width:16px;height:16px}
+
+:root body .vc-page:not(#_x) .voice-bar-full{right:16px;bottom:20px}
+.vc-page[data-idle]{cursor:none}
+.vc-page[data-idle] :is(.voice-call-controls,.voice-bar-full,.vc-strip-toggle,.vc-tile-tools,.vc-name),.vc-page[data-idle]>header{opacity:0}
+
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .vc-page:not(#_x)>.vc-main{padding:12px 10px 0!important}
+ .vc-tile-tools{opacity:1}
+ :root body .vc-page:not(#_x) .vc-tile-tools>button:first-child{display:none}
+ .vc-strip .vc-tile{width:120px;height:68px}
+ .vc-strip .vc-tile-tools{display:none}
+ .vc-activity .act-stage-head{gap:6px;padding:0 6px}
+ .vc-notice{font-size:12px}
+}
+
+/* Light theme colours everything dark, but these sit on black. */
+:root body .vc-page:not(#_x) .vc-name,:root body .vc-page:not(#_x) .vc-name>span,:root body .vc-page:not(#_x) .vc-tile-tools>button:not(.danger),:root body .vc-page:not(#_x) .vc-tile-tools>button:not(.danger)>svg{color:#fff!important}
+:root body .vc-page:not(#_x) .vc-name>.off,:root body .vc-page:not(#_x) .vc-tile-tools>.danger,:root body .vc-page:not(#_x) .vc-tile-tools>.danger>svg{color:#ff6b63!important}
+:root body .vc-page:not(#_x) .vc-activity :is(.vc-back,.vc-exit:not(.danger),.vc-ask-box,.vc-ask-box *,.act-stage-title){color:#f4f2f7!important}
+
+/* On phones the floating call button is only for the other pages. */
+body:not(.mobile-drawer-open):has(.vc-page)>.mobile-voice-launcher{display:none!important}

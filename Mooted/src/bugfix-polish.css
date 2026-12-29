@@ -1,0 +1,88 @@
+/* Bug-fix polish pass. Loaded last so these rules win over older layers. */
+
+/* Full profile: the role picker only shows its "+" button; the chips below list the roles. */
+.full-profile-modal .full-profile-role-editor .member-table-role-chip,
+.full-profile-modal .full-profile-role-editor .member-table-no-role{display:none!important}
+
+/* Full profile: give ABOUT ME, local time, MEMBER SINCE and ROLES room to breathe. */
+.full-profile-modal>main>section~section,
+.full-profile-modal>main>*+section{margin-top:22px!important}
+.full-profile-modal>main section>b+.message-markdown,
+.full-profile-modal>main section>b+.full-profile-dates,
+.full-profile-modal>main section>b+.full-profile-roles,
+.full-profile-modal > main .community-profile-role-heading + :is(.community-profile-roles, .full-profile-roles){margin-top:8px!important}
+.full-profile-modal>main section>b+.message-markdown{display:block}
+
+/* Links are not underlined (hover still underlines). */
+:root body :is(.community-member-profile,.full-profile-modal,.dm-person-panel,.moot-user-card,.dm-profile-card,.dm-sidebar-profile,.dm-member-profile-card,.community-message,.dm-message) .message-markdown a.message-link,
+:root body .message-markdown a.message-link{text-decoration:none!important}
+:root body .message-markdown a.message-link:hover{text-decoration:underline!important;text-underline-offset:2px}
+
+/* BOT tag keeps its own purple pill in the app (the portal variable is not defined there). */
+:root:has(.mooted-app) .mooted-bot-tag{border-radius:4px!important;background:#6256c9!important;color:#fff!important;font-weight:750!important;letter-spacing:.4px;margin-left:5px}
+
+/* Small profile card: idle shows a yellow moon, dnd a red dash, without masking the ring. */
+.note-author-card>.note-author-avatar>i.status-idle{-webkit-mask:none!important;mask:none!important;background:radial-gradient(circle at 28% 28%,#0d0c11 0 34%,transparent 36%),#f2b849!important}
+.note-author-card>.note-author-avatar>i.status-dnd{-webkit-mask:none!important;mask:none!important;background:linear-gradient(#0d0c11,#0d0c11) center/55% 22% no-repeat,#ee5360!important}
+.note-author-card>.note-author-avatar>i.status-dnd,.note-author-card>.note-author-avatar>i.status-idle{background-clip:padding-box!important}
+.full-profile-presence.idle{background:radial-gradient(circle at 28% 28%,#0e0d12 0 34%,transparent 36%),#f3b72b!important}
+
+/* Settings sidebar footer: Terms / Privacy line up with the version info above. */
+:root:has(.mooted-app) body .settings-mooted .settings-sidebar .settings-sidebar-bottom nav.settings-legal-links,
+.settings-sidebar .settings-sidebar-bottom nav.settings-legal-links{margin:0!important;padding:4px 10px 8px!important;flex:none!important;overflow:visible!important}
+
+/* Settings navigation: soft, rounded highlights instead of blocky slabs. */
+:root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section>button{transition:background-color .14s ease,color .14s ease}
+:root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section>button:has(+.settings-subnav){background:transparent!important}
+:root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section>button:has(+.settings-subnav):hover{background:var(--set-hover)!important}
+:root:has(.mooted-app) body .settings-mooted .settings-subnav{margin:0 0 8px 19px!important;gap:2px!important}
+:root:has(.mooted-app) body .settings-mooted .settings-subnav>button{margin:0 0 0 8px!important;width:calc(100% - 8px)!important;border-radius:6px!important;padding:0 12px!important;transition:background-color .14s ease,color .14s ease}
+:root:has(.mooted-app) body .settings-mooted .settings-subnav>button.selected::before{left:-9px!important;top:8px!important;bottom:8px!important;width:3px!important;border-radius:3px!important;background:var(--ct-accent,#8c7cff)!important}
+
+/* Voice buttons in the bottom-left account strip: readable tooltips with the keyboard shortcut. */
+:root:has(.mooted-app) .account-strip>button[data-tooltip]{position:relative;overflow:visible}
+:root:has(.mooted-app) .account-strip>button[data-tooltip]:hover:after{font-size:11px!important;font-weight:650!important;padding:6px 9px!important;max-width:220px!important;white-space:nowrap;z-index:1000}
+.account-strip{overflow:visible!important}
+
+/* Right-click role menu */
+.role-context-menu{min-width:170px}
+
+/* Slash command usage: "↳ (avatar) Name used /command" above the bot's reply. */
+.community-message-interaction{position:relative;display:flex;align-items:center;gap:5px;min-width:0;height:20px;margin:0 0 2px;padding-left:0;color:#b5b0bd;font-size:12.5px;line-height:20px;white-space:nowrap}
+.community-message-interaction-spine{position:absolute;left:-36px;top:9px;width:30px;height:12px;border-top:2px solid #4e4a56;border-left:2px solid #4e4a56;border-top-left-radius:7px;box-sizing:border-box}
+.community-message-interaction-user{display:inline-flex;align-items:center;gap:5px;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.community-message-interaction-user>img,.community-message-interaction-user>i{width:16px;height:16px;flex:none;border-radius:50%;object-fit:cover}
+.community-message-interaction-user>i{display:grid;place-items:center;background:#625bea;color:#fff;font-size:9px;font-style:normal;font-weight:800}
+.community-message-interaction-user>b{overflow:hidden;text-overflow:ellipsis;color:#dcd8e2;font-weight:650}
+.community-message-interaction-user:hover>b{text-decoration:underline}
+.community-message-interaction-command{display:inline-flex;align-items:center;gap:2px;padding:0 5px 0 3px;border-radius:4px;background:var(--ct-selected,rgb(88 101 242 / 26%));color:var(--ct-text,#c9cdfb);font-weight:600}
+.community-message-interaction-command>svg{width:11px;height:11px;stroke-width:2.5}
+:root[data-theme="light"] .community-message-interaction{color:#5d5868}
+:root[data-theme="light"] .community-message-interaction-user>b{color:#2c2833}
+:root[data-theme="light"] .community-message-interaction-spine{border-color:#c9c3d2}
+:root[data-theme="light"] .community-message-interaction-command{color:#3b46c9;background:rgb(88 101 242 / 14%)}
+
+/* About me editor: emoji button in the top-right corner of the field. */
+.about-me-editor{position:relative}
+.about-me-editor>.about-me-emoji-button{position:absolute;right:8px;top:24px;z-index:2;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:#b9b4c2;cursor:pointer;transition:background-color .14s ease,color .14s ease,transform .14s ease}
+.about-me-editor>.about-me-emoji-button:hover,.about-me-editor>.about-me-emoji-button[aria-expanded=true]{background:#ffffff14;color:#fff;}
+.about-me-editor>.about-me-emoji-button>svg{width:18px;height:18px}
+.about-me-editor>textarea{padding-right:42px!important}
+:root[data-theme="light"] .about-me-editor>.about-me-emoji-button{color:#5d5868}
+:root[data-theme="light"] .about-me-editor>.about-me-emoji-button:hover{background:#0000000d;color:#1f1b25}
+
+/* Keep the bio emoji control inset and separate from the typing area. */
+:root:has(.mooted-app) body .settings-mooted .about-me-editor>.about-me-emoji-button{
+  top:34px!important;right:10px!important;width:28px!important;height:28px!important;
+  min-height:28px!important;padding:0!important;margin:0!important;border:0!important;
+  border-radius:6px!important;background:#34343b!important;color:#c9c9d2!important;
+  box-shadow:none!important;transform:none!important;
+}
+:root:has(.mooted-app) body .settings-mooted .about-me-editor>textarea{padding-right:50px!important}
+/* "Name used /command" above a bot's reply in DMs, lined up with the DM avatar column. */
+.mooted-app .dm-message .community-message-interaction{height:22px;margin:0 0 3px;line-height:22px}
+.dm-view-rich .dm-messages .dm-message-rich>.dm-avatar-trigger:has(~.dm-message-content>.community-message-interaction){top:29px}
+.mooted-app .dm-message .community-message-interaction-spine{left:auto;right:calc(100% + 7px);top:10px;width:27px;height:13px;border-top:2px solid #595661;border-left:2px solid #595661;border-radius:10px 0 0 0;pointer-events:none}
+:root[data-theme="light"] .mooted-app .dm-message .community-message-interaction-spine{border-color:#c9c3d2}
+.dm-message-content{position:relative}
+.dm-message-content>header .mooted-bot-tag{align-self:center;margin-left:-2px}

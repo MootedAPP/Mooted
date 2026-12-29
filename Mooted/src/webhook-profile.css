@@ -1,0 +1,2 @@
+/* The shared cards leave room for details a webhook does not have. */
+:root:not(#_x) body .note-author-card.community-member-profile.webhook-profile{min-height:0!important;height:auto!important;padding-bottom:20px!important}

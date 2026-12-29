@@ -1,0 +1,7 @@
+/* Motion is deliberately quiet in the app. Keep media playback independent. */
+/* Profile decorations (src/decorations.css) are the one exception: they are meant to move, and pause for reduced motion themselves. */
+body:has(.mooted-app) :not(.mdec-av *,.mdec-np *,.mdec-pf *),body:has(.mooted-app) :not(.mdec-av *,.mdec-np *,.mdec-pf *)::before,body:has(.mooted-app) :not(.mdec-av *,.mdec-np *,.mdec-pf *)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@keyframes mooted-quiet-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ body:has(.mooted-app) :is(.mobile-profile-backdrop,.full-profile-shade,.badge-viewer-shade,.quick-switcher-shade,.message-context-menu,.member-context-menu,.server-context-menu,.emoji-favourite-menu){animation:mooted-quiet-fade .1s ease-out!important}
+}

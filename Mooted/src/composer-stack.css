@@ -1,0 +1,18 @@
+/* Reply, attachment and input share an edge and form one continuous stack. */
+:root body .dm-view-rich{--composer-stack-inset:13px}
+:root body .community-composer-area{--composer-stack-inset:8px}
+:root body :is(.dm-view-rich,.community-composer-area)>:is(.attachment-draft,.community-replying-bar,.community-composer){box-sizing:border-box!important;margin-left:var(--composer-stack-inset)!important;margin-right:var(--composer-stack-inset)!important;width:calc(100% - 2 * var(--composer-stack-inset))!important;max-width:calc(100% - 2 * var(--composer-stack-inset))!important;flex-shrink:0!important;align-self:stretch}
+:root body :is(.dm-view-rich,.community-composer-area)>.attachment-draft{margin-top:0!important;margin-bottom:0!important;border-radius:10px 10px 0 0!important;border-bottom:0!important}
+:root body :is(.dm-view-rich,.community-composer-area)>.attachment-draft+.community-replying-bar{margin-top:0!important;border-radius:0!important}
+:root body :is(.dm-view-rich,.community-composer-area):has(>.attachment-draft,>.community-replying-bar)>.community-composer{margin-top:0!important;border-top:0!important;border-radius:0 0 10px 10px!important}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){:root body .dm-view-rich{--composer-stack-inset:8px}}
+
+.attachment-draft-list{display:flex;gap:8px;overflow-x:auto;flex:none;max-width:100%;padding:4px 0}.attachment-draft-list>.attachment-draft{flex:0 0 auto}
+
+/* Keep the reply target lit for the lifetime of the reply draft. */
+:root body .mooted-app :is(.community-message,.dm-message,.note-item).reply-target-active{background:var(--ct-selected,var(--theme-hover,rgb(255 255 255 / 9%)))!important;border-radius:8px;box-shadow:inset 0 0 18px rgb(255 255 255 / 3%)!important}
+/* Forum dock order: history, attachments, reply target, then the input. */
+:root body .mooted-forum .forum-thread>.forum-thread-attachment{order:2!important;flex:none}
+:root body .mooted-forum .forum-thread>.community-replying-bar{order:3!important;flex:none;margin:0 12px;border-radius:9px 9px 0 0}
+:root body .mooted-forum .forum-thread>form.forum-reply-composer{order:4!important}
+:root body .mooted-forum .forum-thread:has(>.community-replying-bar)>form.forum-reply-composer{margin-top:0!important;border-top:0!important;border-radius:0 0 10px 10px!important}

@@ -1,0 +1,289 @@
+:root {
+  --mooted-settings-action: #625bea;
+  --mooted-settings-action-hover: #7168f5;
+}
+
+/* Desktop settings skin: large modal, dark sidebar with grouped navigation, header bar, centred column of
+   bordered card rows. Mobile settings (<=767px) keep their own layout. */
+@media (min-width: 768px) {
+  :root:has(.mooted-app) body .settings-overlay.settings-mooted {
+    --set-side: #18171e;
+    --set-main: #1e1d24;
+    --set-line: #34313c;
+    --set-card: #25232c;
+    --set-card-line: #3a3643;
+    --set-hover: #302d38;
+    --set-active: #3b3745;
+    --set-text: #f3f3f6;
+    --set-muted: #b4b4bd;
+    --set-faint: #8d8d96;
+    --set-primary: #625bea;
+    --set-primary-hover: #7168f5;
+    --set-button: #302d38;
+    --set-button-line: #494452;
+    /* Sized from the overlay (not the viewport) so it fits inside the app's scaled shell, and capped as a dialog. */
+    grid-template-columns: 290px minmax(0, min(950px, calc(100% - 290px - 48px))) !important;
+    grid-template-rows: min(860px, calc(100% - 48px)) !important;
+    justify-content: center !important;
+    align-content: center !important;
+    padding: 0 !important;
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+  :root[data-theme="light"]:has(.mooted-app) body .settings-overlay.settings-mooted {
+    --set-side: #f4f3f7;
+    --set-main: #ffffff;
+    --set-line: #e2e0e8;
+    --set-card: #ffffff;
+    --set-card-line: #dedbe6;
+    --set-hover: #e9e7ef;
+    --set-active: #e3e0eb;
+    --set-text: #1d1b22;
+    --set-muted: #5d5868;
+    --set-faint: #7d7887;
+    --set-button: #f6f5f9;
+    --set-button-line: #cfcbd9;
+  }
+
+  /* Use the same appearance palettes as the chat, including live colour previews. */
+  :root[data-theme="midnight"]:has(.mooted-app) body .settings-overlay.settings-mooted {
+    --set-side: #12121a;
+    --set-main: #0d0d13;
+    --set-line: #292936;
+    --set-card: #15151e;
+    --set-card-line: #292936;
+    --set-hover: #20202b;
+    --set-active: #292936;
+    --set-button: #20202b;
+    --set-button-line: #363644;
+  }
+  :root[data-colour-theme="true"]:has(.mooted-app) body .settings-overlay.settings-mooted {
+    --set-side: var(--ct-sidebar);
+    --set-main: var(--ct-panel);
+    --set-line: var(--ct-border);
+    --set-card: var(--ct-raised);
+    --set-card-line: var(--ct-border);
+    --set-hover: var(--ct-hover);
+    --set-active: var(--ct-selected);
+    --set-text: var(--ct-text);
+    --set-muted: var(--ct-muted);
+    --set-faint: var(--ct-muted);
+    --set-button: var(--ct-raised);
+    --set-button-line: var(--ct-border);
+  }
+
+  /* Sidebar */
+  :root:has(.mooted-app) body .settings-mooted > .settings-sidebar {
+    box-sizing: border-box !important;
+    height: 100% !important;
+    padding: 16px 12px 12px !important;
+    border: 1px solid var(--set-line) !important;
+    border-right: 1px solid var(--set-line) !important;
+    border-radius: 10px 0 0 10px !important;
+    background: var(--set-side) !important;
+    color: var(--set-text) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted > .settings-sidebar > .mobile-settings-dismiss,
+  :root:has(.mooted-app) body .settings-mooted > .settings-sidebar > strong { display: none !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-search {
+    height: 34px !important;
+    margin: 0 0 14px !important;
+    padding: 0 10px !important;
+    border: 1px solid var(--set-button-line) !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-search svg { width: 16px !important; height: 16px !important; color: var(--set-muted) !important; flex: none; }
+  :root:has(.mooted-app) body .settings-mooted .settings-search input {
+    height: 100% !important; min-width: 0; flex: 1; padding: 0 !important; border: 0 !important; outline: 0 !important;
+    background: transparent !important; color: var(--set-text) !important; font: 500 13px/1 inherit !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-search input::placeholder { color: var(--set-muted) !important; opacity: 1; }
+
+  /* Profile row */
+  :root:has(.mooted-app) body .settings-mooted .settings-user {
+    height: auto !important; min-height: 52px !important; margin: 0 0 14px !important; padding: 4px 10px !important;
+    border: 0 !important; border-radius: 8px !important; background: transparent !important;
+    display: flex !important; align-items: center !important; gap: 12px !important; text-align: left !important; cursor: pointer;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-user:hover { background: var(--set-hover) !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-user > .tiny-avatar { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; font-size: 15px !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-user > span {
+    min-width: 0; flex: 1; display: flex !important; flex-direction: column !important; gap: 2px;
+    color: var(--set-text) !important; font-size: 15px !important; font-weight: 700 !important; line-height: 1.25 !important;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-user-edit {
+    display: inline-flex !important; align-items: center; gap: 4px; padding: 0 !important;
+    color: var(--set-muted) !important; font-size: 12px !important; font-weight: 600 !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-user-edit svg { width: 12px !important; height: 12px !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-user > svg { display: none !important; }
+
+  /* Navigation */
+  :root:has(.mooted-app) body .settings-mooted .settings-navigation-scroll { flex: 1 1 auto !important; min-height: 0 !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav { padding: 0 !important; width: auto !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section { margin: 0 0 14px !important; padding: 0 !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section > b {
+    display: block !important; margin: 0 0 6px !important; padding: 0 10px !important;
+    color: var(--set-muted) !important; font-size: 11px !important; font-weight: 700 !important; letter-spacing: .02em; text-transform: uppercase;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section > button {
+    position: relative; width: 100% !important; height: 32px !important; margin: 0 0 2px !important; padding: 0 10px !important;
+    border: 0 !important; border-radius: 6px !important; background: transparent !important;
+    color: var(--set-text) !important; display: flex !important; align-items: center !important; gap: 10px !important;
+    font-size: 13px !important; font-weight: 600 !important; text-align: left !important; cursor: pointer; box-sizing: border-box;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section > button:hover { background: var(--set-hover) !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section > button.active { background: var(--set-active) !important; color: var(--set-text) !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section > button { border-radius: 10px !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section > button > svg:first-child { width: 18px !important; height: 18px !important; flex: none; color: var(--set-text) !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section > button > span { flex: 1; min-width: 0; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav .nav-chevron {
+    width: 18px !important; height: 18px !important; margin-left: auto !important; color: var(--set-text) !important;
+    transform: rotate(-90deg); transition: transform .15s ease; opacity: .85;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar nav .nav-chevron.open { transform: none; }
+  :root:has(.mooted-app) body .settings-mooted .settings-subnav {
+    position: relative; margin: -2px 0 8px 22px !important; padding: 0 0 0 0 !important; border: 0 !important;
+    display: flex !important; flex-direction: column !important; gap: 0 !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-subnav::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--set-button-line); }
+  :root:has(.mooted-app) body .settings-mooted .settings-subnav > button {
+    position: relative; height: 32px !important; margin: 0 !important; padding: 0 12px 0 15px !important;
+    border: 0 !important; border-radius: 0 6px 6px 0 !important; background: transparent !important;
+    color: var(--set-muted) !important; font-size: 13px !important; font-weight: 500 !important; text-align: left !important; cursor: pointer;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-subnav > button:hover { color: var(--set-text) !important; background: var(--set-hover) !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-subnav > button.selected { background: var(--set-active) !important; color: var(--set-text) !important; font-weight: 700 !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-subnav > button.selected::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--set-text); }
+
+  /* Sidebar footer */
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar-bottom {
+    flex: none !important; height: auto !important; margin: 8px 0 0 !important; padding: 10px 0 0 !important;
+    border-top: 1px solid var(--set-line) !important; display: flex !important; flex-direction: column !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar-bottom .signout {
+    height: 34px !important; padding: 0 10px !important; border-radius: 6px !important; justify-content: flex-start !important;
+    gap: 10px !important; font-size: 13.5px !important; font-weight: 600 !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar-bottom .settings-version-info { color: var(--set-muted) !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar-bottom .settings-legal-links { position: static !important; flex: none !important; height: auto !important; overflow: visible !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-sidebar-bottom .settings-version-info { flex: none !important; height: auto !important; }
+
+  /* Content area */
+  :root:has(.mooted-app) body .settings-mooted > .settings-content {
+    box-sizing: border-box !important; height: 100% !important; padding: 0 !important; max-width: none !important;
+    border: 1px solid var(--set-line) !important; border-left: 0 !important; border-radius: 0 10px 10px 0 !important;
+    background: var(--set-main) !important; color: var(--set-text) !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted > .settings-content > .community-sidebar-scroll > div { min-height: 100%; padding: 0 !important; box-sizing: border-box; }
+  :root:has(.mooted-app) body .settings-mooted .settings-title .mobile-settings-back { display: none !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-title {
+    position: sticky !important; top: 0; z-index: 30; box-sizing: border-box; height: 60px !important; min-height: 60px !important;
+    margin: 0 !important; padding: 0 64px 0 16px !important; border-bottom: 1px solid var(--set-line) !important;
+    background: var(--set-main) !important; display: flex !important; align-items: center !important; gap: 10px !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-title h1 { margin: 0 !important; color: var(--set-text) !important; font-size: 19px !important; font-weight: 700 !important; line-height: 1.2 !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-title > span { display: none !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-close {
+    position: absolute !important; top: 15px !important; right: 15px !important; transform: none !important; z-index: 31; width: 30px !important; height: 30px !important;
+    margin: 0 !important; float: none !important;
+    padding: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important;
+    color: var(--set-text) !important; display: grid !important; place-items: center !important; box-shadow: none !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .settings-close:hover { background: var(--set-hover) !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-close svg { width: 20px !important; height: 20px !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-close small { display: none !important; }
+  :root:has(.mooted-app) body .settings-mooted > .settings-content > .community-sidebar-scroll > div > :not(.settings-title):not(.settings-close):not(.plus-new-page) {
+    box-sizing: border-box; width: 100%; max-width: 780px !important; margin: 0 auto !important; padding: 34px 24px 56px !important;
+  }
+
+  /* Sections */
+  :root:has(.mooted-app) body .settings-mooted .settings-page-section { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-page-section + .settings-page-section { margin-top: 40px !important; padding-top: 38px !important; border-top: 1px solid var(--set-line) !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-page-section > header { margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-page-section > header h2 { margin: 0 !important; color: var(--set-text) !important; font-size: 18px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+  :root:has(.mooted-app) body .settings-mooted .profile-settings > h2 { color: var(--set-text) !important; font-size: 18px !important; font-weight: 700 !important; }
+  :root:has(.mooted-app) body .settings-mooted .profile-settings > p { color: var(--set-muted) !important; font-size: 13px !important; }
+
+  /* Card rows: consecutive rows in a section form one bordered card */
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-action, .toggle-row) {
+    box-sizing: border-box; min-height: 66px !important; margin: 0 !important; padding: 14px 16px !important;
+    border: 1px solid var(--set-card-line) !important; border-top-width: 0 !important; border-radius: 0 !important;
+    background: var(--set-card) !important; display: flex !important; align-items: center !important; gap: 16px !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted :not(.setting-action):not(.toggle-row) + :is(.setting-action, .toggle-row),
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-action, .toggle-row):first-child { border-top-width: 1px !important; border-top-left-radius: 10px !important; border-top-right-radius: 10px !important; margin-top: 0 !important; }
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-action, .toggle-row):not(:has(+ .setting-action, + .toggle-row)) { border-bottom-left-radius: 10px !important; border-bottom-right-radius: 10px !important; margin-bottom: 20px !important; }
+  :root:has(.mooted-app) body .settings-mooted .settings-page-section > :is(.setting-action, .toggle-row):last-child { margin-bottom: 0 !important; }
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-action, .toggle-row) > span { min-width: 0; flex: 1; display: flex !important; flex-direction: column !important; gap: 3px !important; }
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-action, .toggle-row, .private-field) b { color: var(--set-text) !important; font-size: 14px !important; font-weight: 700 !important; line-height: 1.35 !important; }
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-action, .toggle-row, .private-field) small { color: var(--set-muted) !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.45 !important; }
+
+  /* Sign-in details card (form with email row and fields) */
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form {
+    margin: 0 !important; padding: 0 !important; border: 1px solid var(--set-card-line) !important; border-radius: 10px !important;
+    background: var(--set-card) !important; overflow: hidden;
+  }
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > * { margin: 0 !important; }
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > .private-field {
+    min-height: 66px; padding: 14px 16px !important; border: 0 !important; display: flex !important; align-items: center !important; gap: 12px !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > .private-field > span { min-width: 0; flex: 1; display: flex !important; flex-direction: column !important; gap: 3px !important; }
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > label { display: flex !important; flex-direction: column; gap: 8px; padding: 14px 16px 0 !important; border-top: 1px solid var(--set-card-line) !important; color: var(--set-text) !important; font-size: 13px !important; font-weight: 700 !important; }
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > button[type="submit"], :root:has(.mooted-app) body .settings-mooted .account-edit-form > button:last-child { margin: 14px 16px 16px !important; }
+  :root:has(.mooted-app) body .settings-mooted .private-field > button:first-of-type:not(:last-child) {
+    order: 0; height: auto !important; padding: 0 !important; border: 0 !important; background: transparent !important;
+    color: #5eb3ff !important; font-size: 13px !important; font-weight: 600 !important; box-shadow: none !important;
+  }
+
+  /* Buttons */
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-action, .private-field) > button,
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > button {
+    flex: none; height: 34px !important; min-height: 34px !important; padding: 0 12px !important;
+    border: 1px solid var(--set-button-line) !important; border-radius: 8px !important; background: var(--set-button) !important;
+    color: var(--set-text) !important; font-size: 13px !important; font-weight: 700 !important; box-shadow: none !important; cursor: pointer;
+  }
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-action, .private-field) > button:hover,
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > button:hover { background: var(--set-hover) !important; }
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-two-factor-authentication, .setting-passkeys) > button,
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > button[type="submit"] {
+    border-color: transparent !important; background: var(--set-primary) !important; color: #fff !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted :is(.setting-two-factor-authentication, .setting-passkeys) > button:hover,
+  :root:has(.mooted-app) body .settings-mooted .account-edit-form > button[type="submit"]:hover { background: var(--set-primary-hover) !important; }
+  :root:has(.mooted-app) body .settings-mooted .setting-action > button.danger { border-color: #6b2b33 !important; background: transparent !important; color: #ff8b97 !important; }
+  :root:has(.mooted-app) body .settings-mooted .setting-action > button.danger:hover { background: #3a161b !important; }
+
+  /* Inputs inside settings pages */
+  :root:has(.mooted-app) body .settings-mooted > .settings-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea) {
+    border-radius: 8px !important; border-color: var(--set-button-line) !important;
+  }
+  :root:has(.mooted-app) body .settings-mooted .empty-inline {
+    padding: 18px 16px !important; border: 1px solid var(--set-card-line) !important; border-radius: 10px !important; background: var(--set-card) !important;
+    color: var(--set-muted) !important;
+  }
+}
+
+/* Profile preview: custom status as a speech bubble beside the avatar, like real profiles */
+.settings-mooted .settings-profile-preview>.profile-status-bubble{position:absolute!important;top:62px!important;left:104px!important;right:12px!important;font-size:12px!important;padding:8px 12px!important}
+
+/* Mooted Plus page paints its own background: let it fill the whole content area, keep its sections centred. */
+@media (min-width: 768px) {
+  :root:has(.mooted-app) body .settings-mooted > .settings-content > .community-sidebar-scroll > div > .plus-new-page {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 34px 32px 56px !important;
+    box-sizing: border-box;
+    min-height: calc(100% - 60px);
+  }
+  :root:has(.mooted-app) body .settings-mooted .plus-new-page > * { max-width: 820px; margin-left: auto !important; margin-right: auto !important; }
+}

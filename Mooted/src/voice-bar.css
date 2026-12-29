@@ -1,0 +1,56 @@
+/* The bar at the bottom of a voice call, drawn like the one on stage channels (stage.css). */
+.voice-channel-view:not(.stage-page){--vb-bar:#050507;--vb-control:#1c1b21;--vb-hover:#383641;--vb-line:#ffffff1c;--vb-text:#f4f2f7}
+:root[data-theme=light] .voice-channel-view:not(.stage-page){--vb-bar:#fff;--vb-control:#e9ebf4;--vb-hover:#dde0ec;--vb-line:#cfd4e1;--vb-text:#1c1d26}
+:root[data-theme=midnight] .voice-channel-view:not(.stage-page){--vb-bar:#000;--vb-control:#16161f;--vb-hover:#262633}
+:root[data-colour-theme=true] .voice-channel-view:not(.stage-page){--vb-bar:var(--ct-sidebar,#17161c);--vb-control:var(--ct-hover,#25242c);--vb-hover:var(--ct-selected,#383641);--vb-line:var(--ct-border,#ffffff1c);--vb-text:var(--ct-text,#f4f2f7)}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls{position:relative!important;bottom:auto!important;display:flex!important;flex:none!important;flex-wrap:nowrap!important;align-items:center;align-self:center;justify-content:center;gap:4px!important;width:auto!important;max-width:100%;margin:8px auto 0!important;padding:6px!important;border:0!important;border-radius:26px!important;background:var(--vb-bar)!important;box-shadow:0 0 0 1px var(--vb-line)!important;backdrop-filter:none}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button{display:grid!important;place-items:center;flex:none!important;width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:16px!important;background:var(--vb-control)!important;color:var(--vb-text)!important;box-shadow:none!important;cursor:pointer}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button:hover:not(:disabled){background:var(--vb-hover)!important}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button:disabled{opacity:.42;cursor:default}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button.off{background:#3a0f12!important;color:#ff5a52!important}
+:root[data-theme=light] body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button.off{background:#fbdfe1!important;color:#b4232f!important}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button.on{background:#1b8755!important;color:#fff!important}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button.disconnect{margin-left:4px!important;background:#ff3b30!important;color:#fff!important}
+:root[data-theme=light] body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button.disconnect{background:#d92d3a!important}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button.disconnect:hover:not(:disabled){background:#e02c22!important}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button>svg{width:20px!important;height:20px!important}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-more{position:absolute;z-index:1;top:-6px;right:-5px;display:grid!important;place-items:center;width:18px!important;height:18px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--vb-hover)!important;color:var(--vb-text)!important;box-shadow:0 0 0 2px var(--vb-bar)!important;cursor:pointer}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-more>svg{width:12px!important;height:12px!important}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-bar-full{position:absolute;z-index:6;right:12px;bottom:22px;display:grid;place-items:center;width:42px;height:42px;margin:0;padding:0;border:1px solid var(--vb-line);border-radius:12px;background:var(--vb-bar);color:var(--vb-text);cursor:pointer}
+:root body .voice-channel-view:not(.stage-page,#_x) .voice-bar-full:hover{background:var(--vb-control)}
+.voice-bar-full>svg{width:19px;height:19px}
+:root body .mooted-app .voice-channel-view:not(.stage-page){position:relative}
+.voice-channel-view:fullscreen{width:100vw;height:100vh}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls{position:sticky!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;gap:3px!important;margin:auto auto calc(10px + env(safe-area-inset-bottom))!important}
+ :root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .voice-bar-button{width:42px!important}
+ :root body .voice-channel-view:not(.stage-page,#_x) .voice-bar-full{display:none}
+}
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){:root body .voice-channel-view:not(.stage-page,#_x) .voice-call-controls .mobile-camera-flip{display:none!important}}
+.voice-bar-line{flex:none;width:1px;height:22px;margin:0 3px;background:var(--vb-line)}
+
+/* Voice panel (desktop): one card with the account bar, which sits on its lower part. margin-top:auto keeps it at the
+   bottom while a server or the direct messages are still loading and nothing above it fills the sidebar. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:not(#_r):not([data-server-rail-expanded=true]) .dm-panel>.voice-connection-panel.voice-popout-v2{
+  box-sizing:border-box;margin:auto 4px 7px -66px!important;padding:12px 10px 66px!important;gap:10px;
+  border:0!important;border-radius:8px!important;box-shadow:none!important;background:var(--acct-surface)!important;
+ }
+ :root body .mooted-app:not(#_r)[data-server-rail-expanded=true] .dm-panel>.voice-connection-panel.voice-popout-v2{margin-top:auto!important}
+ html[dir=rtl] body .mooted-app:not(#_r):not([data-server-rail-expanded=true]) .dm-panel>.voice-connection-panel.voice-popout-v2{margin:auto -66px 7px 4px!important}
+ :root body .mooted-app:not(#_r):not([data-server-rail-expanded=true]) .dm-panel>.voice-connection-panel~.account-strip.account-strip{z-index:35;background:transparent!important}
+ :root body .mooted-app:not(#_r) .dm-panel>.voice-connection-panel.voice-popout-v2>header>div>button{border:0!important;border-radius:6px!important;background:transparent!important;color:var(--acct-soft)!important}
+ :root body .mooted-app:not(#_r) .dm-panel>.voice-connection-panel.voice-popout-v2>header>div>button:hover{background:color-mix(in srgb,var(--acct-soft) 12%,transparent)!important;color:var(--acct-text)!important}
+ :root body .mooted-app:not(#_r) .dm-panel>.voice-connection-panel.voice-popout-v2>header>div>button.voice-popout-disconnect:hover{color:var(--acct-danger)!important}
+ :root body .mooted-app:not(#_r) .dm-panel>.voice-popout-v2 .voice-popout-buttons>button:not(.active,.open){background:color-mix(in srgb,var(--acct-text) 8%,transparent);color:var(--acct-text)}
+ :root body .mooted-app:not(#_r) .dm-panel>.voice-popout-v2 .voice-popout-buttons>button:not(.active,.open):hover:not(:disabled){background:color-mix(in srgb,var(--acct-text) 14%,transparent)}
+ :root body .mooted-app:not(#_r) .dm-panel>.voice-popout-v2 .voice-popout-status>small{color:var(--acct-soft)}
+}
+@media(min-width:768px) and (max-width:1200px) and (pointer:fine){
+ :root body .mooted-app.community-mode:not(#_r):not([data-server-rail-expanded=true]) .dm-panel>.voice-connection-panel.voice-popout-v2{margin-left:-58px!important}
+ html[dir=rtl] body .mooted-app.community-mode:not(#_r):not([data-server-rail-expanded=true]) .dm-panel>.voice-connection-panel.voice-popout-v2{margin-left:4px!important;margin-right:-58px!important}
+}
+/* --rail-panel: height of the panel over the foot of the server list (rail-clearance.js). */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:not(#_r):has(.dm-panel>.voice-connection-panel)>.server-rail{padding-bottom:calc(var(--rail-panel,66px) + 19px)!important}
+}

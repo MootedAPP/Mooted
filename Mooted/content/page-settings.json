@@ -1,0 +1,279 @@
+{
+  "company": {
+    "tag": "ABOUT US",
+    "actions": [
+      [
+        "Create an account",
+        "/register"
+      ],
+      [
+        "Contact us",
+        "mailto:contact@mooted.app"
+      ]
+    ],
+    "contacts": [
+      "contact",
+      "legal",
+      "privacy"
+    ],
+    "links": [
+      [
+        "Donate",
+        "/donate"
+      ]
+    ],
+    "icon": "company",
+    "visual": "building",
+    "accent": "#8da8ff",
+    "accentRgb": "141,168,255"
+  },
+  "donate": {
+    "tag": "DONATE",
+    "actions": [
+      [
+        "Donate on Ko-fi",
+        "https://ko-fi.com/moot"
+      ],
+      [
+        "Report a bug instead",
+        "/bugs/new"
+      ]
+    ],
+    "contacts": [
+      "contact"
+    ],
+    "links": [
+      [
+        "About Mooted",
+        "/about"
+      ],
+      [
+        "Help centre",
+        "/help"
+      ]
+    ],
+    "icon": "heart",
+    "visual": "support",
+    "accent": "#ff7997",
+    "accentRgb": "255,121,151"
+  },
+  "download": {
+    "tag": "DOWNLOAD",
+    "actions": [
+      [
+        "Open Mooted in your browser",
+        "/login"
+      ]
+    ],
+    "links": [
+      [
+        "Help centre",
+        "/help"
+      ],
+      [
+        "Getting started",
+        "/getting-started"
+      ]
+    ],
+    "icon": "download",
+    "visual": "download",
+    "accent": "#7c76ff",
+    "accentRgb": "124,118,255"
+  },
+  "getting-started": {
+    "tag": "GETTING STARTED",
+    "actions": [
+      [
+        "Create an account",
+        "/register"
+      ],
+      [
+        "Log in",
+        "/login"
+      ]
+    ],
+    "contacts": [
+      "contact"
+    ],
+    "links": [
+      [
+        "Help centre",
+        "/help"
+      ],
+      [
+        "Community guidelines",
+        "/guidelines"
+      ]
+    ],
+    "icon": "rocket",
+    "visual": "launch",
+    "accent": "#f58cb7",
+    "accentRgb": "245,140,183"
+  },
+  "guidelines": {
+    "tag": "COMMUNITY GUIDELINES",
+    "legal": true,
+    "updated": "8 November 2026",
+    "plain": "These guidelines are written in everyday language so they’re easy to follow. They form part of our [Terms of Service](/terms), so breaking them can lead to action on your account.",
+    "actions": [
+      [
+        "Print these guidelines",
+        "print"
+      ]
+    ],
+    "contacts": [
+      "contact",
+      "legal"
+    ],
+    "links": [
+      [
+        "Terms of Service",
+        "/terms"
+      ],
+      [
+        "Privacy Policy",
+        "/privacy"
+      ]
+    ],
+    "icon": "guidelines",
+    "visual": "community",
+    "accent": "#b49cff",
+    "accentRgb": "180,156,255"
+  },
+  "help": {
+    "tag": "HELP CENTRE",
+    "actions": [
+      [
+        "Open Mooted",
+        "/login"
+      ],
+      [
+        "Contact support",
+        "/support/new"
+      ]
+    ],
+    "contacts": [
+      "contact",
+      "privacy"
+    ],
+    "links": [
+      [
+        "Getting started",
+        "/getting-started"
+      ],
+      [
+        "Community guidelines",
+        "/guidelines"
+      ]
+    ],
+    "icon": "help",
+    "visual": "help",
+    "accent": "#75bfff",
+    "accentRgb": "117,191,255"
+  },
+  "privacy": {
+    "tag": "PRIVACY POLICY",
+    "legal": true,
+    "updated": "29 December 2026",
+    "plain": "We’ve written this policy in plain English so you can understand what happens to your information. It explains your rights under data protection law, but it doesn’t change them.",
+    "icon": "privacy",
+    "accent": "#8da8ff",
+    "accentRgb": "141,168,255",
+    "actions": [
+      [
+        "Email privacy@mooted.app",
+        "mailto:privacy@mooted.app"
+      ],
+      [
+        "Print this policy",
+        "print"
+      ]
+    ],
+    "contacts": [
+      "privacy",
+      "legal"
+    ],
+    "links": [
+      [
+        "Terms of Service",
+        "/terms"
+      ],
+      [
+        "Security",
+        "/security"
+      ],
+      [
+        "Community guidelines",
+        "/guidelines"
+      ]
+    ]
+  },
+  "security": {
+    "tag": "SECURITY",
+    "legal": true,
+    "updated": "8 November 2026",
+    "plain": "This page explains, in plain English, how we protect Mooted and how to report a security problem to us. It isn’t a guarantee that Mooted is free of vulnerabilities.",
+    "actions": [
+      [
+        "Report a vulnerability",
+        "mailto:contact@mooted.app?subject=Security%20report"
+      ]
+    ],
+    "contacts": [
+      "contact",
+      "privacy"
+    ],
+    "links": [
+      [
+        "Privacy Policy",
+        "/privacy"
+      ],
+      [
+        "Developer documentation",
+        "/docs/"
+      ]
+    ],
+    "icon": "security",
+    "visual": "lock",
+    "accent": "#8795ff",
+    "accentRgb": "135,149,255"
+  },
+  "terms": {
+    "tag": "TERMS OF SERVICE",
+    "legal": true,
+    "updated": "29 December 2026",
+    "plain": "We’ve written these terms in plain English. They’re still a legal agreement between you and Mooted, so please read them. Nothing here takes away rights you have by law.",
+    "icon": "terms",
+    "accent": "#b49cff",
+    "accentRgb": "180,156,255",
+    "actions": [
+      [
+        "Email legal@mooted.app",
+        "mailto:legal@mooted.app"
+      ],
+      [
+        "Print these terms",
+        "print"
+      ]
+    ],
+    "contacts": [
+      "legal",
+      "privacy",
+      "contact"
+    ],
+    "links": [
+      [
+        "Privacy Policy",
+        "/privacy"
+      ],
+      [
+        "Community guidelines",
+        "/guidelines"
+      ],
+      [
+        "Security",
+        "/security"
+      ]
+    ]
+  }
+}

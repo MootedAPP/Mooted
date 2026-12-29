@@ -1,0 +1,87 @@
+.mooted-event-card {
+  overflow: visible;
+}
+
+.mooted-event-main {
+  border-radius: 9px 9px 0 0;
+}
+
+.mooted-event-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.mooted-event-menu {
+  position: fixed;
+  z-index: 1000002;
+  transform: translateY(-100%);
+  width: 190px;
+  padding: 6px;
+  border: 1px solid var(--ct-border,var(--theme-border,#34343b));
+  border-radius: 9px;
+  background: var(--ct-raised,var(--theme-panel,#202024));
+  box-shadow: 0 14px 36px #0009;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.mooted-event-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 0;
+}
+
+.mooted-event-menu-group + .mooted-event-menu-group {
+  border-top: 1px solid var(--ct-border,var(--theme-border,#34343b));
+}
+
+.mooted-event-menu-group:first-child {
+  padding-top: 0;
+}
+
+.mooted-event-menu-group:last-child {
+  padding-bottom: 0;
+}
+
+.mooted-event-menu-group > button {
+  width: 100%;
+  height: 36px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ct-text,var(--theme-text,#eeeef0));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mooted-event-menu-group > button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.mooted-event-menu-group > button:hover {
+  background: var(--ct-hover,var(--theme-panel-alt,#303036));
+}
+
+.mooted-event-menu-group > button.danger {
+  color: #ff7b86;
+}
+
+.mooted-event-menu-group:first-child > button:first-child {
+  font-size: 0;
+}
+
+.mooted-event-menu-group:first-child > button:first-child::after {
+  content: "Manage Event";
+  font-size: 11px;
+}

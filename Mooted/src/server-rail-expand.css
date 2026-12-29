@@ -1,0 +1,63 @@
+.server-rail-expand{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;padding:0;border:1px solid var(--ct-border,var(--theme-border,#ffffff20));border-radius:50%;background:transparent;color:var(--ct-muted,var(--theme-muted,#aaa3b5));cursor:pointer;margin:2px 0 3px;align-self:center}.server-rail-expand svg{width:17px;height:17px}.server-rail-expand:hover{background:var(--ct-hover,#ffffff0b);color:var(--ct-text,#eee8f5)}
+.server-rail-row-copy{display:none!important}
+:root .mooted-app .server-rail .server-button>img{width:40px!important;height:40px!important;min-width:40px;flex:0 0 40px;aspect-ratio:1;object-fit:cover;border-radius:10px!important;pointer-events:none}
+:root .mooted-app .server-rail .server-button>.server-rail-initials{width:40px!important;height:40px!important;flex:0 0 40px;display:grid;place-items:center;border-radius:10px;background:var(--ct-selected,#625bea);pointer-events:none}
+:root .mooted-app .server-rail .server-button.home>.mark{position:static!important;transform:none!important;display:grid!important;place-items:center;width:40px!important;height:40px!important;flex:0 0 40px;border-radius:10px;background:#5247e6;pointer-events:none}
+:root .mooted-app .server-rail .server-button.home>.mark img{width:25px!important;height:25px!important;object-fit:contain}
+:root .mooted-app[data-server-rail-expanded=true]>.server-rail{width:auto!important;min-width:0!important;box-sizing:border-box;padding-left:16px!important;padding-right:10px!important;align-items:flex-start;gap:10px;overflow-x:hidden}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail-expand{align-self:flex-start;margin-left:6px}
+:root .mooted-app[data-server-rail-expanded=true] .server-list-dropzone{width:100%;align-items:stretch;min-width:0}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail .server-button{width:100%!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important;display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:0!important;box-sizing:border-box;border:0!important;border-radius:10px!important;position:relative;overflow:visible!important;background:transparent!important;margin:0}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail .server-button:hover,:root .mooted-app[data-server-rail-expanded=true] .server-rail .server-button.active{background:var(--ct-hover,var(--theme-hover,#ffffff0b))!important}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail .server-button>svg{width:23px!important;height:23px!important;flex:0 0 23px;margin:0 8.5px}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail .server-button>.server-rail-row-copy{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-width:0;flex:1;width:auto!important;height:auto!important;background:none!important;text-align:left;pointer-events:none}
+.server-rail-row-copy b{font:700 11px/1.2 'DM Sans',sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.server-rail-row-copy small{display:flex;align-items:center;gap:4px;font:400 9px/1.2 'DM Sans',sans-serif;color:var(--ct-muted,var(--theme-muted,#aaa3b5))}.server-rail-row-copy small i{width:5px;height:5px;border-radius:50%;background:#35c990}
+:root .mooted-app[data-server-rail-expanded=true] .rail-divider{width:100%}
+@media(min-width:1024px),(min-width:768px) and (pointer:fine){
+ :root .mooted-app[data-server-rail-expanded=true] .account-strip{position:fixed!important;left:8px!important;right:auto!important;bottom:8px!important;width:var(--collapsed-account-width,376px)!important;box-sizing:border-box}
+}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){.server-rail-expand{display:none}}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail .server-button.ghost{border:1px solid var(--ct-border,var(--theme-border,#ffffff30))!important;background:var(--ct-panel,transparent)!important}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail .server-button.ghost:hover{border-color:var(--ct-muted,#aaa3b5)!important;background:var(--ct-hover,#ffffff0b)!important}
+/* Expanded rows use plain surfaces; only the icon carries its own background. */
+:root:has(.mooted-app) .mooted-app[data-server-rail-expanded=true] .server-rail .server-list-dropzone .server-button.community-rail-button,:root:has(.mooted-app) .mooted-app[data-server-rail-expanded=true] .server-rail .server-list-dropzone .server-button.community-rail-button:is(:hover,.active){background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important}
+:root:has(.mooted-app) .mooted-app[data-server-rail-expanded=true] .server-rail .server-button>.server-rail-row-copy{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;clip-path:none!important;mask:none!important;-webkit-mask:none!important;transform:none!important;aspect-ratio:auto!important;padding:0 3px 0 0!important;overflow:visible!important;text-indent:0!important}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail-row-copy b{padding:0!important;border-radius:0!important;clip-path:none!important;transform:none!important;text-indent:0!important}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail-row-copy small{overflow:visible!important;padding:0!important;border-radius:0!important;clip-path:none!important}
+:root .mooted-app[data-server-rail-expanded=true] .server-rail-row-copy small i{position:static!important;display:block!important;width:5px!important;height:5px!important;min-width:5px;flex:0 0 5px;border:0!important;border-radius:50%!important;transform:none!important;clip-path:none!important;background:#35c990!important}
+:root:has(.mooted-app) .mooted-app[data-server-rail-expanded=true] .server-rail .server-button.ghost{border:1px dashed var(--ct-border,var(--theme-border,#ffffff30))!important;background:transparent!important;box-shadow:none!important}
+:root:has(.mooted-app) .mooted-app[data-server-rail-expanded=true] .server-rail .server-list-dropzone .server-button.community-rail-button:hover,:root:has(.mooted-app) .mooted-app[data-server-rail-expanded=true] .server-rail .server-list-dropzone .server-button.community-rail-button:focus-visible{background:var(--ct-hover,var(--theme-hover,#ffffff0a))!important;box-shadow:none!important}
+.mooted-app[data-server-rail-expanded=true] .server-hover-card{display:none!important}
+:root:has(.mooted-app) .mooted-app .server-rail .server-button.home:not(.active),:root:has(.mooted-app) .mooted-app .server-rail .server-button.home:not(.active)>.mark{background:var(--ct-selected,var(--theme-panel-alt,#34313d))!important}
+:root:has(.mooted-app) .mooted-app[data-server-rail-expanded=true] .server-rail .server-button.home:not(.active){background:transparent!important}
+:root:has(.mooted-app) .mooted-app[data-server-rail-expanded=true] .server-rail .server-button.home:not(.active):hover{background:var(--ct-hover,var(--theme-hover,#ffffff0a))!important}
+@media(min-width:1024px),(min-width:768px) and (pointer:fine){
+ :root .mooted-app[data-server-rail-expanded=true] .account-strip{width:var(--expanded-account-width,calc(100% - 16px))!important}
+}
+:root:has(.mooted-app) .mooted-app .server-rail .server-button.home:hover>.mark,:root:has(.mooted-app) .mooted-app .server-rail .server-button.home:focus-visible>.mark{background:#5247e6!important}
+:root:has(.mooted-app) .mooted-app:not([data-server-rail-expanded=true]) .server-rail .server-button.home:hover,:root:has(.mooted-app) .mooted-app:not([data-server-rail-expanded=true]) .server-rail .server-button.home:focus-visible{background:#5247e6!important}
+:root:has(.mooted-app) .mooted-app .server-rail .community-rail-button>.server-rail-initials{background:var(--ct-selected,var(--theme-panel-alt,#34313d))!important;color:var(--ct-text,var(--theme-text,#e8e6ed))!important;transition:background .15s,color .15s}
+:root:has(.mooted-app) .mooted-app .server-rail .community-rail-button:is(:hover,:focus-visible,.active)>.server-rail-initials{background:#625bea!important;color:#fff!important}
+:root:has(.mooted-app) .mooted-app:not([data-server-rail-expanded=true]) .server-rail .community-rail-button:has(>.server-rail-initials){background:var(--ct-selected,var(--theme-panel-alt,#34313d))!important}
+:root:has(.mooted-app) .mooted-app:not([data-server-rail-expanded=true]) .server-rail .community-rail-button:has(>.server-rail-initials):is(:hover,:focus-visible,.active){background:#625bea!important}
+/* Expanded server rail is 196px wide (collapsed 72px): stretch the voice panel under it like the account bar. */
+:root .mooted-app[data-server-rail-expanded=true] .dm-panel>.voice-connection-panel{margin-left:-188px!important}
+
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+/* The icon (or initials tile) owns its surface, including transparent pixels.
+   Keep the collapsed button clear even when a colour theme supplies row fills. */
+:root:has(.mooted-app) body .mooted-app.mooted-app:not([data-server-rail-expanded=true]) .server-rail .server-button.community-rail-button,
+:root:has(.mooted-app) body .mooted-app.mooted-app:not([data-server-rail-expanded=true]) .server-rail .server-button.community-rail-button:is(:hover,:focus-visible,.active){background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
+
+/* Collapsed icons fill the button; the 40px inset is only for expanded rows. */
+:root:has(.mooted-app) body .mooted-app.mooted-app:not([data-server-rail-expanded=true]) .server-rail .server-button:is(.home,.community-rail-button){padding:0!important}
+:root:has(.mooted-app) body .mooted-app.mooted-app:not([data-server-rail-expanded=true]) .server-rail .server-button.home,
+:root:has(.mooted-app) body .mooted-app.mooted-app:not([data-server-rail-expanded=true]) .server-rail .server-button.home:is(:hover,:focus-visible,.active){background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important}
+:root:has(.mooted-app) body .mooted-app.mooted-app:not([data-server-rail-expanded=true]) .server-rail .server-button>:is(img,.server-rail-initials,.mark){width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;box-sizing:border-box;flex-basis:auto!important;border-radius:inherit!important}
+
+}
+
+/* Server rail icons: circles at rest, rounded squares when hovered, focused or selected. */
+:root:has(.mooted-app) body .mooted-app.mooted-app .server-rail .server-button{border-radius:50%!important;transition:border-radius .18s ease,background-color .18s ease}
+:root:has(.mooted-app) body .mooted-app.mooted-app .server-rail .server-button:is(:hover,:focus-visible,.active){border-radius:12px!important}
+:root:has(.mooted-app) body .mooted-app.mooted-app .server-rail .server-button>:is(img,.server-rail-initials,.mark){border-radius:inherit!important;transition:border-radius .18s ease}

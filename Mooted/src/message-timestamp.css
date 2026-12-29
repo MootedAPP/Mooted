@@ -1,0 +1,10 @@
+.message-markdown .message-timestamp{display:inline;padding:1px 3px;border-radius:3px;background:var(--ct-selected,#ffffff15);color:inherit!important;font:inherit!important;white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer}.message-markdown .message-timestamp:hover,.message-markdown .message-timestamp:focus-visible{background:var(--ct-hover,#ffffff25);outline:1px solid var(--ct-border,#ffffff20);outline-offset:1px}
+:root body .timestamp-formats.timestamp-formats{position:fixed;z-index:1000030;box-sizing:border-box;width:max-content;max-width:min(420px,calc(100vw - 16px));padding:8px;border:1px solid var(--cs-line);border-radius:12px;background:linear-gradient(#ffffff0a,#ffffff0a),var(--cs-page);box-shadow:0 14px 40px #0008}
+:root body .timestamp-formats>dl{margin:0}
+:root body .timestamp-formats dl>div{display:grid;grid-template-columns:136px 1fr;gap:12px;align-items:baseline;padding:6px 8px;border-radius:7px}
+:root body .timestamp-formats dl>div:hover{background:var(--cs-hover)}
+:root body .timestamp-formats dt{margin:0;color:var(--cs-muted);font-size:12px;font-weight:500}
+:root body .timestamp-formats dd{margin:0;color:var(--cs-text);font-size:14px;font-weight:500;user-select:text}
+:root body .timestamp-formats>p{margin:6px 0 0;padding:8px 8px 2px;border-top:1px solid var(--cs-line);color:var(--cs-muted);font-size:12px;line-height:1.4}
+/* Its fade is in surface-fades.js. */
+:root body:not(#_x) .timestamp-formats,:root body:not(#_x) :is(.ts-shade,.ts-editor){animation:none!important}

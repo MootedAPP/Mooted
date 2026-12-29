@@ -1,0 +1,48 @@
+/* Game widgets (game-widgets.jsx): covers are 3:4, four in a row. */
+.gw-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:color-mix(in srgb,currentColor 9%,transparent);text-align:center}
+.gw-cover>img{display:block;width:100%;height:100%;object-fit:cover}
+.gw-cover>svg{flex:none;width:22px;height:22px;opacity:.6}
+.gw-cover>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding:0 6px;font-size:11px;line-height:14px;overflow-wrap:anywhere}
+.gw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gw-favourite{display:flex;align-items:center;gap:16px}
+.gw-favourite>.gw-cover{flex:none;width:96px}
+.gw-favourite>div{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+:root:root body .gw-favourite strong:not(#_p){font-size:16px;line-height:21px;font-weight:700;overflow-wrap:anywhere}
+:root:root body .gw-favourite p:not(#_p){display:flex;gap:7px;margin:0!important;font-size:14px!important;line-height:20px!important;color:var(--pw-soft)!important;overflow-wrap:anywhere}
+.gw-favourite p>svg{flex:none;width:13px;height:13px;margin-top:3px;transform:rotate(180deg)}
+.gw-favourite p>span{min-width:0}
+.gw-favourite p>span>svg{width:13px;height:13px;margin-left:7px;vertical-align:-1px}
+.gw-tags{display:flex;flex-wrap:wrap;gap:6px}
+.gw-tags>span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:9px;font-size:12px;line-height:16px;font-weight:600}
+.gw-tags svg{width:13px;height:13px}
+:root:root body .gw-more:not(#_p){margin:12px 0 0;padding:0;border:0;background:none!important;color:inherit;font-size:14px;font-weight:600;line-height:20px;cursor:pointer;opacity:.85}
+:root:root body .gw-more:not(#_p):is(:hover,:focus-visible){opacity:1;text-decoration:underline}
+.gw-chosen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gw-chosen.is-single{grid-template-columns:96px minmax(0,1fr);align-items:center;gap:16px}
+.gw-chosen>div{position:relative;min-width:0}
+.gw-chosen>strong{font-size:16px;line-height:21px;overflow-wrap:anywhere}
+:root:root body .gw-chosen>div>button:not(#_p){position:absolute;top:5px;right:5px;display:grid;place-items:center;width:24px;height:24px;min-height:0;padding:0;border:0;border-radius:50%;background:#000b;color:#fff}
+.pw-dialog .gw-chosen>div>button>svg{width:14px;height:14px}
+:root:root body .gw-chosen>.gw-plus:not(#_p){display:grid;place-items:center;width:100%;height:auto;min-height:0;aspect-ratio:3/4;padding:0;border:0;border-radius:10px;background:color-mix(in srgb,currentColor 11%,transparent);color:inherit}
+:root:root body .gw-chosen>.gw-plus:not(#_p):is(:hover,[aria-expanded=true]){background:color-mix(in srgb,currentColor 17%,transparent)}
+.pw-dialog .gw-plus>svg{width:26px;height:26px;opacity:.75}
+.gw-suggested{display:flex;flex-direction:column;gap:9px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 13%,transparent)}
+.gw-suggested>b{font-size:13px;line-height:18px;font-weight:600;color:var(--pw-soft)}
+.gw-suggested>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+:root:root body .gw-suggested button:not(#_p){width:100%;height:auto;min-height:0;padding:0;border:0;border-radius:10px;background:none;color:inherit;transition:transform .12s}
+:root:root body .gw-suggested button:not(#_p):hover{transform:translateY(-2px)}
+/* Fixed, so the dialog's scrolling area cannot cut it off. */
+.gw-pop{position:fixed;z-index:5;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:10px 6px 6px 10px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 7%,var(--ct-sidebar,var(--theme-panel,#232228)));box-shadow:0 16px 44px #0009}
+:root:root:root body .pw-dialog .gw-pop>input:not(#_p){flex:none;width:calc(100% - 4px)}
+.gw-results{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.gw-results>p{padding:10px 8px!important}
+:root:root body .gw-results>button:not(#_p){flex:none;display:flex;align-items:center;gap:10px;width:100%;height:40px;min-height:0;padding:0 10px;border:0;border-radius:9px;background:none;color:inherit;font-size:15px;line-height:20px;text-align:left}
+@media(pointer:coarse){:root:root body .gw-results>button:not(#_p){height:46px}}
+:root:root body .gw-results>button:not(#_p):is(:hover:enabled,:focus-visible){background:color-mix(in srgb,currentColor 11%,transparent)}
+.gw-results .gw-cover{flex:none;width:22px;aspect-ratio:1;border-radius:5px}
+.gw-results .gw-cover>b{display:none}
+.gw-results>button>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.gw-results>button>span:last-child{flex:none;display:flex;gap:7px;opacity:.65}
+.pw-dialog .gw-results>button svg{flex:none;width:17px;height:17px}
+.gw-credit>a{color:inherit;text-decoration:underline}
+.gw-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

@@ -1,0 +1,48 @@
+/* Day 2 batch (21 Nov 2026): profile */
+
+/* Task 4: the app invite embed is an <article> inside the message list, so the generic
+   message-row rule (`.community-messages article{padding:7px 8px;gap:11px}`) inset the banner.
+   Make the banner full-bleed: no card padding, banner touches top/left/right, corners clipped. */
+.mooted-app .message-link-previews article.app-card.app-card-embed,
+.mooted-app .community-messages article.app-card.app-card-embed,
+.mooted-app .dm-message article.app-card.app-card-embed{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:0!important;overflow:hidden!important;isolation:isolate}
+.mooted-app .message-link-previews article.app-card.app-card-embed:hover,
+.mooted-app .community-messages article.app-card.app-card-embed:hover{background:var(--ct-panel,var(--theme-panel,#1e1d24))!important}
+.mooted-app article.app-card.app-card-embed>.discover-card-banner{display:block;width:100%!important;margin:0!important;border-radius:0!important;flex:none}
+
+/* Task 19: member list group headers keep the role's real casing ("Moderator—5", "Online—12"). */
+.mooted-app .community-members>section>header.member-group-header{text-transform:none!important;letter-spacing:0!important;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Task 22: badges only show their tooltip now (the badges page was removed), so no pointer cursor. */
+.profile-badges>.profile-badge-item{cursor:default!important}
+
+/* Task 6: custom emoji from a private/unavailable community (no community name or icon). */
+.custom-emoji-info.custom-emoji-private>header{min-height:0;padding:14px 16px;gap:14px;background:transparent}
+.custom-emoji-info.custom-emoji-private>header>img{width:48px;height:48px}
+.custom-emoji-info.custom-emoji-private>header>span{gap:3px}
+.custom-emoji-info.custom-emoji-private>header b{font-size:15px;font-weight:700}
+.custom-emoji-info.custom-emoji-private>header small{font-size:13px;line-height:1.4}
+.custom-emoji-info>section.custom-emoji-private-source{padding:12px 16px 16px}
+.custom-emoji-info>section.custom-emoji-private-source>strong{margin:0 0 12px;color:var(--ct-text,#e4e1e8);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none}
+.custom-emoji-info>section.custom-emoji-private-source>p{margin:0;color:var(--ct-muted,#cfcbd5);font-size:12px;line-height:1.45}
+/* While the community details load, keep the section's height so the card doesn't jump. */
+.custom-emoji-info>section.custom-emoji-source-loading>div>i{background:#ffffff12}
+.custom-emoji-info>section.custom-emoji-source-loading>div>span>b{display:block;width:120px;height:14px;border-radius:4px;background:#ffffff14}
+.custom-emoji-info>section.custom-emoji-source-loading>div>span>small{display:block;width:84px;height:10px;border-radius:4px;background:#ffffff0d}
+
+/* Task 18: default (Unicode) emoji popout: compact card, emoji left, :name: and description right. */
+.mooted-twemoji.message-default-emoji{cursor:pointer}
+.custom-emoji-info.default-emoji-info{width:300px}
+.custom-emoji-info.default-emoji-info>header{min-height:0;padding:14px 16px;gap:14px;background:transparent}
+.custom-emoji-info.default-emoji-info>header>img{width:48px;height:48px}
+.custom-emoji-info.default-emoji-info>header>span{gap:3px}
+.custom-emoji-info.default-emoji-info>header b{font-size:15px;font-weight:700}
+.custom-emoji-info.default-emoji-info>header small{font-size:13px;line-height:1.4}
+
+/* Task 20: the mutual servers row reserves its height from the first frame (skeleton while loading,
+   "No mutual servers" when empty), so the rest of the profile never gets pushed down. */
+.has-mooted-app .mini-profile-mutual-servers.mini-profile-mutual-servers.mini-profile-mutual-servers,.mini-profile-mutual-servers.mini-profile-mutual-servers.mini-profile-mutual-servers{display:flex!important;align-items:center!important;height:24px!important;min-height:24px!important;box-sizing:border-box}
+.mini-profile-mutual-servers .mutual-servers-skeleton{display:inline-flex;align-items:center;height:22px;vertical-align:top}
+.mini-profile-mutual-servers .mutual-servers-skeleton>i{width:18px;height:18px;border-radius:50%;background:var(--profile-theme-muted,#aaa4b5);opacity:.18;margin-right:-4px;box-shadow:0 0 0 2px var(--profile-theme-surface,transparent)}
+.mini-profile-mutual-servers .mutual-servers-skeleton>b{width:92px;height:10px;margin-left:12px;border-radius:5px;background:var(--profile-theme-muted,#aaa4b5);opacity:.18}
+.mini-profile-mutual-servers.mutual-servers-none>span{display:inline-block;height:22px;line-height:22px;vertical-align:top;color:var(--profile-theme-muted,var(--theme-muted,#aaa4b5));font-size:12px}

@@ -1,0 +1,82 @@
+/* /moderators, and the practice chats in the staff review. Colours come from case-ui.css. */
+/* Orange, to match the badge. The banner, footer and controls all follow these. */
+.mod-page.mod-page{--from:#bd4d0b;--to:#ea6f1a;--sl-card:#211611;--sl-soft:#cdb9ae;--mod-orange:#fc964b;
+ --case-ink:#faf1ec;--case-muted:#c4afa4;--case-line:#d8b6a233;--case-panel:#1c130f;--case-raised:#2a1c15;--case-field:#130c09;--case-accent:#ffb585;--case-primary:#c2500f;--case-primary-hover:#a8450c;background-color:#0d0806}
+.mod-page.mod-page[data-appearance=light]{--sl-card:#fff;--sl-soft:#73594b;--mod-orange:#d4621a;
+ --case-ink:#35200f;--case-muted:#73594b;--case-line:#a565403d;--case-panel:#fff;--case-raised:#fdeee3;--case-field:#fff;--case-accent:#a8450c;background-color:#fffaf6}
+.mod-page.mod-page .lp-masthead-dark{--lp-brand-blue:var(--from)}
+.mod-page.case-inner .lp-masthead-dark{background:var(--from)}
+.mod-page.sl-home .lp-masthead-dark{background:radial-gradient(48% 62% at 50% 34%,var(--to),transparent),var(--from)}
+.mod-page.mod-page .lp-masthead .lp-open{color:#8a3607}
+.mod-page .mega-footer.lp-wave-footer::before{background:linear-gradient(165deg,#993c07,#ac4509 62%,#bd4d0b)}
+.mod-page.mod-page .support-cta .support-contact{color:#8a3607;box-shadow:0 20px 44px #4a1c0366}.mod-page.mod-page .support-cta .support-contact:hover{background:#fff4ec}
+:is(.mod-hero,.mod-bar) img{filter:brightness(0) invert(1)}
+:root:root .mod-page .support-check input:checked{background-color:var(--case-primary)!important;border-color:var(--case-primary)!important}
+
+.mod-hero img{display:block;width:104px;height:104px;margin:0 auto 20px}
+.mod-page .support-cta button{display:inline-flex;align-items:center;gap:11px;min-height:62px;padding:0 28px;border:0;border-radius:20px;font-size:18px!important;font-weight:750!important;cursor:pointer;transition:transform .18s ease-out,opacity .18s}
+.support-cta button:hover:enabled{transform:translateY(-3px)}.support-cta button:disabled{opacity:.55;cursor:default}
+.support-cta .mod-has{display:flex;align-items:center;gap:10px;margin:0;font-weight:700}
+.sl-hero .mod-problem{margin-top:18px;font-size:16px;font-weight:650}
+.mod-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;box-sizing:border-box;width:min(100%,1228px);margin:0 auto;padding:64px 24px 0;list-style:none}
+.mod-parts li{padding:24px;border-radius:24px;background:var(--sl-card)}
+.mod-parts svg{width:26px;height:26px;color:var(--mod-orange)}
+.mod-parts b{display:block;margin:14px 0 4px;font:750 19px/1.3 Manrope,sans-serif}.mod-parts p{margin:0;color:var(--sl-soft);font-size:15px;line-height:1.5}
+.mod-facts{box-sizing:border-box;width:min(100%,760px);margin:0 auto;padding:60px 24px 90px}
+.mod-facts ul{display:grid;gap:12px;margin:0;padding-inline-start:20px;font-size:17px;line-height:1.55}.mod-facts li::marker{color:var(--mod-orange)}
+.mod-bar{display:flex;align-items:center;gap:10px;color:#fff;font-size:16px}.mod-bar img{width:24px;height:24px}
+.case-page .mod-main{width:min(100%,860px);padding-top:56px}
+.mod-page :is(h1,h2):focus{outline:none}
+
+.mod-form{display:grid;gap:26px}.mod-form>*{min-width:0}
+.mod-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.mod-steps button{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:10px 4px;border:0;border-radius:14px;background:none;color:var(--case-muted);font-size:14px;font-weight:650;cursor:pointer}
+.mod-steps button:hover{background:var(--case-raised)}.mod-steps [aria-current]{background:var(--case-raised);color:var(--case-ink)}
+.mod-steps i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--case-raised);font-style:normal;font-weight:750}.mod-steps [aria-current] i{background:var(--case-primary);color:#fff}
+.mod-steps .done i{background:color-mix(in srgb,var(--case-good) 22%,transparent);color:var(--case-good)}.mod-steps i svg{width:18px;height:18px}
+.mod-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mod-form>header{display:flex;align-items:center;justify-content:space-between;gap:16px}.mod-form>header h1{margin:0;font-size:clamp(26px,4vw,36px)}.mod-form>header>span{flex:none;color:var(--case-muted);font-size:14px}
+.mod-next{display:flex;gap:10px}.mod-next .primary{margin-inline-start:auto}
+.mod-page .case-button{min-height:46px;padding-inline:20px;border-radius:13px;font-size:15px!important}
+.mod-lead{margin:0;color:var(--case-muted);font-size:16px;line-height:1.55}
+.mod-fields{display:grid;gap:26px}.mod-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mod-here{justify-self:start;margin-top:-14px}
+.mod-page .case-field label,.mod-options legend{font-size:17px;font-weight:700}.mod-page .case-field p{font-size:15px}
+.mod-page .case-field :is(input,textarea){padding:13px 15px;border-radius:13px;font-size:16px!important}
+.mod-writing{display:grid;gap:6px}.mod-count{justify-self:end;color:var(--case-muted);font-size:13px}.mod-count[data-done]{color:var(--case-good)}
+.mod-options{min-width:0;margin:0;padding:0;border:0}.mod-options legend{margin-bottom:10px;padding:0}.mod-options>div{display:flex;flex-wrap:wrap;gap:9px}
+.mod-options label,.mod-answers label{position:relative;display:block;cursor:pointer}
+.mod-options input,.mod-answers input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mod-options span,.mod-answers span{display:block;border:1.5px solid var(--case-line);background:var(--case-panel);transition:background .15s,border-color .15s}
+.mod-options span{padding:11px 17px;border-radius:13px;font-size:15px;font-weight:600}.mod-answers span{padding:16px 19px;border-radius:16px;font-size:16px;line-height:1.45}
+:is(.mod-options,.mod-answers) label:hover span{border-color:var(--case-accent)}
+:is(.mod-options,.mod-answers) :checked+span{border-color:var(--case-primary);background:color-mix(in srgb,var(--case-primary) 34%,var(--case-panel))}
+:is(.mod-options,.mod-answers) :focus-visible+span{outline:2px solid var(--case-accent);outline-offset:2px}
+
+.mod-quiz{display:grid;gap:20px}.mod-quiz h2{margin:0;font:750 23px/1.35 Manrope,sans-serif;text-wrap:pretty}.mod-answers{display:grid;gap:10px}
+.mod-dots{display:flex;flex-wrap:wrap;gap:7px}.mod-dots button{width:34px;height:34px;padding:0;border:0;border-radius:10px;background:var(--case-raised);color:var(--case-muted);font-size:14px;font-weight:700;cursor:pointer}
+.mod-dots .done{background:color-mix(in srgb,var(--case-primary) 34%,transparent);color:var(--case-ink)}.mod-dots [aria-current]{background:var(--case-primary);color:#fff}
+.mod-result{display:grid;justify-items:center;gap:8px;padding:36px 24px;border-radius:22px;background:var(--case-raised);text-align:center}.mod-result svg{width:44px;height:44px;color:var(--case-warn)}.mod-result.good svg{color:var(--case-good)}
+.mod-result h2{margin:0;font:750 23px/1.3 Manrope,sans-serif}.mod-result p{max-width:52ch;margin:0 0 8px;color:var(--case-muted);line-height:1.55}
+
+.mod-cases{display:grid;gap:30px}.mod-cases>section{display:grid;gap:18px;padding:26px;border-radius:24px;background:var(--case-panel)}
+.mod-cases h2{margin:0;font:750 21px/1.3 Manrope,sans-serif}.mod-cases section>p{margin:-10px 0 0;color:var(--case-muted)}.mod-cases .mod-options input:not(:checked)+span{background:var(--case-raised)}
+.mod-chat{display:grid;gap:3px;margin:0;padding:8px;border-radius:17px;background:var(--case-field);list-style:none}
+.mod-chat li>:is(button,div){display:flex;align-items:flex-start;gap:12px;box-sizing:border-box;width:100%;padding:10px 12px;border:0;border-radius:11px;background:none;color:var(--case-ink);text-align:start}
+.mod-chat button{cursor:pointer}.mod-chat button:hover{background:var(--case-raised)}.mod-chat :is([aria-pressed=true],.on){background:color-mix(in srgb,var(--case-bad) 15%,transparent)!important}
+.mod-chat button:focus-visible{outline:2px solid var(--case-accent);outline-offset:-2px}
+.mod-chat i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;color:#fff;font-style:normal;font-weight:700}
+.mod-chat li span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.45}.mod-chat span :is(b,span){display:block}.mod-chat b{font-size:14.5px}.mod-chat span span{font-size:15.5px}
+.mod-chat em{display:flex;align-items:center;gap:5px;flex:none;color:var(--case-bad);font-size:13px;font-style:normal;font-weight:650}.mod-chat em svg{width:14px;height:14px}
+.mod-chat em.missed{color:var(--case-warn)}.mod-chat em.extra{color:var(--case-muted)}
+.mod-check{display:grid;gap:10px;margin:0;padding:0;list-style:none}.mod-check li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:17px;background:var(--case-raised)}
+.mod-check svg{flex:none;width:24px;height:24px;color:var(--case-good)}.mod-check .bad{color:var(--case-warn)}.mod-check span{flex:1;min-width:0}.mod-check :is(b,small){display:block}.mod-check small{color:var(--case-muted);font-size:14px;line-height:1.4}.mod-check button{background:var(--case-panel)}
+.mod-page .support-check{align-items:center;font-size:16px}
+.mod-status>header{display:grid;justify-items:center;gap:8px;text-align:center}.mod-status>header :is(svg,img){width:66px;height:66px;margin-bottom:8px;color:var(--case-accent)}.mod-status>header .declined{color:var(--case-warn)}
+.mod-status>header :is(h1,p){margin:0}.mod-status>header p{max-width:54ch;color:var(--case-muted);font-size:17px;line-height:1.55}.mod-status>header small{color:var(--case-muted);font-size:14px}.mod-status>.case-actions{justify-content:center;margin-top:22px}
+.mod-status .case-error{margin-top:14px}
+@media(max-width:980px){.mod-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .mod-parts{gap:10px;padding:36px 14px 0}.mod-parts li{padding:18px}.mod-facts{padding:44px 20px 64px}.case-page .mod-main{padding-top:62px}
+ .mod-steps{gap:4px}.mod-steps button{padding:7px 0}.mod-steps button>span:not(.mod-hidden){display:none}.mod-pair{grid-template-columns:minmax(0,1fr)}.mod-cases>section{padding:18px 14px}
+ .mod-chat em{font-size:0;gap:0}.mod-check li{flex-wrap:wrap}.mod-check button{width:100%}.mod-options label{flex:1 1 100%}.mod-next .case-button{flex:1}
+}

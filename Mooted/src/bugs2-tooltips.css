@@ -1,0 +1,129 @@
+/* #bugs-2 (4 Dec 2026) fixes. Imported after every other layer except a11y-modes.css. */
+
+/* ---------- Task 2: tooltips ----------
+   The composer's GIF / Emoji tooltip (composer-controls.css) declared `font:650 12px/1.2 inherit` and then the
+   longhands. The production CSS minifier folds those into that one shorthand, which is invalid (`inherit` cannot sit
+   inside `font`), so browsers drop it and the label inherits the GIF button's `font-size:0`: an empty rounded box.
+   Every attribute tooltip now sets its own font longhands (never `inherit`) and shares one look:
+   near-black surface, 12px semibold label, 6px radius. The [data-tooltip] labels were 8px, now 12px. */
+:root {
+  --mooted-tooltip-bg: #111014;
+  --mooted-tooltip-text: #f3f0f7;
+  --mooted-tooltip-border: rgb(255 255 255 / 9%);
+  --mooted-tooltip-font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root:root:root body:not(._) [data-tooltip]:hover::after {
+  content: attr(data-tooltip) !important;
+  box-sizing: border-box !important;
+  width: max-content !important;
+  max-width: 240px !important;
+  height: auto !important;
+  padding: 6px 10px !important;
+  border: 1px solid var(--mooted-tooltip-border) !important;
+  border-radius: 6px !important;
+  background: var(--mooted-tooltip-bg) !important;
+  color: var(--mooted-tooltip-text) !important;
+  -webkit-text-fill-color: var(--mooted-tooltip-text) !important;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 45%) !important;
+  font-family: var(--mooted-tooltip-font) !important;
+  font-size: 12px !important;
+  font-style: normal !important;
+  font-weight: 650 !important;
+  line-height: 16px !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  z-index: 1000 !important;
+}
+/* The little arrow under [data-tooltip] labels follows the new surface colour. */
+:root:root:root body:not(._) [data-tooltip]:hover::before {
+  border-top-color: var(--mooted-tooltip-bg) !important;
+  z-index: 1001 !important;
+}
+:root:root:root body:not(._) .voice-channel-view > header [data-tooltip]:hover::before {
+  border-top-color: transparent !important;
+  border-bottom-color: var(--mooted-tooltip-bg) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root:root:root body:not(._) .mooted-app [data-composer-tooltip]:is(:hover, :focus-visible)::after {
+    content: attr(data-composer-tooltip) !important;
+    display: block !important;
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: calc(100% + 8px) !important;
+    transform: translateX(-50%) !important;
+    box-sizing: border-box !important;
+    width: max-content !important;
+    max-width: 240px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    border: 1px solid var(--mooted-tooltip-border) !important;
+    border-radius: 6px !important;
+    background: var(--mooted-tooltip-bg) !important;
+    color: var(--mooted-tooltip-text) !important;
+    -webkit-text-fill-color: var(--mooted-tooltip-text) !important;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 45%) !important;
+    font-family: var(--mooted-tooltip-font) !important;
+    font-size: 12px !important;
+    font-style: normal !important;
+    font-weight: 650 !important;
+    line-height: 16px !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    text-indent: 0 !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    z-index: 1000 !important;
+  }
+}
+
+/* ---------- Task 8: flat status icons in the status menu ----------
+   Online, Idle, Do Not Disturb and Invisible in the status picker (and the current-status row that opens it) are
+   each one solid dot. */
+:root:root body:not(._) :is(.moot-status-menu, .moot-action-group) .presence-dot:is(.status-online, .status-idle, .status-dnd, .status-invisible, .status-offline):not(._):not(._) {
+  box-sizing: border-box !important;
+  width: 13px !important;
+  height: 13px !important;
+  flex: none !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--mooted-status-flat) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+:root:root body:not(._) :is(.moot-status-menu, .moot-action-group) .presence-dot.status-online:not(._):not(._) {
+  --mooted-status-flat: var(--fri-status-online, #2fbf71);
+}
+:root:root body:not(._) :is(.moot-status-menu, .moot-action-group) .presence-dot.status-idle:not(._):not(._) {
+  --mooted-status-flat: var(--fri-status-idle, #f5b13d);
+}
+:root:root body:not(._) :is(.moot-status-menu, .moot-action-group) .presence-dot.status-dnd:not(._):not(._) {
+  --mooted-status-flat: var(--fri-status-dnd, #f0525f);
+}
+:root:root body:not(._) :is(.moot-status-menu, .moot-action-group) .presence-dot:is(.status-invisible, .status-offline):not(._):not(._) {
+  --mooted-status-flat: var(--fri-status-offline, #8a8693);
+}
+:root:root body:not(._) :is(.moot-status-menu, .moot-action-group) .presence-dot:is(.status-online, .status-idle, .status-dnd, .status-invisible, .status-offline)::before,
+:root:root body:not(._) :is(.moot-status-menu, .moot-action-group) .presence-dot:is(.status-online, .status-idle, .status-dnd, .status-invisible, .status-offline)::after {
+  content: none !important;
+  display: none !important;
+}

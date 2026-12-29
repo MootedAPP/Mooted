@@ -1,0 +1,25 @@
+/* User Settings › Game overlay (desktop-overlay-settings.jsx). */
+.overlay-note{margin:10px 0 0;color:var(--ct-muted,#a9a3b3);font-size:13px;line-height:1.45}
+.overlay-note.bad{color:#ff9a9d}
+.overlay-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0}
+.overlay-row.is-disabled{opacity:.5}
+.overlay-row>span:first-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.overlay-row small{color:var(--ct-muted,#a9a3b3);font-size:13px;line-height:1.4}
+.overlay-row .mooted-select{width:170px;flex:none}
+.overlay-range{display:flex;align-items:center;gap:12px;flex:none}
+.overlay-range input{width:170px;accent-color:#625bea}
+.overlay-range output{width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.overlay-shortcut{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;max-width:230px;text-align:right}
+.overlay-shortcut button{min-width:130px;height:38px;padding:0 14px;border:1px solid var(--ct-line,rgb(255 255 255 / 12%));border-radius:8px;background:var(--ct-hover,rgb(255 255 255 / 4%));color:inherit;font-weight:700;cursor:pointer}
+.overlay-shortcut button.listening{border-color:#625bea;box-shadow:0 0 0 3px rgb(98 91 234 / 30%)}
+.overlay-shortcut small{color:#ff9a9d}
+.overlay-preview{position:relative;height:210px;margin-top:12px;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 74% 24%,#ffe3b0 0 5%,transparent 6%),linear-gradient(170deg,transparent 58%,#24483f 59%),linear-gradient(188deg,transparent 50%,#38665a 51%),linear-gradient(#5c7fb8,#e2a987 72%);color:#f4f2f8;font-size:12px}
+.overlay-preview i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#625bea;font-style:normal;font-weight:700}
+.overlay-preview ul{position:absolute;top:62px;left:12px;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.overlay-preview li{display:flex;align-items:center;gap:7px}
+.overlay-preview li span{display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:7px;background:#15141bd9}
+.overlay-preview li svg{width:12px;height:12px;color:#ff8a8d}
+.overlay-preview .talking i{box-shadow:0 0 0 2px #17161d,0 0 0 4px #2fbf71}
+.overlay-preview p{position:absolute;display:flex;gap:8px;width:190px;margin:0;padding:8px 10px;border-radius:10px;background:#1d1b24}
+.overlay-preview p span{display:flex;flex-direction:column}
+.overlay-preview p.top{top:12px}.overlay-preview p.bottom{bottom:12px}.overlay-preview p.left{left:12px}.overlay-preview p.right{right:12px}

@@ -1,0 +1,22 @@
+/* A short opacity-only entrance: no scaling, layout movement or chat animation. */
+@keyframes mooted-popup-fade-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ :root body:has(.mooted-app) :is(
+  [role="dialog"],[role="menu"],dialog[open],
+  .settings-overlay,.community-settings-shade,.settings-popout-layer,
+  .username-modal-backdrop,.delete-channel-shade,.community-modal-shade,
+  .server-dialog-shade,.invite-dialog,.invite-manager,.invite-link-settings,
+  .dm-modal-shade,.full-profile-shade,.quick-switcher-shade,
+  .mobile-app-sheet-backdrop,.mobile-profile-backdrop,.mobile-channel-action-backdrop,
+  .mooted-event-shade,.community-events-shade,.badge-viewer-shade,
+  .community-dropdown,.server-community-menu,.server-context-menu,
+  .member-context-menu,.message-context-menu,.image-context-menu,
+  .full-profile-more,.mooted-select-menu,.ps-layer,.ps-dock,.ps-sheet .profile-tab-settings,
+  .emoji-favourite-menu,.notes-plus-menu,.emoji-popout,.gif-picker,
+  .community-search-panel,.community-pins-panel,.mooted-event-menu,
+  .application-command-picker,.community-mention-picker,.composer-emoji-suggestions,
+  .moot-user-card,.community-member-profile,.dm-member-profile-card,
+  .account-switch-hover-menu,.status-picker,.notification-inbox-panel
+ ):not(.is-closing,.closing,.profile-card-closing,.mobile-sheet-closing):not([data-closing="true"]){animation:mooted-popup-fade-in 150ms ease-out backwards!important}
+ :root body:has(.mooted-app) dialog[open]::backdrop{animation:mooted-popup-fade-in 150ms ease-out backwards!important}
+}

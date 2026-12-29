@@ -1,0 +1,8 @@
+[
+  {"id": "account-security", "name": "Your account", "description": "Lock it down and keep it yours.", "from": "#4338bd", "to": "#8c80ff"},
+  {"id": "privacy", "name": "Privacy", "description": "Pick who sees you and who can reach you.", "from": "#0b6b66", "to": "#2fc7a5"},
+  {"id": "reporting", "name": "Reporting", "description": "Tell us when something isn’t right.", "from": "#b02a50", "to": "#ff7f7a"},
+  {"id": "moderation", "name": "Running a server", "description": "Rules, AutoMod and stopping raids.", "from": "#1c4fb8", "to": "#55a8ff"},
+  {"id": "scams", "name": "Scams", "description": "Spot fake gifts, links and staff.", "from": "#a9450c", "to": "#ffab42"},
+  {"id": "families", "name": "For parents", "description": "Help a younger person stay safe.", "from": "#8a2ba6", "to": "#ea7fe0"}
+]

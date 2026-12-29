@@ -59,14 +59,11 @@ await bot.start();
 
 ## Run it locally
 
-> [!NOTE]
-> The web client and server are coming to this repository. The setup and hosting instructions below apply once the source code is published.
-
 Install Node.js 22.12 or later, then run the following commands.
 
 ```sh
 git clone https://github.com/MootedAPP/Mooted.git
-cd Mooted
+cd Mooted/Mooted
 npm ci
 npm run dev
 ```
@@ -79,9 +76,17 @@ To enable staff tools, look up your account’s public ID using the email you re
 node scripts/admin-account-id.mjs you@example.com
 ```
 
-Copy the `MOOTED_PURPLE=...` line the command prints into `.env` in the project root, then restart the server.
+Copy the `MOOTED_PURPLE=...` line the command prints into `.env` in the `Mooted` folder, then restart the server.
 
 ## How it fits together
+
+| Folder | What it is |
+| --- | --- |
+| [`Mooted`](Mooted) | The web client and server |
+| [`Mooted-Desktop`](Mooted-Desktop) | The Windows app |
+| [`Mooted-Linux`](Mooted-Linux) | The Linux app |
+
+The desktop apps open the website in their own window and add things like the tray, notifications and push-to-talk. Inside `Mooted`:
 
 | Path | What it is |
 | --- | --- |
@@ -99,7 +104,7 @@ Voice and video go peer to peer over WebRTC, or through a TURN relay if you conf
 
 Run a single instance on a Linux server with persistent storage for SQLite and uploads. You’ll need Node.js 22.12 or later (24 recommended), a domain with HTTPS, FFmpeg and a Resend account for sign-up codes.
 
-The source release will include `docs/SELF-HOSTING.md` and `.env.example`. Before inviting people, set `PUBLIC_ORIGIN` to your own HTTPS address, update the branding, terms, privacy policy and contact details, and point the source code link in `content/footer.json` to your repository.
+Follow [the self-hosting guide](Mooted/docs/SELF-HOSTING.md). Before inviting people, set `PUBLIC_ORIGIN` to your own HTTPS address, update the branding, terms, privacy policy and contact details, and point the source code links in `Mooted/content/footer.json` and `Mooted/src/landing-header.jsx` to your repository.
 
 ## Contribute
 

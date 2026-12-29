@@ -1,0 +1,95 @@
+import Database from 'better-sqlite3';
+import WebSocket from 'ws';
+import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {spawn} from 'node:child_process';
+import {validateComponents,validateModal,validateModalSubmission,validateAllowedMentions,notifyTargets} from '../src/message-components.js';
+
+
+const root=process.cwd(),fixtureRoot=path.join(root,'developer-test-fixtures');await fs.mkdir(fixtureRoot,{recursive:true});
+const fixture=await fs.mkdtemp(path.join(fixtureRoot,'mooted-developer-')),port=Number(process.env.BOT_USER_INSTALL_TEST_PORT||4198),origin=`http://127.0.0.1:${port}`;let server;const sockets=[];
+async function cleanup(){for(const socket of sockets)socket.terminate();if(server&&server.exitCode===null){const exited=new Promise(resolve=>server.once('exit',resolve));server.kill();await exited}const resolved=path.resolve(fixture);if(path.dirname(resolved)!==path.resolve(fixtureRoot)||!path.basename(resolved).startsWith('mooted-developer-'))throw Error('Unexpected test directory');await new Promise(resolve=>setTimeout(resolve,300));await fs.rm(resolved,{recursive:true,force:true,maxRetries:5,retryDelay:200}).catch(()=>{})}
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+try{
+ for(const file of ['index.html','server.js','package.json'])await fs.copyFile(path.join(root,file),path.join(fixture,file));
+ for(const directory of ['src','scripts','content','status'])await fs.cp(path.join(root,directory),path.join(fixture,directory),{recursive:true}).catch(error=>{if(error.code!=='ENOENT')throw error});
+ server=spawn(process.execPath,['server.js'],{cwd:fixture,env:{...process.env,PORT:String(port),NODE_ENV:'test'},windowsHide:true,stdio:['ignore','pipe','pipe']});
+ await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Test server startup timed out')),20000);server.once('exit',code=>{clearTimeout(timer);reject(Error('Test server exited: '+code))});server.stdout.on('data',data=>{if(String(data).includes('server listening')){clearTimeout(timer);resolve()}});server.stderr.on('data',data=>process.stderr.write(data))});
+ const dbFile=path.join(fixture,'data','mooted.db'),sql=(fn)=>{const db=new Database(dbFile);try{return fn(db)}finally{db.close()}};
+
+ const raw=(url,options={})=>fetch(origin+url,{redirect:'manual',...options});
+ async function account(email,username){const columns=sql(db=>new Set(db.prepare('PRAGMA table_info(users)').all().map(column=>column.name)));const row={email,username,display_name:username,password_hash:(await import('bcryptjs')).default.hashSync('interaction-test-123',10),birthday:'2000-01-01'};if(columns.has('public_id'))row.public_id=String(100000000000+crypto.randomInt(1,899999999999));if(columns.has('email_verified_at'))row.email_verified_at=new Date().toISOString();sql(db=>db.prepare(`INSERT INTO users(${Object.keys(row).join(',')}) VALUES(${Object.keys(row).map(()=>'?').join(',')})`).run(...Object.values(row)));const response=await raw('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:'interaction-test-123'})});assert.equal(response.status,200,await response.clone().text());const cookie=response.headers.get('set-cookie').split(';')[0];const me=(await (await raw('/api/me',{headers:{Cookie:cookie}})).json()).user;return {cookie,id:me.id,publicId:String(me.publicId)}}
+ const session=async(who,url,method='GET',values,expected)=>{const response=await raw(url,{method,headers:{Cookie:who.cookie,...(values!==undefined?{'Content-Type':'application/json'}:{})},...(values!==undefined?{body:JSON.stringify(values)}:{})});const text=await response.text();if(expected!==undefined)assert.equal(response.status,expected,`${method} ${url} -> ${response.status}: ${text.slice(0,300)}`);else if(!response.ok)throw Error(`${method} ${url} -> ${response.status}: ${text.slice(0,300)}`);return text?JSON.parse(text):null};
+ const owner=await account('interaction-owner@example.test','interactionowner'),sam=await account('interaction-sam@example.test','sam'),alex=await account('interaction-alex@example.test','alex'),stranger=await account('interaction-stranger@example.test','stranger');
+ async function makeBot(name){const app=(await session(owner,'/api/developer/applications','POST',{name})).application;await session(owner,`/api/developer/applications/${app.id}/bot`,'POST',{});await session(owner,`/api/developer/applications/${app.id}/bot`,'PATCH',{messageContent:true,membersIntent:true});const {token}=await session(owner,`/api/developer/applications/${app.id}/bot/token`,'POST',{});return {app,token}}
+ const bot=await makeBot('Account commands');
+ const call=async(url,method='GET',body,expected=200)=>{const response=await raw('/api/v1'+url,{method,headers:{Authorization:'Bot '+bot.token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});const text=await response.text();assert.equal(response.status,expected,`${method} ${url}: ${text}`);return text?JSON.parse(text):null};
+ const botId=(await call('/users/@me')).id;
+ const dm=(members)=>sql(db=>{const id=Number(db.prepare('INSERT INTO direct_conversations(name,is_group,owner_id) VALUES(?,?,?)').run('Fixture',Number(members.length>2),members[0].id).lastInsertRowid);for(const person of members)db.prepare("INSERT INTO direct_conversation_members(conversation_id,user_id,request_state) VALUES(?,?,'accepted')").run(id,person.id);return id});
+ const conversationId=dm([sam,alex]),otherDm=dm([owner,stranger]);
+ await call('/applications/@me/commands','PUT',{commands:[{name:'ping',description:'Ping',options:[{name:'person',description:'Person',type:'user'}]},{name:'serveronly',description:'Server only',contexts:[0]},{name:'admin',description:'Admin',permission:'banMembers'}]},200);
+ await session(sam,`/api/bot-install/${bot.app.id}/user`,'POST',{},404);
+ await session(owner,`/api/developer/applications/${bot.app.id}/bot`,'PATCH',{public:true,userInstall:true});
+ await session(sam,`/api/dms/${conversationId}/interactions`,'POST',{applicationId:bot.app.id,name:'ping'},403);
+ await session(sam,`/api/bot-install/${bot.app.id}/user`,'POST',{},201);
+ await session(sam,`/api/bot-install/${bot.app.id}/user`,'POST',{},201);
+ assert.equal(sql(db=>db.prepare('SELECT COUNT(*) AS n FROM bot_user_installations').get().n),1);
+ const commands=(await session(sam,`/api/dms/${conversationId}/application-commands`)).commands;assert.deepEqual(commands.map(c=>c.name),['ping']);
+ assert.equal((await session(alex,`/api/dms/${conversationId}/application-commands`)).commands.length,0);
+ await session(stranger,`/api/dms/${conversationId}/application-commands`,'GET',undefined,404);
+ await session(sam,`/api/dms/${otherDm}/interactions`,'POST',{applicationId:bot.app.id,name:'ping'},403);
+ await session(sam,`/api/dms/${conversationId}/interactions`,'POST',{applicationId:bot.app.id,name:'serveronly'},403);
+ const command=await session(sam,`/api/dms/${conversationId}/interactions`,'POST',{applicationId:bot.app.id,name:'ping',arguments:'<@'+alex.publicId+'>'},201);
+ const gateway=await call('/gateway/events?after=0');const event=gateway.events.find(item=>item.type==='INTERACTION_CREATE'&&item.data.id===command.id);assert.ok(event);assert.equal(event.data.authorizingUserId,sam.id);assert.equal(event.data.context,2);assert.equal(event.data.resolved.users[alex.id].id,alex.id);assert.equal(event.data.installationType,'user');
+ const components=[{type:1,components:[{type:2,style:1,label:'More',custom_id:'more'}]}];
+ const response=await call(`/interactions/${command.id}/response`,'POST',{type:'reply',content:'Hello DM',components},201);
+ const messageId=response.message?.id||response.id;assert.ok(messageId,JSON.stringify(response));
+ const human=(await session(alex,`/api/dms/${conversationId}/messages`)).messages.find(item=>item.id===messageId);assert.ok(human);assert.equal(human.userId,botId);assert.equal(human.interactionName,'ping','the reply names the command');assert.equal(human.interactionUserId,sam.id);assert.ok(human.bot);
+ assert.equal(sql(db=>db.prepare('SELECT 1 FROM direct_conversation_members WHERE conversation_id=? AND user_id=?').get(conversationId,botId)),undefined);
+ await call(`/dms/${conversationId}/messages`,'GET',undefined,404);
+ await call(`/dms/${conversationId}/messages`,'POST',{content:'Unsolicited'},404);
+ await call(`/users/${sam.id}/messages`,'POST',{content:'Unsolicited'},403);
+ const press=await session(alex,'/api/interactions/components','POST',{source:'dm',messageId,customId:'more'},201);
+ await call(`/interactions/${press.id}/response`,'POST',{type:'reply',content:'Only Alex',ephemeral:true},201);
+ const modalPress=await session(alex,'/api/interactions/components','POST',{source:'dm',messageId,customId:'more'},201);
+ await call(`/interactions/${modalPress.id}/response`,'POST',{type:'modal',custom_id:'form',title:'A form',components:[{type:1,components:[{type:4,custom_id:'text',label:'Text',style:1}]}]},204);
+ const modal=await session(alex,`/api/interactions/${modalPress.id}/modal`,'POST',{fields:{text:'Hello'}},201);
+ await call(`/interactions/${modal.id}/response`,'POST',{type:'reply',content:'Form received'},201);
+ assert.ok((await session(sam,'/api/oauth2/grants')).applications.some(item=>item.id===bot.app.id&&item.scope==='applications.commands'));
+ await session(alex,`/api/me/bot-installations/${bot.app.id}`,'DELETE',undefined,204);
+ assert.equal((await session(sam,`/api/dms/${conversationId}/application-commands`)).commands.length,1);
+ await session(sam,`/api/oauth2/grants/${bot.app.id}`,'DELETE',undefined,204);
+ assert.equal((await session(sam,`/api/dms/${conversationId}/application-commands`)).commands.length,0);
+ await call(`/interactions/${command.id}/followups`,'POST',{content:'Revoked'},403);
+ assert.equal((await call('/gateway/events?after=0')).events.filter(event=>event.type==='INTERACTION_CREATE').length,0,'Revocation also hides queued interactions');
+ await session(alex,'/api/interactions/components','POST',{source:'dm',messageId,customId:'more'},403);
+ await session(alex,`/api/interactions/${modalPress.id}/modal`,'POST',{fields:{text:'Again'}},404);
+ await session(sam,`/api/bot-install/${bot.app.id}/user`,'POST',{},201);
+ sql(db=>db.prepare('INSERT INTO user_blocks(blocker_id,blocked_id) VALUES(?,?)').run(alex.id,botId));
+ assert.equal((await session(sam,`/api/dms/${conversationId}/application-commands`)).commands.length,0);
+ await session(alex,'/api/interactions/components','POST',{source:'dm',messageId,customId:'more'},403);
+ sql(db=>db.prepare('DELETE FROM user_blocks WHERE blocker_id=?').run(alex.id));
+ sql(db=>db.prepare("UPDATE direct_conversation_members SET request_state='pending' WHERE conversation_id=? AND user_id=?").run(conversationId,alex.id));
+ assert.equal((await session(sam,`/api/dms/${conversationId}/application-commands`)).commands.length,0);
+ sql(db=>db.prepare("UPDATE direct_conversation_members SET request_state='accepted' WHERE conversation_id=?").run(conversationId));
+ const groupId=dm([sam,alex,stranger]);
+ const groupCommand=await session(sam,`/api/dms/${groupId}/interactions`,'POST',{applicationId:bot.app.id,name:'ping'},201);
+ await call(`/interactions/${groupCommand.id}/response`,'POST',{type:'reply',content:'Group response'},201);
+ sql(db=>db.prepare('DELETE FROM direct_conversation_members WHERE conversation_id=? AND user_id=?').run(groupId,sam.id));
+ await call(`/interactions/${groupCommand.id}/followups`,'POST',{content:'Left group'},403);
+ await call('/applications/@me/commands','PUT',{commands:[{name:'afk',description:'Manage AFK',options:[{name:'mod',type:'subcommand_group',description:'Moderation',options:[{name:'clear',type:'subcommand',description:'Clear a member',options:[{name:'member',type:'user',description:'Member',required:true},{name:'reason',type:'string',description:'Reason'},{name:'limit',type:'integer',description:'Limit'}]}]}]}]},200);
+ const structuredDm=dm([sam,alex]);
+ const structured=await session(sam,`/api/dms/${structuredDm}/interactions`,'POST',{applicationId:bot.app.id,name:'afk',arguments:'mod clear',options:{member:alex.publicId,limit:'5'}},201);
+ const structuredEvent=(await call('/gateway/events?after=0')).events.find(event=>event.data.id===structured.id);
+ assert.deepEqual(structuredEvent.data.options,{member:alex.id,limit:5});
+ assert.deepEqual(structuredEvent.data.commandPath,['afk','mod','clear']);
+ assert.equal(structuredEvent.data.subcommand,'clear');assert.equal(structuredEvent.data.subcommandGroup,'mod');
+ await call(`/interactions/${structured.id}/response`,'POST',{type:'reply',content:'Structured fields work'},201);
+ await session(owner,`/api/developer/applications/${bot.app.id}/bot`,'PATCH',{userInstall:false});
+ assert.equal((await session(sam,`/api/dms/${conversationId}/application-commands`)).commands.length,0);
+ await session(sam,`/api/dms/${conversationId}/interactions`,'POST',{applicationId:bot.app.id,name:'ping'},403);
+ console.log('User bot installation, DM commands, option resolution, public/ephemeral responses, components, modals, revocation, blocks and no-history/no-membership boundaries passed.');
+}finally{await cleanup()}

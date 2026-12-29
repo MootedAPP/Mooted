@@ -1,0 +1,23 @@
+/* Matches the bar in channel settings (.chset-bar). Older rules on .channel-unsaved-bar still say where it sits. */
+.save-bar{--sb-back:#2a2831;--sb-field:#26242c;--sb-hover:#35323c;--sb-line:#ffffff17;--sb-text:#f3f1f7;--sb-bad:#f2616b}
+:root[data-theme=light] .save-bar{--sb-back:#f3f3f8;--sb-field:#fff;--sb-hover:#e8e8f1;--sb-line:#d9d9e5;--sb-text:#1b1b25;--sb-bad:#c02536}
+:root[data-theme=midnight] .save-bar{--sb-back:#12121a;--sb-field:#15151e;--sb-hover:#20202b}
+:root[data-colour-theme=true] .save-bar{--sb-back:var(--ct-solid,var(--ct-sidebar,#2a2831));--sb-field:var(--ct-raised,#26242c);--sb-hover:var(--ct-hover,#35323c);--sb-line:var(--ct-border,#ffffff17);--sb-text:var(--ct-text,#f3f1f7)}
+:root body .save-bar.save-bar.save-bar.save-bar:not(#_b){display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important;box-sizing:border-box!important;max-width:720px!important;height:auto!important;min-height:56px!important;margin-inline:auto!important;padding:10px 10px 10px 18px!important;border:1px solid var(--sb-line)!important;border-radius:12px!important;background:var(--sb-back)!important;box-shadow:0 10px 34px #0007!important;color:var(--sb-text)!important;font-size:14px!important;font-weight:600!important;line-height:1.45!important}
+:root body .save-bar.save-bar.save-bar.save-bar:not(#_b)>span{display:flex;align-items:center;gap:9px;flex:1 1 0;min-width:0;color:inherit!important;font-size:14px!important;font-weight:600!important}
+.save-bar>span>svg{width:17px;height:17px;flex:none;color:var(--sb-bad)}
+:root body .save-bar.save-bar.save-bar.save-bar:not(#_b)>button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto!important;min-width:0!important;height:36px!important;min-height:0!important;margin:0!important;padding:0 14px!important;border:1px solid var(--sb-line)!important;border-radius:8px!important;background:var(--sb-field)!important;box-shadow:none!important;color:var(--sb-text)!important;font-size:13px!important;font-weight:600!important;line-height:1!important;white-space:nowrap;cursor:pointer}
+:root body .save-bar.save-bar.save-bar.save-bar:not(#_b)>button:hover:not(:disabled){background:var(--sb-hover)!important}
+:root body .save-bar.save-bar.save-bar.save-bar:not(#_b)>.save-bar-save{border-color:transparent!important;background:#625bea!important;color:#fff!important}
+:root body .save-bar.save-bar.save-bar.save-bar:not(#_b)>.save-bar-save:hover:not(:disabled){background:#7168f5!important}
+:root body .save-bar.save-bar.save-bar.save-bar:not(#_b)>button:disabled{opacity:.55;cursor:default}
+:root body .save-bar.save-bar.save-bar.save-bar:not(#_b)>button:focus-visible{outline:2px solid #aaa5ff!important;outline-offset:2px}
+
+/* Profile: floats over the bottom of the page, like the other screens */
+:root body .settings-mooted:not(#_b) .profile-save-dock{display:block;max-width:none;margin:0;grid-area:1/1;align-self:end;z-index:5;padding:0 20px calc(18px + env(safe-area-inset-bottom,0px));border:0;background:none;pointer-events:none}
+:root body .settings-mooted:not(#_b) .profile-save-dock>.save-bar{position:static!important;transform:none!important;width:100%!important;pointer-events:auto}
+@media(max-width:480px){
+ :root body .save-bar.save-bar.save-bar.save-bar:not(#_b){padding-left:14px!important}
+ :root body .save-bar.save-bar.save-bar.save-bar:not(#_b)>span{font-size:13px!important}
+ :root body .settings-mooted:not(#_b) .profile-save-dock{padding-inline:8px}
+}

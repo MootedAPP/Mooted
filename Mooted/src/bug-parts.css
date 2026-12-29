@@ -1,0 +1,7 @@
+/* Used by the board and the staff dashboard. */
+.bug-choices{display:flex;flex-wrap:wrap;gap:7px}
+.bug-choices button{min-height:32px;padding:4px 12px;border:1px solid var(--case-line);border-radius:16px;background:none;color:var(--case-muted);font-size:14px;cursor:pointer}
+.bug-choices button:hover:not(:disabled){color:var(--case-ink);border-color:var(--case-accent)}.bug-choices button:disabled{opacity:.45;cursor:default}
+.bug-choices button[aria-pressed=true]{background:var(--case-primary);border-color:transparent;color:#fff}
+.bug-choices button[data-hidden]{background:color-mix(in srgb,var(--case-bad) 14%,transparent)!important;color:var(--case-bad)!important}
+.bug-moderate{margin-top:24px;padding-top:20px;border-top:1px solid var(--case-line);color:var(--case-ink)}.bug-moderate form{display:grid;gap:12px;margin-bottom:12px}.bug-moderate .case-error{margin-bottom:12px}

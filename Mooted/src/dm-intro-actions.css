@@ -1,0 +1,8 @@
+.dm-welcome>.dm-intro-username{display:block;margin:4px 0 10px;font-size:14px;color:var(--ct-muted,var(--theme-muted,#b4afbb))}
+.dm-welcome>.dm-intro-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dm-intro-actions>.mini-profile-mutual-servers{margin:0 8px 0 0!important}
+.dm-welcome .dm-intro-actions>button{position:static;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:5px 10px;border:1px solid var(--ct-border,#ffffff15);border-radius:5px;background:var(--ct-hover,#ffffff0c);color:inherit;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.dm-welcome .dm-intro-actions>button:hover{background:var(--ct-selected,#ffffff18)}
+.dm-welcome .dm-intro-actions>button>svg{width:14px;height:14px}.dm-welcome .dm-intro-actions>.profile-block-button{color:#ff8494}.dm-intro-actions>button:disabled{opacity:.5;cursor:default}.dm-intro-error{display:block;margin-top:8px;color:#ff8494}
+
+.dm-welcome .dm-intro-actions{gap:6px;margin-top:12px}.dm-welcome .dm-intro-actions>button{min-height:26px;padding:3px 9px;font-size:11px;line-height:18px;white-space:nowrap}.dm-welcome .dm-intro-actions>.dm-intro-primary{background:#625bea;border-color:transparent;color:#fff}.dm-welcome .dm-intro-actions>.dm-intro-primary:hover{background:#4f48d0}.dm-welcome .dm-intro-actions>.profile-block-button{color:inherit}.dm-intro-actions>.mini-profile-mutual-servers{margin-right:4px!important;font-size:11px!important}.dm-intro-actions .mutual-servers-trigger{font-size:11px!important}

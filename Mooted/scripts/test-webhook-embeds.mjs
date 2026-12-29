@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {prepareWebhookEmbeds,webhookEmbedText} from '../src/webhook-embeds.js';
+const payload=prepareWebhookEmbeds([{title:'News',description:'**Hello**',url:'',color:0x5865f2,author:{name:'Mooted',url:'',icon_url:''},footer:{text:'Sent with Mooted'},fields:[{name:'When',value:'Tonight',inline:true}],image:{url:'https://example.com/banner.png'},thumbnail:{url:''}}]);
+assert.equal(payload.length,1);assert.equal(payload[0].title,'News');assert.ok(!('url' in payload[0]));assert.ok(!('thumbnail' in payload[0]));assert.equal(payload[0].fields[0].inline,true);
+assert.match(webhookEmbedText(payload),/Tonight/);
+assert.throws(()=>prepareWebhookEmbeds([{title:'x',image:{url:'javascript:alert(1)'}}]),/HTTP/);
+assert.throws(()=>prepareWebhookEmbeds([{title:'x',image:{url:'http://example.com/x'}}]),/HTTPS/);
+assert.throws(()=>prepareWebhookEmbeds([{title:'x',fields:[{name:'',value:'x'}]}]),/name and value/);
+assert.throws(()=>prepareWebhookEmbeds(Array.from({length:11},()=>({title:'x'}))),/10/);
+assert.throws(()=>prepareWebhookEmbeds([{description:'x'.repeat(4000)},{description:'x'.repeat(4000)}]),/6000/);
+assert.throws(()=>prepareWebhookEmbeds([{title:'',description:'',color:1}]),/needs/);
+assert.deepEqual(prepareWebhookEmbeds([]),[]);
+console.log('Webhook embed preparation, field/character limits and unsafe URL rejection passed.');

@@ -1,0 +1,58 @@
+{
+  "name": "mooted",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free chat for your friends, groups and communities",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://mooted.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MootedAPP/Mooted.git",
+    "directory": "Mooted"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server.js\" \"vite\"",
+    "dev:lan": "node scripts/dev-lan.mjs",
+    "build": "node scripts/build-site-content.mjs && node scripts/build-docs.mjs && vite build",
+    "start": "NODE_ENV=production node server.js",
+    "preview": "vite preview",
+    "docs:build": "node scripts/build-docs.mjs",
+    "content:build": "node scripts/build-site-content.mjs",
+    "test:security": "node scripts/test-message-xss.mjs && node scripts/test-injection.mjs && node scripts/test-access-control.mjs && node scripts/test-abuse-limits.mjs && node scripts/test-api-protection.mjs && node scripts/test-client-id.mjs && node scripts/test-admin-access.mjs && node scripts/test-security-management.mjs && node scripts/test-automod-matching.mjs &&node scripts/test-two-factor-backup.mjs && node scripts/test-passkeys.mjs &&node scripts/test-channel-permissions.mjs && node scripts/test-channel-ui-permissions.mjs && node scripts/test-member-mod-view.mjs && node scripts/test-block-policy.mjs && node scripts/test-website-preview.mjs && node scripts/test-email-verification.mjs && node scripts/test-production-security.mjs && node scripts/test-developer-portal.mjs && node scripts/test-bot-api-coverage.mjs && node scripts/test-bot-interactions.mjs && node scripts/test-docs-expansion.mjs && node scripts/test-audit-auth.mjs && node scripts/test-audit-community.mjs && node scripts/test-audit-messages.mjs && node scripts/test-audit-social.mjs && node scripts/test-audit-realtime.mjs && node scripts/test-mobile-push.mjs && node scripts/test-audit-botapi.mjs && node scripts/test-audit-client.mjs && node scripts/test-audit-ops.mjs && node scripts/test-support-bugs.mjs && node scripts/test-moderator-applications.mjs && node scripts/test-kofi-plus.mjs && node scripts/test-new-role-order.mjs",
+    "prestart": "npm run build",
+    "test:voice": "node scripts/test-voice-moderation.mjs",
+    "test": "node scripts/run-tests.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans": "^5.3.1",
+    "@twemoji/parser": "^17.0.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "compression": "^1.8.2",
+    "concurrently": "^10.1.0",
+    "cookie-parser": "^1.4.7",
+    "emoji-picker-react": "^5.8.0",
+    "express": "^5.3.0",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "lucide-react": "^1.96.0",
+    "multer": "^2.5.0",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6",
+    "web-push": "^4.0.0",
+    "ws": "^8.23.4"
+  },
+  "allowScripts": {
+    "better-sqlite3": false,
+    "ffmpeg-static": true
+  }
+}

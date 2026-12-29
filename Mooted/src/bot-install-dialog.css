@@ -1,0 +1,66 @@
+.bot-install-dialog-shade{position:fixed;inset:0;z-index:1100030;display:grid;place-items:center;padding:20px;background:#000a;box-sizing:border-box;animation:bot-install-fade .15s ease}
+.bot-install-dialog{position:relative;box-sizing:border-box;width:min(560px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--ct-border,#ffffff20);border-radius:16px;background:var(--ct-solid,var(--theme-panel,#2c2b34));color:var(--ct-text,var(--theme-text,#f2eff7));box-shadow:0 20px 70px #0006;outline:0}
+:root body .bot-install-dialog .dev-install-page{position:relative;inset:auto;z-index:auto;display:block;min-height:0;height:auto;max-height:none;width:100%;overflow:visible;isolation:auto;padding:0;background:transparent;color:inherit}
+:root body .bot-install-dialog .dev-install-card{position:static;inset:auto;min-width:0;max-width:100%;margin:0;box-sizing:border-box;width:100%;padding:34px 28px 28px;border:0;border-radius:0;background:transparent;color:inherit;box-shadow:none}
+:root body .bot-install-dialog .dev-install-card h1{padding-right:28px}
+:root body .bot-install-dialog .dev-install-card p{color:var(--ct-muted,var(--theme-muted,#bcb6c8))}
+:root body .bot-install-dialog .dev-install-card :is(select,.mooted-select){width:100%;background:var(--ct-layer-header,var(--theme-hover,#ffffff0b));color:inherit;border-color:var(--ct-border,#ffffff20)}
+:root body .bot-install-dialog .dev-install-card fieldset{border-color:var(--ct-border,#ffffff20)}
+:root body .bot-install-dialog .dev-install-card .dev-primary{background:var(--ct-accent,#625bea);color:#fff}
+:root body .bot-install-dialog .bot-install-close{position:absolute;z-index:2;top:14px;right:14px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+.bot-install-close:hover{background:#ffffff12!important}
+@keyframes bot-install-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:640px){.bot-install-dialog-shade{padding:12px}.bot-install-dialog{max-height:calc(100dvh - 24px)}:root body .bot-install-dialog .dev-install-card{padding:28px 20px 20px}}
+@media(prefers-reduced-motion:reduce){.bot-install-dialog-shade{animation:none}}
+/* Avatar-led authorization card with fixed actions and scrolling permissions. */
+:root body .bot-install-dialog{width:min(560px,100%);height:min(760px,calc(100dvh - 40px));overflow:hidden}
+:root body .bot-install-dialog .dev-install-page,:root body .bot-install-dialog .dev-install-card{height:100%}
+:root body .bot-install-dialog .dev-install-card{display:flex;flex-direction:column;padding:50px 28px 0}
+.bot-install-identities{display:flex;align-items:center;justify-content:center;gap:28px;margin:0 0 22px;flex:none}
+.bot-install-identities>span{display:grid;place-items:center;width:88px;height:88px;flex:none;border-radius:50%;overflow:hidden;background:var(--ct-hover,#ffffff12);font-size:28px;font-weight:700}
+.bot-install-identities>span>img{width:100%;height:100%;object-fit:cover}
+.bot-install-identities>span>svg{width:46px;height:46px}
+.bot-install-identities>i{font-size:20px;letter-spacing:4px;font-style:normal;opacity:.4}
+:root body .bot-install-dialog .dev-install-card h1{text-align:center;padding:0;margin:0 0 12px;font-size:24px;overflow-wrap:anywhere;flex:none}
+.bot-install-type{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 6px;border-radius:5px;background:var(--ct-accent,#625bea);color:#fff;font-size:11px;letter-spacing:.4px}
+:root body .bot-install-dialog .bot-install-subtitle{text-align:center;margin:0 0 24px;font-size:16px;flex:none}
+:root body .bot-install-dialog .dev-install-card>form{display:flex;flex-direction:column;flex:1;min-height:0}
+:root body .bot-install-dialog .dev-install-card form>label{flex:none;margin:0 0 18px}
+:root body .bot-install-dialog .dev-install-card fieldset{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px;margin:0 0 18px;border-radius:12px;background:var(--ct-hover,#ffffff08)}
+:root body .bot-install-dialog .dev-install-card fieldset label{padding:10px 0;line-height:1.5}
+:root body .bot-install-dialog .bot-install-footer{flex:none;display:flex;flex-direction:column;gap:10px;margin:0 -28px;padding:18px 28px 22px;border-top:1px solid var(--ct-border,#ffffff12);background:var(--ct-layer-header,#00000008)}
+.bot-install-footer>button{box-sizing:border-box;min-height:44px;padding:10px 16px;border:1px solid var(--ct-border,#ffffff12);border-radius:9px;background:var(--ct-hover,#ffffff12);color:inherit;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.bot-install-footer>button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:640px){:root body .bot-install-dialog{height:min(760px,calc(100dvh - 24px))}:root body .bot-install-dialog .dev-install-card{padding:44px 20px 0}.bot-install-identities{gap:20px;margin-bottom:14px}.bot-install-identities>span{width:64px;height:64px}:root body .bot-install-dialog .bot-install-footer{margin:0 -20px;padding:14px 20px 18px}}
+
+:root body .bot-install-dialog .bot-install-server-select{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;min-height:46px;padding:11px 14px;border:1px solid var(--ct-border,#ffffff20);border-radius:9px;background:var(--ct-layer-header,#ffffff0b);color:inherit;text-align:left;font-family:inherit;font-size:14px;cursor:pointer}
+.bot-install-server-select>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bot-install-server-select>svg{width:18px;height:18px;flex:none}
+:root body .bot-install-dialog .bot-install-server-select:is(:focus-visible,[aria-expanded=true]){outline:2px solid var(--ct-accent,#7770f5);outline-offset:2px}
+body:has(.bot-install-dialog)>.mooted-select-menu{z-index:1100040!important;max-height:min(280px,50dvh);overflow-y:auto;border-radius:10px}
+body:has(.bot-install-dialog)>.mooted-select-menu>button.mooted-select-option.mooted-select-option{min-height:40px;padding:10px 14px;font-size:14px}
+
+.bot-install-server-option{display:flex;align-items:center;gap:10px;min-width:0}.bot-install-server-icon{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:8px;overflow:hidden;background:var(--ct-selected,#ffffff12);font-size:10px;font-weight:700}.bot-install-server-icon>img{width:100%;height:100%;object-fit:cover}.bot-install-server-option>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Keep the permissions title inside the card instead of interrupting its border. */
+:root body .bot-install-dialog .dev-install-card fieldset{position:relative;padding-top:54px}
+:root body .bot-install-dialog .dev-install-card fieldset>legend{float:left;display:flex;align-items:center;gap:9px;box-sizing:border-box;width:100%;margin:-42px 0 12px;padding:0 0 13px;border-bottom:1px solid var(--ct-border,#ffffff14);color:inherit;font-size:14px;font-weight:750;line-height:22px;letter-spacing:.1px}
+:root body .bot-install-dialog .dev-install-card fieldset>legend>svg{display:block;flex:none;width:19px;height:19px;margin:0;vertical-align:initial;color:var(--ct-accent,#9b94ff)}
+:root body .bot-install-dialog .dev-install-card fieldset>legend+*{clear:both}
+:root body .bot-install-dialog .bot-install-footer{flex-direction:row;align-items:stretch}
+:root body .bot-install-dialog .bot-install-footer>button{margin:0;min-width:0;white-space:normal}
+:root body .bot-install-dialog .bot-install-footer>button:first-child{flex:0 0 auto}
+:root body .bot-install-dialog .bot-install-footer>button:last-child{flex:1}
+
+/* Added: a short window that ends under its buttons. */
+:root body .bot-install-dialog:has(.dev-install-card[data-done]){width:min(440px,100%);height:auto}
+:root body .bot-install-dialog:has(.dev-install-card[data-done]) .dev-install-page,:root body .bot-install-dialog .dev-install-card[data-done]{height:auto}
+.dev-install-card[data-done] .bot-install-identities{gap:0}
+.dev-install-card[data-done] .bot-install-identities>span{width:80px;height:80px}
+.bot-install-identities>i.bot-install-done-mark{z-index:1;display:grid;place-items:center;flex:none;box-sizing:border-box;width:36px;height:36px;margin:0 -8px;border:4px solid var(--ct-panel,var(--theme-panel,#2c2b34));border-radius:50%;background:#23a55a;color:#fff;opacity:1}
+.bot-install-done-mark>svg{width:18px;height:18px;margin:0;stroke-width:3.5}
+:root body .dev-install-card[data-done] h1{margin:0 0 8px;text-align:center}
+:root body .dev-install-card[data-done] .bot-install-subtitle{margin:0 0 26px;text-align:center;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.dev-install-card[data-done] .bot-install-subtitle>b{color:var(--ct-text,var(--theme-text,#f2eff7))}
+:root body .dev-install-card[data-done] .bot-install-footer>button{flex:1;justify-content:center;text-align:center}
+/* Shown when the bot has the Message Content intent. */
+:root body .dev-install-card p.bot-install-reads:not(#_p){display:flex;align-items:center;gap:10px;margin:14px 0 18px;padding:11px 14px;border-radius:10px;background:var(--ct-layer-header,var(--theme-hover,#ffffff0b));color:var(--ct-text,var(--theme-text,#f2eff7));font-size:14px;line-height:19px}.bot-install-reads svg{flex:none;width:18px;height:18px}

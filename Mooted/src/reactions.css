@@ -1,0 +1,49 @@
+.reaction-sheet{--rs-soft:#ffffff0f;display:flex;flex-direction:column;min-height:260px}
+.reaction-sheet>nav{flex:none;display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.reaction-sheet>nav::-webkit-scrollbar{display:none}
+:root body .reaction-sheet>nav>button:not(#_p){flex:none;display:flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:46px;height:40px;min-height:0;margin:0;padding:0 14px;border:0;border-radius:20px;background:var(--rs-soft);color:inherit;font:600 15px/1 inherit;font-family:inherit;box-shadow:none;cursor:pointer}
+:root body .reaction-sheet>nav>button[aria-selected=true]:not(#_p){background:#625bea;color:#fff}
+.reaction-sheet :is(nav img,nav .twemoji){width:20px;height:20px;object-fit:contain}
+.reaction-sheet>p{flex:none;margin:16px 18px 6px;font-size:13px;font-weight:600;line-height:18px;opacity:.6}
+.reaction-sheet>ul{list-style:none;flex:1;min-height:0;margin:0;padding:0 8px 12px;overflow-y:auto}
+.reaction-sheet li{display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:56px;padding:6px 10px;border-radius:12px}
+.reaction-sheet li>span:nth-child(2){flex:1;min-width:0;display:grid}
+.reaction-sheet li :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reaction-sheet li b{font-size:15.5px;font-weight:600;line-height:21px}
+.reaction-sheet li em{margin-left:7px;padding:1px 7px;border-radius:9px;background:#625bea;color:#fff;font-size:11px;font-style:normal;font-weight:600}
+.reaction-sheet li small{font-size:13px;line-height:17px;opacity:.65}
+.reaction-sheet-used{flex:none;display:flex;align-items:center;gap:5px}
+.reaction-sheet-used :is(img,.twemoji){width:20px;height:20px;object-fit:contain}
+:root body .reaction-sheet li>button:not(#_p){flex:none;width:auto;height:34px;min-height:0;margin:0;padding:0 14px;border:0;border-radius:17px;background:var(--rs-soft);color:inherit;font:600 13.5px/1 inherit;font-family:inherit;box-shadow:none;cursor:pointer}
+:root[data-theme=light] .reaction-sheet{--rs-soft:#0000000d}
+.reaction-window-shade{position:fixed;z-index:52000;inset:0;display:grid;place-items:center;padding:24px;background:#000000a6}
+.reaction-window{display:flex;flex-direction:column;box-sizing:border-box;width:min(440px,100%);height:min(520px,100%);overflow:hidden;border:1px solid var(--theme-border,#ffffff14);border-radius:18px;outline:0;background:var(--theme-panel,#1e1c24);color:var(--theme-text,#f0edf5);font-family:"DM Sans",Inter,sans-serif;box-shadow:0 24px 70px #00000073}
+.reaction-window>.reaction-sheet{flex:1;min-height:0}
+.reaction-window-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 14px 14px 18px}
+.reaction-window-head>b{font-size:19px;font-weight:700}
+:root body .reaction-window-head>button:not(#_p){display:grid;place-items:center;width:34px;height:34px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;color:inherit;opacity:.7;cursor:pointer}
+.reaction-window-head svg{width:20px;height:20px}
+@media (hover:hover){
+ .reaction-sheet li:hover{background:var(--rs-soft)}
+ :root body .reaction-sheet :is(nav>button[aria-selected=false],li>button):not(#_p):hover{background:#ffffff1f}
+ :root[data-theme=light] body .reaction-sheet :is(nav>button[aria-selected=false],li>button):not(#_p):hover{background:#0000001a}
+ :root body .reaction-window-head>button:not(#_p):hover{opacity:1;background:#8080802e}
+}
+@media (min-width:768px) and (pointer:fine){.dm-reactions>.dm-add-reaction{display:none!important}}
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body:not(#_p):not(#_m):not(#_n) :is(.community-message-reactions,.dm-reactions){gap:6px!important;margin-top:7px!important}
+ :root body:not(#_p):not(#_m):not(#_n) :is(.community-message-reactions,.dm-reactions)>button{height:36px!important;min-height:36px!important;padding-inline:11px!important;gap:6px!important;border-radius:11px!important;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;transition:scale .12s ease-out!important}
+ :root body:not(#_p):not(#_m):not(#_n) :is(.community-message-reactions,.dm-reactions)>button:active{scale:.9}
+ :root body:not(#_p):not(#_m):not(#_n) :is(.community-message-reactions,.dm-reactions)>button :is(img,.twemoji){width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important}
+ :root body:not(#_p):not(#_m):not(#_n) :is(.community-message-reactions,.dm-reactions)>button>small{font-size:14px!important}
+ :root body:not(#_p):not(#_m):not(#_n) :is(.community-message-reactions,.dm-reactions)>:is(.community-add-reaction,.dm-add-reaction){width:42px!important;min-width:42px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:11px!important;background:#ffffff0d!important}
+ :root[data-theme=light] body:not(#_p):not(#_m):not(#_n) :is(.community-message-reactions,.dm-reactions)>:is(.community-add-reaction,.dm-add-reaction){background:#0000000a!important}
+ :root body:not(#_p):not(#_m):not(#_n) :is(.community-add-reaction,.dm-add-reaction) svg{width:19px!important;height:19px!important}
+ /* The hover card needs a mouse: on phones it stayed over the chat after a tap. Hold the reaction instead. */
+ :root body:not(#_p):not(#_m):not(#_n) .reaction-hover-card{display:none!important}
+ :root body .mobile-message-reactions:not(#_p){grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}
+ :root body .mobile-message-reactions:not(#_p)>button{height:auto;aspect-ratio:1;border-radius:50%;font-size:25px;transition:scale .12s ease-out}
+ :root body .mobile-message-reactions:not(#_p)>button:active{scale:.86}
+ :root body .mobile-message-reactions:not(#_p)>button.on{background:#625bea}
+}
+.quick-custom-emoji{width:24px;height:24px;object-fit:contain}

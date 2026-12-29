@@ -1,0 +1,67 @@
+/* Desktop server channel list: 32px rows, 16px names, 20px icons, quiet greys that brighten on hover.
+   Phones keep channel-list-compact.css. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:not(#_r) .community-channel-list.community-channel-list{
+  --cl-soft:var(--ct-muted,var(--theme-muted,hsl(258 10% 62.9%)));
+  --cl-hover-text:var(--ct-text,var(--theme-text,#eeedf0));
+  --cl-text:var(--ct-text,var(--theme-text,#f4f4f6));
+  --cl-hover:var(--ct-hover,color-mix(in srgb,var(--cl-text) 5%,transparent));
+  --cl-selected:var(--ct-selected,color-mix(in srgb,var(--cl-text) 10%,transparent));
+  font-family:ui-sans-serif,-apple-system,"Segoe UI Variable Text",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
+ }
+ :root body .mooted-app:not(#_r) .community-channel-list :is(button,span,b,small,em){font-family:inherit}
+
+ :root body .mooted-app:not(#_r) .community-channel-list.community-channel-list{padding-top:10px}
+ /* The plain title row already has an 8px gap under it. */
+ :root body .mooted-app:not(#_r) .server-title-row:not(.has-banner)~.community-channel-list.community-channel-list{padding-top:2px}
+
+ /* Channel, Events and Members rows */
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row{
+  min-height:32px!important;margin:0 0 1px!important;border:0!important;border-radius:6px!important;box-shadow:none!important;background:transparent!important;
+ }
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row>button:first-child,
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut{
+  height:32px!important;min-height:32px!important;padding:0 8px!important;gap:6px!important;border-radius:6px!important;
+  font-size:16px!important;font-weight:500!important;line-height:20px!important;color:var(--cl-soft)!important;
+ }
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut{margin:0 0 1px;background:transparent!important}
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut:not(.events-shortcut){margin-bottom:17px}
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut:not(.events-shortcut)::after{left:-8px;right:-8px;bottom:-9px}
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut>svg{width:20px!important;height:20px!important;min-width:20px;flex:0 0 20px;padding:0;color:inherit!important}
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut>span{font-size:12px;font-weight:500;color:inherit}
+ :root body .mooted-app:not(#_r) .community-channel-list .channel-row-name{line-height:20px;font-weight:inherit!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row .mooted-channel-tile.mooted-channel-tile{color:inherit!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row .mooted-channel-tile.mooted-channel-tile>svg{width:20px!important;height:20px!important}
+
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row:is(:hover,:focus-within),
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut:is(:hover,:focus-visible){background:var(--cl-hover)!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row:is(:hover,:focus-within)>button:first-child,
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut:is(:hover,:focus-visible){color:var(--cl-hover-text)!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row.channel-selected:not(_),
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut.active{background:var(--cl-selected)!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row>button.active:first-child,
+ :root body .mooted-app:not(#_r) .community-channel-list>.members-shortcut.active{background:transparent;color:var(--cl-text)!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row.voice-connected>button:first-child{color:#55d99a!important}
+
+ /* Unread: brighter name and a half dot on the sidebar edge. */
+ :root body .mooted-app:not(#_r) .community-channel-list .channel-unread>button:first-child{color:var(--cl-text)!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .channel-row-name>.channel-row-unread-dot{display:none!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .channel-unread-marker{left:-8px;top:16px;width:4px;height:8px;border-radius:0 4px 4px 0}
+
+ /* Invite and settings on the hovered or selected row */
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row>button.channel-cog{width:22px!important;flex:0 0 22px!important;background:transparent!important;color:var(--cl-soft)!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row>button.channel-cog:last-of-type{margin-inline-end:5px}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row>button.channel-cog svg{width:16px!important;height:16px!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-channel-row>button.channel-cog:is(:hover,:focus-visible){color:var(--cl-text)!important}
+
+ /* Categories: name first, small arrow after it. */
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category{margin:4px 0 0!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category>header{height:32px!important;min-height:32px!important;margin:0!important;padding:0 8px!important;color:var(--cl-soft)!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category>header>button{color:inherit!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category>header>.category-collapse{height:32px!important;padding:0!important;gap:4px!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category>header>.category-collapse>span{order:-1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px!important;font-weight:600!important;line-height:20px}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category>header>.category-collapse>svg{width:12px!important;height:12px!important;flex:none;stroke-width:3}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category>header>button:not(.category-collapse){width:22px!important;height:22px!important;margin-inline-end:-3px!important;color:var(--cl-soft)!important}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category>header>button:not(.category-collapse)>svg{width:16px!important;height:16px!important;stroke-width:2.5}
+ :root body .mooted-app:not(#_r) .community-channel-list .community-category>header>button:is(:hover,:focus-visible){color:var(--cl-text)!important}
+}

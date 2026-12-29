@@ -1,0 +1,4 @@
+/* Results of the settings search: each page, with the matching settings under it. */
+:root body .settings-mooted:not(#_s) .settings-search-results .settings-search-hit{height:auto!important;min-height:30px;padding:5px 10px 5px 38px!important;font-weight:500!important;line-height:1.35;text-align:left;white-space:normal}
+:root body .settings-mooted:not(#_s) .settings-search-results .settings-search-hit>span{overflow-wrap:anywhere}
+.settings-search-empty{margin:12px 10px;color:var(--flat-muted,#aaa4b1);font-size:13px}

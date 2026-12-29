@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+const source=fs.readFileSync(new URL('../src/client-id.js',import.meta.url),'utf8').replace('export function','function');
+const load=crypto=>vm.runInNewContext(source+';clientId',{crypto,Uint8Array});
+assert.equal(load({randomUUID:()=> 'native-id'})(),'native-id');
+const insecure=load({getRandomValues:bytes=>{bytes.fill(23);return bytes}});
+assert.match(insecure(),/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+const missing=load(undefined);assert.notEqual(missing(),missing());
+const account=fs.readFileSync(new URL('../src/account-switcher.jsx',import.meta.url),'utf8');
+const initialization=account.match(/const accountTabId=[^;]+;/)[0];
+assert.doesNotThrow(()=>vm.runInNewContext(initialization,{clientId:insecure}),'Account-switcher initialization works without randomUUID');
+console.log('Client IDs and account-switcher startup pass with native UUIDs, HTTP-only crypto and no Web Crypto.');

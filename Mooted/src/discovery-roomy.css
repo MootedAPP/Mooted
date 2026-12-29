@@ -1,0 +1,63 @@
+/* Explore: roomy cards with a banner, round icon, description and a member count row. */
+:root body .mooted-app:not(#_d){--dc-card:var(--ct-solid,var(--theme-panel,#1a181e));--dc-line:var(--ct-border,var(--theme-border,rgba(201,197,211,.15)));--dc-text:var(--ct-text,var(--theme-text,#f4f4f6));--dc-soft:var(--ct-text,var(--theme-text,#e5e4e9));--dc-muted:var(--ct-muted,var(--theme-muted,#b1acbb))}
+:root body .mooted-app:not(#_d) .discover-results{padding:20px 16px 32px!important}
+:root body .mooted-app:not(#_d) .discover-results>p[role=status]:not(:only-child){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root body .mooted-app:not(#_d) .discover-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important;gap:16px!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card{height:auto!important;min-height:327px!important;display:flex;flex-direction:column;border:1px solid var(--dc-line)!important;border-radius:8px!important;background:var(--dc-card)!important;box-shadow:none!important;overflow:hidden;cursor:pointer;transition:border-color .15s ease,background-color .15s ease!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card:hover{border-color:color-mix(in srgb,var(--dc-text) 32%,transparent)!important;transform:none!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card:focus-visible,:root body .mooted-app:not(#_d) .discover-view .discover-card:has(>button:focus-visible){outline:2px solid #8f88ff;outline-offset:2px}
+:root body .mooted-app:not(#_d) .discover-view .discover-card>button{flex:1;width:100%;height:auto!important;padding:0!important;background:transparent!important;cursor:pointer;outline:0;font-family:inherit}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-banner{display:block;width:100%;height:120px!important;flex:none}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-body{position:relative;box-sizing:border-box;width:100%;flex:1;display:flex;flex-direction:column;gap:8px!important;padding:40px 16px 16px!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card .discover-card-icon.discover-card-icon{left:16px!important;top:-28px!important;width:56px!important;height:56px!important;border-radius:50%!important;box-shadow:0 0 0 4px var(--dc-card)!important;font-size:18px}
+:root body .mooted-app:not(#_d) .discover-view .discover-card .discover-card-icon>img{border-radius:50%!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-title{display:flex;flex-wrap:nowrap;gap:4px;min-width:0}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-title b{min-width:0;font-size:16px!important;font-weight:600!important;line-height:20px!important;color:var(--dc-text)!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-server-badge{width:18px!important;height:18px!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-description{margin:0!important;min-height:84px!important;font-size:14px!important;font-weight:400!important;line-height:21px!important;color:var(--dc-soft)!important;-webkit-line-clamp:4!important;overflow-wrap:anywhere}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-footer{box-sizing:border-box;width:100%;height:39px!important;flex:none;margin:0!important;padding:0 16px!important;border-top:1px solid var(--dc-line)!important;gap:12px!important;font-size:12px!important;font-weight:400;color:var(--dc-muted)!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-footer span{gap:4px;color:inherit!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-footer i{width:8px;height:8px;background:#958fa3}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-footer span:first-child i{background:#1daf6b}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-tags{margin:0!important}
+:root body .mooted-app:not(#_d) .discover-view .discover-card-tags i{padding:3px 8px;font-size:12px!important}
+:root body .mooted-app:not(#_d) .discover-view .app-card .discover-card-description{min-height:63px!important;-webkit-line-clamp:3!important}
+:root body .mooted-app:not(#_d) .discover-view .app-discovery-install{min-height:38px;font-size:14px;border-radius:8px;background:#4641d9}
+:root body .mooted-app:not(#_d) .discover-view .app-discovery-install:hover{background:#534ee6}
+:root body .mooted-app:not(#_d) .discover-empty h2{font-size:20px;color:var(--dc-text)}
+:root body .mooted-app:not(#_d) .discover-empty p{font-size:15px}
+/* Preview */
+:root body .mooted-app:not(#_d) .discover-preview :is(article>small,article>div,.discover-preview-established){font-size:14px!important}
+:root body .mooted-app:not(#_d) .discover-preview h2{font-size:22px}
+:root body .mooted-app:not(#_d) .discover-preview article>p{font-size:15px}
+:root body .mooted-app:not(#_d) .discover-preview article>nav{margin-top:12px}
+:root body .mooted-app:not(#_d) .discover-preview article>nav span{font-size:13px;border-radius:6px}
+:root body .mooted-app:not(#_d) .discover-preview .discover-preview-open{height:44px;padding:0 22px;border-radius:10px;font-size:15px;cursor:pointer}
+:root body .mooted-app:not(#_d) .discover-preview-close{cursor:pointer}
+
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:not(#_d) .discover-sidebar{padding:0!important}
+ :root body .mooted-app:not(#_d) .discover-sidebar h2{box-sizing:border-box;height:56px;margin:0!important;padding:0 16px;display:flex;align-items:center;border-bottom:1px solid var(--dc-line);font:700 20px/28px 'DM Sans',Inter,sans-serif!important;color:var(--dc-text)!important}
+ :root body .mooted-app:not(#_d) .discover-sidebar nav{padding:8px!important;gap:4px!important}
+ :root body .mooted-app:not(#_d) .discover-sidebar nav>button{height:44px!important;padding:0 8px!important;gap:12px!important;border-radius:6px!important;font-size:16px!important;font-weight:600!important;cursor:pointer;transition:background-color .15s ease,color .15s ease!important}
+ :root body .mooted-app:not(#_d) .discover-sidebar nav>button svg{width:20px!important;height:20px!important;flex:none}
+ :root body .mooted-app:not(#_d) .discover-view>.discover-header{height:56px!important;min-height:56px!important;padding:0 16px!important;gap:16px!important}
+ :root body .mooted-app:not(#_d) .discover-header>.discover-tabs{gap:4px!important}
+ :root body .mooted-app:not(#_d) .discover-tabs>button{height:32px!important;padding:0 12px!important;border-radius:6px!important;font-size:14px!important;font-weight:500!important;cursor:pointer}
+ :root body .mooted-app:not(#_d) .discover-header>.discover-tools{flex:0 0 min(290px,55%)!important;min-width:0!important;gap:8px!important}
+ :root body .mooted-app:not(#_d) .discover-tools>label{height:36px!important;box-sizing:border-box;padding:0 10px!important}
+ :root body .mooted-app:not(#_d) .discover-tools input{font-size:14px!important}
+}
+/* Explore's sidebar follows the channel list width, so the account bar keeps its size. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app.discover-mode:not(#_d){grid-template-columns:72px min(var(--chat-sidebar-width,320px),max(170px,var(--chat-sidebar-limit))) minmax(0,1fr)!important}
+}
+/* Same narrow-window limits as a server page with its member list open (ui-polish-nov.css, desktop-chat-tabs.css, account-bar.css). */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app.discover-mode:not(#_d){--chat-sidebar-limit:calc(100vw - 72px - 274px - 300px - var(--expanded-sidebar-space,0px))}
+}
+@media(min-width:768px) and (max-width:1200px) and (pointer:fine){
+ :root body .mooted-app.discover-mode:not(#_d){--chat-sidebar-limit:calc(100vw - 64px - 220px - 300px - var(--expanded-sidebar-space,0px));grid-template-columns:64px min(var(--chat-sidebar-width,320px),max(170px,var(--chat-sidebar-limit))) minmax(0,1fr)!important}
+ :root body .mooted-app.discover-mode:not(#_r):not([data-server-rail-expanded=true]) .account-strip.account-strip{left:-58px!important}
+ html[dir=rtl] body .mooted-app.discover-mode:not(#_r):not([data-server-rail-expanded=true]) .account-strip.account-strip{left:4px!important;right:-58px!important}
+}

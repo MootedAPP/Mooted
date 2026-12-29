@@ -1,0 +1,42 @@
+/* #bugs-2 (4 Dec 2026) fixes. Imported after every other layer except a11y-modes.css. */
+
+/* Task 6: with a colour theme the content views are translucent layers over the .mooted-app gradient,
+   so while one slides in over the drawer (body.m3-drawer-motion, src/mobile-drawer-motion.js) the
+   drawer showed through. During the slide each view carries its own copy of the gradient, sized like
+   the app (top-aligned) so it lines up exactly with what shows once the motion ends, under the same
+   --ct-layer-main tint colour-themes.css gives these views. Beats that rule's (0,6,0) !important. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root[data-colour-theme=true] body.m3-drawer-motion .mooted-app.mooted-app>:is(.community-view,.dm-view,.notes-view,.friends-view,.discover-view,.mooted-forum,.voice-channel-view,.plus-reference){
+  background:linear-gradient(var(--ct-layer-main),var(--ct-layer-main)) 0 0/100% 100% no-repeat,var(--ct-gradient) 0 0/100% var(--mobile-height,100%) no-repeat,var(--ct-panel)!important;
+ }
+}
+
+/* Task 7: the bottom-right "You" page ignored the colour theme (flat #0e0d12 from mobile.css, also
+   the light-mode.css panels). Give it the workspace gradient + main tint, opaque so it also covers the
+   drawer while it slides, and translucent theme cards. Decorations are rendered in mobile-navigation.jsx. */
+:root[data-colour-theme=true] .mooted-app>.mobile-you-page.mobile-you-page{
+ background:linear-gradient(var(--ct-layer-main),var(--ct-layer-main)) 0 0/100% 100% no-repeat,var(--ct-gradient) 0 0/100% var(--mobile-height,100%) no-repeat,var(--ct-panel)!important;
+ color:var(--ct-text)!important;
+}
+:root[data-colour-theme=true] .mooted-app>.mobile-you-page .mobile-you-identity>:is(article,.mobile-you-notes),
+:root[data-colour-theme=true] .mooted-app>.mobile-you-page .mobile-you-identity>.mobile-you-settings{
+ background:var(--ct-layer-rail)!important;color:var(--ct-text)!important;border:1px solid var(--ct-border)!important;
+}
+:root[data-colour-theme=true] .mooted-app>.mobile-you-page .mobile-you-identity>article :is(h2,p,span){color:var(--ct-text)!important}
+:root[data-colour-theme=true] .mooted-app>.mobile-you-page .mobile-you-identity>:is(p:not(.mobile-you-custom-status),.mobile-you-status){color:var(--ct-muted)!important}
+:root[data-colour-theme=true] .mooted-app>.mobile-you-page .mobile-you-identity>.mobile-you-status{background:none!important}
+/* The ring around the avatar and the presence dot read as cut out of the page. */
+:root[data-colour-theme=true] .mooted-app>.mobile-you-page .mobile-you-avatar,
+:root[data-colour-theme=true] .mooted-app>.mobile-you-page .mobile-you-avatar>i{border-color:var(--ct-sidebar)!important}
+
+/* A profile theme colours your own page the same way it colours your profile, and wins over the app's theme. */
+:root:root body .mooted-app.mooted-app>.mobile-you-page[style*="--profile-theme-bg"]:not(#_p){background:var(--profile-theme-bg)!important;color:#fff!important}
+:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-identity>:is(article,.mobile-you-settings){border:0!important;background:var(--profile-theme-panel)!important;color:#fff!important}
+:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-identity :is(h1,article h2,article p,article span,.mobile-you-custom-status){color:#fff!important}
+:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-identity>:is(p:not(.mobile-you-custom-status),.mobile-you-status){background:none!important;color:var(--profile-theme-muted)!important}
+:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-avatar:not(#_q),
+:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-avatar>i:not(#_q){border-color:var(--profile-theme-top)!important}
+:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-edit-profile{background:color-mix(in srgb,var(--profile-accent) 62%,#000)!important;color:#fff!important}
+:root[data-colour-theme=true] body .mobile-you-page:not([style*="--profile-theme-bg"]):not(#_p) .mobile-edit-profile{background:color-mix(in srgb,var(--ct-accent) 78%,#000)!important;color:#fff!important}
+/* Wide frames reach over the page's edges: keep the text and buttons on top of them. */
+:root body .mobile-you-page.has-mdec-frame>.mobile-you-identity{z-index:61}

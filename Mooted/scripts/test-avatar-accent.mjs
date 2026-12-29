@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import Database from 'better-sqlite3';
+import sharp from 'sharp';
+import {avatarAccent,refreshAvatarAccent,defaultAvatarAccents} from '../src/avatar-accent.js';
+const db=new Database(':memory:');db.exec("CREATE TABLE users(id INTEGER PRIMARY KEY,avatar_url TEXT,settings_json TEXT DEFAULT '{}')");
+const read=()=>JSON.parse(db.prepare('SELECT settings_json FROM users WHERE id=1').get().settings_json);
+db.prepare('INSERT INTO users(id,avatar_url) VALUES(1,?)').run('/default-avatars/orange.webp');
+await refreshAvatarAccent(db,1);assert.equal(read().accentColor,defaultAvatarAccents['/default-avatars/orange.webp']);
+const image=await sharp({create:{width:100,height:100,channels:3,background:'#2878b8'}}).png().toBuffer();
+assert.equal(await avatarAccent(image),'#2878b8');
+db.prepare("UPDATE users SET avatar_url='/uploads/custom.png' WHERE id=1").run();await refreshAvatarAccent(db,1,image);assert.equal(read().accentColor,'#2878b8');
+db.prepare('UPDATE users SET settings_json=? WHERE id=1').run(JSON.stringify({accentColor:'#dc2468',accentColorMode:'manual'}));
+await refreshAvatarAccent(db,1,image);assert.equal(read().accentColor,'#dc2468');
+db.prepare('UPDATE users SET settings_json=? WHERE id=1').run(JSON.stringify({accentColor:'#112233'}));await refreshAvatarAccent(db,1,image);assert.equal(read().accentColorMode,'manual');assert.equal(read().accentColor,'#112233');
+db.close();console.log('Avatar accents: default palette, uploaded-image colour, automatic updates and manual-choice preservation pass.');

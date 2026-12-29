@@ -1,0 +1,207 @@
+/* Ten visual lines, including wrapped text, then scroll inside the composer. */
+.community-composer .community-composer-rich,.forum-reply-composer .community-composer-rich{box-sizing:content-box!important;height:auto!important;min-height:1lh!important;max-height:10lh!important;overflow-y:auto!important;overflow-x:hidden!important;line-height:24px!important;flex:1;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
+form.community-composer,.community-mode form.community-composer,form.forum-reply-composer,form.notes-composer,form.dm-composer{height:auto!important;max-height:none!important;align-items:flex-end!important;flex-shrink:0}
+.notes-composer textarea,.dm-composer textarea{box-sizing:border-box!important;min-height:1lh!important;max-height:calc(10lh + 16px)!important;overflow-x:hidden!important;resize:none!important;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
+.community-composer-rich .composer-format-heading1{font-weight:750;font-size:1.5em}.community-composer-rich .composer-format-heading2{font-weight:700;font-size:1.3em}.community-composer-rich .composer-format-heading3{font-weight:700;font-size:1.15em}
+.community-composer-rich .composer-format-subtext{font-size:.85em;color:#aaa4b4}.community-composer-rich .composer-format-list{color:inherit}.community-composer-rich .composer-format-link{color:#83b6ff}.community-composer-rich .composer-format-spoiler{background:#47414f;border-radius:3px}.community-composer-rich .composer-format-codeblock{font-family:monospace;background:#0003;border-radius:4px}.community-composer-rich .composer-format-bolditalic{font-weight:700;font-style:italic}
+/* Keep the editable line and action icons on the same bottom row. */
+.community-mode form.community-composer>.community-composer-rich,form.forum-reply-composer>.community-composer-rich{padding:6px 0!important;align-self:flex-end!important}
+.community-mode form.community-composer>button,form.forum-reply-composer>button{align-self:flex-end!important;flex-shrink:0}
+.community-mode form.community-composer>.composer-gif-button,form.forum-reply-composer>.composer-gif-button{display:grid!important;place-items:center!important;align-self:flex-end!important;margin:0!important}
+.community-mode form.community-composer>.composer-gif-button:before,.community-mode form.community-composer>.composer-gif-button:hover:before,.community-mode form.community-composer>.composer-gif-button:active:before,form.forum-reply-composer>.composer-gif-button:before{transform:none!important;margin:0!important}
+/* The draft scrolls internally; its own rail sits beyond the action buttons. */
+form.has-composer-scrollbar,.community-mode form.community-composer.has-composer-scrollbar{position:relative!important;padding-right:22px!important}
+.community-composer-rich,.notes-composer textarea,.dm-composer textarea{scrollbar-width:none!important;-ms-overflow-style:none}
+.community-composer-rich::-webkit-scrollbar,.notes-composer textarea::-webkit-scrollbar,.dm-composer textarea::-webkit-scrollbar{display:none!important;width:0!important}
+form.has-composer-scrollbar>.composer-custom-scrollbar,.community-mode form.community-composer.has-composer-scrollbar>.composer-custom-scrollbar{position:absolute!important;z-index:2;right:5px!important;top:8px!important;bottom:8px!important;width:7px!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;margin:0!important;background:#19161f;border-radius:8px;align-self:stretch!important;touch-action:none;cursor:pointer}
+.composer-custom-scrollbar>span{position:absolute;left:1px;right:1px;background:#696174;border-radius:8px;min-height:18px;pointer-events:none}
+.composer-custom-scrollbar:hover>span,.composer-custom-scrollbar:focus-visible>span{background:#a195b0}.composer-custom-scrollbar:focus-visible{outline:2px solid #a798ff;outline-offset:2px}
+form .composer-gif-button:before,form .composer-gif-button:hover:before,form .composer-gif-button:active:before{content:none!important;display:none!important}
+form .composer-gif-button,form .composer-gif-button:hover,form .composer-gif-button:active{display:grid!important;place-items:center!important;line-height:1!important;padding:0!important;transform:none!important}
+form .composer-gif-button>.composer-gif-icon{display:block!important;width:24px!important;height:24px!important;margin:0!important;transform:none!important;flex:none}
+/* All chat destinations use the server composer proportions and action row. */
+.mooted-app form.community-composer{display:flex!important;box-sizing:border-box;min-height:56px!important;margin:0 8px 9px!important;padding:7px 22px 7px 10px!important;gap:9px!important;border:1px solid #383541;border-radius:8px;background:#292730;align-items:flex-end!important}
+.mooted-app form.community-composer>.community-composer-rich{min-width:0!important;width:auto!important;flex:1!important;align-self:flex-end!important;padding:6px 0!important;font:14px/24px Inter,sans-serif;color:#eee}
+.mooted-app .community-composer-area > form.community-composer > .community-composer-rich {
+  align-self: center !important;
+}
+.mooted-app form.community-composer>button:not(.mobile-send-message){display:grid!important;place-items:center!important;align-self:flex-end!important;flex:0 0 34px!important;min-width:34px!important;width:34px!important;height:36px!important;padding:0!important;border:0;background:transparent;color:#bbb7c1;cursor:pointer}
+.mooted-app form.community-composer>button:not(.composer-gif-button)>svg{width:18px;height:18px}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){.mooted-app form.community-composer{margin:6px 8px!important}.mooted-app form.community-composer>.community-composer-rich{font-size:16px!important}}
+.mooted-app form.community-composer>.community-composer-rich{display:block!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;gap:0!important}
+.mooted-app form.community-composer{flex-wrap:nowrap!important}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ .mooted-app form.community-composer{gap:6px!important;padding:7px 16px 7px 6px!important}
+ .mooted-app form.community-composer>.community-composer-rich{flex:1 1 0%!important;padding:8px 0!important}
+ .mooted-app form.community-composer>button:not(.mobile-send-message){flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:40px!important}
+ .mooted-app form.community-composer>.mobile-send-message{flex:0 0 40px!important;align-self:flex-end!important;margin:0!important;padding:0!important}
+}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){.mooted-app form.community-composer>.mobile-send-message{height:40px!important;min-height:40px!important;box-sizing:border-box!important}}
+/* Place the final message highlight directly above the compact activity row. */
+.community-view>.community-messages{padding-bottom:2px!important}
+.community-view .community-composer-status{height:22px;margin:0 20px;align-items:center;font-size:11px}
+.community-view .community-typing-status{gap:6px;line-height:16px}
+.community-view .community-typing-dots{width:17px;gap:3px}
+.community-view .community-typing-dots i{width:3px;height:3px}
+.community-view .community-typing-dots i:nth-child(3){display:block;animation-delay:.32s}
+.community-view .community-typing-avatars{height:14px}
+.community-view .community-typing-avatars>*{width:14px!important;height:14px!important;min-width:14px!important;border:0!important;font-size:7px}
+.community-view .community-typing-status b{font-weight:700}
+.community-view .community-slowmode-status{height:20px!important;font-size:11px!important}
+.community-view .community-slowmode-status>svg{width:12px!important;height:12px!important}
+@media(prefers-reduced-motion:reduce){.community-typing-dots i{animation:none!important}}
+.application-command-picker{position:fixed;z-index:260000;display:grid;grid-template-columns:48px minmax(0,1fr);box-sizing:border-box;overflow:hidden;border:1px solid var(--ct-border,#494553);border-radius:9px;background:var(--ct-panel,#25232c);color:var(--ct-text,#f0edf5);box-shadow:0 14px 35px #0008}
+.application-command-picker>nav,.application-command-list{min-height:0;overflow:auto;scrollbar-width:thin}
+.application-command-picker>nav{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;background:var(--ct-sidebar,#1b1921)}
+.application-command-picker button{border:0;background:none;color:inherit;cursor:pointer}
+.application-command-picker>nav>button{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:8px;padding:0}
+.application-command-picker>nav>button:hover,.application-command-list button[aria-selected=true]{background:var(--ct-selected,#ffffff13)}
+.application-command-picker svg{width:17px;height:17px}
+.application-command-list{padding:7px}
+.application-command-list section+section{margin-top:10px}
+.application-command-list header{display:flex;align-items:center;gap:7px;padding:6px 8px;color:var(--ct-muted,#b8b0c4);font-size:12px;font-weight:700}
+.application-command-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 8px;border-radius:6px;text-align:left}
+.application-command-list button>div{flex:1;min-width:0}
+.application-command-icon{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--ct-hover,#ffffff10);overflow:hidden}
+.application-command-icon>img{width:100%;height:100%;object-fit:cover}
+.application-command-list header .application-command-icon{width:18px;height:18px;border-radius:5px}
+.application-command-list header .application-command-icon svg{width:12px;height:12px}
+.application-command-list b{font-size:14px}
+.application-command-list :is(small,em){color:var(--ct-muted,#b8b0c4);font-size:11px}
+.application-command-list small{display:block;margin-top:3px}
+.application-command-list em{font-style:normal;max-width:22%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-theme=light] .application-command-picker{background:var(--ct-panel,#fff);color:var(--ct-text,#252130)}
+:root[data-theme=light] .application-command-picker>nav{background:var(--ct-sidebar,#eeeaf3)}
+:root[data-theme=light] .application-command-list :is(header,small,em){color:var(--ct-muted,#5c5369)}
+:root[data-theme=light] .application-command-picker button[aria-selected=true]{background:var(--ct-selected,#30214317)}
+@media(max-width:500px){.application-command-list em{display:none}}
+/* Keep mobile typing to one rounded row; secondary tools return when unfocused. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ .mooted-app form.community-composer{min-height:56px!important;border-radius:20px!important;background:#27252e!important;border:1px solid #34313d!important;padding:7px 10px!important;gap:6px!important;box-shadow:none!important}
+ .mooted-app form.community-composer>.community-composer-rich{font-size:16px!important;line-height:24px!important;padding:8px 0!important}
+ .mooted-app form.community-composer>.mobile-send-message{border-radius:13px!important;background:#6757e9!important;width:38px!important;min-width:38px!important;flex-basis:38px!important;height:38px!important;min-height:38px!important;align-self:flex-end!important;box-shadow:none!important}
+ .mooted-app form.community-composer>.mobile-send-message svg{width:20px!important;height:20px!important;stroke-width:2!important}
+ body.mobile-keyboard-open .mooted-app form.community-composer>.composer-gif-button,body.mobile-chat-mode .mooted-app form.community-composer:has(>.community-composer-rich:focus)>.composer-gif-button{display:none!important}
+ .mooted-app :is(form.community-composer,form.dm-composer)>button.composer-attachment-trigger{display:grid!important;place-items:center;width:36px!important;min-width:36px!important;flex:0 0 36px!important;height:40px!important;padding:0!important}
+ .mooted-app form.community-composer>button:is(.composer-emoji-button,[title="Emoji"],[title="Emojis"]){width:32px!important;min-width:32px!important;flex-basis:32px!important;height:40px!important;color:#c9c4d2!important}
+ .mooted-app form.community-composer>button:is(.composer-emoji-button,[title="Emoji"],[title="Emojis"])>svg{width:22px!important;height:22px!important}
+ .community-view .community-composer-status{height:24px!important;min-height:24px;margin:0 12px!important;font-size:11px!important;gap:8px}
+ .community-view .community-typing-status{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;gap:5px!important}
+ .community-view .community-typing-status b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .community-view .community-slowmode-status{margin-left:auto!important;flex-shrink:0;font-size:10px!important;gap:4px}
+}
+
+.mooted-app :is(.community-composer, .dm-composer, .notes-composer) button > svg:is(.composer-gif-icon, .composer-emoji-icon) {
+  width: 19px !important;
+  height: 19px !important;
+  flex: none;
+}
+
+.mooted-app button > .composer-image-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+:root body .mooted-app :is(form.community-composer, form.dm-composer, form.notes-composer) > :is(.composer-gif-button, .composer-emoji-button) {
+  position: relative;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  border-radius: 7px !important;
+}
+
+:root body .mooted-app :is(form.community-composer, form.dm-composer, form.notes-composer) > :is(.composer-gif-button, .composer-emoji-button):is(:hover, .composer-picker-active) {
+  background: var(--ct-hover, #35323b) !important;
+  color: var(--ct-text, #f3f0f7) !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root body .mooted-app :is(form.community-composer, form.dm-composer, form.notes-composer) > :is(.composer-gif-button, .composer-emoji-button) {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    margin-block-end: 2px !important;
+  }
+
+  :root body .mooted-app :is(form.community-composer, form.dm-composer, form.notes-composer) > .composer-gif-button + .composer-emoji-button {
+    margin-inline-start: -5px !important;
+  }
+
+  .mooted-app [data-composer-tooltip]:is(:hover, :focus-visible)::after {
+    content: attr(data-composer-tooltip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 5px);
+    z-index: 5;
+    transform: translateX(-50%);
+    padding: 7px 9px;
+    border: 1px solid var(--ct-border, #403b49);
+    border-radius: 7px;
+    background: var(--ct-raised, #28252e);
+    color: var(--ct-text, #f3f0f7);
+    font: 650 12px/1.2 inherit;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 650;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+.mooted-app form.forum-reply-composer > [data-composer-tooltip] {
+  position: relative;
+}
+
+:root body .mooted-app :is(form.community-composer, form.dm-composer) > .composer-attachment-trigger {
+  border-radius: 7px;
+  box-shadow: none !important;
+}
+
+:root body .mooted-app :is(form.community-composer, form.dm-composer) > .composer-attachment-trigger > svg {
+  width: 21px !important;
+  height: 21px !important;
+  stroke-width: 1.85;
+}
+
+:root body .mooted-app :is(form.community-composer, form.dm-composer) > .composer-attachment-trigger:is(:hover, [aria-expanded="true"]) {
+  background: var(--ct-hover, #35323b) !important;
+  color: var(--ct-text, #f3f0f7) !important;
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  :root body .mooted-app :is(form.community-composer, form.dm-composer) > .community-composer-rich {
+    font-size: var(--chat-text-size, 15px) !important;
+  }
+}
+
+:root body .mooted-app :is(form.community-composer, form.dm-composer) > .composer-attachment-trigger {
+  display: grid !important;
+  place-items: center !important;
+  align-self: center !important;
+  padding: 0 !important;
+  margin-block: 0 !important;
+  color: var(--ct-text, #d2ceda);
+}
+
+:root body .mooted-app :is(form.community-composer, form.dm-composer) > .composer-attachment-trigger > svg {
+  display: block;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+/* iOS zooms focused editors below 16px, including contenteditable composers. */
+@media (max-width: 767px), (any-pointer: coarse) {
+  :root body .mooted-app form.community-composer > .community-composer-rich[contenteditable="true"] {
+    font-size: max(16px, var(--chat-text-size, 16px)) !important;
+  }
+}
+
+/* A bounded row gives the command list its own scrollport. Hover only changes
+   highlighting; keyboard navigation reveals rows without scrolling the chat. */
+.application-command-picker{grid-template-rows:minmax(0,1fr)}
+.application-command-picker>.application-command-list{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto;touch-action:pan-y}

@@ -1,0 +1,55 @@
+/* The tab bar across the top of the window */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app.mooted-app:has(>.ctabs){padding-top:40px}
+ :root body .mooted-app>.desktop-chat-tabs.ctabs{height:40px;min-height:40px;max-height:40px;padding:0 10px;gap:2px;font-family:ui-sans-serif,-apple-system,"Segoe UI Variable Text",system-ui,"Segoe UI",sans-serif;box-sizing:border-box;border:0!important;border-bottom:1px solid var(--ct-border,var(--theme-border,#ffffff14))!important;box-shadow:none!important}
+}
+.ctabs{--tb-text:var(--ct-text,var(--theme-text,#f2f1f5));--tb-muted:var(--ct-muted,var(--theme-muted,#aeabb8));--tb-hover:color-mix(in srgb,var(--tb-text) 8%,transparent);--tb-on:color-mix(in srgb,var(--tb-text) 13%,transparent)}
+:root body .ctabs button{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+:root body .ctabs .ctabs-tool{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:7px;color:var(--tb-muted)}
+:root body .ctabs .ctabs-tool:is(:hover,[aria-expanded=true]):not(:disabled){background:var(--tb-hover);color:var(--tb-text)}
+:root body .ctabs .ctabs-tool:disabled{opacity:.35;cursor:default}
+.ctabs-tool>svg{width:18px;height:18px}
+.ctabs .ctabs-search{margin:0 8px 0 10px!important}
+.ctabs-list{display:flex;flex:0 1 auto;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.ctabs-list::-webkit-scrollbar{display:none}
+.ctab{position:relative;display:flex;align-items:center;flex:0 1 220px;box-sizing:border-box;width:220px;min-width:104px;height:30px;border-radius:8px;color:var(--tb-muted)}
+.ctab:hover{background:var(--tb-hover);color:var(--tb-text)}
+.ctab.on{background:var(--tb-on);color:var(--tb-text)}
+:root body .ctabs .ctab-open{display:flex;flex:1;align-items:center;gap:8px;min-width:0;height:100%;padding:0 0 0 8px;border-radius:8px;text-align:left}
+.ctab-open>span:last-child{display:flex;flex:1;align-items:center;gap:4px;min-width:0}
+.ctab-open b{overflow:hidden;font-size:14px;font-weight:600;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
+:root body :is(.ctab,.ctab-picker) .mooted-channel-tile{display:grid;place-items:center;flex:none;width:17px;height:17px;background:none;color:inherit}
+:root body :is(.ctab,.ctab-picker) .mooted-channel-tile>svg{width:16px!important;height:16px!important}
+.ctab-pin{width:16px;height:16px;flex:none;rotate:30deg}
+.ctab-face{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:5px;background:#625bea;color:#fff;font-size:8px;font-weight:700;object-fit:cover}
+.ctab-face.plain{background:none;color:inherit}
+.ctab-face.plain svg{width:17px;height:17px}
+:root body .ctabs .ctab-side{display:grid;place-items:center;flex:none;width:22px;height:22px;margin-inline:2px 5px;border-radius:5px;opacity:0}
+.ctab:is(:hover,.on) .ctab-side,.ctab-side:focus-visible{opacity:1!important}
+:root body .ctabs .ctab-side:hover{background:var(--tb-hover)}
+.ctab-side svg{width:15px;height:15px}
+.ctab-dot{position:absolute;right:12px;width:7px;height:7px;border-radius:50%;background:var(--tb-text);pointer-events:none}
+.ctab:is(:hover,:focus-within) .ctab-dot{display:none}
+.ctab:is(.drop-before,.drop-after)::after{content:"";position:absolute;top:3px;bottom:3px;left:-4px;width:3px;border-radius:2px;background:#8c86ff}
+.ctab.drop-after::after{left:auto;right:-4px}
+.ctabs button:focus-visible{outline:2px solid #8c86ff!important;outline-offset:-2px}
+:root body .mooted-app .ctabs .desktop-chat-utilities{height:34px;padding:0;border:0!important;background:none!important}
+/* New tab list and the tab menu */
+.ctab-pop{--tb-text:var(--ct-text,var(--theme-text,#f2f1f5));--tb-muted:var(--ct-muted,var(--theme-muted,#aeabb8));position:fixed;z-index:16000;box-sizing:border-box;border:1px solid var(--ct-border,var(--theme-border,#ffffff1a));border-radius:13px;background:var(--ct-solid,var(--theme-panel,#242229));box-shadow:0 14px 40px #0007;color:var(--tb-text);font:500 14px/1.35 ui-sans-serif,-apple-system,"Segoe UI Variable Text",system-ui,"Segoe UI",sans-serif}
+.ctab-picker{width:360px;padding:14px 8px 8px}
+.ctab-query{display:flex;align-items:center;gap:9px;height:42px;margin:0 8px;padding:0 12px;border:2px solid #6c63ff;border-radius:9px;background:var(--ct-panel,var(--theme-bg,#19181d))}
+.ctab-query svg{width:18px;height:18px;flex:none;color:var(--tb-muted)}
+:root body .ctab-query input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0!important;box-shadow:none!important;background:none;color:inherit;font:inherit;font-size:16px}
+.ctab-picker>h4{margin:14px 10px 6px;color:var(--tb-muted);font-size:14px;font-weight:600}
+.ctab-picker>[role=listbox]{max-height:min(400px,60vh);overflow-y:auto;scrollbar-width:thin}
+:root body .ctab-pop button{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;margin:0;padding:7px 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:root body .ctab-pop button:is([aria-selected=true],:focus-visible),:root body .ctab-menu button:hover{background:color-mix(in srgb,var(--tb-text) 9%,transparent)}
+.ctab-picker .ctab-face{width:34px;height:34px;border-radius:10px;font-size:12px}
+.ctab-picker .ctab-face.plain{background:color-mix(in srgb,var(--tb-text) 9%,transparent)}
+.ctab-picker button>span:last-child{flex:1;min-width:0}
+.ctab-picker b{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600}
+.ctab-picker :is(b>span:last-child,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctab-picker small{display:block;color:var(--tb-muted);font-size:12.5px}
+.ctab-picker p{margin:6px 10px 10px;color:var(--tb-muted)}
+.ctab-menu{width:200px;padding:6px}
+.ctab-menu svg{width:17px;height:17px;color:var(--tb-muted)}

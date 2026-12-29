@@ -1,0 +1,14 @@
+/* Switches from Settings that only show or hide something. */
+.mooted-app[data-hide-reactions] :is(.community-message-reactions,.dm-reactions){display:none!important}
+.mooted-app[data-hide-timestamp-button] :is(.community-composer,.dm-composer) .composer-timestamp-button,
+.mooted-app[data-hide-gif-button] :is(.community-composer,.dm-composer) .composer-gif-button:not(.composer-sticker-button,.composer-timestamp-button),
+.mooted-app[data-hide-sticker-button] :is(.community-composer,.dm-composer) .composer-sticker-button,
+.mooted-app[data-hide-emoji-button] :is(.community-composer,.dm-composer) .composer-emoji-button,
+.mooted-app[data-hide-plus-button] .dm-nav-plus,
+.mooted-app[data-hide-favourites-button] .server-rail .favourites-rail-button,
+.mooted-app[data-hide-download-button] .server-rail .install-app-trigger{display:none!important}
+
+html.system-font body :is(.mooted-app,.settings-overlay,.community-settings-shade) :not(code,pre,pre *,kbd,svg,svg *){font-family:system-ui,"Segoe UI",sans-serif!important}
+
+/* Streaming privacy: invite links stay usable, but nobody watching can read them. */
+.streaming-hide-invites :is(.message-link[href*="/invite/"],.invite-friends-dialog input[readonly],.invite-manager .invite-code,[id^="custom-invite-"]){filter:blur(6px);user-select:none}

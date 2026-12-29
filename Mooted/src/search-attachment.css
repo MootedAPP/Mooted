@@ -1,0 +1,20 @@
+.community-search-result-list .community-search-result-card {
+  position: relative;
+  isolation: isolate;
+  height: auto;
+  flex-shrink: 0;
+}
+.community-search-result-card .search-attachment-preview {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+}
+.community-search-result-card .search-attachment-label {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}

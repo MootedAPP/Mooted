@@ -1,0 +1,37 @@
+/* A roomier navigation column, with a quiet two-tone default dark surface. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .settings-overlay.settings-mooted{grid-template-columns:clamp(260px,26vw,320px) minmax(0,850px)!important}
+ :root body .settings-mooted .settings-sidebar{padding-inline:14px;border-right:1px solid var(--ct-border,var(--theme-border,#3c3942))!important}
+ :root body .settings-mooted .settings-sidebar nav button{gap:12px;border-radius:9px}
+ :root body .settings-mooted .settings-sidebar nav section>b{letter-spacing:0}
+ :root:not([data-theme=light]):not([data-colour-theme=true]) body .settings-mooted .settings-sidebar{background:#292730!important;background-image:none!important;border-color:#3b3842!important}
+ :root:not([data-theme=light]):not([data-colour-theme=true]) body .settings-mooted .settings-content,
+ :root:not([data-theme=light]):not([data-colour-theme=true]) body .settings-mooted .settings-content .settings-title{background:#1b1a20!important;background-image:none!important;border-color:#35323b!important}
+ :root:not([data-theme=light]):not([data-colour-theme=true]) body .settings-mooted .settings-sidebar nav button:is(.active,.selected){background:#414047!important;color:#f4f3f6!important}
+ :root:not([data-theme=light]):not([data-colour-theme=true]) body .settings-mooted .settings-search{background:#292730!important;border-color:#45414d!important}
+}
+/* Settings cards use the page surface, a fine outline and shared row dividers. */
+:root body .settings-mooted .settings-content :is(.setting-action,.setting-select,.toggle-row,.account-edit-form,.empty-inline){background:transparent!important;background-image:none!important;box-shadow:none!important;border:1px solid var(--ct-border,var(--theme-border,#37343e))!important;border-radius:12px;padding:16px 18px;margin-block:0 14px;box-sizing:border-box}
+:root body .settings-mooted .settings-page-section>:is(.setting-action,.setting-select,.toggle-row):has(+ .setting-action,+ .setting-select,+ .toggle-row){border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}
+:root body .settings-mooted .settings-page-section>:is(.setting-action,.setting-select,.toggle-row)+:is(.setting-action,.setting-select,.toggle-row){border-top:0!important;border-top-left-radius:0;border-top-right-radius:0}
+:root body .settings-mooted .account-edit-form .private-field{background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--ct-border,var(--theme-border,#37343e))!important;border-radius:0;padding:0 0 16px;margin-bottom:16px}
+:root body .settings-mooted #settings-danger .setting-action>button{flex-shrink:0;min-height:40px;padding:9px 15px;border:1px solid var(--ct-border,var(--theme-border,#45414d))!important;border-radius:10px;background:var(--ct-raised,var(--theme-panel-alt,#292730))!important;color:var(--ct-text,var(--theme-text,#f3f1f6))!important;font:inherit;font-weight:700;box-shadow:none}
+:root body .settings-mooted #settings-danger .setting-delete-account>button{background:#ce3035!important;border-color:#dc3a40!important;color:#fff!important}
+:root body .settings-mooted #settings-danger .setting-action>button:hover{filter:brightness(.9)}
+:root body .settings-mooted .settings-content .account-edit-form>.setting-password{border:0!important;border-radius:0;padding:0;margin:0}
+/* Sign-in details share one card and the same row rhythm as Security. */
+:root body .settings-mooted .settings-content #settings-sign-in .account-edit-form{padding:0;overflow:hidden}
+:root body .settings-mooted .settings-content #settings-sign-in .private-field,
+:root body .settings-mooted .settings-content #settings-sign-in .setting-password{display:flex;align-items:center;gap:20px;min-height:88px;margin:0;padding:18px 20px;box-sizing:border-box}
+:root body .settings-mooted #settings-sign-in .private-field>span{flex:1;min-width:0}
+:root body .settings-mooted #settings-sign-in .private-field b{font-size:14px;font-weight:700;color:var(--ct-text,var(--theme-text,#f0edf5))}
+:root body .settings-mooted #settings-sign-in .private-field small{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:13px;color:var(--ct-muted,var(--theme-muted,#b5afc0));overflow-wrap:anywhere}
+:root body .settings-mooted #settings-sign-in .private-field .email-reveal{display:inline;padding:0;border:0!important;border-radius:0;background:transparent!important;color:var(--ct-link,#65c7f1)!important;font:inherit;cursor:pointer}
+:root body .settings-mooted #settings-sign-in :is(.private-field,.setting-password)>button{flex:none;min-height:40px;padding:9px 14px;border:1px solid var(--ct-border,var(--theme-border,#45414d))!important;border-radius:10px;background:var(--ct-raised,var(--theme-panel-alt,#292730))!important;color:var(--ct-text,var(--theme-text,#f3f1f6))!important;font:inherit;font-weight:700}
+:root body .settings-mooted #settings-sign-in :is(.private-field,.setting-password)>button:hover{filter:brightness(.9)}
+@media(max-width:500px){:root body .settings-mooted .settings-content #settings-sign-in :is(.private-field,.setting-password){flex-wrap:wrap;gap:12px;padding:16px}:root body .settings-mooted #settings-sign-in :is(.private-field,.setting-password)>span{flex-basis:100%}}
+/* Keep the shared divider even when theme rules remove row borders. */
+:root body .settings-mooted .settings-content #settings-sign-in .account-edit-form>.setting-password{position:relative}
+:root body .settings-mooted .settings-content #settings-sign-in .account-edit-form>.setting-password::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--ct-border,var(--theme-border,#37343e));pointer-events:none}
+:root body .settings-mooted .settings-content #settings-sign-in .account-edit-form{gap:0!important;padding:0!important}
+:root body .settings-mooted .settings-content #settings-sign-in .account-edit-form>:is(.private-field,.setting-password){height:auto!important;min-height:76px!important;margin:0!important;padding:16px 20px!important;flex:none}

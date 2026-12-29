@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {localDate} from '../src/local-date.js';
+import {isMootedUrl,channelLink} from '../src/mooted-links.js';
+import {isLiveMutation} from './live-invalidation.js';
+assert.equal(localDate('2026-11-02 00:30:00').toISOString(),'2026-11-02T00:30:00.000Z');
+assert.equal(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',day:'numeric'}).format(localDate('2026-11-02 00:30:00')),'1');
+assert.equal(localDate('2026-11-02T00:30:00+05:30').toISOString(),'2026-11-01T19:00:00.000Z');
+assert.equal(isMootedUrl(new URL('http://mooted.app/invite/HWAuso2'),'https://mooted.app'),true);
+assert.equal(isMootedUrl(new URL('https://mooted.app.evil.example/invite/test'),'https://mooted.app'),false);
+assert.deepEqual(channelLink('https://mooted.app/channels/123/456/789'),{communityId:'123',channelId:'456',messageId:'789'});
+assert.deepEqual(channelLink('http://mooted.app/channels/123/456?message=789'),{communityId:'123',channelId:'456',messageId:'789'});
+assert.equal(channelLink('https://mooted.app/channels/123/456#message-789').messageId,'789');
+assert.equal(channelLink('https://evil.example/channels/123/456'),null);
+for(const path of ['/channels/1/messages','/channels/1/messages/gif','/dms/2/messages','/dm-messages/3','/community-messages/4/reactions'])assert.equal(isLiveMutation({method:'POST',path,user:{id:1}},201),false,'Message events should not invalidate the entire app');
+assert.equal(isLiveMutation({method:'PATCH',path:'/account',user:{id:1}},200),true);
+console.log('Regression checks passed: viewer-local dates, HTTP invite recognition, trusted channel/message links and targeted message invalidation.');

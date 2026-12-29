@@ -1,0 +1,27 @@
+.theme-chat-embed{width:340px;max-width:100%;overflow:hidden;border:1px solid var(--ct-border,#ffffff20);border-radius:12px;background:var(--ct-solid,var(--theme-panel,#24212c));color:var(--ct-text,var(--theme-text,#f1eaf8));margin-top:8px}.theme-chat-preview{height:112px;padding:18px;display:flex;gap:10px}.theme-chat-preview>div{width:24%;background:#0003;border-radius:7px;padding:9px}.theme-chat-preview>section{flex:1;background:#ffffff12;border-radius:7px;padding:12px}.theme-chat-preview i{display:block;height:7px;margin-bottom:8px;border-radius:4px;background:#ffffff50}.theme-chat-preview i:last-child{width:65%}.theme-chat-details{padding:16px}.theme-chat-details small{display:flex;align-items:center;gap:6px;letter-spacing:.09em;font-size:10px;opacity:.7}.theme-chat-details h3{font-size:17px;margin:8px 0 4px}.theme-chat-details p{margin:0;font-size:12px;opacity:.7}.theme-chat-swatches{display:flex;gap:5px;margin:12px 0}.theme-chat-swatches i{width:20px;height:20px;border-radius:50%;border:1px solid #ffffff30}.theme-chat-details>a{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px;border-radius:7px;background:#7168f5;color:white!important;text-decoration:none;font-size:12px;font-weight:650}
+/* Theme cards are independent of message-row layout and hover backgrounds. */
+:root .message-link-previews article.theme-chat-embed,:root .message-link-previews article.theme-chat-embed:hover{display:block!important;box-sizing:border-box;width:340px;max-width:100%;padding:0!important;background:var(--ct-solid,var(--theme-panel,#24212c))!important;color:var(--ct-text,var(--theme-text,#f1eaf8))!important;border:1px solid var(--ct-border,#ffffff20)!important;transform:none!important;filter:none!important}
+:root .theme-chat-embed .theme-chat-details{padding:18px!important;background:transparent!important;display:block!important}
+:root .theme-chat-embed .theme-chat-details>a:hover{background:#8078ff!important;color:#fff!important;filter:none!important}
+.shared-theme-page{min-height:100dvh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:80px 24px;background:radial-gradient(ellipse at 50% 30%,#25213f,#101019 65%);color:#f4f1fc;font-family:Inter,'Segoe UI',sans-serif}
+.shared-theme-back{position:absolute;top:28px;left:28px;display:flex;align-items:center;gap:8px;color:#bfb7d3;text-decoration:none;font-size:13px}
+.shared-theme-dialog{position:relative;box-sizing:border-box;width:440px;max-width:100%;padding:34px;border:1px solid #ffffff16;border-radius:22px;background:#201d2d;box-shadow:0 30px 90px #0005;text-align:center}
+.shared-theme-close{position:absolute;right:18px;top:18px;color:#bfb7d3;display:grid;place-items:center;width:28px;height:28px;border-radius:7px}
+.shared-theme-close:hover{background:#ffffff12;color:white}
+.shared-theme-icon{display:grid;place-items:center;width:60px;height:60px;margin:4px auto 24px;border-radius:18px;color:#b7aaff;background:#8d74ff1c;border:1px solid #a48cff25}
+.shared-theme-dialog>small{font-size:10px;font-weight:700;letter-spacing:.14em;color:#a89fbc}
+.shared-theme-dialog h1{font-size:27px;letter-spacing:-.025em;margin:10px 0;overflow-wrap:anywhere}
+.shared-theme-dialog p{font-size:13px;line-height:1.6;color:#b9b0ca}
+.shared-theme-palette{display:flex;gap:10px;justify-content:center;margin:28px 0 22px}
+.shared-theme-palette>div{flex:1;min-width:0}
+.shared-theme-palette i{display:block;height:70px;border-radius:12px;border:1px solid #ffffff25}
+.shared-theme-palette span{display:block;margin-top:8px;color:#b9b0ca;font-size:10px}
+.shared-theme-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.shared-theme-meta span{padding:5px 8px;background:#ffffff08;border:1px solid #ffffff10;border-radius:6px;font-size:10px;color:#ccc4dc}
+.shared-theme-dialog .shared-theme-hint{margin:24px 0 18px;font-size:12px}
+.shared-theme-dialog>button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;border:0;border-radius:10px;background:#7863ed;color:white;font:650 13px Inter,'Segoe UI',sans-serif;cursor:pointer}
+.shared-theme-dialog>button:hover{background:#8975fa}
+.shared-theme-dialog>button:disabled{opacity:.65;cursor:default}
+.shared-theme-open{display:block;color:#c4b9ff;font-size:12px;margin-top:16px}
+.shared-theme-dialog .shared-theme-error{color:#ffb0bf}
+@media(max-width:440px){.shared-theme-dialog{padding:28px 20px}.shared-theme-palette span{font-size:8px}}

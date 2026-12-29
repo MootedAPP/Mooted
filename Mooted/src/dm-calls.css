@@ -1,0 +1,55 @@
+:root body .dm-call-popdown{position:relative;flex:0 0 auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:210px;padding:18px 42px 22px;background:var(--theme-panel-alt,#24212e);border-bottom:1px solid var(--theme-border,#ffffff18);color:var(--theme-text,#eeeaf4)}
+.dm-call-popdown>p{margin:0;color:var(--theme-muted,#b2aabd);font-size:13px}.dm-call-avatars{display:flex;justify-content:center;gap:12px}.dm-call-avatars>span{display:grid;place-items:center;flex:0 0 64px;width:64px;height:64px;overflow:hidden;border-radius:50%;background:var(--accent,#7463ee);color:#fff;font-size:24px;font-weight:700}.dm-call-avatars img{width:100%;height:100%;object-fit:cover}
+:root body .dm-call-popdown-actions{display:flex;gap:10px;align-items:center;justify-content:center}.dm-call-popdown-actions button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 18px;border:0;border-radius:8px;background:var(--theme-glow,#ffffff12);color:var(--theme-text,#eeeaf4);font:600 13px inherit;cursor:pointer}.dm-call-popdown-actions svg{width:18px;height:18px}.dm-call-popdown-actions button.join{background:#23865a;color:#fff}.dm-call-popdown-actions button.decline{background:#c4384e;color:#fff}
+:root body .dm-call-message{display:flex;align-items:center;gap:calc(var(--dm-message-inset,60px) - var(--dm-avatar-inset,8px) - var(--dm-avatar-size,36px));padding:10px 16px 10px var(--dm-avatar-inset,8px);color:var(--theme-muted,#b7afc4);font-size:13px}.dm-call-message>span{display:grid;place-items:center;flex:0 0 var(--dm-avatar-size,36px);color:#3cc486}.dm-call-message svg{width:19px;height:19px}.dm-call-message.missed>span{color:#ed6575}.dm-call-message p{margin:0;line-height:1.6}.dm-call-message b{color:var(--theme-text,#eeeaf4);font-weight:650}.dm-call-message time{margin-left:5px;font-size:11px;white-space:nowrap}.dm-call-message button{padding:0;border:0;background:transparent;color:var(--accent,#9883ff);font:inherit;cursor:pointer}
+:root body .dm-incoming-call{position:fixed;z-index:19000;top:65px;left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 24px));overflow:hidden;border:1px solid var(--theme-border,#51465d);border-radius:12px;box-shadow:0 12px 44px #0006;background:var(--theme-panel,#24212e);color:var(--theme-text,#eeeaf4)}.dm-incoming-call>h2{margin:0;padding:16px 20px 0;font-size:17px}.dm-incoming-call .dm-call-popdown{border:0;background:transparent}
+@media(max-width:600px){:root body .dm-call-popdown{min-height:180px;padding:14px 34px 18px;gap:10px}.dm-call-avatars>span{width:48px;height:48px;flex-basis:48px}.dm-call-avatars{gap:7px}.dm-incoming-call{top:calc(env(safe-area-inset-top) + 12px)!important}}
+
+
+/* Call controls remain quiet and dark across appearance themes. */
+:root body .dm-call-popdown{background:var(--dm-call-background,#101014)!important;min-height:190px;justify-content:center}
+:root[data-theme="light"] body .dm-call-popdown{--dm-call-background:#e7e9ee}
+:root body .dm-call-avatars>span{overflow:visible;position:relative;box-shadow:0 0 0 3px transparent;transition:none!important;animation:none!important}
+:root body .dm-call-avatars img,.dm-call-avatars video{border-radius:50%;width:100%;height:100%;object-fit:cover}
+:root body .community-channel-row:has(>.voice-channel-members){flex-wrap:wrap!important;height:auto!important;min-height:36px}
+:root body .community-channel-row>.voice-channel-members{flex:0 0 100%!important;width:100%!important;box-sizing:border-box;display:flex!important;flex-direction:column!important;order:5;padding:5px 8px 7px 27px!important}
+:root body .community-channel-row>button.channel-row-open:first-child:has(~.voice-channel-members){min-width:0;flex:1 1 0!important}
+:root body .voice-connection-panel>header>div{display:flex;gap:4px;flex-shrink:0}
+:root body .voice-connection-panel>header>div button{width:29px;height:29px;padding:5px}
+
+/* The call you are in, above the messages of a DM (voice-call.css draws the call itself). */
+.dm-view>.dm-call-live{position:relative;flex:0 1 auto;display:flex;flex-direction:column;box-sizing:border-box;height:min(44dvh,380px);min-height:200px;max-height:calc(100dvh - 190px);overflow:hidden;border-bottom:1px solid var(--theme-border,#ffffff18)}
+.dm-view>.dm-call-live.sharing,.dm-view>.dm-call-live:has(.vc-activity){height:min(62dvh,640px)}
+:root body .dm-call-live>.voice-channel-view.vc-page:not(#_x){flex:1;width:100%;height:auto!important;min-height:0!important}
+:root body .dm-call-live>.vc-page:not(#_x,:fullscreen)>.vc-main{padding:14px 14px 18px!important}
+.dm-call-live .mobile-voice-stage-summary{display:none!important}
+:root body .dm-call-live .vc-page:not(#_x) .voice-bar-full{bottom:24px}
+:root body .dm-call-live .vc-page:not(#_x)>.vc-main>.vc-corner{position:absolute;z-index:6;top:22px;left:22px;display:flex;align-items:center;gap:8px}
+:root body .dm-call-live .vc-page:not(#_x) .vc-corner>.vc-back{border-color:#ffffff1a;background:var(--vc-pill);color:#fff}
+.vc-corner>.vc-status{padding:5px 10px;border-radius:99px;background:var(--vc-pill);color:#e9b44c;font-size:12px;font-weight:600;line-height:1.2}
+.dm-call-resizer{position:absolute;inset:auto 0 0;z-index:7;height:14px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;outline:0}
+.dm-call-resizer::before{content:"";width:44px;height:4px;border-radius:4px;background:#8c8894;opacity:.55}
+.dm-call-resizer:is(:hover,:active,:focus-visible)::before{background:#a29df8;opacity:1}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ .dm-view>.dm-call-live{min-height:180px}
+ .dm-call-resizer{height:20px}
+ :root body .dm-call-live>.vc-page:not(#_x,:fullscreen)>.vc-main{padding:10px 10px 22px!important}
+ :root body .dm-call-live .vc-page:not(#_x) .voice-call-controls{position:relative!important;bottom:auto!important;margin:0 auto!important}
+}
+/* Height is precious here, so next to an enlarged screen or a game the other people sit at the side. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .dm-call-live>.vc-page:not(#_x,:fullscreen)>.vc-main:has(>.vc-strip){padding-right:176px!important}
+ .dm-call-live>.vc-page:not(:fullscreen)>.vc-main>.vc-strip{position:absolute;top:14px;right:14px;bottom:80px;width:152px;overflow:hidden auto}
+ .dm-call-live>.vc-page:not(:fullscreen)>.vc-main>.vc-strip>div{flex-direction:column;width:auto}
+ .dm-call-live>.vc-page:not(:fullscreen) .vc-strip .vc-tile{width:100%}
+ :root body .dm-call-live>.vc-page:not(#_x,:fullscreen) .vc-strip-toggle{position:absolute;z-index:6;left:16px;bottom:32px}
+}
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .dm-call-live>.vc-page:not(#_x,:fullscreen) .vc-strip-toggle{gap:5px;height:32px;padding:0 11px;font-size:0}
+}
+/* Phones: a game takes the whole conversation; "Back to call" brings the messages back. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ .dm-view>.dm-call-live:has(.vc-activity){flex:1 1 0;height:auto!important;max-height:none;border:0}
+ .dm-view>.dm-call-live:has(.vc-activity)~*,.dm-call-live:has(.vc-activity)>.dm-call-resizer,.dm-call-live .vc-main:has(>.vc-activity)>:is(.vc-strip,.vc-strip-toggle){display:none!important}
+ :root body .dm-call-live>.vc-page:not(#_x,:fullscreen)>.vc-main:has(>.vc-activity){padding-bottom:max(10px,env(safe-area-inset-bottom))!important}
+}

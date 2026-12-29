@@ -1,0 +1,61 @@
+/* The compact title stays inside the channel scrollport, above the scrolling banner. */
+:root body .server-channel-scroll .server-scrolled-header{position:sticky;top:0;z-index:45;display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 15px;border:0;border-bottom:1px solid var(--ct-border,var(--theme-border,#34303b));border-radius:0;background:var(--ct-sidebar,var(--theme-panel,#19181f));color:var(--ct-text,var(--theme-text,#eeeaf4));font:inherit;font-size:15px;font-weight:750;text-align:left;opacity:1;visibility:visible;pointer-events:auto}
+:root body .server-channel-scroll .server-header-visible .server-scrolled-header{visibility:visible;pointer-events:auto;opacity:1}
+:root body .server-channel-scroll .server-scrolled-header>span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:root body .server-channel-scroll .server-scrolled-header>img{width:21px;height:21px;object-fit:contain;flex:none}
+:root body .server-channel-scroll .server-scrolled-header>svg{width:18px;height:18px;flex:none}
+:root body .server-channel-scroll .server-scrolled-header>svg.open{transform:rotate(180deg)}
+:root body .server-channel-scroll .community-sidebar-banner-art{opacity:calc(1 - var(--server-header-progress,0))}
+
+/* The persistent header replaces the original title below/over the banner. */
+:root body .server-channel-scroll .community-identity>.community-name{display:none!important}
+/* At the top, the title overlays the artwork. Its surface becomes opaque as
+   scrolling fades out the banner, while the title itself remains sticky. */
+:root body .server-channel-scroll .server-title-row.has-banner{margin-bottom:-48px;background:color-mix(in srgb,var(--ct-sidebar,var(--theme-panel,#19181f)) calc(var(--server-header-progress,0) * 100%),transparent);border-bottom-color:transparent;color:#fff;text-shadow:0 1px 4px #0009}
+:root body .server-channel-scroll .server-header-visible .server-title-row.has-banner{background:var(--ct-sidebar,var(--theme-panel,#19181f));color:var(--ct-text,var(--theme-text,#eeeaf4));border-bottom-color:var(--ct-border,var(--theme-border,#34303b));text-shadow:none}
+/* Without a banner there is only the title row, with no leftover metadata block. */
+:root body .server-channel-scroll .community-identity:not(.has-banner){display:none!important}
+:root body .server-channel-scroll .server-title-row:not(.has-banner){height:52px;min-height:52px;padding-inline:16px;font-size:16px;font-weight:750;text-shadow:none}
+:root body .server-channel-scroll .server-title-row:not(.has-banner)>svg{width:20px;height:20px;margin-left:auto}
+
+/* Banner titles keep the chevron by the name and a separate invite action. */
+:root body .server-channel-scroll .server-title-row{position:sticky;top:0;z-index:45;display:flex;align-items:center;height:48px;flex:none;background:var(--ct-sidebar,var(--theme-panel,#19181f))}
+:root body .server-channel-scroll .server-title-row>.server-scrolled-header{position:static;flex:1;min-width:0;height:100%;background:transparent;color:inherit;text-shadow:inherit;border-bottom:0}
+:root body .server-channel-scroll .server-title-row.has-banner>.server-scrolled-header>span{flex:0 1 auto}
+:root body .server-channel-scroll .server-title-row.has-banner>.server-scrolled-header{gap:7px;font-size:16px}
+:root body .server-channel-scroll .server-banner-invite{display:grid;place-items:center;width:36px;height:36px;margin-right:10px;flex:none;border:0;border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+:root body .server-channel-scroll .server-banner-invite>svg{width:23px;height:23px}
+:root body .server-channel-scroll .server-banner-invite:hover{background:rgb(255 255 255 / 14%)}
+:root body .server-channel-scroll .server-banner-invite:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+
+:root body .server-channel-scroll .server-title-row.has-banner>.server-scrolled-header{flex:0 1 auto;width:auto;max-width:calc(100% - 54px);height:36px;margin:6px auto 6px 8px;padding:0 10px;border-radius:10px;transition:background .15s,backdrop-filter .15s}
+:root body .server-channel-scroll .server-title-row.has-banner:is(:hover,:focus-within,:has([aria-expanded=true])){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+:root body .server-channel-scroll .server-title-row.has-banner>.server-scrolled-header:is(:hover,:focus-visible,[aria-expanded=true]){background:rgb(255 255 255 / 10%)}
+:root body .server-channel-scroll .server-banner-invite{filter:drop-shadow(0 1px 2px #0005)}
+@media(prefers-reduced-motion:reduce){:root body .server-channel-scroll .server-title-row.has-banner>.server-scrolled-header{transition:none}}
+/* A quiet baseline protects white header controls over bright banner artwork. */
+:root body .server-channel-scroll .server-title-row.has-banner{backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);background:linear-gradient(rgb(0 0 0 / 12%),rgb(0 0 0 / 4%)),color-mix(in srgb,var(--ct-sidebar,var(--theme-panel,#19181f)) calc(var(--server-header-progress,0) * 100%),transparent)}
+:root body .server-channel-scroll .server-title-row.has-banner:is(:hover,:focus-within,:has([aria-expanded=true])){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* Ease the glass effect in and out across the banner header. */
+:root body .server-channel-scroll .server-title-row.has-banner{transition:backdrop-filter .2s ease,-webkit-backdrop-filter .2s ease}
+@media(prefers-reduced-motion:reduce){:root body .server-channel-scroll .server-title-row.has-banner{transition:none}}
+/* Fade a fixed blur layer: backdrop-filter interpolation can snap between states. */
+:root body .server-channel-scroll .server-title-row.has-banner{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:none}
+:root body .server-channel-scroll .server-title-row.has-banner::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:.12;transition:opacity .22s ease}
+:root body .server-channel-scroll .server-title-row.has-banner:is(:hover,:focus-within,:has([aria-expanded=true]))::before{opacity:1}
+:root body .server-channel-scroll .server-title-row.has-banner>button{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){:root body .server-channel-scroll .server-title-row.has-banner::before{transition:none}}
+
+/* Unbannered servers use the same compact title and trailing invite action. */
+:root body .server-channel-scroll .server-title-row:not(.has-banner){padding-inline:0}
+:root body .server-channel-scroll .server-title-row:not(.has-banner)>.server-scrolled-header{flex:0 1 auto;width:auto;max-width:calc(100% - 12px);padding:0 12px;margin-right:auto;gap:7px}
+:root body .server-channel-scroll .server-title-row:not(.has-banner):has(>.server-banner-invite)>.server-scrolled-header{max-width:calc(100% - 48px)}
+:root body .server-channel-scroll .server-title-row:not(.has-banner)>.server-scrolled-header>span{flex:0 1 auto}
+:root body .server-channel-scroll .server-title-row:not(.has-banner)>.server-scrolled-header>svg{margin-left:0;width:18px;height:18px}
+
+:root body .server-channel-scroll .server-scrolled-header>.server-status-badge{display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;overflow:visible}
+.server-status-badge>img{display:block;width:21px;height:21px;object-fit:contain}
+.server-status-tooltip{position:fixed;z-index:1001000;box-sizing:border-box;width:196px;max-width:calc(100vw - 16px);padding:9px 11px;border:1px solid var(--ct-border,#48454f);border-radius:12px;background:var(--ct-solid,var(--theme-panel,#302f37));color:var(--ct-text,#f5f3f7);box-shadow:0 6px 20px #0004;text-align:center;font-family:inherit;font-size:13px;line-height:1.5;pointer-events:none}
+.server-status-tooltip::before{content:"";position:absolute;left:var(--status-arrow);top:-6px;width:10px;height:10px;background:inherit;border-left:1px solid var(--ct-border,#48454f);border-top:1px solid var(--ct-border,#48454f);transform:translateX(-50%) rotate(45deg)}
+.server-status-tooltip strong{display:block;font-size:12px}
+.server-status-tooltip span,.server-status-tooltip p{display:block;margin:2px 0 0;color:var(--ct-muted,#b5b1bc);font-size:11px}

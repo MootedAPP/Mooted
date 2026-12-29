@@ -1,0 +1,45 @@
+/* Friday batch (20 Nov 2026): settings */
+
+/* 26: keep the user settings backdrop translucent when a colour theme is applied (colour-themes.css
+   paints it with the opaque theme gradient). Same values as the default colours use. */
+@media (min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root[data-colour-theme=true]:has(.mooted-app) .settings-overlay.settings-mooted{background:rgba(0,0,0,.667)!important;background-image:none!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
+ :root[data-theme=light][data-colour-theme=true]:has(.mooted-app) .settings-overlay.settings-mooted{background:rgb(31 25 43 / 36%)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+}
+
+/* 27: base themes and preset colour themes as circular swatches */
+.appearance-layout{--fri-swatch-ring:#fff;--fri-swatch-indigo:#5146e6;--fri-swatch-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+:root[data-theme=light]:has(.mooted-app) .appearance-layout{--fri-swatch-ring:#d6d0df}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .appearance-default-title{font-size:15px!important;font-weight:800!important;margin:24px 0 14px!important;letter-spacing:0!important;text-transform:none!important;opacity:1!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .colour-theme-settings>header h2{font-size:15px!important;font-weight:800!important}
+
+:root:has(.mooted-app) .settings-mooted .appearance-layout .theme-grid{display:flex!important;flex-wrap:wrap!important;gap:18px!important;grid-template-columns:none!important;margin:0 0 6px!important;padding:6px 6px 0 2px!important;max-width:none!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .theme-grid>button{position:relative!important;flex:none!important;width:60px!important;height:60px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:3px solid var(--fri-swatch-ring)!important;border-radius:50%!important;box-shadow:none!important;outline:none!important;overflow:visible!important;font-size:0!important;line-height:0!important;color:transparent!important;cursor:pointer;box-sizing:border-box!important;background-image:none!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .theme-grid>button[title=Dark]{background:#232229!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .theme-grid>button[title=Midnight]{background:#050507!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .theme-grid>button[title=Light]{background:#f8f8fa!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .theme-grid>button>.theme-preview{display:none!important}
+
+:root:has(.mooted-app) .settings-mooted .appearance-layout .colour-theme-swatches{display:flex!important;flex-wrap:wrap!important;gap:14px!important;padding:6px 6px 0 2px!important;margin:16px 0 22px!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .colour-theme-swatches>button{position:relative!important;flex:none!important;width:46px!important;height:46px!important;aspect-ratio:1!important;min-width:0!important;padding:0!important;border:3px solid var(--fri-swatch-ring)!important;border-radius:50%!important;outline:none!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;display:grid!important;place-items:center!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .colour-theme-swatches>button>svg.lucide-check{display:none!important}
+
+/* hover, selection ring and check badge (shared by both rows) */
+:root:has(.mooted-app) .settings-mooted .appearance-layout :is(.theme-grid,.colour-theme-swatches)>button:not(:disabled):hover{border-color:#b9b3ff!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout :is(.theme-grid>button.active,.colour-theme-swatches>button.selected){border-color:var(--fri-swatch-indigo)!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout :is(.theme-grid,.colour-theme-swatches)>button:focus-visible{outline:2px solid var(--fri-swatch-indigo)!important;outline-offset:3px!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout :is(.theme-grid>button.active,.colour-theme-swatches>button.selected)::after{content:""!important;position:absolute!important;top:-7px!important;right:-7px!important;left:auto!important;bottom:auto!important;width:22px!important;height:22px!important;border-radius:50%!important;background:var(--fri-swatch-indigo) var(--fri-swatch-check) center/13px 13px no-repeat!important;box-shadow:0 1px 3px #0005!important;pointer-events:none;z-index:1;display:block!important}
+:root:has(.mooted-app) .settings-mooted .appearance-layout .colour-theme-swatches>button.selected::after{top:-6px!important;right:-6px!important;width:19px!important;height:19px!important;background-size:11px 11px!important}
+
+/* 39: tab bar toggle sits under the theme pickers */
+.appearance-layout .appearance-layout-options{margin-top:4px}
+
+/* 28: settings sidebar chevron rotates smoothly (quiet-motion.css turns transitions off app-wide;
+   the sub-item list itself is animated with WAAPI in settings-subnav-motion.jsx) */
+@media (prefers-reduced-motion:no-preference){
+ body:has(.mooted-app) .settings-mooted .settings-sidebar nav .nav-chevron{transition:transform .22s cubic-bezier(.2,.8,.2,1)!important}
+}
+.settings-subnav-motion{display:block;min-width:0}
+/* bugfix-polish.css keys these off "button + .settings-subnav"; the list now sits in a wrapper */
+:root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section>button[aria-expanded=true][aria-expanded=true]{background:transparent!important}
+:root:has(.mooted-app) body .settings-mooted .settings-sidebar nav section>button[aria-expanded=true][aria-expanded=true]:hover{background:var(--set-hover)!important}

@@ -1,0 +1,108 @@
+.chat-video{display:block;width:auto;max-width:min(100%,520px);max-height:360px;object-fit:contain;background:#101014;border-radius:8px}
+.attachment-draft-card>.chat-video{width:100%;height:140px;object-fit:contain}
+.image-lightbox .chat-video{max-width:90vw;max-height:80vh}
+.forum-card-image.chat-video{width:100%;max-height:140px;object-fit:contain}
+.mooted-video{position:relative;width:fit-content;max-width:100%;overflow:visible;border-radius:9px;background:var(--ct-raised,#25212d);color:var(--ct-text,#eee8f5);font:12px/1.4 'DM Sans',sans-serif}
+.mooted-video .chat-video{max-width:100%;border-radius:9px 9px 0 0;cursor:pointer}
+.mooted-video-controls{display:flex;align-items:center;gap:7px;padding:7px;min-width:0;border:1px solid var(--ct-border,#443e4e);border-radius:0 0 9px 9px}
+.mooted-video-controls button{display:grid;place-items:center;flex:none;width:28px;height:28px;padding:5px;border:0;border-radius:5px;background:transparent;color:inherit;cursor:pointer}
+.mooted-video-controls button:hover,.mooted-video-menu button:hover,.mooted-video-menu a:hover{background:var(--ct-hover,#ffffff15)}
+.mooted-video-controls svg{width:17px;height:17px}.mooted-video-controls span{white-space:nowrap;font-size:10px;font-variant-numeric:tabular-nums}
+.mooted-video-controls input{min-width:24px;width:70px;flex:1;accent-color:var(--ct-accent,#7864ff);cursor:pointer}
+.mooted-video-menu{position:absolute;z-index:30;bottom:47px;right:6px;width:230px;max-width:calc(100vw - 32px);padding:6px;border:1px solid var(--ct-border,#443e4e);border-radius:10px;background:#25212d;background:rgb(from var(--ct-raised,#25212d) r g b / 1);box-shadow:0 8px 28px #0006}
+.mooted-video-menu>a,.mooted-video-menu>button{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px;border:0;border-radius:6px;text-decoration:none;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.mooted-video-menu svg{width:17px;height:17px;flex:none}.mooted-video-speed{padding:10px;border-block:1px solid var(--ct-border,#443e4e)}.mooted-video-speed>span{color:var(--ct-muted,#aaa2b7)}.mooted-video-speed>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}.mooted-video-speed button{display:flex;align-items:center;justify-content:center;gap:3px;border:0;border-radius:5px;padding:6px 2px;background:transparent;color:inherit;font:inherit;cursor:pointer}.mooted-video-speed button[aria-checked=true]{background:var(--ct-hover,#ffffff15)}.mooted-video-speed svg{width:12px;height:12px}
+.mooted-video button:focus-visible,.mooted-video a:focus-visible{outline:2px solid var(--ct-accent,#7864ff);outline-offset:2px}.mooted-video-error{padding:8px;margin:0}.mooted-video-error a{color:inherit;text-decoration:underline}
+.mooted-video:fullscreen{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;background:#000}.mooted-video:fullscreen .chat-video{width:100%;max-height:calc(100vh - 50px)}
+.attachment-draft-card>.mooted-video{width:100%}.attachment-draft-card>.mooted-video .chat-video{width:100%;height:140px}.image-lightbox .mooted-video{max-width:90vw}.image-lightbox .mooted-video .chat-video{max-height:75vh}.forum-card-image.mooted-video .chat-video{max-height:140px}
+.chat-pdf-card{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:440px;max-width:100%;min-width:0;padding:15px;border:1px solid var(--ct-border,#443e4e);border-radius:9px;background:var(--ct-raised,#25212d);color:var(--ct-text,#eee8f5);font:13px/1.4 'DM Sans',sans-serif;white-space:normal}
+.chat-pdf-card>svg{width:30px;height:34px;flex:none;color:#a99aff}.chat-pdf-card>span{flex:1;min-width:0}.chat-pdf-card>span>a{display:block;color:#aebcff;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-pdf-card small{display:block;margin-top:3px;color:var(--ct-muted,#aaa2b7);font-size:11px}.chat-pdf-card .chat-pdf-action{display:grid;place-items:center;width:28px;height:30px;flex:none;color:var(--ct-muted,#aaa2b7);border-radius:5px}.chat-pdf-card .chat-pdf-action svg{width:16px;height:16px}.chat-pdf-card a:hover{color:var(--ct-text,#fff)}.chat-pdf-card .chat-pdf-action:hover{background:var(--ct-hover,#ffffff0b)}.chat-pdf-card a:focus-visible{outline:2px solid #a999ff;outline-offset:2px}
+.chat-pdf-card .chat-pdf-open{display:block;max-width:100%;padding:0;margin:0;border:0;background:none;color:#aebcff;text-align:left;font:inherit;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.chat-pdf-card .chat-pdf-open:hover{color:var(--ct-text,#fff);text-decoration:underline}.chat-pdf-card button.chat-pdf-action{padding:0;border:0;background:transparent;cursor:pointer}.chat-pdf-card button:focus-visible{outline:2px solid #a999ff;outline-offset:2px}
+
+/* Attachment image classes can cap the whole player. Cap only its video frame. */
+.mooted-video:is(.community-message-image,.forum-message-image,.forum-card-image){max-height:none!important;aspect-ratio:auto!important;height:auto!important}
+.mooted-video{display:flex;flex-direction:column;min-width:0;width:min(100%,520px)}
+.mooted-video>.chat-video{width:100%;height:auto;max-height:min(360px,55dvh);object-position:center;flex:none}
+.mooted-video>.mooted-video-controls{flex:none;flex-wrap:wrap}
+.mooted-video:fullscreen{width:100%;height:100%!important;max-width:none}
+.mooted-video:fullscreen>.chat-video{flex:1;min-height:0;max-height:none!important}
+
+.chat-audio-card {
+  box-sizing: border-box;
+  /* A plain width, not min(…, 100%): attachments sit in a box that shrinks to fit, where a percentage collapses. */
+  width: 420px;
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+  color: inherit;
+  background: var(--ct-surface, rgb(128 122 152 / 8%));
+  border: 1px solid var(--ct-border, #45404d);
+  border-radius: 12px;
+}
+.chat-audio-heading,
+.chat-audio-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chat-audio-heading { gap: 12px; }
+.chat-audio-heading > div { flex: 1; min-width: 0; }
+.chat-audio-heading strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  line-height: 22px;
+}
+.chat-audio-heading small,
+.chat-audio-progress span {
+  font-size: 13px;
+  opacity: .8;
+  white-space: nowrap;
+}
+.chat-audio-progress input[type="range"] {
+  flex: 1 1 90px;
+  width: 0;
+  min-width: 60px;
+  height: 5px;
+  margin: 0;
+  accent-color: #6e62ef;
+}
+.chat-audio-progress span { flex: none; font-variant-numeric: tabular-nums; }
+.chat-audio-card :is(button, :is(select,.mooted-select), a) {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.chat-audio-card .chat-audio-play {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: #5145dd;
+  color: #fff;
+}
+.chat-audio-card .chat-audio-play:hover { background: #6558ee; }
+.chat-audio-progress button:hover, .chat-audio-heading > a:hover { background: rgb(128 122 152 / 18%); }
+.chat-audio-progress > .chat-audio-speed {
+  display: inline-flex;
+  gap: 4px;
+  width: auto;
+  padding-inline: 6px;
+  font-size: 13px;
+}
+.chat-audio-speed > svg { width: 12px; height: 12px; }
+.chat-audio-card :is(button, :is(select,.mooted-select), a, input):focus-visible { outline: 2px solid #9385f6; outline-offset: 2px; }

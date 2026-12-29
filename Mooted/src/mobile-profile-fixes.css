@@ -1,0 +1,71 @@
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ /* Only the outer sheet scrolls; nested desktop cards must grow with content. */
+ :root body .mobile-profile-backdrop>.mobile-profile-sheet{height:auto!important;max-height:85dvh!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--profile-theme-bg,#1c1b22)!important;outline:none!important;box-shadow:none!important}
+ :root body .mobile-profile-backdrop>.mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card,.moot-user-card){position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;transform:none!important;outline:none!important;border:0!important;box-shadow:none!important;background:transparent!important;background-image:none!important;border-radius:0!important}
+ :root body .mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card,.moot-user-card)>section{max-height:none!important;overflow:visible!important;min-width:0;box-sizing:border-box}
+ :root body .mobile-profile-sheet .profile-badges{position:static!important;inset:auto!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 1 auto!important;flex-wrap:wrap!important;gap:8px!important;width:fit-content!important;max-width:100%!important;margin:0!important;padding:5px 8px!important;min-height:30px!important;box-sizing:border-box}
+ :root body .mobile-profile-sheet .profile-badges>:is(a,span,button){display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative;flex:0 0 22px!important;width:22px!important;height:22px!important;min-width:22px!important;padding:0!important;margin:0!important}
+ :root body .mobile-profile-sheet .profile-badges img{display:block!important;width:20px!important;height:20px!important;object-fit:contain!important;margin:0!important}
+ :root body .mobile-profile-sheet :is(.community-member-profile,.dm-member-profile-card,.dm-profile-card)>h2{gap:10px!important;align-items:center!important;flex-wrap:wrap!important}
+ :root body .mobile-profile-sheet :is(.community-member-profile,.dm-member-profile-card)>footer{padding:0!important;background:transparent!important;margin:12px 0 16px!important}
+ :root body .mobile-profile-sheet .mobile-profile-message-button,:root body .mobile-profile-sheet .community-member-profile>footer>.note-edit-profile{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:100%!important;min-height:44px!important;height:44px!important;padding:10px 16px!important;box-sizing:border-box!important;border:1px solid var(--ct-border,#ffffff1f)!important;border-radius:9px!important;background:var(--profile-theme-panel,#ffffff0c)!important;color:var(--profile-theme-text,#eee8fa)!important;font:650 14px/1.4 'DM Sans',sans-serif!important;cursor:pointer}
+ :root body .mobile-profile-sheet .mobile-profile-message-button>svg,:root body .mobile-profile-sheet .community-member-profile>footer>.note-edit-profile>svg{display:block!important;width:18px!important;height:18px!important;padding:0!important;margin:0!important;border-radius:0!important;background:none!important;box-sizing:border-box!important;flex:none!important}
+ :root body .mobile-profile-sheet>.dm-member-profile-card>.mobile-profile-message-button{order:5;margin:12px 0 16px!important}
+}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card){display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ :root body .mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card)>section{order:20!important;margin-top:8px!important}
+ :root body .mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card)>footer{order:10!important;margin:18px 0 20px!important}
+ :root body .mobile-profile-sheet .mobile-profile-actions-wrap{order:10!important;width:100%;margin:18px 0 20px!important}
+ :root body .mobile-profile-sheet footer>.mobile-profile-actions-wrap{margin:0!important}
+ .mobile-profile-actions{display:flex;align-items:stretch;gap:10px;width:100%}
+ :root body .mobile-profile-sheet .mobile-profile-actions>button{display:flex!important;flex-direction:row!important;flex:1;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;min-width:0!important;height:44px!important;min-height:44px!important;margin:0!important;padding:10px 12px!important;border:1px solid #ffffff12!important;border-radius:10px!important;background:var(--profile-theme-panel,#ffffff12)!important;color:var(--profile-theme-text,#eee8fa)!important;font:650 14px/1.3 'DM Sans',sans-serif!important;box-sizing:border-box!important}
+ :root body .mobile-profile-sheet .mobile-profile-actions>button>svg{width:18px!important;height:18px!important;flex:none!important;margin:0!important;background:none!important}
+ :root body .mobile-profile-sheet .mobile-profile-actions.has-friend-action>.mobile-profile-add{flex:1!important;background:var(--ct-accent,#635af3)!important;color:#fff!important}
+ :root body .mobile-profile-sheet .mobile-profile-actions.has-friend-action>button:not(.mobile-profile-add){flex:0 0 44px!important;padding:10px!important}
+ .mobile-profile-actions.has-friend-action>button:not(.mobile-profile-add)>span{display:none}
+ .mobile-profile-actions>button:disabled{opacity:.6;cursor:default}
+ .mobile-profile-actions-wrap>small{display:block;margin-top:8px;color:#ff9da9;font-size:12px}
+}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .mobile-profile-sheet .mobile-profile-actions>button>svg{padding:0!important;box-sizing:border-box!important;border-radius:0!important}
+ :root body .mobile-profile-sheet .mobile-profile-actions>button>span{position:static!important;margin:0!important;line-height:20px!important}
+ :root body .mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card)>.mini-profile-mutual-servers{order:5!important;margin:4px 0 10px!important;flex:none!important}
+ :root body .mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card)>footer{margin:8px 0 12px!important}
+ :root body .mobile-profile-sheet .mobile-profile-actions-wrap{margin:8px 0 12px!important}
+ :root body .mobile-profile-sheet .profile-badges{align-self:center!important;flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important;padding:3px 6px!important;min-height:26px!important;height:auto!important;transform:none!important;translate:none!important}
+ :root body .mobile-profile-sheet .profile-badges>:is(a,span,button){flex-basis:20px!important;width:20px!important;min-width:20px!important;min-height:20px!important;height:20px!important}
+}
+
+@media (max-width:767px), (max-width:1023px) and (pointer:coarse) {
+  /* The mobile banner is in flow, so the desktop status padding would add a gap above it. */
+  :root body .mobile-profile-sheet>.community-member-profile:has(>.profile-status-bubble) {
+    padding-top: 0 !important;
+  }
+  :root body .mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card)>.profile-status-bubble {
+    top: 45px !important;
+    left: 96px;
+    max-width: calc(100% - 112px) !important;
+  }
+  :root body:has(.mooted-app) .mobile-profile-sheet>.community-member-profile>.note-author-banner {
+    width: calc(100% + 32px) !important;
+    max-width: none !important;
+    height: 108px !important;
+    min-height: 0 !important;
+    margin: 0 -16px !important;
+    border-radius: 0 !important;
+  }
+  :root body .mobile-profile-sheet>:is(.community-member-profile,.dm-member-profile-card,.dm-profile-card)>.mini-profile-mutual-servers {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  :root body .mobile-profile-sheet .mutual-servers-trigger {
+    min-height: 36px !important;
+    gap: 8px !important;
+  }
+}
+.mobile-app-sheet-mutual-servers .full-profile-mutual-list{padding:0 12px 14px;gap:6px}
+.mobile-app-sheet-mutual-servers .full-profile-mutual-list>button{min-height:54px;padding:8px 12px;font-size:15px;background:var(--ct-raised,var(--theme-panel-alt,#2a2632))}
+.mobile-app-sheet-mutual-servers .full-profile-mutual-list>button>img,.mobile-app-sheet-mutual-servers .full-profile-mutual-list>button>i{width:36px;height:36px}

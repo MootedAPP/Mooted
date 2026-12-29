@@ -1,0 +1,34 @@
+/* Channel header icons: bell, pin, star, members as light-grey solid glyphs. */
+.community-channel-header>:is(.channel-header-icon,.channel-tab-star),
+.community-channel-header>.channel-bell>button{display:grid;place-items:center;width:34px;height:34px;padding:0!important;border:0;border-radius:6px;background:transparent;color:var(--ct-muted,#b5b0bd);cursor:pointer}
+.community-channel-header>:is(.channel-header-icon,.channel-tab-star):hover,
+.community-channel-header>.channel-bell>button:hover{color:var(--ct-text,#f1eef4);background:var(--ct-hover,#2c2a33)}
+.community-channel-header>:is(.channel-header-icon,.channel-tab-star).active,
+.community-channel-header>.channel-bell>button.active{color:var(--ct-text,#fff);background:var(--ct-selected,#34313d)}
+.community-channel-header>:is(.channel-header-icon,.channel-tab-star)>svg,
+.community-channel-header>.channel-bell>button>svg{width:20px;height:20px;stroke-width:1.9}
+.community-channel-header>.channel-header-icon[title="Pinned messages"]>svg{transform:rotate(30deg)}
+.community-channel-header>.channel-tab-star.active{color:var(--ct-text,#f1eef4);background:transparent}
+.community-channel-header>.channel-tab-star:disabled{opacity:.45;cursor:not-allowed}
+.community-channel-header>.channel-tab-star:disabled:hover{background:transparent}
+
+/* Bell menu: dark rounded panel under the bell, groups split by dividers, radios on the right. */
+.community-channel-header>.channel-bell{position:relative;border-left:0!important;padding-left:0!important;display:inline-flex;flex:none;overflow:visible!important;min-width:auto!important;max-width:none!important}
+.channel-bell-menu{position:absolute;z-index:60;top:calc(100% + 8px);right:-6px;width:236px;padding:4px 0;border:1px solid var(--ct-border,#34303b);border-radius:10px;background:var(--ct-panel,#1f1d25);box-shadow:0 12px 32px rgb(0 0 0 / 45%);font-family:inherit;text-align:left}
+.channel-bell-group+.channel-bell-group{border-top:1px solid var(--ct-border,#34303b)}
+.channel-bell-group{padding:4px 6px}
+.channel-bell-menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:34px;margin:0;padding:6px 10px;border:0;border-radius:6px;background:transparent;color:var(--ct-text,#eeeaf2);font:inherit;text-align:left;cursor:pointer}
+.channel-bell-menu button:hover{background:var(--ct-hover,#2c2a33)}
+.channel-bell-menu button>span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.channel-bell-menu button b{font-size:13px;font-weight:600;line-height:1.3}
+.channel-bell-menu button small{color:var(--ct-muted,#a29dab)!important;font-size:11px!important;font-weight:400!important;line-height:1.3}
+.channel-bell-menu button>svg{flex:none;width:16px;height:16px;color:var(--ct-muted,#a29dab)}
+.channel-bell-menu button>svg.open{transform:rotate(90deg)}
+.channel-bell-submenu{display:flex;flex-direction:column;margin:2px 0 0 8px;padding-left:6px;border-left:1px solid var(--ct-border,#34303b)}
+.channel-bell-submenu>button{min-height:30px;font-size:12.5px;color:var(--ct-muted,#cfcad6)}
+.channel-bell-radio{flex:none;box-sizing:border-box;width:16px;height:16px;border:2px solid var(--ct-muted,#6f6a78);border-radius:50%}
+.channel-bell-radio.checked{border-color:var(--ct-accent,#625bea);background:radial-gradient(circle,#fff 0 3px,var(--ct-accent,#625bea) 3.5px)}
+.channel-bell-error{margin:4px 12px 6px;color:#f17b84;font-size:12px}
+:root[data-theme="light"] .channel-bell-menu{background:#fff;border-color:#dedbe4;box-shadow:0 12px 32px rgb(0 0 0 / 14%)}
+:root[data-theme="light"] .channel-bell-menu button{color:#1f1d24}
+:root[data-theme="light"] .channel-bell-menu button:hover{background:#f1eff5}

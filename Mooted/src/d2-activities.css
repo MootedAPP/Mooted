@@ -1,0 +1,61 @@
+/* Day 2 batch (21 Nov 2026): activities */
+
+/* ---- Several activities per voice channel: the shelf at the top of the voice stage ---- */
+.voice-channel-view>main>.voice-activity-shelf{flex:none;display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;width:100%;max-width:100%;margin:0 auto 12px;padding:0}
+.voice-activity-card{flex:1 1 250px;display:flex;align-items:center;gap:8px;min-width:0;max-width:360px;height:52px;padding:0 8px 0 6px;border:1px solid #35323e;border-radius:10px;background:#1a1921;color:#f2f0f6;font-family:"DM Sans",sans-serif}
+.voice-activity-card.joined{border-color:#4a4466}
+.voice-activity-card.focused{border-color:#6c63ff;background:#211f2e;box-shadow:inset 0 0 0 1px #6c63ff55}
+.voice-activity-card button{font-family:inherit;letter-spacing:normal;text-transform:none;margin:0;min-height:0;box-shadow:none}
+.voice-activity-card-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;height:40px;padding:0 6px 0 2px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.voice-activity-card-main:hover{background:#ffffff0d}
+.voice-activity-card-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;overflow:hidden;background:#2b2a31}
+.voice-activity-card-icon svg{width:22px;height:22px}
+.voice-activity-card-text{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.voice-activity-card-text b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voice-activity-card-text small{display:flex;gap:4px;min-width:0;font-size:11.5px;color:#a39fae;white-space:nowrap}
+.voice-activity-card-text small>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.voice-activity-card-text time{flex:none;font-variant-numeric:tabular-nums;color:#3ba55d;font-weight:600}
+.voice-activity-card-members{display:flex;align-items:center;flex:none;padding-left:4px}
+.voice-activity-card-members>.act-avatar{border-radius:50%;border:2px solid #1a1921;margin-left:-7px;object-fit:cover;display:inline-grid;place-items:center;color:#fff;font-weight:700;box-sizing:content-box}
+.voice-activity-card-members>.act-avatar:first-child{margin-left:0}
+.voice-activity-card.focused .voice-activity-card-members>.act-avatar{border-color:#211f2e}
+.voice-activity-card-more{margin-left:4px;font-size:11px;font-weight:700;color:#a39fae}
+.voice-activity-card-actions{display:flex;align-items:center;gap:4px;flex:none}
+.voice-activity-join{height:28px;padding:0 12px;border:0;border-radius:7px;background:#23a55a;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.voice-activity-join:hover{background:#1f9150}
+.voice-activity-open{background:#5b53e6}
+.voice-activity-open:hover{background:#6a62f2}
+.voice-activity-leave,.voice-activity-end{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;color:#a39fae;cursor:pointer}
+.voice-activity-leave:hover{background:#ffffff12;color:#fff}
+.voice-activity-end:hover{background:#e5484d22;color:#ff8b96}
+.voice-activity-add{flex:none;display:grid;place-items:center;width:40px;height:52px;padding:0;border:1px dashed #47434f;border-radius:10px;background:transparent;color:#a39fae;cursor:pointer}
+.voice-activity-add:hover{border-color:#6c63ff;color:#f2f0f6;background:#6c63ff14}
+.voice-activity-card :is(button):focus-visible,.voice-activity-add:focus-visible{outline:2px solid #6c63ff;outline-offset:1px}
+
+/* Shelf without an open activity: keep it above the normal participant grid. */
+
+/* Popout: one row per activity you are in. */
+.voice-popout-v2 .voice-popout-activity:has(+.voice-popout-activity){padding-bottom:6px;margin-bottom:0;border-bottom:0}
+.voice-popout-v2 .voice-popout-activity+.voice-popout-activity{padding-top:0}
+
+/* Channel row: first activity's name plus "+N". */
+.community-channel-row .channel-activity-name{display:flex!important;align-items:center;gap:4px;min-width:0;white-space:nowrap}
+.community-channel-row .channel-activity-name>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.community-channel-row .channel-activity-more{flex:none;padding:0 4px;border-radius:4px;background:#ffffff14;font-size:10px;font-weight:700;line-height:14px}
+
+/* Light theme */
+:root[data-theme="light"] .voice-activity-card{background:#fff;border-color:#dcd9e3;color:#1f1d24}
+:root[data-theme="light"] .voice-activity-card.focused{background:#f3f2ff;border-color:#6c63ff}
+:root[data-theme="light"] .voice-activity-card-icon{background:#ecebf1}
+:root[data-theme="light"] .voice-activity-card-text small,:root[data-theme="light"] .voice-activity-card-more{color:#6b6676}
+:root[data-theme="light"] .voice-activity-card-members>.act-avatar{border-color:#fff}
+:root[data-theme="light"] .voice-activity-card.focused .voice-activity-card-members>.act-avatar{border-color:#f3f2ff}
+:root[data-theme="light"] .voice-activity-leave,:root[data-theme="light"] .voice-activity-end{color:#6b6676}
+:root[data-theme="light"] .voice-activity-leave:hover{background:#0000000d;color:#1f1d24}
+:root[data-theme="light"] .community-channel-row .channel-activity-more{background:#0000000f}
+
+@media(max-width:760px){
+  .voice-activity-card{flex-basis:220px;max-width:none}
+  /* Keep clear of the floating mobile voice launcher (fixed, top-right). */
+  .voice-channel-view>main>.voice-activity-shelf{padding-right:66px}
+}

@@ -1,0 +1,277 @@
+.colour-theme-settings{margin:26px 0 20px;padding:20px;border:1px solid #45404f;border-radius:12px;background:#24202b;color:#eae3f3}.colour-theme-settings>header,.colour-theme-settings>header>span,.colour-theme-editor>header{display:flex;align-items:center;gap:9px}.colour-theme-settings>header{justify-content:space-between;flex-wrap:wrap}.colour-theme-settings h2{margin:0;font-size:16px}.colour-theme-settings svg{width:16px;height:16px;flex:none}.colour-theme-settings p{font-size:12px;color:#b2a5c1;line-height:1.5}.colour-theme-settings button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #554763;border-radius:7px;padding:7px 10px;background:#393043;color:#e8dbf6;font:inherit;font-size:11px;cursor:pointer}.colour-theme-settings button:disabled{opacity:.45;cursor:default}.colour-theme-settings button:focus-visible{outline:2px solid #ac83df;outline-offset:3px}.colour-theme-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:9px;margin-top:18px}.colour-theme-swatches>button{position:relative;aspect-ratio:1;padding:0;min-width:0;border:2px solid transparent;border-radius:9px;box-shadow:inset 0 0 0 1px #ffffff18;transition:transform .15s}.colour-theme-swatches>button:hover{}.colour-theme-swatches>button.selected{border-color:#d2b0ff;outline:2px solid #9567c9;outline-offset:2px}.colour-theme-swatches>button>svg{width:19px;height:19px;color:#fff;filter:drop-shadow(0 1px 3px #0009)}.colour-theme-swatches>button:first-child>svg+svg{position:absolute;right:3px;bottom:3px;width:12px}.colour-theme-swatches>button>span{position:absolute;bottom:2px;left:2px;right:2px;color:#fff!important;background:#19101f91;border-radius:4px;font-size:8px;line-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.colour-theme-settings h3{font-size:13px;margin:20px 0 10px}.colour-theme-custom-list>div{display:flex;gap:6px;align-items:center;margin-top:7px}.colour-theme-custom-list>div>button:first-child{justify-content:flex-start;flex:1;min-width:0}.colour-theme-custom-list span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.colour-theme-custom-list i{width:23px;height:23px;border-radius:5px;flex:none}.colour-theme-editor{margin-top:20px;padding-top:18px;border-top:1px solid #4a3e57}.colour-theme-editor>header{justify-content:space-between}.colour-theme-editor>header h3{margin:0}.colour-theme-editor>header>span{font-size:10px;color:#bea6d8}.colour-theme-editor>label{display:block;font-size:12px;margin-top:18px;color:inherit;font-weight:600}.colour-theme-editor>label>input:not([type=range]){display:block;width:100%;box-sizing:border-box;background:#1b1621;border:1px solid #59466c;color:#f2eaf8;border-radius:6px;padding:9px;margin-top:7px;font:inherit}.colour-theme-editor output{float:right;font-variant-numeric:tabular-nums}.colour-theme-editor input[type=range]{display:block;width:100%;margin-top:12px;accent-color:#9e77cc}.colour-theme-stops{display:flex;flex-direction:column;gap:7px;margin-top:9px}.colour-theme-stops>div{display:flex;align-items:center;gap:10px;padding:6px 9px;border:1px solid #4d3e5e;border-radius:7px}.colour-theme-stops input[type=color]{width:30px;height:30px;padding:0;border:0;cursor:pointer;background:none!important;flex:none}.colour-theme-stops code{font-size:11px;flex:1}.colour-theme-stops button{border:0;padding:5px;background:transparent}.colour-theme-add{margin-top:9px}.colour-theme-editor>footer{display:flex;justify-content:space-between;gap:8px;background:none!important;border:0!important;padding:20px 0 0!important;margin:0!important;max-width:none!important}.colour-theme-editor>footer>button:last-child{background:#7952ba;color:#fff;border-color:#9975cc}.colour-theme-mini{height:90px;display:flex;overflow:hidden;border-radius:8px;margin-top:15px;border:1px solid #ffffff20}.colour-theme-mini>aside{width:24%;background:var(--ct-panel);border-right:1px solid var(--ct-border)}.colour-theme-mini>main{flex:1;padding:17px;background:var(--ct-panel);display:flex;flex-direction:column;gap:5px}.colour-theme-mini b{font-size:12px;color:var(--ct-text)!important}.colour-theme-mini span{font-size:10px;color:var(--ct-muted)!important}.colour-theme-mini i{height:10px;margin-top:4px;border:1px solid var(--ct-border);border-radius:4px;background:var(--ct-raised)}.colour-theme-settings .colour-theme-error{color:#ed8da8!important}
+:root[data-theme=light]:has(.mooted-app) .colour-theme-settings{background:#f7f3fb;border-color:#d8cce5;color:#34263f}:root[data-theme=light]:has(.mooted-app) .colour-theme-settings button:not(.colour-theme-swatches>button){background:#eee5f7;color:#593b7b;border-color:#d8c9e7}:root[data-theme=light]:has(.mooted-app) .colour-theme-settings p{color:#72617e!important}:root[data-theme=light]:has(.mooted-app) .colour-theme-editor{border-color:#d8cce5}:root[data-theme=light]:has(.mooted-app) .colour-theme-stops>div{background:#fff;border-color:#dacfe5}:root[data-theme=light]:has(.mooted-app) .colour-theme-editor>footer>button:last-child{background:#7952ba;color:#fff}
+
+/* The gradient lives behind translucent app surfaces; no image filters or
+   changes to media, profile accents, role colours or status indicators. */
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app.mooted-app{background:var(--ct-gradient) no-repeat!important;color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app :is(.server-rail,.dm-panel,.dm-sidebar,.friends-view,.friends-active-now,.activity-panel,.community-view,.community-messages,.community-members,.notes-view,.notes-main,.notes-scroll,.dm-view,.dm-view-rich,.dm-messages,.dm-details,.mooted-forum,.forum-view,.forum-thread,.community-members-page,.discover-view,.discover-sidebar,.discover-results,.voice-channel-view,.voice-channel-view>main){color:var(--ct-text)!important;border-color:var(--ct-border)!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.desktop-chat-tabs,.desktop-chat-tab-picker,.desktop-calendar-popover,.community-dropdown,.server-context-menu,.community-context-menu,.voice-options-menu,.mooted-select-menu,.forum-sort-menu,.mobile-bottom-navigation,.mobile-community-sheet,.mobile-status-sheet,.mobile-message-action-sheet,.mobile-channel-action-sheet,.colour-theme-settings){background:var(--ct-raised)!important;color:var(--ct-text)!important;border-color:var(--ct-border)!important;backdrop-filter:blur(18px)}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app :is(.notes-header,.dm-view>header,.community-channel-header,.friends-tabs,.quick-switch,.community-composer,.community-composer-rich,.dm-composer,.notes-composer,.desktop-chat-tab,.voice-connection-panel,.forum-post){background:var(--ct-layer-header)!important;color:var(--ct-text)!important;border-color:var(--ct-border)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .community-identity:not(.has-banner){background:transparent!important;border-color:var(--ct-border)!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.settings-mooted .settings-content,.settings-mooted .settings-sidebar,.settings-mooted .settings-title,.community-settings-shade>main,.community-settings-shade>aside){background:var(--ct-raised)!important;color:var(--ct-text)!important;border-color:var(--ct-border)!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.settings-mooted .settings-content,.settings-mooted .settings-sidebar,.community-settings-shade){background-image:var(--ct-gradient)!important;background-blend-mode:soft-light}
+:root[data-colour-theme=true]:has(.mooted-app) .community-channel-list .community-channel-row:is(:hover,:focus-within){background:var(--ct-hover)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .community-channel-list .community-channel-row.channel-selected:not(_),:root[data-colour-theme=true]:has(.mooted-app) .desktop-chat-tab.selected{background:var(--ct-selected)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .community-channel-list .community-channel-row:is(:hover,:focus-within,.channel-selected:not(_))>button{color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app :is(.community-composer-rich,.community-composer-rich textarea,.notes-composer textarea,.dm-composer textarea){color:var(--ct-text)!important;background:transparent!important}
+@media(max-width:600px){.colour-theme-settings{padding:14px}.colour-theme-settings>header>button{width:100%;margin-top:5px}.colour-theme-swatches{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}}
+@media(prefers-reduced-motion:reduce){.colour-theme-swatches>button{transition:none}}
+:root[data-theme=light]:has(.mooted-app) .colour-theme-settings .colour-theme-swatches>button>span{color:#fff!important}
+:root[data-colour-theme=true]:has(.mooted-app) .colour-theme-editor .colour-theme-mini :is(b,span){color:var(--ct-text)!important}
+
+/* Custom themes edit alongside the live workspace instead of inside settings. */
+.colour-plus-tag{font-size:8px;font-weight:800;background:#b99ae42b;color:#cbaafa;padding:3px 4px;border-radius:4px}
+body.colour-theme-editor-open .mooted-app{width:calc(100vw - 340px)!important;max-width:calc(100vw - 340px)!important;min-width:0!important;overflow:hidden}
+.colour-theme-sidebar.colour-theme-settings{position:fixed;z-index:1000100;inset:0 0 0 auto;width:340px;max-width:100vw;height:100dvh;box-sizing:border-box;margin:0;padding:18px;border:0;border-left:1px solid #51405f;border-radius:0;background:#1d1727;color:#efe7f8;overflow-y:auto;box-shadow:-8px 0 35px #0003;scrollbar-width:thin}
+.colour-theme-sidebar>header{position:sticky;top:-18px;z-index:2;padding:16px 0;background:inherit}.colour-theme-sidebar>header>span{display:flex;align-items:center;gap:8px}.colour-theme-sidebar>header>button{border:0;padding:5px;background:transparent;color:inherit}.colour-theme-sidebar>p{margin:8px 0 18px}.colour-theme-sidebar .colour-theme-editor{margin:12px 0 0;padding-top:12px}.colour-theme-sidebar .colour-theme-mini{display:none}.colour-theme-sidebar .colour-theme-appearance{display:flex;gap:6px;margin:15px 0}.colour-theme-appearance>button{flex:1}.colour-theme-appearance>button[aria-pressed=true]{background:#74549d;color:#fff;border-color:#b292d6}.colour-theme-sidebar .colour-theme-back{width:100%;margin-top:18px}.colour-theme-sidebar .colour-theme-editor>footer{position:sticky;bottom:-18px;padding:14px 0!important;background:#1d1727!important;z-index:2}.colour-theme-sidebar .colour-theme-editor>footer button{font-size:11px}.colour-theme-sidebar .colour-theme-editor>label{margin-top:17px}.colour-theme-sidebar .colour-theme-stops>div{padding:5px 7px}.colour-theme-sidebar .colour-theme-error:empty{display:none}
+:root[data-theme=light]:has(.mooted-app) .colour-theme-sidebar.colour-theme-settings{background:#faf7fe;color:#302337;border-color:#d3c5e1}
+:root[data-theme=light]:has(.mooted-app) .colour-theme-sidebar .colour-theme-editor>footer{background:#faf7fe!important}
+:root[data-theme=light]:has(.mooted-app) .colour-theme-appearance>button[aria-pressed=true]{background:#7952ba!important;color:#fff!important}
+:root[data-colour-theme=true]:has(.mooted-app) .colour-theme-settings{background:var(--ct-raised)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .settings-mooted .settings-content,:root[data-colour-theme=true]:has(.mooted-app) .settings-mooted .settings-sidebar{background-image:var(--ct-gradient)!important;background-blend-mode:normal}
+@media(min-width:768px) and (max-width:1350px){body.colour-theme-editor-open .mooted-app.mooted-app.mooted-app{grid-template-columns:64px 240px minmax(0,1fr)!important}body.colour-theme-editor-open .mooted-app>.dm-panel{width:240px!important;min-width:0!important}body.colour-theme-editor-open .mooted-app>:is(.community-members,.friends-active-now,.activity-panel){display:none!important}body.colour-theme-editor-open .community-view.members-open>.community-channel-header{width:100%!important}}
+@media(max-width:767px){body.colour-theme-editor-open .mooted-app{width:100%!important;max-width:100%!important}.colour-theme-sidebar.colour-theme-settings{top:25dvh;height:75dvh;width:100%;border-left:0;border-top:1px solid #51405f;border-radius:18px 18px 0 0}}
+@media(min-width:768px) and (max-width:1350px){body.colour-theme-editor-open .mooted-app .friends-active-now{display:none!important}body.colour-theme-editor-open .mooted-app .friends-view{padding-right:0!important}}
+
+/* Keep the account panel opaque while its hover highlight stays translucent. */
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .account-strip.account-strip{
+ background:var(--ct-solid)!important;opacity:1!important;backdrop-filter:none!important;
+ box-shadow:0 4px 18px #0002;border-color:var(--ct-border)!important;
+ isolation:isolate;z-index:40;
+}
+:root[data-colour-theme=true]:has(.mooted-app) .colour-theme-sidebar.colour-theme-settings{
+ background:var(--ct-solid)!important;backdrop-filter:none;
+}
+.colour-theme-swatches{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:12px}
+.colour-theme-swatches>button{border-radius:11px;box-shadow:inset 0 1px 1px #ffffff50,0 3px 8px #0002}
+.colour-theme-swatches>button>span{bottom:4px;left:3px;right:3px;font-weight:650;font-size:8px}
+
+/* The calendar floats over chat and must fully cover the content beneath it. */
+:root[data-colour-theme=true]:has(.mooted-app) .desktop-calendar-popover{
+ background:var(--ct-solid)!important;
+ backdrop-filter:none!important;
+ opacity:1!important;
+ isolation:isolate;
+ box-shadow:0 16px 45px #0005;
+}
+
+/* Let the colour theme show through interaction highlights (--ct-hover, --ct-selected and --ct-selection-edge
+   are translucent accent tints set by themeVariables in colour-themes.js). */
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app :is(
+ .dm-conversation-list>button:hover,.dm-nav>button:hover,
+ .dm-nav>button.selected,.friends-tabs>button:hover,
+ .community-channel-list .community-channel-row:hover,
+ .community-channel-list .community-channel-row:focus-within,
+ .community-message:not(.mentioned):hover,.dm-message:hover,.notes-message:hover,.notes-view .note-item:hover
+){
+ background:var(--ct-hover)!important;
+ color:var(--ct-text)!important;
+}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app :is(
+ .dm-conversation-list>button.active,.dm-nav>button.selected,
+ .friends-tabs>button.active,.desktop-chat-tab.selected,
+ .community-channel-list .community-channel-row.channel-selected:not(_)
+){
+ background:var(--ct-selected)!important;
+ color:var(--ct-text)!important;
+ box-shadow:inset 0 0 0 1px var(--ct-selection-edge),inset 0 0 16px rgb(255 255 255 / 3%)!important;
+}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .community-channel-list .community-channel-row:is(:hover,:focus-within,.channel-selected:not(_))>button{
+ background:transparent!important;
+}
+
+/* A quiet, fixed editor chrome keeps attention on the live colour preview. */
+:root:has(.mooted-app) .colour-theme-sidebar.theme-studio{
+ background:#10131f!important;color:#f3f4fa!important;display:flex;flex-direction:column;
+ padding:0 10px;overflow:hidden;border-color:#303341;box-shadow:-6px 0 24px #0002;
+}
+.theme-studio>header{position:static;padding:24px 0 20px;flex:none;background:transparent!important}
+.theme-studio>header>b{font-size:15px;display:flex;align-items:center;gap:7px}
+.theme-studio>header>button{color:#a5a7b4!important}
+.theme-studio-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:0 0 22px}
+.theme-studio-scroll>h3{font-size:13px;letter-spacing:.2px;color:#b9bfd2;margin:26px 0 15px}
+.theme-studio-scroll>h3:first-child{margin-top:22px}
+:root:has(.mooted-app) .theme-studio .colour-theme-appearance{background:#080b15;border:1px solid #242734;padding:4px;border-radius:9px;gap:3px;margin:0}
+:root:has(.mooted-app) .theme-studio .colour-theme-appearance>button{height:36px;background:transparent!important;color:#aeb0bf!important;border-color:transparent!important}
+:root:has(.mooted-app) .theme-studio .colour-theme-appearance>button[aria-pressed=true]{background:#121523!important;border-color:#292b3b!important;color:#eeeefa!important}
+.theme-stop-strip{height:48px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;margin-bottom:10px}
+:root:has(.mooted-app) .theme-studio .theme-stop-strip>button{width:25px;height:27px;padding:0;border:2px solid white!important;border-radius:5px;position:relative;box-shadow:0 2px 5px #0003}
+.theme-stop-strip>button[aria-pressed=true]:after{content:"";position:absolute;bottom:-8px;left:6px;border:4px solid transparent;border-top-color:white}
+.theme-saturation{height:166px;border-radius:9px;position:relative;touch-action:none;cursor:crosshair;overflow:hidden;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent)}
+.theme-saturation>i{position:absolute;width:15px;height:15px;border:3px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 2px #000;pointer-events:none}
+.theme-studio input.theme-hue{appearance:none;display:block;width:100%;height:20px;margin:10px 0;border:0;border-radius:12px;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red);cursor:pointer}
+.theme-hue::-webkit-slider-thumb{appearance:none;width:18px;height:22px;border:3px solid white;border-radius:50%;background:transparent}
+.theme-colour-fine{display:flex;gap:10px;font-size:10px;color:#b9bfd2;margin:8px 0}
+.theme-colour-fine label{flex:1;min-width:0}.theme-colour-fine input{width:100%;accent-color:#6562ff}
+.theme-hex-row{display:flex;align-items:center;gap:9px;background:#222532;padding:8px 10px;border-radius:8px}
+.theme-hex-row>input[type=color]{width:28px;height:28px;padding:0;background:none;border:0}
+.theme-hex-row>input:not([type=color]){width:0;flex:1;border:0;background:transparent;color:#f3f4fa;font:14px inherit;outline:none}
+:root:has(.mooted-app) .theme-studio .theme-hex-row>button{padding:0;border:0;background:transparent!important;color:#aeb0bf!important}
+:root:has(.mooted-app) .theme-studio .colour-theme-add,:root:has(.mooted-app) .theme-studio .theme-surprise{width:100%;height:42px;margin-top:10px;background:#222532!important;color:#fff!important;border:0;font-size:14px}
+.theme-slider-label{display:block;margin:20px 0 26px;font-size:14px}
+.theme-slider-label output{float:right}
+.theme-slider-label input{display:block;width:100%;margin:19px 0 0;accent-color:#6562ff;height:5px;cursor:pointer}
+.theme-studio-scroll .theme-surprise{margin-top:38px!important}
+.theme-name-label{display:block;font-size:12px;margin-top:18px;color:#b9bfd2}
+.theme-name-label>input{box-sizing:border-box;width:100%;display:block;margin-top:7px;padding:10px;border:1px solid #303341;border-radius:7px;background:#1d202d;color:#fff;font:inherit}
+.theme-studio>.theme-studio-footer{flex:none;display:flex;flex-direction:column;gap:10px;margin:0 -10px;padding:16px 19px 12px;background:#0b0d17;border-top:1px solid #252735}
+:root:has(.mooted-app) .theme-studio-footer>button{width:100%;height:42px;background:#222532!important;border:0;color:#f2f2fa!important;font-size:13px;font-weight:650}
+:root:has(.mooted-app) .theme-studio-footer>.theme-save{background:#fff!important;color:#181327!important;box-shadow:0 0 15px #8262d966,0 0 9px #4ac7d344}
+:root[data-colour-theme]:has(.mooted-app) .colour-theme-sidebar.colour-theme-settings.theme-studio{background:#10131f!important;backdrop-filter:none!important}
+.theme-studio-scroll{overflow-x:hidden}
+.theme-studio input{box-sizing:border-box;max-width:100%}
+
+.theme-remove-hint{display:block;color:#b9bfd2;font-size:10px;line-height:1.5;margin:8px 2px}
+.theme-share-link{display:block;margin:16px 0 0;font-size:12px}
+.theme-share-link>input{box-sizing:border-box;display:block;width:100%;margin:8px 0;padding:10px;background:transparent;color:inherit;border:1px solid #8c75aa60;border-radius:6px;font:inherit}
+.theme-share-link>small{display:block;opacity:.75}
+.theme-import-shade{position:fixed;inset:0;z-index:1000200;display:grid;place-items:center;background:#0009;backdrop-filter:blur(10px);padding:20px}
+.theme-import-shade>section{position:relative;width:min(400px,100%);box-sizing:border-box;padding:24px;border-radius:15px;background:#171522;color:#f3edf9;border:1px solid #51415e;box-shadow:0 20px 70px #0006}
+.theme-import-preview{height:130px;border-radius:9px;margin:20px 0}
+.theme-import-shade h2{font-size:21px;overflow-wrap:anywhere}
+.theme-import-shade p{color:#beb2cc;font-size:13px;line-height:1.6}
+.theme-import-shade button{padding:10px 14px;border:0;border-radius:7px;background:#7952ba;color:white;font:inherit;cursor:pointer;margin:8px 8px 0 0}
+.theme-import-shade .theme-import-close{position:absolute;right:8px;top:5px;padding:4px;background:transparent}
+.colour-theme-custom-list>div{flex-wrap:wrap;padding:8px;border:1px solid #8c75aa40;border-radius:9px}
+.colour-theme-custom-list>div>button:first-child{flex-basis:55%;min-height:40px}
+.theme-studio>.theme-studio-footer{gap:7px;padding-top:12px}
+.theme-studio>.theme-studio-footer>button{height:36px}
+
+/* Light colour themes paint the sidebar once; nested navigation stays clear. */
+:root[data-theme=light][data-colour-theme=true]:has(.mooted-app) .settings-overlay.settings-mooted .settings-sidebar :is(.settings-navigation-scroll,.community-sidebar-scroll,.community-sidebar-scroll>div,nav,nav>section,.settings-sidebar-bottom){
+ background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;
+}
+:root[data-theme=light][data-colour-theme=true]:has(.mooted-app) .settings-overlay.settings-mooted .settings-sidebar>.settings-close{
+ background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .community-rail-button:not(:has(>img)):not(.active){background:rgb(255 255 255 / 10%)!important;color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .community-rail-button:not(:has(>img)):not(.active):hover{background:rgb(255 255 255 / 18%)!important}
+
+/* A quiet inset divider between navigation and direct messages. */
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .dm-panel>.dm-nav{position:relative;border-bottom:0!important;box-shadow:none!important;padding-bottom:17px}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .dm-panel>.dm-nav:after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13) 25%,rgba(255,255,255,.13) 75%,transparent);pointer-events:none}
+:root[data-colour-theme=true][data-theme=light]:has(.mooted-app) .mooted-app .dm-panel>.dm-nav:after{background:linear-gradient(90deg,transparent,rgba(69,46,87,.13) 25%,rgba(69,46,87,.13) 75%,transparent)}
+
+/* Quiet scrollbars for message history, including direct messages. */
+:root:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages){scrollbar-width:thin;scrollbar-color:rgb(255 255 255 / 16%) transparent}
+:root:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar{width:6px;height:6px}
+:root:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-track{background:transparent;border:0;margin:6px 0}
+:root:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-thumb{background:rgb(255 255 255 / 16%);border:1px solid transparent;background-clip:padding-box;border-radius:999px;min-height:36px}
+:root:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-thumb:hover{background-color:rgb(255 255 255 / 29%)}
+:root:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-button{display:none;width:0;height:0}
+:root:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-corner{background:transparent}
+:root[data-theme=light]:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages){scrollbar-color:rgb(60 45 80 / 18%) transparent}
+:root[data-theme=light]:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-thumb{background-color:rgb(60 45 80 / 18%)}
+:root[data-theme=light]:has(.mooted-app) .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-thumb:hover{background-color:rgb(60 45 80 / 30%)}
+
+/* Forum surfaces share the same palette as chat and navigation. */
+:root:has(.mooted-app) .mooted-app .mooted-forum{--forum-surface:var(--ct-raised,var(--theme-panel,#24212b));--forum-ink:var(--ct-text,var(--theme-text,#eeeaf4));--forum-muted:var(--ct-muted,var(--theme-muted,#aaa4b5));--forum-line:var(--ct-border,var(--theme-border,#45404d));--forum-hover:var(--ct-hover,var(--theme-glow,#ffffff0d));--forum-selected:var(--ct-selected,var(--theme-glow-strong,#ffffff19));color:var(--forum-ink)!important}
+:root:has(.mooted-app) .mooted-app .mooted-forum :is(.forum-search-create,.forum-sort-toggle,.forum-sort-menu,.forum-thread-menu,.forum-post,.forum-post-composer,.forum-inline-form,.forum-guidelines,.forum-thread,.forum-reply-composer){background:var(--forum-surface)!important;color:var(--forum-ink)!important;border-color:var(--forum-line)!important}
+:root:has(.mooted-app) .mooted-app .mooted-forum>header{background:var(--forum-surface)!important;color:var(--forum-ink)!important;border-color:var(--forum-line)!important}
+:root:has(.mooted-app) .mooted-app .mooted-forum :is(.forum-compose-fields input,.forum-compose-fields textarea,.forum-search-create input,.forum-inline-form input,.forum-inline-form textarea,.forum-reply-composer textarea){background:transparent!important;color:var(--forum-ink)!important;border-color:var(--forum-line)!important}
+:root:has(.mooted-app) .mooted-app .mooted-forum :is(input,textarea)::placeholder{color:var(--forum-muted)!important;opacity:.8}
+:root:has(.mooted-app) .mooted-app .mooted-forum :is(.forum-post-composer footer,.forum-compose-tags,.forum-thread>header,.forum-thread-actions){background:transparent!important;color:var(--forum-ink)!important;border-color:var(--forum-line)!important}
+:root:has(.mooted-app) .mooted-app .mooted-forum :is(.forum-tags button,.forum-compose-tags span,.forum-media-control>button,.forum-card-meta button,.forum-reactions button){background:var(--forum-hover)!important;color:var(--forum-ink)!important;border-color:var(--forum-line)!important}
+:root:has(.mooted-app) .mooted-app .mooted-forum :is(.forum-tags button.active,.forum-post.active,.forum-compose-tags input:checked+span,.forum-reactions button.active){background:var(--forum-selected)!important;border-color:var(--forum-line)!important}
+:root:has(.mooted-app) .mooted-app .mooted-forum :is(.forum-post:hover,.forum-sort-menu>button:hover,.forum-thread-menu>button:hover){background:var(--forum-hover)!important;color:var(--forum-ink)!important}
+:root:has(.mooted-app) .mooted-app .mooted-forum :is(.forum-guidelines p,.forum-empty,.forum-compose-tag-count,.forum-card-meta,.forum-post>p){color:var(--forum-muted)!important}
+
+:root:has(.mooted-app) .mooted-app .community-members .community-member-row:is(:hover,:focus-visible){background:rgb(255 255 255 / 7%)!important;transform:none!important}
+:root[data-theme=light]:has(.mooted-app) .mooted-app .community-members .community-member-row:is(:hover,:focus-visible){background:rgb(80 58 110 / 7%)!important}
+:root:has(.mooted-app) .mooted-app .community-channel-list>.members-shortcut:is(:hover,:focus-visible){background:var(--ct-hover,var(--theme-glow,#ffffff0d))!important;color:var(--ct-text,var(--theme-text,#eeeaf4))!important;box-shadow:none!important;transform:none!important}
+:root:has(.mooted-app) .mooted-app .community-channel-list>.members-shortcut.active{background:var(--ct-selected,var(--theme-glow-strong,#ffffff19))!important;color:var(--ct-text,var(--theme-text,#eeeaf4))!important}
+
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .account-strip.account-strip>.account-identity:is(:hover,[aria-expanded=true]){background:var(--ct-hover)!important}
+
+/* Account utility buttons use the same translucent hover as channels. */
+:root:has(.mooted-app) .mooted-app .account-strip.account-strip>button:not(.account-identity):not(:disabled):hover{background:var(--ct-hover,rgb(255 255 255 / 7%))!important}
+:root[data-theme=light]:not([data-colour-theme=true]):has(.mooted-app) .mooted-app .account-strip.account-strip>button:not(.account-identity):not(:disabled):hover{background:rgb(40 33 49 / 7%)!important}
+
+/* Keep navigation and search surfaces light enough to reveal colour themes. */
+:root[data-colour-theme=true]:has(.mooted-app) :is(.settings-mooted .settings-sidebar nav button,.community-settings-shade>aside button):hover{background:var(--ct-hover)!important;color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.settings-mooted .settings-sidebar nav button,.community-settings-shade>aside button):is(.active,.selected,[aria-selected=true],[aria-current=page]){background:var(--ct-selected)!important;color:var(--ct-text)!important;box-shadow:none!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.friends-search,.settings-search,.community-search-wrap,.dm-search,.quick-switch,.staff-server-search,.role-picker-search,.forward-destination-search,.desktop-chat-tab-picker label,.mooted-emoji-search label){background:var(--ct-hover)!important;color:var(--ct-text)!important;border-color:var(--ct-border)!important;box-shadow:none!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.friends-search,.settings-search,.community-search-wrap,.dm-search,.staff-server-search,.role-picker-search,.forward-destination-search,.desktop-chat-tab-picker label,.mooted-emoji-search label) input{background:transparent!important;color:var(--ct-text)!important;border-color:transparent!important;box-shadow:none!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.friends-search,.settings-search,.community-search-wrap,.dm-search,.staff-server-search,.role-picker-search,.forward-destination-search,.desktop-chat-tab-picker label,.mooted-emoji-search label) input::placeholder{color:var(--ct-muted)!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.friends-search,.settings-search,.community-search-wrap,.dm-search,.staff-server-search,.role-picker-search,.forward-destination-search):focus-within{background:var(--ct-selected)!important;outline:1px solid var(--ct-border);outline-offset:0}
+
+/* The shared emoji menu follows the active palette, including portal popouts. */
+.mooted-emoji-picker .mooted-emoji-search{grid-template-columns:minmax(0,1fr) 42px!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-emoji-picker{background:var(--ct-raised)!important;color:var(--ct-text)!important;border-color:var(--ct-border)!important;backdrop-filter:blur(24px)}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-emoji-picker :is(header,footer,.mooted-emoji-search,.mooted-emoji-browser,.mooted-emoji-browser>main,.mooted-emoji-browser>nav){background:transparent!important;color:var(--ct-text)!important;border-color:var(--ct-border)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-emoji-picker :is(.mooted-emoji-search>label,.mooted-skin-tone>div){background:var(--ct-hover)!important;border-color:var(--ct-border)!important;color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-emoji-picker :is(header>button,.mooted-emoji-browser>nav>button,.mooted-emoji-browser>main h3,.mooted-emoji-search input,footer>span){color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-emoji-picker :is(header>button.active,header>button:hover,.mooted-emoji-browser>nav>button.active,.mooted-emoji-browser>nav>button:hover,.mooted-emoji-browser>main section>div>button:hover){background:var(--ct-selected)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-emoji-picker :is(.mooted-emoji-search input::placeholder,.mooted-emoji-search svg){color:var(--ct-muted)!important}
+
+/* Keep channel header controls translucent over custom themes. */
+:root[data-colour-theme=true]:has(.mooted-app) :is(.community-channel-header,.dm-view>header) button:is([title="Pinned messages"],[title="Member list"],[title="Members"]){background:color-mix(in srgb,var(--ct-hover) 45%,transparent)!important;border-color:transparent!important;box-shadow:none!important;color:var(--ct-muted)!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.community-channel-header,.dm-view>header) button:is([title="Pinned messages"],[title="Member list"],[title="Members"]):is(:hover,.active){background:var(--ct-hover)!important;color:var(--ct-text)!important}
+
+.colour-theme-custom-list>div>.colour-theme-saved-choice{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:5px 10px;border:1px solid var(--ct-border,#554763);border-radius:7px;background:var(--ct-hover,#393043)}
+.colour-theme-saved-choice>.theme-apply-swatch{width:27px;height:27px;flex:none;padding:0;border:0;background:transparent}.theme-apply-swatch>i{display:block;width:27px;height:27px;border-radius:5px}
+.colour-theme-saved-choice>.theme-rename-name{flex:1;min-width:0;text-align:left;justify-content:flex-start;border:0;background:transparent;padding:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.colour-theme-saved-choice>input{width:0;min-width:0;flex:1;font:inherit;font-size:12px;padding:3px 5px;color:inherit;background:var(--ct-hover,#24202b);border:1px solid var(--ct-border,#8874b3);border-radius:4px}.colour-theme-saved-choice>svg{width:16px;flex:none}
+
+:root[data-colour-theme=true]:has(.mooted-app) :is(.community-channel-header,.dm-view>header) button:is([title="Pinned messages"],[title="Member list"],[title="Members"]){background:transparent!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.community-channel-header,.dm-view>header) button:is([title="Pinned messages"],[title="Member list"],[title="Members"]):is(:hover,.active){background:var(--ct-hover)!important}
+
+
+/* Friends rows and actions follow the selected app palette. */
+:root[data-colour-theme=true]:has(.mooted-app) .friends-view .friend-row{background:transparent!important;color:var(--ct-text)!important;border-color:var(--ct-border)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .friends-view .friend-row:hover{background:var(--ct-hover)!important;border-color:transparent!important}
+:root[data-colour-theme=true]:has(.mooted-app) .friends-view .friend-row>button{background:var(--ct-hover)!important;color:var(--ct-muted)!important;box-shadow:none!important;border-color:var(--ct-border)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .friends-view .friend-row>button:hover{background:var(--ct-selected)!important;color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .friends-view .friend-list>h3{color:var(--ct-muted)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .friends-view .friend-row>button.accept{color:#76dfac!important}
+:root[data-colour-theme=true]:has(.mooted-app) .friends-view .friend-avatar>i{border-color:var(--ct-raised)!important}
+
+/* Floating controls must cover the content behind them in custom themes. */
+:root[data-colour-theme=true]:has(.mooted-app) :is(.mobile-bottom-navigation,.mobile-community-sheet,.mobile-status-sheet,.mobile-message-action-sheet,.mobile-channel-action-sheet,.community-dropdown,.server-context-menu,.community-context-menu,.mooted-select-menu,.discovery-select-menu,.image-context-menu,.desktop-chat-tab-picker,.desktop-calendar-popover,.voice-options-menu){background:var(--ct-solid)!important;opacity:1!important;backdrop-filter:none!important}
+
+/* Show every theme colour: the gradient is painted once on .mooted-app and the workspace regions sit on top of it
+   as translucent layers (set per base mode by themeVariables) instead of opaque panels. Inner scroll areas are
+   transparent so layers don't stack. The doubled .mooted-app keeps these above the colour/border rule near the top
+   of this file, whose :is() list contains `.voice-channel-view>main` and therefore has an extra type selector of
+   specificity. */
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app.mooted-app .server-rail{background:var(--ct-layer-rail)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app.mooted-app :is(.dm-panel,.dm-sidebar,.community-sidebar,.community-channel-sidebar,.community-members,.friends-active-now,.activity-panel,.discover-sidebar){background:var(--ct-layer-sidebar)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app.mooted-app :is(.main-panel,.friends-view,.community-view,.dm-view,.dm-view-rich,.notes-view,.mooted-forum,.forum-view,.community-members-page,.discover-view,.voice-channel-view){background:var(--ct-layer-main)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app.mooted-app :is(.community-messages,.dm-messages,.notes-main,.notes-scroll,.dm-details,.forum-thread,.discover-results,.voice-channel-view>main){background:transparent!important}
+
+/* Settings panes need opaque surfaces over the modal backdrop. */
+:root[data-colour-theme=true]:has(.mooted-app) :is(.settings-overlay.settings-mooted,.community-settings-shade){background:var(--ct-gradient)!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.settings-mooted .settings-content,.community-settings-shade>main){background:var(--ct-solid)!important}
+:root[data-colour-theme=true]:has(.mooted-app) :is(.settings-mooted .settings-sidebar,.community-settings-shade>aside){background:var(--ct-sidebar)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .desktop-chat-tabs{background:var(--ct-layer-header)!important}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+  :root[data-colour-theme=true]:has(.mooted-app) body{background:var(--ct-gradient) no-repeat fixed!important}
+  :root[data-colour-theme=true]:has(.mooted-app) .mooted-app:has(.community-view.members-open)>.community-members:not(.dm-search-results){background:var(--ct-solid)!important}
+}
+/* Keep the outer chrome quiet while letting the theme colours through in the workspace. */
+:root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app :is(.main-panel,.friends-view,.community-view,.dm-view,.dm-view-rich,.notes-view,.mooted-forum,.forum-view,.community-members-page,.discover-view,.voice-channel-view,.home-overview){background:rgb(255 255 255 / 1%)!important}
+:root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app :is(.community-members,.friends-active-now,.activity-panel,.discover-sidebar){background:rgb(255 255 255 / 1%)!important}
+:root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app :is(.friends-tabs,.community-channel-header,.dm-view>header,.notes-header){background:rgb(255 255 255 / 1.5%)!important}
+/* Navigation controls share the workspace gradient rather than a solid end-stop tint. */
+:root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app :is(.desktop-chat-tab,.desktop-chat-utilities,.desktop-chat-tab-add,.friends-search){background:var(--ct-layer-header)!important;border-color:var(--ct-border)!important;color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app .server-rail .community-rail-button{background:var(--ct-layer-header)!important;border-color:var(--ct-border)!important;color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app :is(.desktop-chat-tab.selected,.desktop-chat-tab:hover,.desktop-chat-tab-add:hover,.server-rail .community-rail-button:hover,.server-rail .community-rail-button.active){background:var(--ct-selected)!important}
+/* Mobile views overlap while swiping; each needs its own opaque theme surface. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app>:is(.community-view,.dm-view,.notes-view,.friends-view,.discover-view,.voice-channel-view,.home-overview,.plus-reference,.mobile-you-page,.mobile-notifications-page){background:var(--ct-gradient)!important}
+ :root[data-colour-theme=true]:has(.mooted-app) body.mobile-drawer-open .mooted-app.mooted-app>.dm-panel{background:var(--ct-gradient)!important}
+ :root[data-colour-theme=true]:has(.mooted-app) body.mobile-drawer-open .mooted-app.mooted-app>.server-rail{background:var(--ct-sidebar)!important}
+}
+
+/* The panel spans the rail and sidebar, so give its theme tint an opaque backing. */
+:root[data-colour-theme="true"] body .mooted-app .dm-panel > .voice-connection-panel {
+  background: linear-gradient(var(--ct-layer-header), var(--ct-layer-header)),
+    var(--ct-solid, linear-gradient(#24212b, #24212b)) !important;
+  background-color: var(--theme-panel, #24212b) !important;
+}
+
+/* System messages (pins, closed polls) take the theme's hover like normal messages. */
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app :is(.community-messages :is(.pin-chat-notice,article:not(.mentioned)),.dm-messages .pin-chat-notice):is(:hover,:focus-within){background:var(--ct-hover)!important}
+/* Favourites rail button follows the theme like the home button: theme tint at rest, theme accent on hover or when open. */
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .server-rail .server-button:is(.favourites-rail-button,.notes-rail-button):not(.active){background:var(--ct-selected)!important;color:var(--ct-text)!important}
+:root[data-colour-theme=true]:has(.mooted-app) .mooted-app .server-rail .server-button:is(.favourites-rail-button,.notes-rail-button):is(.active,:hover,:focus-visible){background:#625bea!important;color:#fff!important}

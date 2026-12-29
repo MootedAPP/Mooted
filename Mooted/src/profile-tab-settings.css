@@ -1,0 +1,7 @@
+.settings-mooted .profile-settings .settings-form>.profile-tab-settings{margin:0;padding:0;border:0;background:none}
+.profile-tab-settings>h3{margin:0 0 6px;font-size:15px}
+.profile-tab-settings>p{margin:0 0 12px;font-size:12px;line-height:1.6;color:var(--ct-muted,var(--theme-muted,#aca3b9))}
+.profile-tab-list{display:flex;flex-direction:column;gap:6px;max-width:340px}
+.profile-tab-row{--pw-soft:color-mix(in srgb,currentColor 60%,transparent);display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:42px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent)}
+.profile-tab-row>b{flex:1;font-size:14px;font-weight:600}
+.profile-tab-row>small{font-size:12px;color:var(--pw-soft)}

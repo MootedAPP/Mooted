@@ -1,0 +1,54 @@
+/* Channel settings → Integrations → Webhooks. */
+.webhooks-view{max-width:760px;font-family:"DM Sans",sans-serif}
+.webhooks-view .webhooks-back{display:inline-flex;align-items:center;gap:4px;margin:0 0 14px;padding:0;border:0;background:transparent;color:#aaa4b3;font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.webhooks-view .webhooks-back:hover{color:#fff}
+.webhooks-view .webhooks-back svg{width:16px;height:16px}
+.webhooks-view>h2{margin:0 0 6px;font-size:20px;font-weight:700;color:#f4f1f8}
+.webhooks-view>p{margin:0 0 16px;font-size:14px;color:#bdb7c5}
+.webhooks-view .webhooks-create{height:36px;padding:0 14px;border:0;border-radius:8px;background:#625bea;color:#fff;font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.webhooks-view .webhooks-create:hover:not(:disabled){background:#6a61f0}
+.webhooks-view .webhooks-create:disabled{opacity:.6;cursor:wait}
+.webhook-cards{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.webhook-card{border:1px solid #3a3641;border-radius:12px;background:#222128;overflow:hidden}
+.webhook-card-head{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.webhook-card-head:hover{background:#ffffff05}
+.webhook-card-head>span:not(.webhook-card-avatar){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.webhook-card-head b{font-size:15px;font-weight:700;color:#f2eff6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.webhook-card-head small{font-size:12px;color:#aaa4b3}
+.webhook-card-chevron{width:20px;height:20px;flex:none;color:#d6d1dc}
+.webhook-card.open .webhook-card-chevron{transform:rotate(180deg)}
+.webhook-card-avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#625bea;color:#fff}
+.webhook-card-avatar svg{width:18px;height:18px}
+.webhook-card-avatar img{width:100%;height:100%;object-fit:cover}
+.webhook-card-avatar.large{width:80px;height:80px}
+.webhook-card-avatar.large svg{width:36px;height:36px}
+.webhook-card-body{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 16px 18px;border-top:1px solid #34303b}
+.webhook-card-avatar-column{display:flex;flex-direction:column;align-items:center;gap:10px}
+.webhook-card-avatar-column>small{font-size:12px;font-weight:600;color:#aaa4b3}
+.webhook-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border:1px solid #47434f;border-radius:7px;background:#2a2830;color:#f1eef5;font:700 13px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.webhook-upload:hover{background:#34313b}
+.webhook-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.webhook-card-fields{display:flex;flex-direction:column;gap:14px;min-width:0}
+.webhook-card-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.webhook-card-fields label{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:14px;font-weight:700;color:#f2eff6}
+.webhook-card-fields input{box-sizing:border-box;width:100%;height:44px;padding:0 14px;border:1px solid #403b47;border-radius:8px;background:#2a2730;color:#ebe7f0;font:500 14px "DM Sans",sans-serif;outline:0}
+.webhook-card-fields input:focus{border-color:#7168f5}
+.webhook-card-fields input.webhook-url{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-overflow:ellipsis}
+.webhook-card-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.webhook-card-actions :is(button,a){box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;font:700 13px "DM Sans",sans-serif;white-space:nowrap;cursor:pointer}
+.webhook-card-actions :is(button,a) svg{flex:none;width:16px;height:16px}
+.webhook-card-actions .webhook-copy{border:1px solid #47434f;background:#2a2830;color:#f1eef5}
+.webhook-card-actions .webhook-copy:hover{background:#34313b}
+.webhook-card-actions .webhook-delete{border:0;background:#d83c3e;color:#fff}
+.webhook-card-actions .webhook-delete:hover{background:#e04a4c}
+@media(max-width:640px){.webhook-card-body{grid-template-columns:1fr}.webhook-card-row{grid-template-columns:1fr}.webhook-card-actions{justify-content:stretch}.webhook-card-actions :is(button,a){flex:1;justify-content:center}}
+:root[data-theme="light"] .webhook-card{background:#fff;border-color:#d6d3dc}
+:root[data-theme="light"] :is(.webhooks-view>h2,.webhook-card-head b,.webhook-card-fields label){color:#1c1a21}
+:root[data-theme="light"] .webhook-card-fields input{background:#fff;border-color:#d6d3dc;color:#1c1a21}
+:root:has(.mooted-app) body .community-settings-shade:is(.server-settings,.channel-settings)>main .webhook-card-fields input.webhook-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:13px!important}
+.webhook-url-wrap{display:block;font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#ebe7f0}
+/* Even vertical rhythm inside settings windows (beats the shared settings heading styles). */
+:root:has(.mooted-app) body .community-settings-shade .webhooks-view.webhooks-view>.webhooks-back{margin:0 0 12px!important}
+:root:has(.mooted-app) body .community-settings-shade .webhooks-view.webhooks-view>h2{height:auto!important;min-height:0!important;margin:0 0 6px!important;padding:0!important;border:0!important;line-height:1.3!important;font-size:20px!important}
+:root:has(.mooted-app) body .community-settings-shade .webhooks-view.webhooks-view>p{margin:0 0 16px!important}
+:root:has(.mooted-app) body .community-settings-shade .webhooks-view.webhooks-view>.integration-empty{margin-top:20px!important}

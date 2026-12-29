@@ -1,0 +1,16 @@
+.account-game{display:none!important}
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root:not(#_x) body .mooted-app .dm-panel>.account-game.account-game{display:flex!important;flex-direction:row;align-items:center;gap:12px;padding:12px 10px 66px 14px!important}
+ :root body .account-game>.rich-presence-icon.rich-presence-icon{width:36px;height:36px;overflow:hidden;border-radius:50%}
+ :root body .account-game>.rich-presence-icon>svg{width:20px;height:20px}
+ :root body .account-game>b{flex:1;min-width:0;overflow:hidden;color:var(--acct-text);font-size:15px;font-weight:600;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
+ :root body .mooted-app .account-game>button{display:grid;place-items:center;flex:none;width:32px;height:32px;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:var(--acct-soft);cursor:pointer}
+ :root body .mooted-app .account-game>button:is(:hover,:focus-visible,[aria-expanded=true]){background:color-mix(in srgb,var(--acct-soft) 12%,transparent);color:var(--acct-text)}
+ .account-game>button svg{width:20px;height:20px}
+}
+.account-game-menu .voice-pop-main{max-height:min(420px,60vh);overflow-y:auto;scrollbar-width:thin}
+.account-game-menu h3{margin:4px 10px 6px;color:var(--vp-muted);font-size:12px;font-weight:600}
+.account-game-menu .voice-pop-main>button b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-playing{display:flex!important;align-items:center;gap:4px;min-width:0}
+.account-playing>svg{flex:none;width:13px;height:13px;color:#3fb970}
+.account-playing>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

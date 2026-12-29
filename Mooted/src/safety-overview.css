@@ -1,0 +1,176 @@
+.safety-setup,
+.automod-page{
+ --ss-card:var(--set-card,var(--theme-panel-alt,#25232c));
+ --ss-inset:var(--set-main,var(--theme-panel,#1e1d24));
+ --ss-line:var(--set-card-line,var(--theme-border,#3a3643));
+ --ss-text:var(--set-text,var(--theme-text,#f3f3f6));
+ --ss-muted:var(--set-muted,var(--theme-muted,#b4b4bd));
+ --ss-faint:var(--set-faint,#8d8d96);
+ --ss-hover:var(--set-hover,#302d38);
+ --ss-primary:var(--set-primary,#625bea);
+ --ss-primary-hover:var(--set-primary-hover,#7168f5);
+ --ss-button:var(--set-button,#302d38);
+ --ss-button-line:var(--set-button-line,#494452);
+ width:100%;max-width:860px;box-sizing:border-box;color:var(--ss-text)
+}
+:root[data-theme="light"] :is(.safety-setup,.automod-page){
+ --ss-card:var(--set-card,#ffffff);--ss-inset:var(--set-main,#f7f6fa);--ss-line:var(--set-card-line,#dedbe6);--ss-text:var(--set-text,#1d1b22);
+ --ss-muted:var(--set-muted,#5d5868);--ss-faint:var(--set-faint,#7d7887);--ss-hover:var(--set-hover,#e9e7ef);--ss-button:var(--set-button,#f6f5f9);--ss-button-line:var(--set-button-line,#cfcbd9)
+}
+:is(.safety-setup,.automod-page) *{box-sizing:border-box}
+
+.safety-setup-section + .safety-setup-section {
+  margin-top: 40px;
+}
+.safety-setup .safety-setup-heading h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.safety-setup .safety-setup-heading p {
+  margin: 0 0 20px;
+  color: var(--ss-muted);
+}
+.safety-verification-options {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.safety-verification-options > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+.safety-verification-options input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--ss-primary);
+}
+.safety-verification-options b,
+.safety-setup-copy b {
+  font-size: 14px;
+  line-height: 20px;
+}
+.safety-verification-options input[value="low"] + span b { color: #278b65; }
+.safety-verification-options input[value="medium"] + span b { color: #a27627; }
+.safety-verification-options input[value="high"] + span b { color: #c06540; }
+.safety-verification-options small,
+.safety-setup-copy small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ss-muted);
+  line-height: 1.5;
+}
+.safety-setup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.safety-setup-control {
+  flex: none;
+  display: flex;
+}
+.community-settings-shade.server-settings > main > :is(.safety-setup,.automod-page) {
+  padding-inline: clamp(16px, 4.2vw, 49px);
+}
+/* Switches */
+:is(.safety-setup,.automod-page) .mooted-toggle{position:relative;display:inline-flex;cursor:pointer}
+:is(.safety-setup,.automod-page) .mooted-toggle input{position:absolute!important;inset:0;opacity:0!important;margin:0;cursor:pointer}
+:is(.safety-setup,.automod-page) .mooted-toggle span{width:40px;height:22px;padding:3px;border-radius:99px;background:var(--ss-button-line);display:block;transition:background .15s ease}
+:is(.safety-setup,.automod-page) .mooted-toggle span:after{content:"";width:16px;height:16px;border-radius:50%;background:#fff;display:block;transition:transform .15s ease}
+:is(.safety-setup,.automod-page) .mooted-toggle input:checked+span{background:var(--ss-primary)}
+:is(.safety-setup,.automod-page) .mooted-toggle input:checked+span:after{transform:translateX(18px)}
+:is(.safety-setup,.automod-page) .mooted-toggle input:focus-visible+span{outline:2px solid var(--ss-primary);outline-offset:2px}
+:is(.safety-setup,.automod-page) .mooted-toggle input:disabled{cursor:not-allowed}
+:is(.safety-setup,.automod-page) .mooted-toggle input:disabled+span{cursor:not-allowed;opacity:.5}
+
+/* AutoMod rule list, standalone settings page */
+.automod-page .automod-rule-home,.automod-page .automod-rule-editor{max-width:none;padding-top:10px;background:transparent!important}
+.automod-page .automod-rule-home>header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+.automod-page .automod-rule-home>header>div{flex:1 1 240px;min-width:0}
+.automod-page .automod-rule-home h2{margin:0!important;padding:0!important;border:0!important;font-size:14px!important;font-weight:700!important;color:var(--ss-text)!important}
+.automod-page .automod-rule-home>header p{margin:2px 0 0!important;font-size:13px!important}
+.automod-page .automod-rule-home>header>button,.automod-page .automod-empty button,.automod-page .automod-rule-editor>footer button:last-child{height:36px;padding:0 14px;border:0;border-radius:8px;background:var(--ss-primary);color:#fff;display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer}
+.automod-page .automod-rule-home>header>button:hover,.automod-page .automod-empty button:hover,.automod-page .automod-rule-editor>footer button:last-child:hover:not(:disabled){background:var(--ss-primary-hover)}
+.automod-page .automod-rule-home>header svg{width:15px;height:15px}
+.automod-page .automod-rule-list{border:1px solid var(--ss-line);border-radius:10px;overflow:hidden}
+.automod-page .automod-rule-list>article{min-height:60px;padding:10px 12px;display:flex;align-items:center;gap:10px;background:var(--ss-inset);border-bottom:1px solid var(--ss-line)}
+.automod-page .automod-rule-list>article:last-child{border-bottom:0}
+.automod-page .automod-rule-copy{flex:1;min-width:0;padding:0;border:0;background:transparent;color:var(--ss-text);display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;cursor:pointer}
+.automod-page .automod-rule-copy b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.automod-page .automod-rule-copy small{font-size:12.5px;color:var(--ss-muted)}
+.automod-page .automod-rule-edit{flex:none;height:30px;padding:0 12px;border:1px solid var(--ss-button-line);border-radius:7px;background:var(--ss-button);color:var(--ss-text);font-family:inherit;font-weight:600;font-size:12.5px;line-height:1;cursor:pointer}
+.automod-page .automod-rule-edit:hover{background:var(--ss-hover)}
+.automod-page .automod-rule-delete{flex:none;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--ss-faint);cursor:pointer}
+.automod-page .automod-rule-delete:hover{background:color-mix(in srgb,#ff6b7a 14%,transparent);color:#e5485a}
+.automod-page .automod-rule-delete svg{width:15px;height:15px}
+.automod-page .automod-empty{min-height:150px;padding:20px;border:1px dashed var(--ss-line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.automod-page .automod-empty h3{margin:6px 0 0!important;font-size:14px!important}
+.automod-page .automod-empty p{margin:0 0 10px!important}
+.automod-page .automod-rule-home>footer{min-height:18px;color:#2f9e75;font-size:12px;text-align:right}
+
+/* AutoMod rule editor: all options are shown at once */
+.automod-page .automod-rule-editor>header>button{padding:0;border:0;background:transparent;color:var(--ss-muted);display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-weight:600;font-size:13px;line-height:1.2;cursor:pointer}
+.automod-page .automod-rule-editor>header>button:hover{color:var(--ss-text)}
+.automod-page .automod-rule-editor>header>button svg{width:14px;height:14px;transform:rotate(180deg)}
+.automod-page .automod-rule-editor>header>div{margin:12px 0 4px;padding:12px;border:1px solid var(--ss-line);border-radius:10px;background:var(--ss-inset)!important;display:flex;align-items:flex-end;gap:12px}
+.automod-page .automod-rule-editor>header>div>label:first-child{flex:1;display:flex;flex-direction:column;gap:6px;color:var(--ss-muted)!important;font-size:12px;font-weight:700}
+.automod-page .automod-rule-editor>header>div>.mooted-toggle{margin-bottom:9px}
+.automod-page .automod-step{position:relative;margin-top:12px;padding-left:36px}
+.automod-page .automod-step-number{position:absolute;left:0;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ss-inset);color:var(--ss-muted);font-size:12px;border:1px solid var(--ss-line)}
+.automod-page .automod-step>section{padding:14px;border:1px solid var(--ss-line)!important;border-radius:10px;background:var(--ss-inset)!important}
+.automod-page .automod-step h3{margin:0 0 8px!important;font-size:14px!important}
+.automod-page .automod-step h3 small{color:var(--ss-faint)!important;font-weight:500}
+.automod-page .automod-step section>small{display:block;margin-top:6px;font-size:12px!important}
+.automod-page .automod-step textarea,.automod-page .automod-step input:not([type="checkbox"]):not([type="range"]),.automod-page .automod-rule-editor>header input{width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--ss-button-line);border-radius:8px;background:var(--ss-card);color:var(--ss-text);font-family:inherit;font-weight:500;font-size:14px;line-height:1.5}
+.automod-page .automod-step textarea{min-height:90px;resize:vertical}
+.automod-page .automod-simple-options{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.automod-page .automod-simple-options>label{padding:10px;border:1px solid var(--ss-line);border-radius:8px;background:var(--ss-card);display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+.automod-page .automod-simple-options>label:has(input:checked){border-color:var(--ss-primary)}
+.automod-page .automod-simple-options input{margin-top:3px;accent-color:var(--ss-primary)}
+.automod-page .automod-simple-options b,.automod-page .automod-response b{font-size:13px;color:var(--ss-text)}
+.automod-page .automod-simple-options small,.automod-page .automod-response small{font-size:12px!important}
+.automod-page .automod-inline-field{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.automod-page .automod-inline-field>span{font-size:13px;font-weight:700;color:var(--ss-text)}
+.automod-page .automod-inline-field>span small{display:block;font-weight:400}
+.automod-page .automod-inline-field input[type="range"]{width:100%;accent-color:var(--ss-primary)}
+.automod-page .automod-response{min-height:52px;margin-top:8px;padding:9px 12px;border:1px solid var(--ss-line)!important;border-radius:8px;background:var(--ss-card)!important;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.automod-page .automod-response>svg{flex:none;width:18px;height:18px;color:var(--ss-muted)}
+.automod-page .automod-response.active>svg:last-child{color:#7168f5}
+.automod-page .automod-response>span{min-width:160px;flex:1;display:flex;flex-direction:column;gap:2px}
+.automod-page .automod-response-select .mooted-select{width:200px;margin:0}
+.automod-page .automod-exempt label{color:var(--ss-text)}
+.automod-page .automod-rule-editor>footer{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.automod-page .automod-rule-editor>footer button:first-child{height:36px;padding:0 14px;border:1px solid var(--ss-button-line);border-radius:8px;background:var(--ss-button);color:var(--ss-text);font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer}
+.automod-page .automod-rule-editor>footer button:disabled{opacity:.5;cursor:not-allowed}
+
+
+.automod-page .automod-rule-home > header > .automod-manage-roles {
+  border: 1px solid var(--ss-button-line);
+  background: var(--ss-button);
+  color: var(--ss-text);
+}
+.automod-page .automod-rule-home > header > .automod-manage-roles:hover {
+  background: var(--ss-hover);
+}
+
+@media(max-width:700px){
+ .automod-page .automod-rule-list>article{flex-wrap:wrap}
+ .automod-page .automod-rule-copy{flex-basis:100%}
+ .automod-page .automod-rule-list>article>.mooted-toggle{margin-left:auto}
+ .automod-page .automod-step{padding-left:0}
+ .automod-page .automod-step-number{position:static;margin-bottom:6px}
+ .automod-page .automod-response-select .mooted-select{width:100%}
+ .automod-page .automod-rule-home>header>button{width:100%;justify-content:center}
+}
+
+.automod-rule-editor{margin-top:14px}
+.automod-rule-editor>header>h3{margin:0 0 10px}
+.automod-rule-home>footer:empty{display:none}

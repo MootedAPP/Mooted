@@ -1,0 +1,36 @@
+/* Discovery filters: a single desktop toolbar with room for long categories. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app .discover-view>.discover-header{
+  display:flex;align-items:center;gap:16px;min-height:64px;box-sizing:border-box;
+  padding:10px 16px!important;overflow:visible;
+ }
+ :root body .mooted-app .discover-header>.discover-tabs{
+  display:flex;align-items:center;flex:1 1 auto;min-width:0;padding:0;gap:6px;overflow-x:auto;scrollbar-width:none;
+ }
+ :root body .mooted-app .discover-tabs>button{
+  flex:none;height:36px;padding:0 12px!important;border-radius:7px;
+  font:750 15px/1.2 'DM Sans',Inter,sans-serif!important;white-space:nowrap;box-shadow:none!important;
+ }
+ :root body .mooted-app .discover-tabs>button.active{
+  background:var(--ct-selected,var(--theme-hover,#343339))!important;color:var(--ct-text,var(--theme-text,#f2f2f5))!important;
+ }
+ :root body .mooted-app .discover-header>.discover-tools{
+  display:flex!important;align-items:center;flex:0 1 320px;min-width:230px;margin:0!important;gap:10px;
+ }
+ :root body .mooted-app .discover-tools>label{
+  flex:1;min-width:0;height:40px;padding:0 12px;gap:9px;border-radius:12px;
+  border:1px solid var(--ct-border,var(--theme-border,#44404a));background:var(--ct-raised,var(--theme-panel-alt,#25232b));
+ }
+ :root body .mooted-app .discover-tools>label>svg{width:20px;height:20px;flex:none}
+ :root body .mooted-app .discover-tools input{font:500 15px/1.4 'DM Sans',Inter,sans-serif;color:var(--ct-text,var(--theme-text,#eee))}
+ :root body .mooted-app .discover-tools>.discovery-select{flex:none;width:36px;min-width:0;position:relative}
+ :root body .mooted-app .discover-tools>.discovery-select>button{
+  width:36px;height:40px;min-width:0;padding:7px;border:0;background:transparent;display:grid;place-items:center;border-radius:8px;
+ }
+ :root body .mooted-app .discover-tools>.discovery-select>button:hover{background:var(--ct-hover,var(--theme-hover,#ffffff0b))}
+ :root body .mooted-app .discover-tools>.discovery-select>button>span,
+ :root body .mooted-app .discover-tools>.discovery-select>button>svg:last-child{display:none}
+ :root body .mooted-app .discover-tools>.discovery-select>button>svg:first-child{display:block;width:24px;height:24px}
+ :root body .mooted-app .discover-tools>.discovery-select>button[data-filtered=true]{box-shadow:inset 0 -2px var(--ct-accent,#7065f5)}
+ :root body .mooted-app .discover-tools .discovery-select-menu{left:auto;right:0;width:220px;min-width:180px;z-index:60}
+}

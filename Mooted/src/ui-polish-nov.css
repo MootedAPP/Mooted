@@ -1,0 +1,535 @@
+/* November polish batch. Imported last so these rules win over older layers. */
+
+/* Discovery application form: larger, calmer type and roomier controls. */
+.community-settings-shade .discovery-settings-v3>form{padding:16px 16px 18px;border:1px solid #39353f;border-radius:10px;background:#1d1b21}
+.community-settings-shade .discovery-settings-v3>form>label:not(.discovery-accept){gap:8px;margin-bottom:16px}
+.community-settings-shade .discovery-settings-v3>form>label>b{font-size:14px;font-weight:700;color:#f2eff6}
+.community-settings-shade .discovery-settings-v3>form textarea,
+.community-settings-shade .discovery-settings-v3 .discovery-tag-input input,
+.community-settings-shade .discovery-settings-v3 .discovery-select>button{border:1px solid #403b47;border-radius:8px;background:#2a2730;color:#ebe7f0;font-family:inherit;font-size:14px}
+.community-settings-shade .discovery-settings-v3>form textarea{min-height:82px;padding:12px 16px;line-height:1.45}
+.community-settings-shade .discovery-settings-v3>form textarea::placeholder,
+.community-settings-shade .discovery-settings-v3 .discovery-tag-input input::placeholder{color:#a19aab}
+.community-settings-shade .discovery-settings-v3 .discovery-select>button,
+.community-settings-shade .discovery-settings-v3 .discovery-tag-input input{height:44px;padding:0 16px}
+.community-settings-shade .discovery-settings-v3 .discovery-select>button svg{width:18px;height:18px;color:#a8a1b2}
+.community-settings-shade .discovery-settings-v3 .discovery-select-menu button{font-size:14px}
+.community-settings-shade .discovery-settings-v3>form label>small{font-size:12px;line-height:1.45;color:#c5c0cc}
+.community-settings-shade .discovery-settings-v3>form label>small.valid{color:#55cf99}
+.community-settings-shade .discovery-settings-v3 .discovery-tag-input{grid-template-columns:1fr 72px;gap:8px}
+.community-settings-shade .discovery-settings-v3 .discovery-tag-input button{height:36px;align-self:center;border:1px solid #403b47;border-radius:8px;background:#2a2730;color:#d9d4df;font-size:13px;font-weight:600}
+.community-settings-shade .discovery-settings-v3 .discovery-tags button{height:30px;font-size:12px}
+.community-settings-shade .discovery-settings-v3 .discovery-accept{padding:12px 14px}
+.community-settings-shade .discovery-settings-v3 .discovery-accept b{font-size:13px}
+.community-settings-shade .discovery-settings-v3 .discovery-accept small{font-size:12px;color:#a7a1b0}
+.community-settings-shade .discovery-settings-v3>form>footer{margin-top:16px}
+.community-settings-shade .discovery-settings-v3>form>footer button{height:38px;padding:0 16px;border-radius:8px;background:#625bea;font-size:14px;font-weight:700}
+.community-settings-shade .discovery-settings-v3>form>footer button:disabled{background:#3a3480;color:#a7a2c9}
+.community-settings-shade .discovery-settings-v3>header h2{font-size:22px}
+.community-settings-shade .discovery-settings-v3>header p{font-size:14px;color:#bdb7c5}
+.community-settings-shade .discovery-warning b,.community-settings-shade .discovery-application-state b{font-size:14px}
+.community-settings-shade .discovery-warning small,.community-settings-shade .discovery-application-state small{font-size:12px}
+
+/* Channel permissions: category sync status. */
+.channel-permissions>.channel-sync-banner{display:flex;align-items:center;gap:12px;min-height:52px;margin:0 0 18px;padding:10px 12px 10px 16px;border:1px solid #37333e;border-radius:10px;background:#211f27;color:#e9e5ee;font-size:14px;box-sizing:border-box}
+.channel-sync-banner>svg{width:18px;height:18px;flex:none;color:#f0a732}
+.channel-sync-banner>span{flex:1;min-width:0}
+.channel-sync-banner b{font-weight:700;color:#fff}
+.channel-sync-banner>button{height:34px;padding:0 14px;border:0;border-radius:7px;background:#34313b;color:#f1eef5;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.channel-sync-banner>button:hover:not(:disabled){background:#403c48}
+.channel-sync-banner>button:disabled{opacity:.6;cursor:wait}
+:root[data-theme="light"] .channel-permissions>.channel-sync-banner{background:#fff;border-color:#d6d3dc;color:#2b2830}
+:root[data-theme="light"] .channel-sync-banner b{color:#111}
+:root[data-theme="light"] .channel-sync-banner>button{background:#ebe9f0;color:#1c1a21}
+
+/* Servers with a (transparent) icon image: no blue fill behind the icon on hover/selected. */
+:root:has(.mooted-app) .mooted-app:not([data-server-rail-expanded="true"]) .server-rail .community-rail-button:has(>img),
+:root:has(.mooted-app) .mooted-app:not([data-server-rail-expanded="true"]) .server-rail .community-rail-button:has(>img):is(:hover,:focus-visible,.active){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+:root:has(.mooted-app) .mooted-app[data-server-rail-expanded="true"] .server-rail .community-rail-button>img{background:transparent!important;box-shadow:none!important}
+
+/* Share message typography between server channels and direct messages. */
+.mooted-app .community-view .community-messages .community-message-content > .message-markdown {
+  font-family: "DM Sans", sans-serif;
+}
+
+.mooted-app:not([data-chat-font-size]) .community-view .community-messages .community-message-content > .message-markdown {
+  font-size: 14px;
+}
+
+.mooted-app .community-view .community-composer-area > form.community-composer > .community-composer-rich {
+  font-family: "DM Sans", sans-serif;
+  font-size: var(--chat-text-size, 14px) !important;
+  line-height: 1.45 !important;
+}
+
+.mooted-app .dm-message.dm-message-rich .dm-message-content>header .dm-name-trigger,
+.mooted-app .group-chat-view .dm-message .dm-message-content>header .dm-name-trigger,
+.mooted-app .community-messages .community-message-content>header .community-message-author{font-size:15px!important;font-weight:700;line-height:1.3!important}
+.mooted-app .dm-message.dm-message-rich .dm-message-content>header time,
+.mooted-app .group-chat-view .dm-message .dm-message-content>header time,
+.mooted-app .community-messages .community-message-content>header time{font-size:12px;font-weight:500;color:#a49fac;line-height:1.3}
+.mooted-app .dm-message.dm-message-rich .dm-message-content>header{align-items:baseline;gap:8px}
+:root[data-theme="light"] .mooted-app :is(.dm-message.dm-message-rich .dm-message-content,.community-messages .community-message-content)>header time{color:#6b6672}
+
+/* Reactions: hover card centred over its reaction (nudged only to stay on screen), bigger counts. */
+.community-message-reactions>button>.reaction-hover-card,.community-message-reactions>button:first-child>.reaction-hover-card{left:50%;transform:translateX(calc(-50% + var(--reaction-shift,0px)))}
+.community-message-reactions>button>.reaction-hover-card:after,.community-message-reactions>button:first-child>.reaction-hover-card:after{left:calc(50% - var(--reaction-shift,0px))}
+.community-message-reactions>button[data-reaction-placement=below]>.reaction-hover-card:after{left:calc(50% - var(--reaction-shift,0px))}
+.community-message-reactions>button>small,.community-message-reactions small{font-size:13px;font-weight:650;line-height:1;color:#d6d2dc}
+.community-message-reactions>button.active>small{color:#fff}
+.dm-reactions small{font-size:13px;font-weight:650}
+.reaction-hover-card b{font-size:13px}
+.reaction-hover-card em{font-size:12px}
+:root[data-theme="light"] .community-message-reactions>button>small{color:#3a3741}
+
+/* Follow announcement channel dialog: Mooted font, real icons, even sizing, no stray divider. */
+.announcement-follow-shade{font-family:"DM Sans",sans-serif}
+.announcement-follow-shade :is(button,input,:is(select,.mooted-select)){font-family:inherit}
+.announcement-follow-modal{border-color:#45424d;background:#2b2a31;overflow:visible}
+.announcement-follow-modal>header{height:auto;min-height:88px;padding:20px 28px;border:0;border-bottom:0;box-shadow:none;background:#1f1e24}
+.announcement-follow-modal>header .announcement-source-icon{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:14px;overflow:hidden;background:#3c3a44;color:#fff;font-weight:700}
+.announcement-follow-modal>header .announcement-source-icon img{width:100%;height:100%;object-fit:cover}
+.announcement-follow-modal>header .announcement-source-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.announcement-follow-modal>header small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#b4b0bb}
+.announcement-follow-modal>header b{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;background:#3b3943;font-size:15px;font-weight:700}
+.announcement-follow-megaphone{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#d6d2dc}
+.announcement-follow-modal>main{padding:26px 28px 8px;border:0}
+.announcement-follow-modal h2{font-size:20px;font-weight:700}
+.announcement-follow-modal main>p{font-size:13px;color:#bdb8c5}
+.announcement-follow-modal label,.announcement-follow-modal label.channel-label{display:block;margin:16px 0 0;padding:0;color:#c8c5ce;font-size:11px;font-weight:700;letter-spacing:.04em}
+.announcement-follow-select{width:100%;margin:8px 0 0}
+.announcement-follow-select>button{width:100%;height:46px;padding:0 14px;border:1px solid #47444f;border-radius:8px;background:#232228;font-size:14px;font-weight:500}
+.announcement-follow-chevron{width:18px;height:18px;flex:none;fill:none;stroke:#bdb8c5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:none}
+.announcement-follow-select.open .announcement-follow-chevron{transform:rotate(180deg)}
+.announcement-follow-select>div{top:52px;background:#232228;border-color:#47444f}
+.announcement-follow-select>div>button{font-size:14px}
+.announcement-follow-modal main>small{margin-top:14px;font-size:12px}
+.announcement-follow-modal>footer{margin:0;padding:20px 28px 24px;border:0!important;border-top:0!important;box-shadow:none!important;background:transparent}
+.announcement-follow-modal>footer:before,.announcement-follow-modal>main:after{content:none!important;display:none!important}
+.announcement-follow-modal>footer button{height:42px;border-radius:8px;font-size:14px;font-weight:700}
+.announcement-follow-modal>footer .cancel{background:#3b3943}
+.announcement-follow-modal>footer .cancel:hover{background:#45434e}
+
+/* Profile cards: even spacing between About me / Local time / Member since, and a readable date. */
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>b{display:block;margin:21px 0 6px!important;line-height:1.3}
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>b:first-child{margin-top:0!important}
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>.message-markdown:not(:last-child){margin-bottom:0!important}
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>.profile-local-time{margin:0!important;gap:3px!important}
+:root:has(.mooted-app) .note-author-card>section>.message-markdown+.profile-local-time{margin-top:8px!important}
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>.profile-local-time+b{margin-top:21px!important}
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>p{margin:0!important;color:var(--profile-theme-text,#eeeaf1)!important;opacity:1!important;font-size:13px}
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>p:not(:last-child){margin-bottom:0!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card):not([style*="--profile-theme-bg"])>section>p{color:#1f1d24!important}
+
+/* Desktop: community name sits on top of the banner (badge + name left, chevron right). */
+@media (min-width:768px) and (pointer:fine){
+ .mooted-app .community-identity.has-banner{position:relative;overflow:hidden}
+ .mooted-app .community-identity.has-banner>.community-sidebar-banner-art{aspect-ratio:16/9}
+ .mooted-app .community-identity.has-banner>.community-name{position:absolute;top:0;left:0;right:0;z-index:2;height:52px!important;min-height:52px!important;padding:0 14px!important;gap:8px;align-items:center;justify-content:flex-start;background:linear-gradient(180deg,rgba(8,7,12,.62) 0%,rgba(8,7,12,.28) 62%,rgba(8,7,12,0) 100%)!important;color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.55)!important;font-size:16px!important;font-weight:700;border-radius:inherit}
+ .mooted-app .community-identity.has-banner>.community-name>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+ .mooted-app .community-identity.has-banner>.community-name>svg{width:18px!important;height:18px!important;color:#fff!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5));transform:none!important}
+ .mooted-app .community-identity.has-banner>.community-name>svg.open{transform:rotate(180deg)!important}
+ .mooted-app .community-identity.has-banner>.community-name .verified-community-mark img{width:18px;height:18px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+ .mooted-app .community-identity.has-banner>.community-sidebar-banner-meta{padding-top:10px}
+}
+
+/* Mutual servers row in profiles: no hover/press motion or fade. */
+:root:has(.mooted-app) .mutual-servers-trigger,:root:has(.mooted-app) .mutual-servers-trigger:is(:hover,:active,:focus-visible),:root:has(.mooted-app) .mutual-servers-trigger *{transition:none!important;animation:none!important;transform:none!important;filter:none!important}
+
+/* Invite card in chat: Mooted panel colours, no header strip, sidebar-style server icon. */
+.mooted-app .mooted-invite-embed.community-invite-card{border:1px solid var(--ct-border,var(--theme-border,#3a3641))!important;border-radius:12px!important;background:var(--ct-panel,var(--theme-panel,#1e1d24))!important;color:var(--ct-text,var(--theme-text,#f2eff6))!important;box-shadow:none!important}
+.mooted-app .community-invite-card>.invite-community-status{display:none!important}
+.mooted-app .community-invite-card .server-tag-community-banner{height:96px!important;background-color:var(--ct-selected,var(--theme-panel-alt,#2c2a33))!important;background-size:cover!important;background-position:center!important;border-radius:0!important}
+.mooted-app .community-invite-card .server-tag-community-identity{padding:0 16px 4px!important;background:transparent!important}
+.mooted-app .community-invite-card .server-tag-community-icon{width:64px!important;height:64px!important;margin-top:-30px!important;margin-bottom:10px!important;display:grid!important;place-items:center;overflow:hidden;border:0!important;border-radius:16px!important;box-shadow:none!important;outline:0!important;background:var(--ct-selected,var(--theme-panel-alt,#34313d))!important;color:var(--ct-text,var(--theme-text,#e8e6ed))!important;font:900 19px/1 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:normal!important}
+.mooted-app .community-invite-card .server-tag-community-icon>img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.mooted-app .community-invite-card .server-tag-community-identity h3{color:var(--ct-text,var(--theme-text,#f4f1f8))!important;font-size:17px!important;font-weight:700!important}
+.mooted-app .community-invite-card .server-tag-community-counts{gap:12px;color:var(--ct-muted,var(--theme-muted,#b5afbf))!important;font-size:12px!important}
+.mooted-app .community-invite-card .server-tag-community-counts>span{display:inline-flex;align-items:center;gap:5px}
+.mooted-app .community-invite-card .server-tag-community-counts i{width:8px;height:8px;border-radius:50%;background:#23a55a}
+.mooted-app .community-invite-card .server-tag-community-counts>span+span i{background:#80848e}
+.mooted-app .community-invite-card .server-tag-community-identity small{color:var(--ct-muted,var(--theme-muted,#9f99a9))!important;font-size:11px!important}
+.mooted-app .community-invite-card .server-tag-community-description{color:var(--ct-muted,var(--theme-muted,#c3bdcc))!important}
+.mooted-app .mooted-invite-embed.community-invite-card>.server-tag-community-footer>button{min-height:38px!important;border:0!important;border-radius:8px!important;background:var(--ct-accent,var(--theme-accent,#625bea))!important;color:#fff!important;font:700 14px/1 "DM Sans",sans-serif!important;box-shadow:none!important;transform:none!important}
+.mooted-app .mooted-invite-embed.community-invite-card>.server-tag-community-footer>button:hover:not(:disabled){filter:brightness(1.1)}
+
+/* Unknown / expired invite. */
+.mooted-app .community-invite-card.invite-unknown .invite-unknown-body{display:flex;align-items:center;gap:16px;padding:18px 18px 16px;border-bottom:1px solid var(--ct-border,var(--theme-border,#34303b))}
+.mooted-app .invite-unknown-icon{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--ct-selected,#2e2c34);color:#b7b2bf;font:800 22px/1 "DM Sans",sans-serif}
+.mooted-app .invite-unknown-body b{display:block;color:#f04f5f;font-size:16px;font-weight:700}
+.mooted-app .invite-unknown-body p{margin:5px 0 0;color:var(--ct-muted,var(--theme-muted,#b9b3c2));font-size:13px}
+.mooted-app .mooted-invite-embed.community-invite-card.invite-unknown>.server-tag-community-footer>button,.mooted-app .mooted-invite-embed.community-invite-card.invite-unknown>.server-tag-community-footer>button:disabled{opacity:1!important;background:#2f2b6b!important;color:#8e8aa9!important;cursor:not-allowed!important;filter:none!important}
+.mooted-app .community-invite-card .server-tag-community-icon:has(>img){background:transparent!important}
+
+/* Invite friends modal. */
+.server-dialog.invite-friends-dialog{display:flex;flex-direction:column;width:min(440px,calc(100vw - 32px));height:min(680px,calc(100dvh - 48px));max-height:none;padding:0;overflow:hidden;border-radius:12px;font-family:"DM Sans",sans-serif}
+.invite-friends-dialog>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 0;margin:0}
+.invite-friends-dialog>header h2{margin:0;font-size:20px;font-weight:700;color:#f4f1f8}
+.invite-friends-dialog>header>button{flex:none;width:32px;height:32px;padding:0;border:0!important;background:transparent!important;color:#a9a3b3;display:grid;place-items:center}
+.invite-friends-dialog>header>button:hover{color:#fff}
+.invite-friends-target{display:flex;align-items:center;gap:4px;margin:6px 0 0;color:#cfc9d7;font-size:12px;font-weight:600}
+.invite-friends-target svg{width:14px;height:14px;color:#cfc9d7}
+.invite-friends-search{display:flex;align-items:center;gap:10px;margin:18px 20px 10px;height:44px;padding:0 12px;border:1px solid #3b3742;border-radius:8px;background:#26242c}
+.invite-friends-search svg{width:18px;height:18px;color:#bdb7c5;flex:none}
+.invite-friends-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#eeeaf2;font:14px "DM Sans",sans-serif}
+.invite-friends-search:focus-within{border-color:#7168f5}
+.invite-friends-list{flex:1;min-height:0;overflow-y:auto;padding:4px 12px 12px}
+.invite-friend-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 8px;border-radius:8px}
+.invite-friend-row:hover{background:#ffffff08}
+.invite-friend-row .invite-friend-avatar{width:36px;height:36px;flex:none}
+.invite-friend-row>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.invite-friend-row b{font-size:14px;font-weight:700;color:#f2eff6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.invite-friend-row small{font-size:12px;color:#aaa4b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.invite-dialog .invite-friend-row>button{flex:none;height:34px;padding:0 14px;border:1px solid #47434f;border-radius:7px;background:#2c2a31;color:#f1eef5;font:700 13px "DM Sans",sans-serif;cursor:pointer}
+.invite-dialog .invite-friend-row>button:hover:not(:disabled){background:#36333d}
+.invite-dialog .invite-friend-row>button:disabled{opacity:.6;cursor:default}
+.invite-friends-empty{margin:40px 12px;text-align:center;color:#b5afbf;font-size:14px;line-height:1.5}
+.invite-friends-error{margin:0 20px 8px}
+.invite-friends-footer{flex:none;padding:16px 20px 18px;border-top:1px solid #34303b}
+.invite-friends-footer>b{display:block;margin-bottom:10px;font-size:14px;font-weight:700;color:#f2eff6}
+.invite-friends-footer .invite-link{position:relative;display:flex;align-items:center;height:44px;padding:0 6px 0 14px;border:1px solid #3b3742;border-radius:8px;background:#26242c}
+.invite-friends-footer .invite-link input{flex:1;min-width:0;height:100%;padding:0;border:0!important;outline:0;background:transparent!important;color:#eeeaf2;font:14px "DM Sans",sans-serif}
+.invite-dialog .invite-friends-footer .invite-link>button{height:32px;padding:0 14px;border:0;border-radius:6px;background:#625bea;color:#fff;font:700 13px "DM Sans",sans-serif}
+.invite-dialog .invite-friends-footer .invite-link>button:hover:not(:disabled){background:#6a61f0}
+.invite-friends-footer .invite-expiry{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:8px;color:#aaa4b3;font-size:12px}
+.invite-dialog .invite-friends-footer .invite-expiry>button{height:auto;padding:0;border:0;background:transparent;color:#5aa9ff;font:600 12px "DM Sans",sans-serif;cursor:pointer}
+.invite-dialog .invite-friends-footer .invite-expiry>button:hover{text-decoration:underline}
+.invite-friends-advanced{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+:root[data-theme="light"] .invite-friends-dialog :is(.invite-friends-search,.invite-link){background:#fff;border-color:#d6d3dc}
+:root[data-theme="light"] .invite-friends-dialog :is(h2,.invite-friend-row b,.invite-friends-footer>b){color:#1c1a21}
+.server-dialog.invite-friends-dialog .invite-friends-search{flex-direction:row!important;align-items:center!important;gap:10px!important;height:44px!important;min-height:44px;margin:18px 20px 10px!important;font-size:14px;letter-spacing:0;text-transform:none}
+.server-dialog.invite-friends-dialog .invite-friends-search input{height:100%;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.server-dialog.invite-friends-dialog .invite-friends-footer .invite-expiry{justify-content:flex-start!important}
+.server-dialog.invite-friends-dialog .invite-friends-footer .invite-expiry>button{color:#5aa9ff!important;background:transparent!important;border:0!important;height:auto!important;padding:0!important}
+.server-dialog.invite-friends-dialog .invite-friends-footer .invite-expiry>span{flex:0 1 auto!important}
+
+/* Channel + category settings open as a centred window like server settings, with fade in/out. */
+@media (min-width:768px) and (pointer:fine), (min-width:1024px) {
+ :root:has(.mooted-app) body .community-settings-shade.settings-window{--sw-side:clamp(200px,22vw,250px);--sw-width:1080px;position:fixed!important;inset:0!important;display:grid!important;grid-template-columns:var(--sw-side) minmax(0,min(calc(var(--sw-width) - var(--sw-side)),calc(100% - var(--sw-side))))!important;grid-template-rows:min(820px,calc(100dvh - 44px))!important;padding:22px 24px!important;justify-content:center!important;align-content:center!important;background:rgb(0 0 0 / 78%)!important;box-sizing:border-box}
+ :root:has(.mooted-app) body .community-settings-shade.settings-window>aside{height:100%!important;min-height:0!important;overflow-y:auto!important;border:1px solid var(--set-line,#34313c)!important;border-radius:14px 0 0 14px!important;background:var(--set-side,#18171e)!important;padding:22px 12px!important;box-sizing:border-box}
+ :root:has(.mooted-app) body .community-settings-shade.settings-window>main{height:100%!important;min-height:0!important;overflow-y:auto!important;border:1px solid var(--set-line,#34313c)!important;border-left:0!important;border-radius:0 14px 14px 0!important;background:var(--set-main,#1e1d24)!important;box-sizing:border-box}
+ :root:has(.mooted-app) body .community-settings-shade.settings-window .channel-unsaved-bar{left:calc(50% - min(var(--sw-width),100vw - 48px) / 2 + var(--sw-side) + 20px)!important;right:calc(50% - min(var(--sw-width),100vw - 48px) / 2 + 20px)!important;bottom:calc(50% - min(820px,100dvh - 44px) / 2 + 16px)!important}
+ :root:has(.mooted-app) body .community-settings-shade.category-settings-v2.settings-window>main{padding:24px 32px 110px!important}
+}
+@media (prefers-reduced-motion: no-preference) {
+ :root:has(.mooted-app) body .community-settings-shade.settings-window:not(.settings-closing){animation:server-settings-fade-in 180ms ease-out!important}
+}
+:root:has(.mooted-app) body .community-settings-shade.category-settings-v2 .category-permission-search input{min-height:0!important;height:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+:root:has(.mooted-app) body .community-settings-shade:is(.server-settings,.channel-settings).category-settings-v2>main .category-permission-search>input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){min-height:0!important;height:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+
+/* Chat bar while a slash command is typed: header strip + app avatar in the input row. */
+.slash-command-strip{box-sizing:border-box;display:flex;flex:none;align-items:center;gap:10px;min-height:42px;margin:0 8px;padding:0 10px 0 16px;border:1px solid var(--ct-border,#44414c);border-bottom-color:var(--ct-border,#3a3741);border-radius:9px 9px 0 0;background:var(--ct-raised,#2c2a32);color:var(--ct-text,#f2eff6);font-family:"DM Sans",sans-serif}
+.slash-command-strip>b{flex:none;font-size:14px;font-weight:700;color:var(--ct-text,#fff)}
+.slash-command-strip>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--ct-muted,#aaa4b3)}
+.slash-command-strip>.slash-command-usage{display:flex;flex:none;gap:6px;font:600 12px/1 "DM Mono",ui-monospace,monospace;background:none;color:var(--ct-muted,#aaa4b3)}
+.slash-command-strip>.slash-command-usage i{font-style:normal;padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.06)}
+.slash-command-strip>.slash-command-usage i.required{color:var(--ct-text,#f2eff6)}
+.command-usage{margin-left:2px;font:500 12px "DM Mono",ui-monospace,monospace;background:none;color:var(--ct-muted,#aaa4b3)}
+:root[data-theme="light"] .slash-command-strip>.slash-command-usage i{background:rgba(0,0,0,.06)}
+.slash-command-strip>button{display:grid;place-items:center;flex:none;width:22px;height:22px;margin-left:auto;padding:4px;border:0;border-radius:50%;background:#b8b3be;color:#242229;cursor:pointer}
+.slash-command-strip>button:hover{background:#e2dee7}
+.slash-command-strip>button svg{width:14px;height:14px;stroke-width:3}
+.community-mode .slash-command-strip+.community-composer,.community-replying-bar+.slash-command-strip{margin-top:0!important;border-top:0!important}
+.community-mode .slash-command-strip+.community-composer{border-radius:0 0 9px 9px!important}
+.community-replying-bar+.slash-command-strip{border-radius:0}
+.community-composer>.slash-command-avatar{display:grid;place-items:center;flex:none;align-self:center;width:28px;height:28px;margin:0 6px 0 10px;border-radius:50%;overflow:hidden;background:#34313d;color:#d8d3de}
+.community-composer>.slash-command-avatar img{width:100%;height:100%;object-fit:cover}
+.community-composer>.slash-command-avatar svg{width:16px;height:16px}
+:root[data-theme="light"] .slash-command-strip{background:#f3f1f6;border-color:#d6d3dc;color:#1c1a21}
+
+/* "Add members or roles": full-page backdrop above the settings window. */
+body>.private-access-shade.channel-access-shade{position:fixed!important;inset:0!important;z-index:200000!important;width:auto!important;max-width:none!important;margin:0!important;padding:20px!important;background:rgba(0,0,0,.72)!important;display:grid!important;place-items:center!important}
+
+/* Voice popout: "Voice Connected" header with settings + hang up, and a row of equal action buttons. */
+:root body .voice-connection-panel.voice-popout-v2{display:flex;flex-direction:column;gap:10px;padding:10px 10px 10px!important}
+:root body .voice-connection-panel.voice-popout-v2>header{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;margin:0;padding:0 2px}
+:root body .voice-popout-v2 .voice-popout-status{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex:1;min-width:0;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-family:"DM Sans",sans-serif}
+:root body .voice-popout-v2 .voice-popout-status>b{display:flex;align-items:center;gap:6px;color:#23a55a;font-size:14px;font-weight:600;line-height:1.3}
+:root body .voice-popout-v2 .voice-popout-status>b svg{width:16px;height:16px;flex:none}
+:root body .voice-popout-v2 .voice-popout-status>small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#aaa4b3;font-size:12px;line-height:1.3}
+:root body .voice-popout-v2 .voice-popout-status:hover>small{color:#ddd8e3;text-decoration:underline}
+:root body .voice-popout-v2.voice-disconnected .voice-popout-status>b{color:#f04f5f}
+:root body .voice-connection-panel.voice-popout-v2>header>div{display:flex;gap:2px;flex:none}
+:root body .voice-connection-panel.voice-popout-v2>header>div button{width:32px!important;height:32px!important;padding:0!important;border:0;border-radius:6px;background:transparent!important;color:#d8d3de!important;display:grid;place-items:center}
+:root body .voice-connection-panel.voice-popout-v2>header>div button:hover{background:#ffffff12!important;color:#fff!important}
+:root body .voice-connection-panel.voice-popout-v2>header>div button svg{width:20px;height:20px}
+:root body .voice-popout-v2 .voice-popout-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+:root body .voice-popout-v2 .voice-popout-buttons>button{height:34px;border:0;border-radius:8px;background:#2b2a31;color:#e6e2eb;display:grid;place-items:center;cursor:pointer}
+:root body .voice-popout-v2 .voice-popout-buttons>button:hover:not(:disabled){background:#35333c}
+:root body .voice-popout-v2 .voice-popout-buttons>button.active{background:#e9e6ee;color:#17161b}
+:root body .voice-popout-v2 .voice-popout-buttons>button:disabled{opacity:.45;cursor:not-allowed}
+:root body .voice-popout-v2 .voice-popout-buttons>button svg{width:20px;height:20px}
+:root[data-theme="light"] body .voice-popout-v2 .voice-popout-buttons>button{background:#ebe9f0;color:#2b2830}
+
+/* Server header: on desktop the "X members · Verified" line only shows when the server has no banner.
+   On mobile the full header (badge, name, chevron, members · Verified) always shows, banner or not. */
+@media (min-width:768px) and (pointer:fine){.mooted-app .community-identity.has-banner>.community-sidebar-banner-meta{display:none!important}}
+
+/* Invite friends: avatars are small circles, never row backgrounds. */
+.invite-friends-dialog .invite-friends-list{overflow-x:hidden}
+.invite-friends-dialog .invite-friend-row{position:relative;background:transparent;overflow:hidden}
+.invite-friends-dialog .invite-friend-row>.invite-friend-avatar{position:relative;box-sizing:border-box;display:grid;place-items:center;flex:0 0 36px;width:36px!important;height:36px!important;min-width:36px;max-width:36px;border-radius:50%;background:#625bea;color:#fff;font-size:14px;font-weight:700;overflow:visible}
+.invite-friends-dialog .invite-friend-row>.invite-friend-avatar>img{position:static!important;display:block;width:36px!important;height:36px!important;max-width:none;border-radius:50%;object-fit:cover;inset:auto!important;transform:none!important;filter:none!important;opacity:1!important}
+.invite-friends-dialog .invite-friend-row>.invite-friend-avatar>i{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border:3px solid #242229;border-radius:50%;background:#80848e}
+
+/* Server dropdown (PC): compact rows, solid icons on the right, fades in like server settings. */
+:root body .community-dropdown.community-dropdown-v2{box-sizing:border-box;width:272px!important;max-width:calc(100vw - 16px);padding:6px!important;border:1px solid #3a3641!important;border-radius:10px!important;background:#1f1e24!important;box-shadow:0 14px 36px rgba(0,0,0,.5)!important;font-family:"DM Sans",sans-serif}
+:root body .community-dropdown.community-dropdown-v2>button{display:flex!important;flex-direction:row-reverse!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#f1eef5!important;font:600 13px/1 "DM Sans",sans-serif!important;text-align:left!important}
+:root body .community-dropdown.community-dropdown-v2>button:hover{background:#2e2c35!important}
+:root body .community-dropdown.community-dropdown-v2>button>svg{width:18px!important;height:18px!important;flex:none;margin:0!important;color:#f1eef5}
+:root body .community-dropdown.community-dropdown-v2>button.danger,:root body .community-dropdown.community-dropdown-v2>button.danger>svg{color:#f04f5f!important}
+:root body .community-dropdown.community-dropdown-v2>button.danger:hover{background:#f04f5f1a!important}
+:root body .community-dropdown.community-dropdown-v2>hr{margin:4px 6px!important;border:0!important;border-top:1px solid #34303b!important}
+:root body .community-dropdown.community-dropdown-v2>.community-menu-reorder{display:none!important}
+@media (prefers-reduced-motion: no-preference){:root body .community-dropdown.community-dropdown-v2{animation:server-settings-fade-in 180ms ease-out!important}}
+:root[data-theme="light"] body .community-dropdown.community-dropdown-v2{background:#fff!important;border-color:#d6d3dc!important}
+:root[data-theme="light"] body .community-dropdown.community-dropdown-v2>button{color:#1c1a21!important}
+:root[data-theme="light"] body .community-dropdown.community-dropdown-v2>button>svg{color:#1c1a21}
+
+/* User settings fade in the same way as server settings. */
+@media (prefers-reduced-motion: no-preference){:root body .settings-overlay.settings-mooted:not(.settings-closing){animation:server-settings-fade-in 180ms ease-out!important}}
+
+/* Bottom-left profile card: fade in (fade-out is done in JS before unmounting). */
+@media (prefers-reduced-motion: no-preference){:root body .account-strip>.moot-user-card:not(.profile-card-closing){animation:server-settings-fade-in 180ms ease-out!important}}
+body>.private-access-shade.channel-access-shade{font-family:"DM Sans",sans-serif}body>.private-access-shade.channel-access-shade :is(input,button,textarea){font-family:inherit}
+
+/* Gift embed: same card as the invite embed (width, centred icon circle, tight text, divider, button). */
+.mooted-app .message-link-previews:has(.mooted-gift-embed-row){width:min(300px,100%)!important;max-width:none!important}
+.mooted-app .mooted-gift-embed-row{width:300px!important;max-width:100%!important;flex:0 0 auto}
+.mooted-app .mooted-gift-embed{box-sizing:border-box;width:100%!important;max-width:none!important;margin:4px 0 0!important;padding:0!important;overflow:hidden;border:1px solid var(--ct-border,var(--theme-border,#3a3641))!important;border-radius:12px!important;background:var(--ct-panel,var(--theme-panel,#1e1d24))!important;box-shadow:none!important;font-family:"DM Sans",sans-serif}
+.mooted-app .mooted-gift-embed>header{display:flex!important;align-items:center!important;gap:16px!important;margin:0!important;padding:18px 18px 16px!important;border:0!important;border-bottom:1px solid var(--ct-border,var(--theme-border,#34303b))!important;background:transparent!important}
+.mooted-app .mooted-gift-embed>header>i{display:grid!important;place-items:center;flex:none;width:52px!important;height:52px!important;margin:0!important;border-radius:50%!important;background:var(--ct-selected,#2e2c34)!important;color:#a59dff!important}
+.mooted-app .mooted-gift-embed>header>i svg{width:24px!important;height:24px!important}
+.mooted-app .mooted-gift-embed>header>div{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0;margin:0!important;padding:0!important}
+.mooted-app .mooted-gift-embed>header b{display:block;margin:0!important;color:#a59dff!important;font-size:16px!important;font-weight:700!important;line-height:1.25!important}
+.mooted-app .mooted-gift-embed>header span,.mooted-app .mooted-gift-embed>header small{display:block;margin:0!important;color:var(--ct-muted,var(--theme-muted,#b9b3c2))!important;font-size:13px!important;line-height:1.35!important}
+.mooted-app .mooted-gift-embed.gift-embed-unavailable>header{border-bottom:0!important}
+.mooted-app .mooted-gift-embed.gift-embed-unavailable>header b{color:#f04f5f!important}
+.mooted-app .mooted-gift-embed>p{margin:10px 18px 0!important;font-size:12px!important}
+.mooted-app .mooted-gift-embed>footer{display:block!important;margin:0!important;padding:12px 16px 16px!important;border:0!important;background:transparent!important}
+.mooted-app .mooted-gift-embed>footer>:is(button,a){display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;min-height:38px!important;margin:0!important;padding:8px 12px!important;border:0!important;border-radius:8px!important;background:var(--ct-accent,var(--theme-accent,#625bea))!important;color:#fff!important;font:700 14px/1 "DM Sans",sans-serif!important;text-decoration:none!important}
+.mooted-app .mooted-gift-embed>footer>button:disabled{opacity:1!important;background:#2f2b6b!important;color:#8e8aa9!important;cursor:not-allowed}
+
+/* Engagement: consecutive setting rows form one seamless container. */
+:root:has(.mooted-app) body .community-settings-shade .community-engagement .engagement-row:has(+ .engagement-row){border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;border-bottom-width:0!important;margin-bottom:0!important}
+:root:has(.mooted-app) body .community-settings-shade .community-engagement .engagement-row+.engagement-row{border-top-left-radius:0!important;border-top-right-radius:0!important;border-top-width:0!important;margin-top:0!important}
+
+/* Engagement: custom invite link. */
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-panel{padding:16px;border:1px solid var(--set-card-line,#3a3643);border-radius:10px;background:var(--set-card,#25232c)}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-panel>label{display:block;margin:0 0 8px;color:var(--set-muted,#b4b4bd);font-size:12px;font-weight:700}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-input{display:flex;align-items:center;height:42px;padding:0 12px;border:1px solid var(--set-button-line,#45414c);border-radius:8px;background:var(--set-side,#18171e);font:14px "DM Sans",sans-serif}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-input:focus-within{border-color:#7168f5}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-input.invalid{border-color:#f04f5f}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-input>span{flex:none;color:var(--set-faint,#8d8d96);white-space:nowrap}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-input>input{flex:1;min-width:0;height:100%!important;min-height:0!important;margin:0!important;padding:0 0 0 1px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--set-text,#f3f3f6);font:inherit!important;outline:0}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-error{margin:8px 0 0!important;color:#f47b87!important;font-size:12px!important}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-notice{margin:8px 0 0!important;color:#4fd18b!important;font-size:12px!important}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-panel>footer{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-panel>footer>button{height:34px!important;min-height:34px!important;padding:0 14px!important;border-radius:8px!important;font:700 13px "DM Sans",sans-serif!important}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-panel>footer>.custom-invite-save{border:0!important;background:#625bea!important;color:#fff!important}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-panel>footer>.custom-invite-save:disabled{opacity:.5}
+:root:has(.mooted-app) body .community-settings-shade .custom-invite-panel>footer>.custom-invite-secondary{border:1px solid var(--set-button-line,#45414c)!important;background:transparent!important;color:var(--set-text,#f3f3f6)!important}
+
+/* Server name header: a plain click — no press, scale, brightness or ripple effect in any state. */
+:root body .mooted-app .community-identity>.community-name,:root body .mooted-app .community-identity>.community-name:is(:hover,:active,:focus,:focus-visible){transform:none!important;scale:none!important;translate:none!important;filter:none!important;transition:none!important;animation:none!important}
+:root body .mooted-app .community-identity>.community-name *{transition:none!important;animation:none!important}
+
+/* Channel/category settings: same window size and colours as server settings. */
+@media (min-width:768px) and (pointer:fine), (min-width:1024px) {
+ :root:has(.mooted-app) body .community-settings-shade.settings-window{--sw-side:clamp(210px,25vw,281px);--sw-width:1240px;grid-template-rows:min(900px,calc(100dvh - 44px))!important}
+ :root:not([data-theme="light"]):not([data-theme="midnight"]):not([data-colour-theme="true"]):has(.mooted-app) body .community-settings-shade.settings-window{--set-side:#28262e;--set-main:#1a181f;--set-line:#37343e;--set-card:#28262e;--set-active:#3c3941;--set-button-line:#423e49}
+ /* Unsaved-changes bar: compact, sticky to the bottom of the content area, never past the window edge. */
+ :root:has(.mooted-app) body .community-settings-shade.settings-window>main>.channel-unsaved-bar.channel-unsaved-bar.channel-unsaved-bar{position:sticky!important;inset:auto auto 16px auto!important;z-index:6;box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:10px!important;width:auto!important;max-width:calc(100% - 48px)!important;height:auto!important;min-height:0!important;margin:16px 24px 16px!important;padding:10px 12px 10px 16px!important;border:1px solid var(--set-line,#37343e)!important;border-radius:10px!important;background:var(--set-side,#28262e)!important;box-shadow:0 10px 30px rgba(0,0,0,.45)!important}
+ :root:has(.mooted-app) body .community-settings-shade.settings-window>main>.channel-unsaved-bar.channel-unsaved-bar.channel-unsaved-bar>b{flex:1;min-width:0;font-size:14px}
+}
+/* App-styled scrollbars in settings windows (no default arrows). */
+:root:has(.mooted-app) body .community-settings-shade:is(.settings-window,.server-settings)>:is(main,aside){scrollbar-width:thin;scrollbar-color:rgb(255 255 255 / 16%) transparent}
+:root:has(.mooted-app) body .community-settings-shade:is(.settings-window,.server-settings)>:is(main,aside)::-webkit-scrollbar{width:10px;height:10px;background:transparent}
+:root:has(.mooted-app) body .community-settings-shade:is(.settings-window,.server-settings)>:is(main,aside)::-webkit-scrollbar-button{display:none;width:0;height:0}
+:root:has(.mooted-app) body .community-settings-shade:is(.settings-window,.server-settings)>:is(main,aside)::-webkit-scrollbar-track{background:transparent}
+:root:has(.mooted-app) body .community-settings-shade:is(.settings-window,.server-settings)>:is(main,aside)::-webkit-scrollbar-thumb{background:rgb(255 255 255 / 16%);border:2px solid transparent;background-clip:padding-box;border-radius:99px}
+:root:has(.mooted-app) body .community-settings-shade:is(.settings-window,.server-settings)>:is(main,aside)::-webkit-scrollbar-thumb:hover{background-color:rgb(255 255 255 / 29%)}
+
+/* App card (directory + chat embed for app install links): server-discovery layout. */
+.app-card{display:flex;flex-direction:column}
+.app-card>.discover-card-body .discover-card-icon{border-radius:18px}
+.app-card .discover-card-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.mooted-app .message-link-previews:has(.app-card-embed-row){width:min(300px,100%)!important;max-width:none!important}
+.mooted-app .app-card-embed-row{width:300px!important;max-width:100%!important;flex:0 0 auto}
+.mooted-app .app-card.app-card-embed{width:100%;margin-top:4px;overflow:hidden;border:1px solid var(--ct-border,var(--theme-border,#3a3641));border-radius:12px;background:var(--ct-panel,var(--theme-panel,#1e1d24))}
+.mooted-app .app-card.app-card-embed .discover-card-icon{border-color:var(--ct-panel,var(--theme-panel,#1e1d24))}
+
+/* Voice activities: popout button row, running-activity row, picker placement. */
+:root body .voice-popout-v2 .voice-popout-buttons{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+:root body .voice-popout-v2 .voice-popout-buttons>button.voice-popout-activities.active{background:#1f4d33;color:#4ade80}
+:root body .voice-popout-v2 .voice-popout-buttons>button.voice-popout-activities.open{background:#3a3742}
+:root body .voice-popout-v2 .voice-popout-activity{display:flex;align-items:center;gap:10px;padding:0 2px 10px;margin-bottom:2px;border-bottom:1px solid #34303b}
+:root body .voice-popout-v2 .voice-popout-activity-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;overflow:hidden;background:#2b2a31;color:#e6e2eb}
+:root body .voice-popout-v2 .voice-popout-activity-icon svg{width:22px;height:22px}
+:root body .voice-popout-v2 .voice-popout-activity>button:not(.voice-popout-activity-leave){display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex:1;min-width:0;padding:0;border:0;background:transparent;color:#f2eff6;text-align:left;cursor:pointer;font-family:"DM Sans",sans-serif}
+:root body .voice-popout-v2 .voice-popout-activity b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+:root body .voice-popout-v2 .voice-popout-activity small{font-size:12px;color:#aaa4b3}
+:root body .voice-popout-v2 .voice-popout-activity-leave{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:#d8d3de;cursor:pointer}
+:root body .voice-popout-v2 .voice-popout-activity-leave:hover{background:#ffffff12;color:#fff}
+:root body .voice-popout-v2 .voice-popout-activity-leave svg{width:18px;height:18px}
+
+/* Voice stage: a running activity fills the stage like a screen share; participants sit in a strip below. */
+
+/* Channel list: activity name under a voice channel, with a running timer. */
+.community-channel-row .channel-row-name:has(.channel-activity-name){display:flex;flex-direction:column;justify-content:center;line-height:1.15}
+.community-channel-row .channel-activity-name{display:block;font-size:11px;font-weight:500;color:var(--ct-muted,#9c96a6)}
+/* While a game is on, the row is taller so the channel name and the game both fit. */
+:root body .mooted-app:not(#_r):not(#_s) .community-channel-list .community-channel-row>button:first-child:has(.channel-activity-name){height:46px!important;min-height:46px!important}
+:root body .mooted-app .community-channel-row .channel-row-name:has(.channel-activity-name){gap:1px;line-height:20px!important}
+:root body .mooted-app .community-channel-row .channel-activity-name,:root body .mooted-app .community-channel-row .channel-activity-name>span{line-height:14px!important}
+.community-channel-row .channel-activity-timer{margin-left:auto;padding-left:6px;font-size:11px;font-weight:600;color:#3ba55d;font-variant-numeric:tabular-nums}
+
+/* Activity picker sits above the app and settings layers. */
+body>.act-picker-backdrop{z-index:150000}
+/* The stage is a definite-size box; the game scales itself to fit it (container queries). */
+/* During an activity the mic error/retry already show in the voice panel, so the stage keeps the space. */
+.mooted-app .app-card.app-card-embed{height:auto!important;min-height:0!important}.mooted-app .app-card.app-card-embed>.discover-card-body{flex:none!important;padding-bottom:14px!important}
+:root:has(.mooted-app) body .community-settings-shade:is(.server-settings,.channel-settings)>main .custom-invite-input.custom-invite-input>input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){min-height:0!important;height:100%!important;padding:0 0 0 1px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+:root:has(.mooted-app) body .community-settings-shade:is(.server-settings,.channel-settings)>main .custom-invite-panel.custom-invite-panel>footer{margin:12px 0 0!important;padding:0!important;border:0!important;background:transparent!important;min-height:0!important;position:static!important}
+
+/* Custom invite link (Server Profile, under Description): ONE input box — fixed prefix + editable slug. */
+.community-settings-shade .custom-invite-section{margin:4px 0 24px}
+.community-settings-shade .custom-invite-section>h3{margin:0 0 4px!important;font-size:14px!important;font-weight:700!important}
+.community-settings-shade .custom-invite-section>p{margin:0 0 10px!important;font-size:13px!important;line-height:1.45!important;color:var(--set-muted,#b4b4bd)!important}
+.community-settings-shade .custom-invite-input:not(#ci-a):not(#ci-b){display:flex!important;align-items:center!important;box-sizing:border-box;height:44px!important;padding:0 12px!important;border:1px solid var(--set-button-line,#45414c)!important;border-radius:8px!important;background:var(--set-card,#25232c)!important;cursor:text}
+.community-settings-shade .custom-invite-input:not(#ci-a):not(#ci-b):focus-within{border-color:#7168f5!important}
+.community-settings-shade .custom-invite-input.invalid:not(#ci-a):not(#ci-b){border-color:#f04f5f!important}
+.community-settings-shade .custom-invite-input:not(#ci-a)>span{flex:none;color:var(--set-faint,#8d8d96);font-size:14px;white-space:nowrap;user-select:none}
+.community-settings-shade .custom-invite-input:not(#ci-a)>input:not(#ci-b):not(#ci-c){flex:1!important;width:auto!important;min-width:0!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:var(--set-text,#f3f3f6)!important;font:inherit!important;font-size:14px!important}
+
+/* Slash command header ("X used /command"): same geometry as a regular reply, so the connector
+   meets the row and the bot avatar sits below it instead of under the line. */
+.mooted-app .community-message .community-message-interaction{height:22px;margin:0 0 3px;line-height:22px}
+.mooted-app .community-message>.community-message-profile-button:has(~.community-message-content>.community-message-interaction){margin-top:25px}
+.mooted-app .community-message .community-message-interaction-spine{left:auto;right:calc(100% + 7px);top:10px;width:37px;height:11px;border-top:2px solid #595661;border-left:2px solid #595661;border-radius:10px 0 0 0;pointer-events:none}
+:root[data-theme="light"] .mooted-app .community-message .community-message-interaction-spine{border-color:#c9c3d2}
+
+/* Invite friends → Edit invite link: two even columns (caption above its dropdown), the toggle
+   underneath and the button flush left, with no inherited dialog-footer padding or divider. */
+.server-dialog.invite-friends-dialog .invite-friends-advanced{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;margin:14px 0 0!important;padding:0!important}
+.server-dialog.invite-friends-dialog .invite-friends-advanced>label:not(.server-switch){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;min-width:0;margin:0!important;font:inherit}
+.server-dialog.invite-friends-dialog .invite-advanced-caption{color:#aaa4b3;font:700 11px/1.2 "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.server-dialog.invite-friends-dialog .invite-friends-advanced .mooted-select{width:100%!important;height:38px!important;padding:0 12px!important;border-radius:8px!important;font:500 14px "DM Sans",sans-serif!important;justify-content:space-between}
+.server-dialog.invite-friends-dialog .invite-friends-advanced>.server-switch{grid-column:1/-1;margin:2px 0 0!important;padding:0!important}
+.server-dialog.invite-friends-dialog .invite-friends-advanced>footer{grid-column:1/-1;display:flex!important;justify-content:flex-start!important;height:auto!important;margin:2px 0 0!important;padding:0!important;border:0!important;background:none!important}
+.server-dialog.invite-friends-dialog .invite-friends-advanced>footer>button{height:36px;padding:0 16px;font-size:13px}
+/* The friend list keeps at least two whole rows when the options are open. */
+.server-dialog.invite-friends-dialog .invite-friends-list{min-height:120px}
+:root[data-theme="light"] .server-dialog.invite-friends-dialog .invite-advanced-caption{color:#6b6574}
+
+/* Full (main) profile type scale: bio and headings at the same size (headings bold), values right
+   under their heading, secondary text smaller and grey. The shell scales ×1.15 on desktop. */
+.full-profile-modal>main>section>b,.full-profile-modal>main .community-profile-role-heading>b{display:block;margin:0!important;color:var(--profile-theme-text,#f3f0f5)!important;font-size:12px!important;font-weight:700!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+.full-profile-modal>main>section~section,.full-profile-modal>main>*+section{margin-top:14px!important}
+.full-profile-modal>main section>b+.message-markdown,.full-profile-modal>main section>b+.full-profile-dates,.full-profile-modal>main section>b+p,.full-profile-modal>main .community-profile-role-heading+:is(.community-profile-roles,.full-profile-roles){margin-top:4px!important}
+.full-profile-modal>main section>.message-markdown,.full-profile-modal>main section>.message-markdown .md-lines{font-size:12px!important;font-weight:400!important;line-height:1.45!important}
+.full-profile-modal>main section>p{font-size:12px!important;line-height:1.4!important}
+.full-profile-modal .full-profile-dates{gap:12px!important}
+.full-profile-modal .full-profile-dates>span{gap:5px!important;font-size:12px!important}
+.full-profile-modal .full-profile-dates>span>:is(i,.mooted-member-icon,.community-member-icon){width:16px!important;height:16px!important;min-width:16px}
+.full-profile-modal .profile-local-time>span{display:block;margin-top:4px;font-size:12px}
+.full-profile-modal .profile-local-time>small{display:block;margin-top:1px;color:var(--ct-muted,#a29dab)!important;font-size:10px!important}
+
+/* Mutual friends / servers empty state: centred, even gaps, subtext smaller than the heading. */
+.full-profile-modal .full-profile-empty{height:auto!important;padding:28px 16px 20px!important;gap:0!important;text-align:center}
+.full-profile-modal .full-profile-empty>svg{width:30px!important;height:30px!important;margin:0 0 10px;color:#8f8a96}
+.full-profile-modal .full-profile-empty>b{margin:0!important;color:var(--profile-theme-text,#f3f0f5);font-size:13px!important;font-weight:700;line-height:1.3}
+.full-profile-modal .full-profile-empty>p{margin:4px 0 0!important;max-width:260px;color:var(--ct-muted,#a29dab)!important;font-size:11px!important;line-height:1.45!important}
+
+/* Mobile server header with a banner: same as without one — name (with badge) left, chevron-down at the far right. */
+@media not ((min-width:768px) and (pointer:fine)){
+ .mooted-app .community-identity.has-banner>.community-name{justify-content:flex-start!important}
+ .mooted-app .community-identity.has-banner>.community-name>span{flex:1 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+ .mooted-app .community-identity.has-banner>.community-name>svg{margin-left:auto;transform:none!important}
+ .mooted-app .community-identity.has-banner>.community-name>svg.open{transform:rotate(180deg)!important}
+}
+/* Keep the paused animation canvas within its own avatar. */
+.voice-channel-member-avatar,
+.server-hover-voice-avatar { position: relative; }
+
+.mooted-app .server-button > .server-voice-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #1daf6b;
+  box-shadow: 0 0 0 3px var(--rail-ring);
+  color: #fff;
+  pointer-events: none;
+}
+.mooted-app .server-button > .server-voice-badge > svg { width: 13px !important; height: 13px !important; margin: 0 !important; color: #fff !important; fill: currentColor; stroke-width: 2.4; }
+.mooted-app[data-server-rail-expanded="true"] .community-rail-button > .server-voice-badge { top: 1px; left: 27px; right: auto; }
+
+.sidebar-divider { display: none; }
+@media (min-width: 1024px), (min-width: 768px) and (pointer: fine) {
+  .mooted-app { --chat-sidebar-limit: calc(100vw / 1.15 - 72px - 350px - 300px - var(--expanded-sidebar-space, 0px)); }
+  .mooted-app.community-mode { --chat-sidebar-limit: calc(100vw / 1.15 - 72px - 274px - 300px - var(--expanded-sidebar-space, 0px)); }
+  .mooted-app:not(:has(> .community-members)) { --chat-sidebar-limit: calc(100vw / 1.15 - 72px - 300px - var(--expanded-sidebar-space, 0px)); }
+  .sidebar-divider {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 6px;
+    z-index: 36;
+    touch-action: none;
+    cursor: col-resize;
+  }
+  .sidebar-divider:focus-visible {
+    outline: 1px dashed var(--theme-muted, #aaa5b6);
+    outline-offset: -1px;
+  }
+  .mooted-app > :is(.community-view, .dm-view) { height: auto !important; min-height: 0; align-self: stretch; }
+}
+@media (min-width: 768px) and (pointer: fine), (min-width: 1024px) {
+  .mooted-app { --chat-sidebar-limit: calc(100vw - 72px - 350px - 300px - var(--expanded-sidebar-space, 0px)); }
+  .mooted-app.community-mode { --chat-sidebar-limit: calc(100vw - 72px - 274px - 300px - var(--expanded-sidebar-space, 0px)); }
+  .mooted-app:not(:has(> .community-members)) { --chat-sidebar-limit: calc(100vw - 72px - 300px - var(--expanded-sidebar-space, 0px)); }
+}
+@media (min-width: 768px) and (max-width: 1200px) and (pointer: fine) {
+  .mooted-app.community-mode:has(> .community-members) { --chat-sidebar-limit: calc(100vw - 64px - 220px - 300px - var(--expanded-sidebar-space, 0px)); }
+}
+
+.community-view > .community-messages::before { content: ""; flex: none; margin-top: auto; }
+.community-view > .community-messages > * { flex-shrink: 0; }
+.community-view > .community-composer-area { flex: none; }
+.mooted-app .community-rail-button:has(> .server-voice-badge) { overflow: visible !important; }
+.mooted-app { --expanded-sidebar-space: 0px; }
+.mooted-app[data-server-rail-expanded="true"] { --expanded-sidebar-space: 132px; }
+
+/* Match the account card fade on profiles opened from chat and member lists. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.reduce-motion) body:has(.mooted-app) :is(
+    .note-author-card,
+    .dm-member-profile-card,
+    .dm-person-panel,
+    .full-profile-shade
+  ):not(.mobile-profile-backdrop *) {
+    animation: server-settings-fade-in 180ms ease-out !important;
+  }
+
+  :root:not(.reduce-motion) body:has(.mooted-app) .mobile-profile-backdrop {
+    animation: server-settings-fade-in 180ms ease-out !important;
+  }
+}
+
+.mooted-app .mooted-gift-embed > header > i svg.lucide-gift,
+.mooted-app .mooted-gift-embed > header > i svg.lucide-gift * {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+}
+
+.mooted-app .community-message-reactions button > .reaction-hover-card {
+  pointer-events: none !important;
+}

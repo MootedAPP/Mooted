@@ -1,0 +1,62 @@
+/* Server settings on phones: the same sheet, list and plain pages as account settings (m3-settings.css).
+   Everything here is inside the phone breakpoint, so the desktop window is untouched. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ .mobile-app-sheet-settings .server-settings{--set-side:var(--ms-bg);--set-main:var(--ms-bg);--set-card:var(--ms-card);--set-hover:var(--ms-card-press);--set-line:var(--ms-line);--set-text:var(--ms-text);--set-muted:var(--ms-muted);--set-faint:var(--ms-muted);--set-primary:#6158f0;--set-button-line:var(--ms-field-line)}
+ :root body .mobile-app-sheet-settings .community-settings-shade.server-settings:not(#_s){position:absolute!important;inset:0!important;z-index:1!important;display:block!important;width:100%!important;height:100%!important;padding:0!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:hidden!important;transform:none!important}
+ :root body .mobile-app-sheet-settings .server-settings:not(#_s),:root body .mobile-app-sheet-settings .server-settings:not(#_s) :is(button,input,textarea,b,h1,h2,h3,p,small,span,label){font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+ .server-settings.mobile-community-page>.mobile-settings-index{visibility:hidden}
+ .mobile-app-sheet-settings .mobile-settings-signout.pss-delete{display:flex;align-items:center;width:100%;color:#f0616d!important}
+
+ /* A page */
+ :root body .server-settings:not(#_s)>main{position:absolute!important;inset:0!important;z-index:2;width:100%!important;height:100%!important;padding:0 16px calc(48px + env(safe-area-inset-bottom))!important;border-radius:0!important;background:var(--ms-bg)!important;overflow:hidden auto!important;scrollbar-width:none;scrollbar-gutter:auto!important}
+ :root body .server-settings:not(#_s)>main::-webkit-scrollbar{display:none}
+ :root body .server-settings:not(#_s)>main>.mobile-community-heading:not(#_t){position:sticky!important;top:0!important;z-index:40!important;display:flex!important;align-items:center!important;gap:14px!important;box-sizing:border-box!important;height:auto!important;min-height:0!important;margin:0 -16px 18px!important;padding:22px 16px 12px!important;border:0!important;border-bottom:1px solid var(--ms-line)!important;background:var(--ms-bg)!important}
+ :root body .server-settings:not(#_s)>main:has(>.mobile-roles)>.mobile-community-heading:not(#_t){display:none!important}
+ :root body .server-settings:not(#_s)>main>.mobile-community-heading>button{flex:none;width:40px!important;height:40px!important;min-height:0!important;margin:0 0 0 -6px!important;border-radius:50%;color:var(--ms-text)!important}
+ :root body .server-settings:not(#_s)>main>.mobile-community-heading svg{width:24px!important;height:24px!important}
+ :root body .server-settings:not(#_s)>main>.mobile-community-heading>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ms-text)!important;font-size:22px!important;line-height:1.2!important;font-weight:800!important;text-align:left!important}
+ :root body .server-settings:not(#_s)>main>.community-settings-close{display:none!important}
+ :root body .server-settings:not(#_s)>main>:not(h1,.mobile-community-heading,.mobile-roles,.community-settings-close){max-width:none!important;margin:0!important;padding:0!important}
+ :root body .server-settings:not(#_s)>main p{color:var(--ms-muted)!important;font-size:14px!important;line-height:20px!important}
+ :root body .server-settings:not(#_s)>main small{color:var(--ms-muted)!important;font-size:13px!important;line-height:18px!important}
+ :root body .server-settings:not(#_s)>main :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),textarea,.mooted-select){border:1px solid var(--ms-field-line)!important;border-radius:12px!important;background:var(--ms-field)!important;color:var(--ms-text)!important;font-size:16px!important;font-weight:400!important}
+ :root body .server-settings:not(#_s)>main .settings-search-field{border:1px solid var(--ms-field-line)!important;border-radius:12px!important;background:var(--ms-field)!important}
+ :root body .server-settings:not(#_s)>main .settings-search-field>input{border:0!important;background:none!important}
+ :root body .server-settings:not(#_s)>main :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),.mooted-select){min-height:46px!important}
+ /* The bar at the top already says these. */
+ :root body .server-settings:not(#_s)>main :is(.discovery-settings-v3,.audit-settings,.invite-settings-v2)>header h2{display:none!important}
+ :root body .server-settings:not(#_s)>main :is(.discovery-settings-v3,.audit-settings,.invite-settings-v2)>header{margin:0 0 16px!important;padding:0!important}
+
+ /* Plain sections with a line between them, no boxes */
+ :root body .server-settings:not(#_s)>main :is(.engagement-section,.safety-setup-section){box-sizing:border-box;margin:0!important;padding:22px 0!important;border:0!important;border-top:1px solid var(--ms-line)!important;border-radius:0!important;background:none!important}
+ :root body .server-settings:not(#_s)>main :is(.safety-setup-section:first-child,.engagement-intro+.engagement-section){padding-top:0!important;border-top:0!important}
+ :root body .server-settings:not(#_s)>main :is(.engagement-section>h3,.safety-setup-heading h2,.safety-setup-heading h3,.community-overview>h2){margin:0 0 4px!important;padding:0!important;color:var(--ms-text)!important;font-size:17px!important;line-height:23px!important;font-weight:700!important}
+ :root body .server-settings:not(#_s)>main .engagement-section>p{margin:0 0 16px!important;padding:0!important}
+ :root body .server-settings:not(#_s)>main .engagement-intro{margin:0 0 20px!important;padding:0!important}
+ :root body .server-settings:not(#_s)>main .custom-invite-panel{padding:0!important;border:0!important;background:none!important}
+ :root body .server-settings:not(#_s)>main .safety-setup-heading{margin:0 0 14px!important;padding:0!important}
+ :root body .server-settings:not(#_s)>main .safety-verification-options{margin:0!important;padding:0!important}
+ :root body .server-settings:not(#_s)>main .safety-setup-row{padding:0!important}
+
+ /* Server Profile */
+ :root body .server-settings:not(#_s) .community-overview>h2{margin:24px 0 12px!important;padding:22px 0 0!important;border:0!important;border-top:1px solid var(--ms-line)!important}
+ :root body .server-settings:not(#_s) .community-overview>h2:first-child{display:none!important}
+ :root body .server-settings:not(#_s) .community-overview>.engagement-section{border-top:0!important;padding:0!important}
+ :root body .server-settings:not(#_s) .community-branding-label,:root body .server-settings:not(#_s) .community-overview>label{color:var(--ms-text)!important;font-size:15px!important;font-weight:600!important}
+ :root body .server-settings:not(#_s) .community-branding-label{display:block;margin:0 0 10px!important}
+ :root body .server-settings:not(#_s) :is(.branding-row,.branding-banner-row){margin:0 0 24px!important;padding:0!important;border:0!important;background:none!important}
+ :root body .server-settings:not(#_s) .branding-row{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:16px!important}
+ :root body .server-settings:not(#_s) .branding-row>.community-icon-preview{flex:none;width:76px!important;height:76px!important}
+ :root body .server-settings:not(#_s) .branding-row>div:last-child{flex:1;min-width:0}
+ :root body .server-settings:not(#_s) .community-banner-preview{width:100%!important;border-radius:12px!important}
+ :root body .server-settings:not(#_s) .community-banner-preview:not(:has(>img)){aspect-ratio:auto!important;height:84px!important;min-height:0!important}
+
+ :root body .server-settings:not(#_s)>main :is(.audit-list,.discovery-settings-v3>form){border:0!important;border-radius:16px!important;background:var(--ms-card)!important}
+ :root body .server-settings:not(#_s)>main .audit-list time{font-size:12px!important}
+ :root body .server-settings:not(#_s)>main .template-primary{width:100%!important;min-height:48px!important;border-radius:12px!important}
+}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ /* The delete confirmation slides up like the other pop-ups. */
+ :root body .server-settings:not(#_s)>.community-delete-shade{position:absolute!important;inset:0!important;padding:0!important;place-items:end stretch!important;align-items:end!important}
+ :root body .server-settings:not(#_s)>.community-delete-shade>.community-delete-modal{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box;border-width:1px 0 0!important;border-radius:22px 22px 0 0!important;padding-bottom:env(safe-area-inset-bottom)!important}
+}

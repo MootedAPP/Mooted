@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Webhook embed editor preview</title></head><body><div id="root"></div><script type="module">
+import React from 'react';import {createRoot} from 'react-dom/client';import {WebhookSender} from '/src/webhook-sender.jsx';import '/src/d2-webhooks.css';
+const Link=({children,...props})=>React.createElement('a',props,children);createRoot(document.getElementById('root')).render(React.createElement(WebhookSender,{Link}));
+</script></body></html>

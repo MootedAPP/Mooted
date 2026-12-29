@@ -1,0 +1,3 @@
+import React from 'react';
+// Solid megaphone for announcement channels.
+export const AnnouncementIcon=React.forwardRef(({size=24,strokeWidth,className='',...props},ref)=><svg ref={ref} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" className={'announcement-icon '+className} aria-hidden="true" {...props}><g transform="rotate(-10 12 12)" style={{fill:'currentColor',stroke:'none'}}><path d="M10.4 6.900H6.300a4.600 4.600 0 0 0 0 9.200h4.100V6.900Z"/><path d="M12 6.800 19.300 2.900c1-.5 2.200.2 2.200 1.300v14.600c0 1.100-1.200 1.800-2.200 1.300L12 16.200V6.800Z"/><path d="M5.700 17.700h4.100l.9 3.100c.3 1.100-.5 2.200-1.600 2.200h-.8c-.8 0-1.400-.5-1.600-1.200l-1-4.100Z"/></g></svg>);

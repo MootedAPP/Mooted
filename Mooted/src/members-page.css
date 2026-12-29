@@ -1,0 +1,97 @@
+/* Members page (table view). Scoped to .members-page-v2 so the older layers don't leak in. */
+.community-members-page.members-page-v2>main{padding:16px 22px 22px;gap:0}
+.members-page-v2 .community-members-toolbar{gap:8px;margin-bottom:12px}
+.members-page-v2 .community-members-toolbar>div{align-items:baseline;gap:8px}
+.members-page-v2 .community-members-toolbar h2{font-size:16px;font-weight:700;color:#f3f1f6}
+.members-page-v2 .community-members-toolbar>div>span{font-size:12px;color:#c9c5cf}
+.members-page-v2 .community-members-toolbar>label{width:224px;height:44px;padding:0 12px;border:1px solid #3f3c46;border-radius:8px;background:#232229;gap:8px}
+.members-page-v2 .community-members-toolbar>label svg{width:16px;height:16px;color:#c1bdc8}
+.members-page-v2 .community-members-toolbar>label input{font-family:inherit;font-size:13px;color:#eeebf2}
+.members-page-v2 .community-members-toolbar>label input::placeholder{color:#a9a5b0}
+.members-page-v2 .members-sort-button{height:44px;padding:0 12px;border:1px solid #3f3c46;border-radius:8px;background:#232229;color:#f0edf3;display:flex;align-items:center;gap:7px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.members-page-v2 .members-sort-button svg{width:16px;height:16px}
+.members-page-v2 .members-sort-button:hover,.members-page-v2 .members-sort-button.open{background:#2d2b33}
+
+.members-page-v2 .community-members-table{display:flex;flex-direction:column;flex:1;min-height:0;border:1px solid #34323a;border-bottom:0;border-radius:10px 10px 0 0;background:#222128;overflow:auto}
+.members-page-v2 .community-members-table-body{flex:1}
+.members-page-v2 .community-members-table-head,.members-page-v2 .community-members-table-row{min-width:900px;grid-template-columns:minmax(220px,2.2fr) minmax(130px,1fr) minmax(130px,1fr) minmax(150px,1fr) minmax(170px,1.3fr) 40px;column-gap:16px;padding:0 14px}
+.members-page-v2 .community-members-table-head{position:sticky;top:0;z-index:1;height:30px;background:#222128;border-bottom:1px solid #34323a}
+.members-page-v2 .community-members-table-head>b{color:#d4d0d9;font-size:11px;font-weight:600;letter-spacing:0}
+.members-page-v2 .members-head-filter{justify-self:start;display:inline-flex;align-items:center;gap:5px;height:24px;margin-left:-6px;padding:0 6px;border:0;border-radius:5px;background:transparent;color:#d4d0d9;font:600 11px/1 inherit;font-family:inherit;cursor:pointer}
+.members-page-v2 .members-head-filter svg{width:12px;height:12px;color:#a19caa}
+.members-page-v2 .members-head-filter:hover,.members-page-v2 .members-head-filter.open{background:#2e2c34;color:#fff}
+.members-page-v2 .members-head-filter.active,.members-page-v2 .members-head-filter.active svg{color:#a59dff}
+.members-page-v2 .community-members-table-row{min-height:50px;padding-top:6px;padding-bottom:6px;border-bottom:1px solid #2c2a31;color:#e4e1e8}
+.members-page-v2 .community-members-table-row:hover{background:#28272e}
+.members-page-v2 .community-members-table-row>span{font-size:13px;color:#e0dde5}
+.members-page-v2 .member-table-name{display:flex;align-items:center;gap:10px;min-width:0}
+.members-page-v2 .member-table-name .community-member-avatar{width:32px;height:32px;flex:none}
+.members-page-v2 .member-table-name>span{display:flex;flex-direction:column;min-width:0;gap:1px}
+.members-page-v2 .member-table-name strong{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.members-page-v2 .member-table-name small{font-size:11px;color:#a9a5b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.members-page-v2 .community-members-table-row em{display:inline-block;padding:5px 8px;border-radius:6px;background:#17161b;color:#ecebef;font-size:11px;font-weight:700;font-style:normal}
+.members-page-v2 .member-table-actions{display:flex;justify-content:center}
+.members-page-v2 .members-table-empty{margin:0;padding:28px 16px;text-align:center;color:#a9a5b0;font-size:13px}
+
+.member-row-kebab{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#1b1a20;color:#c9c5cf;cursor:pointer}
+.member-row-kebab svg{width:16px;height:16px;fill:currentColor}
+.member-row-kebab:hover,.member-row-kebab.open{background:#34323b;color:#fff}
+
+.members-page-v2>main>footer{width:auto!important;max-width:none!important;margin:0!important;align-self:stretch!important;justify-content:flex-start!important;box-sizing:border-box;display:flex!important;align-items:center;height:64px;padding:0 14px;border:1px solid #34323a;border-top:1px solid #34323a;border-radius:0 0 10px 10px;background:#222128;gap:10px}
+.members-page-v2>main>footer>span:first-child{font-size:13px;color:#d4d0d9}
+.members-page-v2>main>footer .members-page-size{height:44px;min-width:86px;padding:0 12px 0 16px;border:1px solid #3f3c46;border-radius:8px;background:#232229;color:#f0edf3;display:flex;align-items:center;justify-content:space-between;gap:14px;font:500 14px/1 inherit;font-family:inherit;cursor:pointer}
+.members-page-v2>main>footer .members-page-size svg{width:16px;height:16px;transform:none;color:#c1bdc8}
+.members-page-v2 .members-pagination{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:#c9c5cf}
+.members-page-v2 .members-pagination button{width:34px;height:34px;padding:0;justify-content:center;border:1px solid #3f3c46;border-radius:8px;background:#232229;color:#f0edf3}
+.members-page-v2 .members-pagination button:disabled{opacity:.4;cursor:default}
+.members-page-v2 .members-pagination button svg{width:16px;height:16px;transform:none}
+
+.members-popover{position:fixed;z-index:30000;box-sizing:border-box;padding:6px;border:1px solid #3e3b45;border-radius:10px;background:#242329;box-shadow:0 14px 40px rgba(0,0,0,.55);overflow-y:auto;font-family:inherit}
+.members-popover>button,.members-popover .member-row-submenu>button{width:100%;min-height:40px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#ece9f0;display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 14px/1.2 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.members-popover>button>span{display:flex;align-items:center;gap:8px;min-width:0}
+.members-popover>button:hover,.members-popover>button.selected,.members-popover .member-row-submenu.open>button{background:#323039}
+.members-popover>button svg,.members-popover .member-row-submenu>button svg{width:17px;height:17px;flex:none;color:#d7d3dd}
+.members-popover>button.selected svg{color:#a59dff}
+.member-row-menu>button+button,.member-row-menu>button+.member-row-submenu,.member-row-menu>.member-row-submenu+button{border-top:1px solid #322f38;border-radius:0}
+.member-row-submenu{position:relative}
+.member-row-roles{position:absolute;left:calc(100% + 8px);top:-6px;width:220px;max-height:300px}
+.member-row-roles>button{font-weight:600}
+.member-row-roles>button>i,.members-role-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.member-row-roles>button>span{flex:1}
+.member-row-roles>button>b{display:grid;place-items:center;width:18px;height:18px;border:1px solid #6d6876;border-radius:4px}
+.member-row-roles>button>b.checked{border-color:#6c62f0;background:#6c62f0}
+.member-row-roles>button>b svg{width:13px;height:13px;color:#fff}
+@media(max-width:900px){.member-row-roles{left:auto;right:calc(100% + 8px)}}
+
+:root[data-theme="light"] .members-page-v2 .community-members-table,:root[data-theme="light"] .members-page-v2 .community-members-table-head,:root[data-theme="light"] .members-page-v2>main>footer{background:#fff;border-color:#d6d3dc}
+:root[data-theme="light"] .members-page-v2 .member-table-name strong{color:#1c1a21}
+:root[data-theme="light"] .members-page-v2 .community-members-table-row>span,:root[data-theme="light"] .members-page-v2 .members-head-filter,:root[data-theme="light"] .members-page-v2 .community-members-table-head>b{color:#3a3741}
+:root[data-theme="light"] .members-page-v2 .community-members-table-row em{background:#ecebf0;color:#2b2930}
+:root[data-theme="light"] .members-popover{background:#fff;border-color:#d6d3dc}
+:root[data-theme="light"] .members-popover>button,:root[data-theme="light"] .members-popover .member-row-submenu>button{color:#1f1d24}
+:root[data-theme="light"] .members-popover>button:hover,:root[data-theme="light"] .members-popover>button.selected{background:#f0eef4}
+
+/* Role pills in the members table (read-only; edit via ⋯ → Roles). */
+.members-page-v2 .member-table-roles{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.members-page-v2 .member-role-pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;height:24px;padding:0 9px 0 8px;border-radius:7px;background:#151419;color:#fff;font-size:12px;box-sizing:border-box}
+.members-page-v2 .member-role-pill>i{width:9px;height:9px;flex:none;border-radius:50%}
+.members-page-v2 .member-role-pill>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.members-page-v2 .member-role-pill.more{padding:0 8px;color:#c9c5cf;font-weight:700}
+.members-page-v2 .member-role-none{color:#8f8a98;font-size:12px}
+/* Roles submenu (Image 7): opens to the left, dot + bold name + purple checkbox. */
+.member-row-roles{left:auto!important;right:calc(100% + 8px);top:-6px;width:230px;padding:6px}
+.member-row-roles>button{min-height:40px;font-size:14px;font-weight:700}
+.member-row-roles>button>i{width:12px!important;height:12px!important}
+.member-row-roles>button>b{width:18px;height:18px;border:1.5px solid #77727e;border-radius:4px;background:transparent}
+.member-row-roles>button>b.checked{border-color:#625bea;background:#625bea}
+.member-row-roles.read-only>button{cursor:default}
+.member-row-roles.read-only>button:hover{background:transparent}
+.member-row-roles>button:disabled{opacity:1;color:#ece9f0}
+.member-row-roles.read-only>button>b{opacity:.55}
+:root[data-theme="light"] .members-page-v2 .member-role-pill{background:#ecebf0;color:#1c1a21}
+.members-popover.member-row-menu{overflow:visible!important;max-height:none!important}
+
+/* Members table: DND and Idle got the grey offline fallback; colour them like the rest of the app. */
+.member-table-name .community-member-avatar i.status-idle{background:#f2b849!important}
+.member-table-name .community-member-avatar i.status-dnd{background:#ef5362!important}
+.member-table-name .community-member-avatar i.status-invisible{background:#74717d!important}

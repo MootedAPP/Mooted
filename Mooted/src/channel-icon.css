@@ -1,0 +1,28 @@
+.channel-icon-editor{display:flex;align-items:center;gap:18px;margin:0 0 26px;padding:16px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff04}
+.channel-icon-editor>.mooted-channel-custom-icon{width:54px;height:54px;border-radius:12px}
+.channel-icon-editor>.mooted-channel-custom-icon>svg{width:30px!important;height:30px!important}
+.channel-icon-editor p{font-size:12px;color:var(--text-muted,#aaa3b5);margin:5px 0 10px}
+.channel-icon-upload,.channel-icon-editor button{display:inline-flex;padding:7px 10px;border:1px solid #ffffff20;border-radius:6px;background:#ffffff0b;color:inherit;font:inherit;font-size:12px;cursor:pointer;margin-right:8px}
+.channel-icon-editor p[role=alert]{color:#ff8e9f}
+
+.mooted-channel-custom-icon{display:inline-flex;width:22px;height:22px;flex:none;align-items:center;justify-content:center}.mooted-channel-custom-icon>img{width:100%;height:100%;object-fit:contain;border-radius:4px}.channel-icon-editor>svg{width:38px;height:38px;color:var(--text-muted,#aaa3b5);flex:none}
+.mooted-channel-tile{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;border-radius:6px;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;transform:none;vertical-align:middle}
+.mooted-channel-tile>svg{width:16px!important;height:16px!important;opacity:.85}
+.mooted-channel-icon-badge{position:absolute;right:-4px;bottom:-4px;display:block;width:13px;height:13px;border:2px solid var(--bg-secondary,#1c1b22);border-radius:50%;overflow:hidden;background:var(--bg-secondary,#1c1b22);box-sizing:content-box}
+.mooted-channel-icon-badge>img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.community-channel-row .community-channel-icon{width:28px!important;height:28px!important;flex:0 0 28px;overflow:visible}
+.channel-icon-editor>.mooted-channel-tile{width:48px;height:48px;flex-basis:48px;border-radius:9px}
+.channel-icon-editor>.mooted-channel-tile>svg{width:26px!important;height:26px!important}
+.channel-icon-editor .mooted-channel-icon-badge{width:20px;height:20px}
+.mooted-channel-tile.has-custom-icon{background:transparent}
+.mooted-channel-main-image{display:block;width:100%;height:100%;border-radius:6px;object-fit:cover}
+.mooted-channel-tile .mooted-channel-icon-badge{display:flex;align-items:center;justify-content:center;background:var(--bg-secondary,#1c1b22);color:inherit}
+.mooted-channel-icon-badge>svg{width:10px!important;height:10px!important;flex:none}
+.channel-icon-editor .mooted-channel-icon-badge>svg{width:14px!important;height:14px!important}
+.community-view>.community-channel-header>b>.community-channel-header-icon{width:28px!important;height:28px!important;flex:0 0 28px!important;overflow:visible;margin-right:4px}
+.community-welcome>.channel-welcome-icon{background:transparent!important;overflow:visible}
+.channel-welcome-icon>.mooted-channel-tile{width:64px;height:64px;flex-basis:64px;border-radius:16px}
+.channel-welcome-icon>.mooted-channel-tile>svg{width:34px!important;height:34px!important}
+.channel-welcome-icon .mooted-channel-main-image{border-radius:16px}
+.channel-welcome-icon .mooted-channel-icon-badge{width:22px;height:22px;right:-3px;bottom:-3px;border-width:3px}
+.channel-welcome-icon .mooted-channel-icon-badge>svg{width:15px!important;height:15px!important}

@@ -1,0 +1,175 @@
+/* Shared Friends typography and rows; the mobile navigation keeps its own layout. */
+:root body .mooted-app .friends-view {
+ --friends-surface:var(--ct-layer-main,var(--theme-panel,#1e1d24));
+ --friends-raised:var(--ct-raised,var(--theme-panel-alt,#28262e));
+ --friends-selected:var(--ct-selected,#343339);
+ --friends-line:var(--ct-border,var(--theme-border,#3d3a44));
+ --friends-ink:var(--ct-text,var(--theme-text,#f2f2f5));
+ --friends-muted:var(--ct-muted,var(--theme-muted,#aaa6b2));
+ font-family:'DM Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+:root body .mooted-app .friends-view .friend-list{padding:16px;margin:0;min-height:0;overflow-y:auto}
+:root body .mooted-app .friends-view .friend-list>h3{
+ margin:10px 0 16px;padding:0;color:var(--friends-muted);font-size:13px!important;font-weight:750;letter-spacing:0;text-transform:none;
+}
+:root body .mooted-app .friends-view .friend-row{
+ min-height:66px!important;height:auto;padding:10px 8px!important;gap:12px!important;
+ margin:0!important;border:0!important;border-top:1px solid var(--friends-line)!important;border-radius:0!important;background:transparent!important;
+}
+:root body .mooted-app .friends-view .friend-row:hover{background:var(--friends-raised)!important}
+:root body .mooted-app .friends-view .friend-row>.friend-avatar{
+ width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;min-height:40px!important;max-height:40px!important;flex:0 0 40px!important;
+}
+:root body .mooted-app .friends-view .friend-row>.friend-avatar>img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}
+:root body .mooted-app .friends-view .friend-row .friend-row-name{
+ display:flex!important;align-items:center;gap:8px;font-size:16px!important;font-weight:750;line-height:1.35;color:var(--friends-ink)!important;
+}
+:root body .mooted-app .friends-view .friend-row .friend-name-text{font:inherit!important;color:inherit!important;min-width:0}
+:root body .mooted-app .friends-view .friend-row>div:nth-child(2)>span{
+ margin-top:2px;font-size:12px!important;line-height:1.4;color:var(--friends-muted)!important;
+}
+:root body .mooted-app .friends-view .friend-row>button{
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;
+ padding:8px!important;margin-left:0;border:0!important;border-radius:50%!important;
+ background:var(--friends-selected)!important;color:var(--friends-muted)!important;cursor:pointer;
+}
+:root body .mooted-app .friends-view .friend-row>button:hover{background:color-mix(in srgb,var(--friends-selected) 85%,white)!important;color:var(--friends-ink)!important}
+:root body .mooted-app .friends-view .friends-search{
+ box-sizing:border-box;height:44px;min-height:44px;margin:12px 16px 4px!important;padding:0 12px!important;
+ border:1px solid var(--friends-line)!important;border-radius:9px!important;background:var(--friends-raised)!important;gap:10px;
+}
+:root body .mooted-app .friends-view .friends-search>svg{width:21px!important;height:21px!important;flex:none;color:var(--friends-muted)!important}
+:root body .mooted-app .friends-view .friends-search>input{min-width:0;font:500 15px/1.4 'DM Sans',Inter,sans-serif!important;color:var(--friends-ink)!important}
+:root body .mooted-app .friends-view .friends-search>input::placeholder{color:var(--friends-muted);opacity:1}
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app .friends-view { container-type: inline-size; }
+ :root body .mooted-app .friends-view>.friends-tabs{
+  box-sizing:border-box;min-height:58px!important;height:auto!important;padding:8px 12px 8px 16px!important;gap:10px!important;
+  flex-wrap:nowrap;overflow:visible;border-bottom:1px solid var(--friends-line);background:transparent!important;
+ }
+ :root body .mooted-app .friends-view>.friends-tabs>b{width:auto;max-width:none;overflow:visible;font-size:17px!important;font-weight:800;margin-right:4px!important;gap:9px;white-space:nowrap;color:var(--friends-ink)}
+ :root body .mooted-app .friends-view>.friends-tabs>b>svg{width:23px!important;height:23px!important;min-width:23px!important}
+ :root body .mooted-app .friends-view>.friends-tabs>i{height:24px;margin-right:8px}
+ :root body .mooted-app .friends-view>.friends-tabs>button:not(:last-child){
+  height:34px;min-height:34px;padding:0 12px!important;max-width:none!important;font:750 16px/1.2 'DM Sans',Inter,sans-serif!important;
+  border-radius:7px;background:transparent;color:var(--friends-muted);box-shadow:none!important;
+ }
+ :root body .mooted-app .friends-view>.friends-tabs>button:is(.active,:hover):not(.add-friend):not(:last-child){background:var(--friends-selected)!important;color:var(--friends-ink)!important}
+  :root body .mooted-app .friends-view>.friends-tabs>.add-friend{background:var(--ct-accent,#4b65f1)!important;color:white!important}
+ :root body .mooted-app .friends-view>.friends-tabs>.add-friend:hover{filter:brightness(.9)}
+ :root body .mooted-app .friends-view>.friends-tabs em{display:inline-grid;place-items:center;min-width:21px;height:24px;margin-left:6px;padding:0 5px;border-radius:7px;background:#ed373d;color:white;font:750 14px/1 'DM Sans',Inter,sans-serif;font-style:normal}
+ :root body .mooted-app .friends-view>.friends-tabs>.notification-inbox-trigger{position:static!important;transform:none!important;background:transparent!important;color:var(--friends-muted)!important}
+
+ @container (max-width: 560px) {
+  :root body .mooted-app .friends-view>.friends-tabs { gap: 4px!important; padding-inline: 8px!important; }
+  :root body .mooted-app .friends-view>.friends-tabs>b { width: 24px; font-size: 0!important; gap: 0; }
+  :root body .mooted-app .friends-view>.friends-tabs>i { display: none; }
+  :root body .mooted-app .friends-view>.friends-tabs>button:not(:last-child) {
+    padding-inline: 7px!important;
+    font-size: 13px!important;
+  }
+  :root body .mooted-app .friends-view>.friends-tabs em { min-width: 16px; height: 18px; margin-left: 3px; font-size: 10px; }
+ }
+
+ @container (max-width: 340px) {
+  :root body .mooted-app .friends-view>.friends-tabs>b { display: none; }
+ }
+}
+
+:root body .mooted-app .friends-view > .add-friend-view {
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(18px, 5vw, 56px) clamp(14px, 4vw, 44px);
+  border: 0;
+}
+
+.add-friend-card {
+  width: min(100%, 540px);
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 28px);
+  color: var(--friends-ink);
+  background: var(--friends-raised);
+  border: 1px solid var(--friends-line);
+  border-radius: 15px;
+}
+
+.add-friend-card > header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.friends-view .add-friend-card h1 {
+  margin: 0 0 3px;
+  font: 750 23px/1.2 'DM Sans', sans-serif;
+  text-transform: none;
+}
+
+.friends-view .add-friend-card p {
+  margin: 0;
+  color: var(--friends-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+:root body .mooted-app .friends-view .add-friend-card > form {
+  display: grid !important;
+  height: auto !important;
+  gap: 8px;
+  padding: 0 !important;
+  border: 0;
+  background: none;
+}
+
+.add-friend-card form > label { font-size: 13px; font-weight: 700; }
+
+.add-friend-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 12px;
+  border: 1px solid var(--friends-line);
+  border-radius: 9px;
+  background: var(--friends-surface);
+}
+
+.add-friend-field:focus-within { outline: 2px solid var(--ct-accent, #4b65f1); outline-offset: 1px; }
+.add-friend-field > span { color: var(--friends-muted); }
+
+:root body .mooted-app .friends-view .add-friend-field > input {
+  min-width: 0 !important;
+  padding: 0 !important;
+  min-height: 44px;
+  color: var(--friends-ink);
+  font: inherit;
+  font-size: 16px !important;
+}
+
+:root body .mooted-app .friends-view .add-friend-card form > button {
+  justify-self: stretch;
+  min-height: 42px;
+  margin-top: 5px;
+  border-radius: 9px;
+  background: var(--ct-accent, #4b65f1);
+  color: #fff;
+}
+
+.add-friend-card form > button:disabled { opacity: .6; cursor: default; }
+
+.add-friend-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid var(--friends-line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.add-friend-result > svg { width: 16px; height: 16px; color: var(--ct-danger, #ef6d7c); }
+.add-friend-result[data-success="true"] > svg { color: var(--ct-positive, #49af7b); }
+.add-friend-result > button { margin-inline-start: auto; border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; }

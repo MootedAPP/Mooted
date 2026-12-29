@@ -1,0 +1,30 @@
+.message-rich-embed,.message-link-preview:not(.mooted-template-embed){box-sizing:border-box;width:min(520px,100%);max-width:100%;padding:16px 18px;border:1px solid #ffffff0d;border-left:4px solid var(--embed-color,#8374b5);border-radius:5px;background:var(--ct-raised,var(--theme-panel,#25232c));color:var(--ct-text,var(--theme-text,#eeeaf3));margin:9px 0 4px;overflow:hidden;line-height:1.5}
+.message-rich-embed h3{font-size:16px;line-height:1.5;margin:12px 0 16px}.message-rich-embed a{color:#65b1f5;text-decoration:none}.message-rich-embed a:hover{text-decoration:underline}
+.message-rich-embed .message-markdown{font-size:13px;line-height:1.6}.embed-author{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:10px}.embed-author img,.message-rich-embed footer img{width:22px;height:22px;object-fit:cover;border-radius:50%}.embed-thumbnail{float:right;width:72px;height:72px;object-fit:contain;margin:0 0 12px 16px}.embed-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.embed-fields>div{grid-column:1/-1;min-width:0}.embed-fields>div.inline{grid-column:auto}.embed-fields b{font-size:13px}.embed-image{display:block;max-width:100%;max-height:360px;height:auto;border-radius:4px;margin-top:16px;object-fit:contain}.message-rich-embed footer{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:11px;opacity:.8;background:none;padding:0;border:0}
+:root:has(.mooted-app) .message-link-preview:not(.mooted-template-embed){padding:16px 18px!important;width:min(520px,100%)!important;max-width:100%!important;background:var(--ct-raised,var(--theme-panel,#25232c))!important}
+.message-link-preview.service-youtube{--embed-color:#ff3049}.message-link-preview:not(.mooted-template-embed)>header{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:12px!important}.message-link-preview:not(.mooted-template-embed)>header>b{font-size:12px;font-weight:500;opacity:.7}.message-link-preview:not(.mooted-template-embed)>header>span{font-size:14px;font-weight:700}.message-link-preview:not(.mooted-template-embed)>.message-link-preview-title{display:block;font-size:16px!important;line-height:1.5!important;margin-bottom:18px!important}.message-link-preview:not(.mooted-template-embed) .message-link-preview-media{display:block;margin-top:12px}.message-link-preview:not(.mooted-template-embed) .message-link-preview-media>img{width:100%!important;max-height:320px!important;object-fit:cover;border-radius:4px}
+@media(max-width:600px){.embed-fields{grid-template-columns:1fr}.message-rich-embed{padding:12px}.embed-thumbnail{width:56px;height:56px}}
+
+/* The border supplies the accent; legacy inset shadows would double it. */
+:root:has(.mooted-app) .message-link-preview:not(.mooted-template-embed){box-shadow:none!important;border-left:4px solid var(--embed-color,#8374b5)!important}
+.message-link-preview.service-spotify{--embed-color:#1ed760}.message-link-preview.service-twitch{--embed-color:#9146ff}.message-link-preview.service-x{--embed-color:#8e8996}.message-link-preview.service-github{--embed-color:#f0edf4}
+/* Click-to-load placeholder for remote embed images (also link-preview thumbnails and GIFs from unknown hosts) */
+.embed-image-gate.offsite-image-gate{display:flex;align-items:center;justify-content:center;width:100%;max-width:400px;min-height:72px;margin-top:6px;padding:10px 12px;border:1px dashed #4b4655;border-radius:8px;background:#ffffff08;color:#c9c3d2;font:600 12px/1.3 inherit;cursor:pointer}
+.embed-image-gate.offsite-image-gate:hover{background:#ffffff12;color:#fff}
+.message-rich-embed .embed-image-gate{display:flex;align-items:center;justify-content:center;width:100%;min-height:72px;margin-top:10px;padding:10px 12px;border:1px dashed #4b4655;border-radius:8px;background:#ffffff08;color:#c9c3d2;font:600 12px/1.3 inherit;cursor:pointer}
+.message-rich-embed .embed-image-gate.embed-thumbnail{float:right;width:80px;min-height:80px;margin:0 0 8px 12px;font-size:11px;text-align:center}
+.message-rich-embed .embed-image-gate:hover{background:#ffffff12;color:#fff}
+
+/* Generic chat article styles use a horizontal flex row. Rich embeds are cards
+   whose title, body, fields and footer must instead stack inside that row. */
+:root body :is(.community-messages,.dm-message-content,.whs-preview) article.message-rich-embed{
+ display:block!important;box-sizing:border-box;flex:none;min-width:0;
+ width:min(520px,100%);max-width:100%;height:auto;max-height:none;
+ padding:14px 16px!important;margin:8px 0 4px!important;
+ border:1px solid var(--ct-border,#ffffff12);border-left:4px solid var(--embed-color,#625bea);
+ border-radius:6px;background:var(--ct-raised,var(--theme-panel,#25232c));
+}
+:root body article.message-rich-embed>h3{display:block;margin:0 0 8px!important;font-size:16px;line-height:1.4}
+:root body article.message-rich-embed>.message-markdown{display:block;margin:0;line-height:1.5}
+:root body article.message-rich-embed>.embed-fields{display:grid}
+:root body article.message-rich-embed>footer{display:flex;align-items:center}

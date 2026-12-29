@@ -1,0 +1,6 @@
+/* The base stylesheet enlarges the app to 115%. Every desktop window uses its
+   natural size instead, with viewport dimensions kept in the same coordinate space. */
+@media (min-width:768px) and (pointer:fine),(min-width:1024px){
+  :root .mooted-app{transform:none!important;zoom:1!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;min-width:0!important;box-sizing:border-box}
+  :root .mooted-app .settings-overlay{inset:0!important;width:100%!important;height:100%!important;transform:none!important;max-height:none;box-sizing:border-box}
+}

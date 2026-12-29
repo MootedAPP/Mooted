@@ -1,0 +1,20 @@
+/* "Customise your badges" in the profile editor (badge-settings.jsx). Settings styles are strong, so these insist. */
+:root:root body .badge-settings:not(#_p){margin:12px 0 0;padding:16px;border:1px solid color-mix(in srgb,currentColor 11%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 5%,transparent)}
+:root:root body .ps .badge-settings>h3:not(#_p){margin:0 0 3px;font-size:15px!important;font-weight:700;line-height:20px;color:inherit!important}
+:root:root body .ps .badge-settings>p:not(#_p){margin:0;font-size:13px!important;line-height:18px;color:var(--ps-soft)!important}
+.badge-settings-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:14px 0}
+:root:root body .ps .badge-settings-tile:not(#_p){position:relative;display:grid;place-items:center;width:100%;height:50px;min-height:0!important;margin:0;padding:0;border:0;border-radius:10px;background:#0000004d!important;color:inherit!important;cursor:pointer;filter:none;transition:background .12s,opacity .12s}
+:root:root body .ps .badge-settings-tile:not(#_p):hover{background:#00000073!important}
+:root[data-theme="light"]:root body .ps .ps-card:not([style*="--profile-theme-bg"]) .badge-settings-tile:not(#_p){background:#241f3024!important}
+:root[data-theme="light"]:root body .ps .ps-card:not([style*="--profile-theme-bg"]) .badge-settings-tile:not(#_p):hover{background:#241f303b!important}
+.badge-settings-tile>img{width:28px;height:28px;object-fit:contain;transition:opacity .12s}
+.badge-settings-tile>svg{position:absolute;top:4px;right:4px;width:17px;height:17px;opacity:0;transition:opacity .12s}
+.badge-settings-tile:is(:hover,:focus-visible)>svg{opacity:.75}
+.badge-settings-tile.is-hidden>img{opacity:.3;filter:saturate(.7)}
+.badge-settings-tile.is-hidden>svg{opacity:1}
+.badge-settings-tile.dragging{opacity:.4}
+.badge-settings-tile:is(.badge-drop-before,.badge-drop-after):after{content:"";position:absolute;top:4px;bottom:4px;width:3px;border-radius:3px;background:#8178ff;pointer-events:none}
+.badge-settings-tile.badge-drop-before:after{left:-6px}.badge-settings-tile.badge-drop-after:after{right:-6px}
+:root:root body .ps .badge-settings-view:not(#_p){display:block;width:100%;height:36px;min-height:0!important;margin:0;padding:0;border:0;border-radius:10px;background:color-mix(in srgb,currentColor 11%,transparent)!important;color:inherit!important;font-size:14px!important;font-weight:600;cursor:pointer;filter:none}
+:root:root body .ps .badge-settings-view:not(#_p):hover{background:color-mix(in srgb,currentColor 18%,transparent)!important}
+@media(hover:none){.badge-settings-tile>svg{opacity:.6}}

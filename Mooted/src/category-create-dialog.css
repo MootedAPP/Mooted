@@ -1,0 +1,34 @@
+/* The parts of the Create category window that Create channel does not have; the rest comes from channel-create-dialog.css. */
+.category-create{--cat-field:#26252c;--cat-line:#3a3842;--cat-text:#ecebef;--cat-muted:#a3a0aa}
+:root[data-theme=light] .category-create{--cat-field:#f5f5fa;--cat-line:#d6d6e2;--cat-text:#1b1b25;--cat-muted:#5b5d6d}
+:root[data-colour-theme=true] .category-create{--cat-field:var(--ct-raised,#26252c);--cat-line:var(--ct-border,#3a3842);--cat-text:var(--ct-text,#ecebef);--cat-muted:var(--ct-muted,#a3a0aa)}
+:root body .category-create .cat-lead{margin:0 0 14px;color:var(--cat-muted);font-size:13.5px;line-height:1.45}
+.cat-preview{margin:0 0 18px;padding:12px 14px 14px;border:1px solid var(--cat-line);border-radius:10px;background:var(--cat-field)}
+.cat-preview>div{display:flex;align-items:center;gap:6px;color:var(--cat-muted);font-size:13px;font-weight:600}
+:root body .category-create .cat-preview>div>span{display:block;min-width:0;overflow:hidden;color:var(--cat-text);text-overflow:ellipsis;white-space:nowrap}
+.cat-preview svg{width:13px;height:13px;flex:none}
+.cat-preview>div>svg:last-child{margin-left:auto}
+.cat-preview>i{display:block;width:46%;height:8px;margin:12px 0 0 16px;border-radius:4px;background:var(--cat-muted);opacity:.28}
+.cat-preview>i:last-child{width:32%}
+.cat-ideas{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+:root body .category-create .cat-ideas>button{display:inline-flex;align-items:center;gap:7px;width:auto;height:30px;min-height:0;margin:0;padding:0 11px;border:1px solid var(--cat-line);border-radius:8px;background:transparent;color:var(--cat-text);font-size:13px;font-weight:600;cursor:pointer}
+:root body .category-create .cat-ideas>button:hover{background:var(--cat-field)}
+:root body .category-create .cat-ideas>button.on{border-color:#7a73ff;box-shadow:inset 0 0 0 1px #7a73ff}
+.cat-ideas>button>i{width:10px;height:10px;border-radius:50%}
+:root[data-theme=light] .cat-ideas>button>i{box-shadow:inset 0 0 0 1px #8b8d9e}
+.cat-ideas>button>svg{width:13px;height:13px;stroke-width:3}
+.cat-roles{max-height:132px;margin-top:0;overflow-y:auto}
+:root body .category-create>footer{padding-top:20px!important}
+/* Light and colour themes for the parts taken from Create channel */
+:root[data-theme=light] body .category-create.category-create.ccd-v2{border-color:#d6d6e2!important;background:#fff!important;color:#1b1b25}
+:root[data-theme=light] body .category-create .ccd-name,:root[data-theme=light] body .category-create .ccd-name>input{border-color:#cfcfdd;background:#fff!important;color:#1b1b25}
+:root[data-theme=light] body .category-create .ccd-name>input::placeholder{color:#6b6d7c}
+:root[data-theme=light] body .category-create :is(.ccd-label,.ccd-private b){color:#1b1b25}
+:root[data-theme=light] body .category-create .ccd-private p{color:#5b5d6d}
+:root[data-theme=light] body .category-create .ccd-cancel{border-color:#d6d6e2;background:#f0f0f6;color:#1b1b25}
+:root[data-theme=light] body .category-create .ccd-close:hover{background:#ececf4;color:#1b1b25}
+:root[data-colour-theme=true] body .category-create.category-create.ccd-v2{border-color:var(--ct-border)!important;background:var(--ct-solid,var(--ct-panel))!important;color:var(--ct-text)}
+:root[data-colour-theme=true] body .category-create :is(.ccd-name,.ccd-cancel){border-color:var(--ct-border);background:var(--ct-raised);color:var(--ct-text)}
+/* On phones the window fills its sheet, edge to edge. */
+.mobile-app-sheet .category-create.category-create.ccd-v2{width:100%!important;max-width:none!important;border:0!important;border-radius:0!important}
+:root body .mobile-app-sheet .category-create>footer>button{flex:1;white-space:nowrap}

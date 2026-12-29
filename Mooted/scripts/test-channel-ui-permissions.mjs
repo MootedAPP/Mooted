@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {channelUiPermissions,canManageChatMessages} from '../src/channel-ui-permissions.js';
+const detail={community:{ownerId:1},permissions:{administrator:true},channels:[{id:7,permissions:{manageMessages:false,sendMessages:false}}]};
+assert.equal(canManageChatMessages(channelUiPermissions(detail,7,1)),true,'Owner retains message management');
+assert.equal(canManageChatMessages({administrator:true}),true,'Administrator needs no separate management flag');
+assert.equal(canManageChatMessages({manageMessages:true}),true);
+assert.equal(canManageChatMessages(channelUiPermissions({...detail,permissions:{},community:{ownerId:9}},7,2)),false,'Ordinary members stay restricted');
+assert.equal(canManageChatMessages(channelUiPermissions({...detail,rolePreview:{id:5}},7,1)),false,'Role preview must not inherit owner/admin privileges');
+assert.equal(channelUiPermissions({...detail,permissions:{},community:{ownerId:9}},7,2).sendMessages,false,'Channel denies remain intact');
+console.log('Owner/admin message actions, ordinary-member denial and restricted role preview passed.');

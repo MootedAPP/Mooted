@@ -1,0 +1,1 @@
+export const verificationQuestions=[['purpose','What does your bot do?',40],['features','What are its main features and commands?',30],['data','What user data does it access, store, and retain?',30],['safety','How do you prevent abuse and protect user data?',30],['support','How can users contact you or get support?',15]];

@@ -1,0 +1,41 @@
+/* The badges window and what is in it (badge-window.jsx). */
+.badge-window-shade{position:fixed;inset:0;z-index:1000700;display:grid;place-items:center;box-sizing:border-box;padding:24px;background:#07060ccc;animation:badge-window-in .16s ease-out}
+.badge-window{--bw-side:var(--ct-panel,#2b2833);--bw-main:color-mix(in srgb,var(--bw-side) 86%,#000);--bw-soft:color-mix(in srgb,currentColor 7%,transparent);--bw-muted:color-mix(in srgb,currentColor 72%,transparent);position:relative;display:grid;grid-template-columns:272px minmax(0,1fr);box-sizing:border-box;width:min(850px,100%);height:min(720px,calc(100dvh - 48px));overflow:hidden;border:1px solid var(--ct-border,#ffffff1c);border-radius:16px;outline:0;background:var(--bw-main);color:var(--ct-text,#f3effa);box-shadow:0 30px 90px #000a;font:15px/1.45 'DM Sans','Segoe UI',sans-serif}
+:root body .badge-window>main{background:var(--bw-main)!important}:root body .badge-window :is(.badge-list h3,.badge-panel h3,aside>h2,main>header h2){color:inherit!important}:root body .badge-window>main>header{color:inherit!important}
+:root[data-theme="light"]:has(.mooted-app) .badge-window{--bw-side:#f1eff8;--bw-main:#fff;border-color:#d8d3e6;color:#1f1b2b}
+.badge-window :is(h2,h3,p,hr,ol){margin:0;padding:0}
+.badge-window button{border:0;color:inherit;font:inherit}
+.badge-window :is(button,a):focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+.badge-window>aside{display:flex;min-height:0;flex-direction:column;background:var(--bw-side)}
+.badge-window>aside>h2{padding:26px 24px 0;font-size:21px;font-weight:750;overflow-wrap:anywhere}
+.badge-window>aside>p{padding:6px 24px 0;color:var(--bw-muted);font-size:14px}
+.badge-list{flex:1;min-height:0;padding:20px 24px;overflow:hidden auto;scrollbar-width:thin}
+.badge-list h3{margin:24px 0 11px;font-size:15px;font-weight:650}
+.badge-list nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge-list nav button{display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:0;border-radius:11px;background:var(--bw-soft);transition:background .15s}
+.badge-list nav button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.badge-list nav button[aria-pressed=true]{background:#625bea40;box-shadow:inset 0 0 0 1.5px #8f88ff}
+.badge-list nav img{width:25px;height:25px;object-fit:contain}
+.badge-list button.locked img{filter:grayscale(1);opacity:.5}.badge-panel li.locked img,.badge-panel img.locked{opacity:.42}
+.badge-window .badge-side-button{margin:14px 16px 16px;padding:11px;border-radius:10px;background:var(--bw-soft);font-weight:650}
+.badge-side-button:hover{background:color-mix(in srgb,currentColor 14%,transparent)!important}
+.badge-window-close{position:absolute;z-index:3;top:16px;right:16px;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;background:none}
+.badge-window-close:hover{background:var(--bw-soft)}
+.badge-window>main{display:flex;min-width:0;flex-direction:column;align-items:center;gap:18px;padding:32px 34px 34px;overflow:hidden auto;scrollbar-width:thin}
+.badge-window>main>*{flex:none}
+:root body .badge-window>main>header{display:block!important;min-height:0;padding:0!important;border:0!important;background:none!important;text-align:center}
+.badge-window>main>header h2{font:900 30px/1.1 Archivo,'Arial Black','DM Sans',sans-serif;font-stretch:125%;text-transform:uppercase}
+.badge-window>main>header>img{display:block;width:148px;height:148px;margin:0 auto 14px;object-fit:contain;filter:drop-shadow(0 12px 18px #0006);animation:badge-pop .34s cubic-bezier(.2,1.4,.4,1)}.badge-window>main>header>img.locked{filter:grayscale(1);opacity:.45}
+.badge-window>main>header>img:is([src*=bug-hunter],[src*=plus-badge]){scale:1.25}
+.badge-window>main>header>img[src*=bot-developer]{width:112px;height:112px;margin-block:18px}
+.badge-window>main>header>span{color:var(--bw-muted);font-size:15px}
+.badge-window>main>header p{margin-top:5px;font-size:14px;color:var(--bw-muted)}
+.badge-panel{box-sizing:border-box;width:100%;padding:19px 20px;border-radius:14px;background:var(--bw-soft)}
+.badge-panel h3{font-size:15.5px;font-weight:700}.badge-panel p{margin-top:5px;color:var(--bw-muted)}
+.badge-panel>:is(a,button){display:inline-block;margin-top:14px;padding:10px 17px;border-radius:10px;background:#625bea;color:#fff!important;font-weight:650;text-decoration:none!important}.badge-panel>:is(a,button):hover{background:#746df5}
+
+:root body .profile-badges>.profile-badge-item{cursor:pointer}
+@keyframes badge-window-in{from{opacity:0}}
+@keyframes badge-pop{from{opacity:0;transform:scale(.8)}}
+@media(max-width:767px){.badge-window-shade{place-items:end center;padding:0}.badge-window{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);width:100%;height:94dvh;border-width:1px 0 0;border-radius:20px 20px 0 0}.badge-window>aside>h2{padding:20px 62px 0 18px}.badge-window>aside>p{display:none}.badge-list{display:flex;flex:none;align-items:center;gap:8px;padding:14px 18px;overflow:auto hidden;scrollbar-width:none}.badge-list h3{display:none}.badge-list nav{display:flex}.badge-list nav button{width:46px}.badge-window .badge-side-button{margin:0 18px 14px}.badge-window>main{gap:16px;padding:22px 16px calc(26px + env(safe-area-inset-bottom))}.badge-panel{padding:17px 15px}}
+@media(prefers-reduced-motion:reduce){.badge-window-shade,.badge-window>main>header>img{animation:none}}

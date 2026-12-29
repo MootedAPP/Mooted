@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+const source=await fs.readFile('src/main.jsx','utf8');
+const start=source.indexOf('  const videoRequests=React.useRef');
+const end=source.indexOf('  const stopVideoTrack',start);
+function setup(){
+ let resolve,requests=0,enabled=false,error='',constraints;
+ const cameraFacing={current:'user'};
+ const stream={tracks:[],addTrack(track){this.tracks.push(track)},removeTrack(track){this.tracks=this.tracks.filter(item=>item!==track)}};
+ const streamRef={current:stream};
+ const track={stopped:false,stop(){this.stopped=true}};
+ const captured={getVideoTracks:()=>[track],getTracks:()=>[track]};
+ const context={mobile:true,cameraFacing,React:{useRef:value=>({current:value}),useCallback:fn=>fn},streamRef,peersRef:{current:new Map()},navigator:{mediaDevices:{getUserMedia:options=>{constraints=options;requests++;return new Promise(done=>{resolve=done})}}},screenConstraints:()=>({}),quality:'720',shareFps:30,cameraOn:false,sharingScreen:false,user:{settings:{}},publishMediaState(){},setCameraOn:value=>enabled=value,setSharingScreen(){},setMediaRevision(){},setError:value=>error=value,tuneScreenSender(){}};
+ const add=vm.runInNewContext(source.slice(start,end)+';addVideoTrack',context);
+ return {add,streamRef,stream,track,cameraFacing,constraints:()=>constraints,finish:()=>resolve(captured),requests:()=>requests,enabled:()=>enabled,error:()=>error};
+}
+const duplicate=setup();
+const first=duplicate.add('camera');
+await duplicate.add('camera');
+assert.equal(duplicate.requests(),1,'Rapid taps must request the camera only once');
+assert.equal(duplicate.constraints().video.facingMode.ideal,'user');
+duplicate.finish();await first;
+assert.equal(duplicate.enabled(),true);
+assert.equal(duplicate.stream.tracks.length,1);
+duplicate.track.onended();
+assert.equal(duplicate.track.stopped,true);
+assert.equal(duplicate.enabled(),false);
+assert.equal(duplicate.stream.tracks.length,0);
+const left=setup(),pending=left.add('camera');
+left.streamRef.current=null;left.finish();await pending;
+assert.equal(left.track.stopped,true,'A camera arriving after leaving must stop');
+assert.equal(left.enabled(),false);
+assert.equal(left.stream.tracks.length,0);
+const rejoined=setup(),oldRequest=rejoined.add('camera');
+rejoined.streamRef.current={addTrack(){throw Error('Old request leaked into the new call')}};
+rejoined.finish();await oldRequest;
+assert.equal(rejoined.track.stopped,true);
+assert.equal(rejoined.error(),'');
+console.log('Mobile camera rapid taps, stopping capture, leave-during-permission and call-switch races passed.');
+
+const rear=setup();rear.cameraFacing.current='environment';const rearRequest=rear.add('camera');
+assert.equal(rear.constraints().video.facingMode.ideal,'environment');
+assert.equal('deviceId' in rear.constraints().video,false);
+rear.finish();await rearRequest;
+console.log('Mobile front/back camera constraints passed.');

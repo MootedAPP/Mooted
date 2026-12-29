@@ -1,0 +1,22 @@
+.appearance-layout{max-width:740px;margin:0 auto;padding:6px 0 30px}
+.appearance-layout .appearance-theme-title{font-size:20px;margin:0 0 8px}
+.appearance-layout>p{font-size:12px;opacity:.7;margin:0 0 24px}
+.appearance-layout .appearance-default-title{font-size:12px;margin:20px 0 12px}
+:root:has(.mooted-app) .appearance-layout .colour-theme-settings{padding:20px 22px;margin:0 0 26px;border-radius:10px;background:transparent!important;border-color:#8b7c9d45;backdrop-filter:none}
+.appearance-layout .colour-theme-settings h2{font-size:14px}
+.appearance-layout .colour-theme-settings p{font-size:11px;margin:7px 0 15px}
+.appearance-layout .colour-theme-swatches{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 20px}
+:root:has(.mooted-app) .appearance-layout .colour-theme-swatches>button{width:42px;height:44px;min-width:0;flex:none;border-radius:7px}
+.appearance-layout .colour-theme-swatches>button>span{display:none}
+.appearance-layout .colour-theme-settings h3{font-size:12px}
+.appearance-layout .colour-theme-custom-list>div{padding:5px}
+.appearance-layout .colour-theme-custom-list>div>button:first-child{min-height:34px}
+:root:has(.mooted-app) .appearance-layout .app-icon-settings{margin:26px 0 0;padding:0 0 25px;border:0;border-bottom:1px solid #8b7c9d35;border-radius:0;background:transparent}
+.appearance-layout .app-icon-settings h2{font-size:16px}.appearance-layout .app-icon-settings h2>svg{display:none}
+.appearance-layout .app-icon-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.appearance-layout .app-icon-grid>div{width:46px}
+.appearance-layout .app-icon-grid>div>button{width:44px;height:44px;border-radius:10px}
+.appearance-layout .app-icon-grid>div>span{display:none}
+.appearance-layout .app-icon-preview{padding-top:14px;margin-top:17px;border:0}
+
+:root:has(.mooted-app) .appearance-layout section.colour-theme-settings.colour-theme-settings{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0;margin:26px 0;backdrop-filter:none!important}
