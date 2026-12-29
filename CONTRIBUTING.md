@@ -1,0 +1,35 @@
+# Contributing
+
+Bug reports, fixes and translations are welcome. For a larger feature, open an issue first so we can agree on the approach before you spend time on it.
+
+## Set up
+
+Once the source is published, follow [Run it locally](README.md#run-it-locally). Vite reloads client changes, and `npm run dev` restarts the server when server files change.
+
+## Make a change
+
+- Keep each pull request to one subject, and match the style of the file you are editing.
+- Files in `public/docs/` and `src/generated/` are generated. Change their sources in `scripts/` or `content/`, then run `npm run build`.
+- Check permissions on the server. Hiding a button in the client is not access control.
+- For anything visible, add a screenshot, and check a narrow phone width and the light theme.
+- Never commit `.env` files, databases, real user data or server addresses.
+
+## Test
+
+Tests are plain Node scripts. Run one directly, or all of them:
+
+```sh
+npm run build
+node scripts/test-role-icons-themes.mjs
+npm test
+```
+
+Many tests start their own server with a temporary database, so they do not touch your local data. Some older tests are out of date and fail on `main`. `npm test` ignores those by name (see `scripts/run-tests.mjs`) and fails on any other. Repairing one is a good first contribution.
+
+## Licence
+
+Mooted uses the [AGPL-3.0](LICENSE). By sending a contribution, you agree to license it under the same terms, and you confirm that you have the right to do so. If you include someone else's code or artwork, say where it comes from and add it to [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## Conduct
+
+Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
