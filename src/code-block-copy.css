@@ -1,0 +1,7 @@
+.message-markdown .md-copyable-code{position:relative;padding-right:48px;min-height:40px;box-sizing:border-box}
+.message-markdown .md-copyable-code>.md-code-copy{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:28px;height:28px;min-height:0;margin:0;padding:5px;border:1px solid var(--ct-border,#ffffff16);border-radius:5px;background:var(--ct-raised,#25222d);color:var(--ct-muted,#aaa3b5);cursor:pointer;line-height:1;transition:background .15s,color .15s}
+.message-markdown .md-code-copy svg{width:15px;height:15px;pointer-events:none}
+.message-markdown .md-copyable-code>.md-code-copy:hover{background:var(--ct-hover,#35303f);color:var(--ct-text,#f2edf9)}
+.message-markdown .md-code-copy:focus-visible{outline:2px solid #a999ff;outline-offset:2px}
+.message-markdown .md-copyable-code>.md-copy-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.message-markdown .md-copyable-code>.md-code-copy{transition:none}}

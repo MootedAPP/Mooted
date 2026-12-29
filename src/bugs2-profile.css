@@ -1,0 +1,20 @@
+/* #bugs-2 (4 Dec 2026) fixes. Imported after every other layer except a11y-modes.css. */
+
+/* Task 3: illustrated profile frames draw a crest 112cqw wide (and sometimes a 106cqw foot), so
+   they stick out past the card's sides. In cards that scroll (member popouts, DM cards, the
+   decoration picker preview) that overflow became scrollable and showed a horizontal scrollbar.
+   Layout containment turns the frame's overflow into ink overflow: it still paints exactly where
+   it did (rising over popouts, tucked into clipping cards) but no longer widens the scroller. */
+.mdec-pf{contain:layout}
+/* The picker preview scrolls, so it clips: leave room at the sides for the crest's 6cqw overhang
+   (e.g. Cat Nap's tail) instead of cutting it off at a 2px gutter. */
+.deco-picker-preview{padding-inline:max(18px,5.6%)}
+
+/* Task 5: on mobile each member group is a rounded card (#24212b, 14px; mobile.css) whose rows run
+   edge to edge with square corners, so nameplate art poked out past the card's rounded corners.
+   The card can't clip (its header sits above it), so the first and last rows take its radius;
+   the rows already clip their nameplate (overflow:hidden), so the art follows the curve. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+  .community-members:not(.dm-search-results)>section>:is(.member-group-header,.member-group-header+[data-row-space])+.community-member-list-item>.community-member-row{border-top-left-radius:14px!important;border-top-right-radius:14px!important}
+  .community-members:not(.dm-search-results)>section>.community-member-list-item:last-child>.community-member-row{border-bottom-left-radius:14px!important;border-bottom-right-radius:14px!important}
+}

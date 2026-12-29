@@ -1,0 +1,51 @@
+/* One look for every dropdown: a quiet box, and a menu whose chosen row is filled with the accent and ticked. */
+:root{--dd-bg:#29272f;--dd-hover:#36333e;--dd-line:#46434e;--dd-text:#f1eff5;--dd-muted:#aaa6b3;--dd-pick:#625bea}
+:root[data-theme=midnight]{--dd-bg:#17171f;--dd-hover:#252530;--dd-line:#363644}
+:root[data-theme=light]{--dd-bg:#fff;--dd-hover:#efedf4;--dd-line:#d0cbd9;--dd-text:#1d1b22;--dd-muted:#6b6575}
+:root[data-colour-theme=true]:has(.mooted-app){--dd-bg:var(--ct-solid,#29272f);--dd-hover:var(--ct-hover,#ffffff14);--dd-line:var(--ct-border,#46434e);--dd-text:var(--ct-text,#f1eff5);--dd-muted:var(--ct-muted,#aaa6b3)}
+
+/* The box. Dropdowns that sit inside a box of their own keep it. */
+:root body .mooted-select.mooted-select.mooted-select:not(#dd,.chat-audio-speed,.status-clear *,.member-sort *){
+ box-sizing:border-box;min-height:36px;padding-block:0!important;padding-inline:12px 10px!important;
+ border:1px solid var(--dd-line)!important;border-radius:7px!important;
+ background:var(--dd-bg)!important;color:var(--dd-text)!important;
+ font-weight:500!important;box-shadow:none!important;
+}
+:root body .mooted-select.mooted-select.mooted-select:not(#dd,.chat-audio-speed,.status-clear *,.member-sort *):is(:hover,[aria-expanded=true]):not(:disabled){border-color:color-mix(in srgb,var(--dd-line) 65%,var(--dd-muted))!important}
+:root body .mooted-select.mooted-select:not(#dd):focus-visible{outline:2px solid var(--dd-pick)!important;outline-offset:1px}
+:root body .mooted-select.mooted-select:not(#dd)[data-empty]>span{color:var(--dd-muted)}
+:root body .mooted-select.mooted-select>svg{width:16px;height:16px;flex:none;color:var(--dd-muted)}
+.mooted-select[aria-expanded=true]>svg{transform:rotate(180deg)}
+
+/* The menu. */
+:root body .mooted-select-menu.mooted-select-menu:not(#dd),
+:root body .language-picker-menu.language-picker-menu:not(#dd),
+:root body .bot-select-menu.bot-select-menu:not(#dd),
+:root body .discovery-select-menu.discovery-select-menu:not(#dd){
+ box-sizing:border-box;border:1px solid var(--dd-line)!important;border-radius:7px!important;
+ background:var(--dd-bg)!important;color:var(--dd-text)!important;box-shadow:0 12px 30px #0006!important;
+}
+:root body .mooted-select-menu.mooted-select-menu:not(#dd){max-width:none!important;padding:4px!important;overflow-y:auto!important;scrollbar-width:thin}
+:root body .mooted-select-menu.mooted-select-menu:not(#dd)>button{
+ display:flex;align-items:center;justify-content:flex-start;gap:7px;box-sizing:border-box;width:100%;min-height:32px;padding:6px 10px 6px 8px;
+ border:0;border-radius:4px;background:transparent!important;color:var(--dd-text)!important;
+ font-family:inherit;font-size:14px;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;
+}
+:root body .mooted-select-menu.mooted-select-menu>button>span{min-width:0;flex:1;overflow-wrap:anywhere}
+:root body .mooted-select-menu.mooted-select-menu>button>svg{width:16px;height:16px;flex:none;color:inherit;visibility:hidden}
+:root body .mooted-select-menu.mooted-select-menu>button.selected>svg{visibility:visible}
+:root body .mooted-select-menu.mooted-select-menu:not(#dd)>button.active:not(.selected){background:var(--dd-hover)!important}
+:root body .mooted-select-menu.mooted-select-menu:not(#dd)>button:disabled{opacity:.5;cursor:default}
+:root body .mooted-select-menu.mooted-select-menu:not(#dd)>button.selected:not(:disabled),
+:root body .language-picker-menu.language-picker-menu:not(#dd) .language-picker-option.selected,
+:root body .bot-select-menu.bot-select-menu:not(#dd)>button.selected,
+:root body .discovery-select-menu.discovery-select-menu:not(#dd)>button.selected{background:var(--dd-pick)!important;color:#fff!important}
+:root body .mooted-select-menu.mooted-select-menu:not(#dd)>button.selected.active:not(:disabled){background:color-mix(in srgb,var(--dd-pick) 90%,#fff)!important}
+.language-picker-menu .language-picker-option.selected :is(small,svg){color:inherit!important}
+.language-picker-menu .language-picker-option{border-radius:4px}
+.discovery-select-menu>button.selected svg{color:inherit!important}
+
+@media (pointer:coarse){
+ :root body .mooted-select.mooted-select.mooted-select:not(#dd,.chat-audio-speed,.status-clear *,.member-sort *){min-height:42px}
+ :root body .mooted-select-menu.mooted-select-menu:not(#dd)>button{min-height:44px!important;font-size:15px}
+}

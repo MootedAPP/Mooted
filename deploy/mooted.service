@@ -1,0 +1,66 @@
+[Unit]
+Description=Mooted production application
+After=network.target
+
+[Service]
+Type=simple
+User=mooted
+Group=mooted
+WorkingDirectory=/opt/mooted
+EnvironmentFile=/etc/mooted.env
+ExecStart=/usr/bin/node /opt/mooted/server.js
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+# Sandboxing. The same process parses uploads (sharp, FFmpeg child process), so keep it
+# as confined as possible. Check the result with: systemd-analyze security mooted
+# No setuid/file-capability privilege gain.
+NoNewPrivileges=true
+# Private /tmp and /var/tmp (multer and FFmpeg temp files are not visible to other services).
+PrivateTmp=true
+# Whole file system read-only except the paths listed in ReadWritePaths.
+ProtectSystem=strict
+# No access to /home, /root or /run/user.
+ProtectHome=true
+ReadWritePaths=/var/lib/mooted
+# No physical device nodes (only /dev/null, /dev/zero, /dev/urandom and similar pseudo devices).
+PrivateDevices=true
+# Read-only /proc/sys, /sys and the kernel module, log and cgroup interfaces.
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+# Only IP and local sockets: no netlink, packet or Bluetooth sockets.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# No new namespaces (stops a compromised parser building a container escape).
+RestrictNamespaces=true
+# Block personality() changes.
+LockPersonality=true
+# Refuse to create realtime scheduling and SUID/SGID files.
+RestrictRealtime=true
+RestrictSUIDSGID=true
+# No Linux capabilities at all. Port 4173 is above 1023, so none are needed.
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Only the normal system-call set for services (no mount, reboot, module loading, ptrace, ...).
+# If a start fails with "Bad system call", look in "journalctl -k" or "journalctl -u mooted"
+# for the call, then allow it with SystemCallFilter=<name> rather than removing the filter.
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+SystemCallArchitectures=native
+# Resource ceilings so a runaway upload or decoder cannot take down the host.
+# Raise MemoryMax if the log shows the service killed under real load (video uploads
+# are processed by FFmpeg inside this cgroup).
+MemoryMax=2G
+TasksMax=512
+# Deliberately NOT set: MemoryDenyWriteExecute=true. V8 (Node's JavaScript engine) maps
+# memory that is writable and executable for JIT code, so the service would crash at start.
+# NOT set either: PrivateNetwork=true, because the service must accept connections and
+# send e-mail and push notifications; and WatchdogSec, because Node does not send
+# systemd keep-alive notifications. Use an external health check on /api/health instead.
+
+[Install]
+WantedBy=multi-user.target

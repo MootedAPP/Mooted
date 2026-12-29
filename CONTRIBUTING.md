@@ -4,7 +4,7 @@ Bug reports, fixes and translations are welcome. For a larger feature, open an i
 
 ## Set up
 
-Once the source is published, follow [Run it locally](README.md#run-it-locally). Vite reloads client changes, and `npm run dev` restarts the server when server files change.
+Follow [Run it locally](README.md#run-it-locally). Vite reloads client changes, and `npm run dev` restarts the server when server files change.
 
 ## Make a change
 

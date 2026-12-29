@@ -1,0 +1,229 @@
+.profile-badges > a,
+.profile-badges > .profile-badge-item {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: block;
+  transform: none;
+}
+
+.profile-badges > a:hover,
+.profile-badges > a:focus-visible,
+.profile-badges > .profile-badge-item:hover,
+.profile-badges > .profile-badge-item:focus-visible {
+  border: 0;
+  background: transparent;
+  transform: none;
+}
+
+.profile-badges > a > img,
+.profile-badges > .profile-badge-item > img {
+  width: 22px;
+  height: 22px;
+}
+
+.profile-display-name {
+  display: flex !important;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding-right: 0 !important;
+}
+
+.profile-display-name .profile-badges {
+  margin-left: 8px !important;
+  gap: 4px;
+  flex: 0 0 auto;
+  position: static !important;
+}
+
+.dm-profile-card .profile-display-name,
+.dm-sidebar-profile .profile-display-name {
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+  flex-wrap: nowrap;
+}
+
+.dm-profile-card .profile-display-name > span:first-child,
+.dm-sidebar-profile .profile-display-name > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dm-profile-card .profile-display-name .profile-badges,
+.dm-sidebar-profile .profile-display-name .profile-badges {
+  margin-left: auto !important;
+  padding-left: 9px;
+}
+
+.profile-display-name .profile-badges > a > img,
+.profile-display-name .profile-badges > .profile-badge-item > img {
+  width: 18px;
+  height: 18px;
+}
+
+.profile-badge-item {
+  position: relative;
+  cursor: default;
+}
+
+.account-display-name {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.account-display-name > b {
+  min-width: 0;
+}
+
+.account-display-name .profile-badges {
+  flex: 0 0 auto;
+  margin-left: 0;
+  gap: 2px;
+}
+
+.account-display-name .profile-badges > a > img,
+.account-display-name .profile-badges > .profile-badge-item > img {
+  width: 13px;
+  height: 13px;
+}
+
+.account-strip {
+  border-color: color-mix(in srgb, var(--account-accent) 38%, #302d37) !important;
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--account-accent) 76%, transparent), 0 8px 24px #0005 !important;
+}
+
+.account-strip .account-identity:hover {
+  background: color-mix(in srgb, var(--account-accent) 13%, #2b2932) !important;
+}
+
+.moot-user-card {
+  border-color: color-mix(in srgb, var(--profile-accent) 78%, #3a3741) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.62), 0 0 0 1px color-mix(in srgb, var(--profile-accent) 24%, transparent) !important;
+}
+
+.moot-user-banner {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--profile-accent) 82%, #111017), color-mix(in srgb, var(--profile-accent) 38%, #09080c)) !important;
+}
+
+.moot-user-avatar {
+  background: var(--profile-accent) !important;
+}
+
+.moot-user-name {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.moot-user-name > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moot-user-name .profile-badges {
+  margin-left: auto;
+  padding-left: 9px;
+  flex: 0 0 auto;
+}
+
+.moot-user-name .profile-badges > a > img,
+.moot-user-name .profile-badges > .profile-badge-item > img {
+  width: 18px;
+  height: 18px;
+}
+
+.moot-user-card .moot-edit-profile {
+  border-color: color-mix(in srgb, var(--profile-accent) 82%, white) !important;
+  background: var(--profile-accent) !important;
+}
+
+.moot-user-card .moot-action-group {
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--profile-accent) 55%, transparent);
+}
+
+.profile-badge-item:hover .profile-badge-popout,
+.profile-badge-item:focus-visible .profile-badge-popout {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.staff-badge-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.staff-badge-list .staff-badge-actions > button {
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #4a4652;
+  border-radius: 7px;
+  background: #302d37;
+  color: #e7e3ea;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 800 9px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.staff-badge-list .staff-badge-actions > button:hover {
+  background: #3a3642;
+}
+
+.staff-badge-list .staff-badge-actions > button.active {
+  border-color: #625bea;
+  background: #4d47a9;
+}
+
+.staff-badge-list .staff-badge-actions > button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.staff-badge-list .staff-badge-actions > button img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
+.profile-badge-popout {
+  width: max-content;
+  max-width: 180px;
+  padding: 8px 10px;
+  border: 1px solid #4c4854;
+  border-radius: 7px;
+  background: #302e37;
+  color: #f5f3f7;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  display: block;
+  text-align: center;
+}
+
+/* A shared, subtle container keeps profile badges visually grouped. */
+.profile-badges{padding:3px 6px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff09;gap:4px;box-sizing:border-box}
+:is(.full-profile-identity,.community-member-profile,.dm-profile-card,.dm-sidebar-profile,.settings-profile-preview) .server-tag-chip{padding:3px 6px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff0b}
+:root[data-colour-theme=true] .profile-badges{border-color:var(--ct-border);background:var(--ct-hover)}
+
+
+/* Compact, equal badge slots without extra padding from profile headings. */
+:is(.profile-display-name,.full-profile-identity,.settings-profile-preview,.profile-preview-badges) .profile-badges,.profile-badges{display:inline-flex!important;align-items:center!important;gap:3px!important;width:max-content!important;min-width:0!important;height:26px!important;padding:3px 5px!important;border-width:1px!important;border-color:#ffffff12;border-radius:7px!important;box-sizing:border-box;line-height:1!important}
+.profile-badges>.profile-badge-item,.profile-badges>.profile-badge-item:has(img[src="/plus-badge.png"]){display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;flex:0 0 18px!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;cursor:pointer}
+.profile-badges>.profile-badge-item>img{display:block!important;position:static!important;width:18px!important;height:18px!important;max-width:none!important;object-fit:contain!important;flex-shrink:0!important;transform:none!important;margin:0!important}
+.profile-badges>.profile-badge-item>img[src="/plus-badge.png"]{position:static!important;inset:auto!important;width:25px!important;height:25px!important;flex:0 0 25px!important;transform:none!important;animation:none!important}

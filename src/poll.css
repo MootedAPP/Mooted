@@ -1,0 +1,153 @@
+/* Colours for every poll surface: dark, light, and custom colour themes. */
+.poll-card,.poll-dialog,.poll-closed-notice,.poll-emoji-layer{--pl-card:#24222b;--pl-row:#2f2d38;--pl-hover:#393644;--pl-line:#ffffff1a;--pl-text:#f1eff5;--pl-muted:#aca8b7;--pl-accent:#6c63ff;--pl-fill:#6c63ff52;--pl-win:#3ba55d;--pl-win-fill:#3ba55d4d;--pl-bad:#ff8585}
+:root[data-theme=light] :is(.poll-card,.poll-dialog,.poll-closed-notice,.poll-emoji-layer){--pl-card:#fff;--pl-row:#eff0f6;--pl-hover:#e4e6f0;--pl-line:#d5d8e4;--pl-text:#1c1d26;--pl-muted:#5c5f70;--pl-accent:#5148e0;--pl-fill:#5148e033;--pl-win:#22804a;--pl-win-fill:#2f9e5c40;--pl-bad:#bd2b3b}
+:root[data-colour-theme=true] :is(.poll-card,.poll-dialog,.poll-closed-notice,.poll-emoji-layer){--pl-card:var(--ct-raised,#24222b);--pl-row:var(--ct-hover,#2f2d38);--pl-hover:var(--ct-selected,#393644);--pl-line:var(--ct-border,#ffffff1a);--pl-text:var(--ct-text,#f1eff5);--pl-muted:var(--ct-muted,#aca8b7)}
+:root[data-colour-theme=true] .poll-dialog{--pl-card:var(--ct-solid,#24222b)}
+
+/* Shared buttons. The :root body prefix keeps generic message and dialog button styles out. */
+:root body :is(.poll-card,.poll-dialog,.poll-emoji-layer) .poll-button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;height:36px;margin:0;padding:0 16px;border:0;border-radius:8px;background:var(--pl-row);color:var(--pl-text)!important;font:inherit;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:none;cursor:pointer}
+:root body :is(.poll-card,.poll-dialog,.poll-emoji-layer) .poll-button:hover:not(:disabled){background:var(--pl-hover)}
+:root body :is(.poll-card,.poll-dialog) .poll-button.primary{background:#625bea;color:#fff!important}
+:root body :is(.poll-card,.poll-dialog) .poll-button.primary:hover:not(:disabled){background:#6c64f3}
+:root body .poll-card .poll-button.danger{background:#c93a4a;color:#fff!important}
+:root body .poll-card .poll-button.danger:hover:not(:disabled){background:#da4a5a}
+:root body :is(.poll-card,.poll-dialog) .poll-button:disabled{opacity:.45;cursor:default}
+:root body .poll-card .poll-text{display:inline;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:6px 4px;border:0;background:none;color:var(--pl-text)!important;font:inherit;font-weight:600;line-height:1;white-space:nowrap;box-shadow:none;cursor:pointer}
+:root body .poll-card .poll-text:hover{text-decoration:underline;text-underline-offset:3px}
+:is(.poll-card,.poll-dialog) button:focus-visible{outline:2px solid var(--pl-accent);outline-offset:2px}
+:root body :is(.poll-card,.poll-dialog) .poll-error{margin:0;color:var(--pl-bad)!important;font-size:14px}
+
+/* Create a poll dialog: the header and buttons stay put while the middle scrolls. */
+.poll-dialog-backdrop{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:rgb(0 0 0 / 62%)}
+.poll-dialog{box-sizing:border-box;display:flex;flex-direction:column;width:min(500px,calc(100vw - 24px));max-height:min(780px,calc(100dvh - 32px));overflow:hidden;border-radius:14px;background:var(--pl-card);color:var(--pl-text);font:15px/1.45 'DM Sans','Segoe UI',sans-serif;box-shadow:0 24px 60px rgb(0 0 0 / 50%)}
+:root body .poll-dialog>header{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0;padding:20px 20px 12px 24px;border:0;background:none}
+.poll-dialog>header>div{min-width:0}
+:root body .poll-dialog h2{margin:0;color:var(--pl-text);font-size:21px;font-weight:700;line-height:1.3}
+.poll-dialog>header small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pl-muted);font-size:14px}
+:root body .poll-dialog .poll-close{display:grid;place-items:center;flex:none;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--pl-muted);cursor:pointer}
+:root body .poll-dialog .poll-close:hover{background:var(--pl-row);color:var(--pl-text)}
+.poll-close svg{width:21px;height:21px}
+.poll-dialog-body{flex:1;min-height:0;overflow-y:auto;padding:4px 24px 20px;scrollbar-width:thin;scrollbar-color:var(--pl-hover) transparent}
+.poll-field-head{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 8px;font-size:14px;font-weight:600}
+.poll-field-head:first-child{margin-top:4px}
+.poll-field-head small{color:var(--pl-muted);font-size:13px;font-weight:400}
+:root body .poll-dialog .poll-input{box-sizing:border-box;width:100%;min-height:44px;margin:0;border:1px solid transparent;border-radius:10px;background:var(--pl-row)!important;color:var(--pl-text)!important;font:inherit;outline:none}
+:root body .poll-dialog .poll-input:is(:focus,:focus-within){border-color:var(--pl-accent)}
+:root body .poll-dialog textarea.poll-input{display:block;field-sizing:content;max-height:130px;padding:9px 14px;font-size:17px;font-weight:600;resize:none}
+.poll-dialog .poll-input::placeholder,.poll-answer-input input::placeholder{color:var(--pl-muted);opacity:1;font-weight:400}
+.poll-answer-list{display:flex;flex-direction:column;gap:8px}
+:root body .poll-dialog .poll-answer-input{display:flex;align-items:center;gap:4px;padding:0 6px}
+:root body .poll-dialog .poll-answer-input.repeated{border-color:var(--pl-bad)}
+:root body .poll-dialog .poll-answer-input>input{flex:1;min-width:0;height:42px;margin:0;padding:0 6px;border:0;background:none!important;color:inherit;font:inherit;outline:none;box-shadow:none}
+.poll-answer-input>small{padding-right:6px;color:var(--pl-muted);font-size:13px}
+:root body .poll-dialog .poll-answer-input>button{display:grid;place-items:center;flex:none;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:var(--pl-muted);cursor:pointer}
+:root body .poll-dialog .poll-answer-input>button:hover{background:var(--pl-hover);color:var(--pl-text)}
+.poll-answer-input svg{width:20px;height:20px}
+.poll-answer-input .poll-remove-answer svg{width:17px;height:17px}
+.poll-answer-emoji .mooted-twemoji{width:22px;height:22px;margin:0}
+:root body .poll-dialog .poll-add-answer{display:flex;align-items:center;gap:10px;width:100%;height:44px;margin:0;padding:0 13px;border:1px dashed var(--pl-line);border-radius:10px;background:none;color:var(--pl-muted);font:inherit;font-weight:600;cursor:pointer}
+:root body .poll-dialog .poll-add-answer:hover{background:var(--pl-row);color:var(--pl-text)}
+.poll-add-answer svg{width:19px;height:19px}
+.poll-durations{display:flex;flex-wrap:wrap;gap:8px}
+:root body .poll-dialog .poll-durations button{height:36px;margin:0;padding:0 14px;border:0;border-radius:18px;background:var(--pl-row);color:var(--pl-text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+:root body .poll-dialog .poll-durations button:hover{background:var(--pl-hover)}
+:root body .poll-dialog .poll-durations button[aria-checked=true]{background:#625bea;color:#fff}
+:root body .poll-dialog .poll-ends{margin:10px 0 0;color:var(--pl-muted)!important;font-size:14px}
+.poll-toggles{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+:root body .poll-dialog .poll-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;height:auto;margin:0;padding:10px 0;border:0;background:none;color:var(--pl-text);font:inherit;text-align:left;cursor:pointer}
+.poll-toggle b{display:block;font-size:15px;font-weight:600}
+.poll-toggle small{color:var(--pl-muted);font-size:14px}
+.poll-toggle>i{position:relative;flex:none;width:44px;height:26px;border-radius:13px;background:var(--pl-hover);box-shadow:inset 0 0 0 1px var(--pl-line)}
+.poll-toggle>i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005}
+.poll-toggle.on>i{background:#625bea}
+.poll-toggle.on>i::after{transform:translateX(18px)}
+:root body .poll-dialog>footer{flex:none;position:static;display:flex;align-items:center;gap:8px;height:auto;margin:0;padding:14px 20px 16px 24px;border:0;border-top:1px solid var(--pl-line);background:none}
+:root body .poll-dialog>footer p{flex:1;min-width:0;margin:0;color:var(--pl-muted)!important;font-size:14px;line-height:1.3}
+:root body .poll-dialog>footer p.poll-error{color:var(--pl-bad)!important}
+.poll-emoji-layer{position:fixed;inset:0;z-index:1;display:grid;place-items:center;background:rgb(0 0 0 / 35%)}
+.poll-emoji-layer>div{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 16px)}
+:root body .poll-emoji-layer .poll-emoji-picker{position:relative!important;inset:auto!important;margin:0!important;max-width:100%;transform:none!important}
+
+/* Who voted */
+.poll-voters{height:min(520px,calc(100dvh - 32px))}
+.poll-voter-tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding:4px 24px 12px;border-bottom:1px solid var(--pl-line);scrollbar-width:thin;scrollbar-color:var(--pl-hover) transparent}
+:root body .poll-dialog .poll-voter-tabs button{display:flex;align-items:center;gap:8px;flex:none;max-width:230px;height:36px;margin:0;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--pl-muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.poll-voter-tabs button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.poll-voter-tabs .mooted-twemoji{margin-right:6px}
+:root body .poll-dialog .poll-voter-tabs button:hover{color:var(--pl-text)}
+:root body .poll-dialog .poll-voter-tabs button[aria-selected=true]{background:var(--pl-row);color:var(--pl-text)}
+.poll-voter-list{flex:1;min-height:0;overflow-y:auto;padding:12px 24px 20px}
+.poll-voter-list>div{display:flex;align-items:center;gap:12px;padding:7px 0;font-weight:600}
+.poll-voter-list img{width:34px;height:34px;flex:none;border-radius:50%;object-fit:cover}
+.poll-voter-list>div>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root body .poll-voter-list>p{margin:10px 0;color:var(--pl-muted)!important}
+
+/* Poll card in a channel. Fixed width, so it does not change size between voting and results. */
+:root body .poll-card{box-sizing:border-box;width:480px;max-width:100%;margin:6px 0 4px;padding:18px;border:1px solid var(--pl-line);border-radius:14px;background:var(--pl-card);color:var(--pl-text);font-size:15px;line-height:1.4}
+:root body .poll-card .poll-question{display:block;margin:0;padding:0;color:var(--pl-text);font-size:18px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+:root body .poll-card .poll-hint{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 0;padding:0;color:var(--pl-muted);font-size:14px}
+.poll-hint>span{display:inline-flex;align-items:center;gap:5px}
+.poll-hint svg{width:15px;height:15px}
+:root body .poll-card .poll-options{display:flex;flex-direction:column;gap:8px;margin:14px 0 0;padding:0}
+:root body .poll-card .poll-option{position:relative;isolation:isolate;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:46px;height:auto;margin:0;padding:8px 14px;overflow:hidden;border:0;border-radius:10px;background:var(--pl-row);color:var(--pl-text);font:inherit;font-weight:600;text-align:left;box-shadow:none;cursor:default}
+:root body .poll-card .poll-option.can-pick{cursor:pointer}
+:root body .poll-card .poll-option.can-pick:hover{background:var(--pl-hover)}
+:root body .poll-card .poll-option.on{box-shadow:inset 0 0 0 2px var(--pl-accent)}
+:root body .poll-card .poll-option.winner{box-shadow:inset 0 0 0 2px var(--pl-win)}
+.poll-option-bar{position:absolute;inset:0;z-index:-1;transform-origin:left;background:var(--pl-fill)}
+[dir=rtl] .poll-option-bar{transform-origin:right}
+.poll-option.winner .poll-option-bar{background:var(--pl-win-fill)}
+.poll-option-mark{display:grid;place-items:center;flex:none;box-sizing:border-box;width:20px;height:20px;border:2px solid var(--pl-muted);border-radius:50%}
+.poll-option-mark.box{border-radius:6px}
+.poll-option-mark.ghost{visibility:hidden}
+.poll-option-mark svg{width:13px;height:13px;stroke-width:3.5;color:#fff;transform:scale(0)}
+.poll-option.can-pick:hover .poll-option-mark{border-color:var(--pl-text)}
+.poll-option.on .poll-option-mark{border-color:var(--pl-accent)!important;background:var(--pl-accent)}
+.poll-option.on .poll-option-mark svg{transform:none}
+.poll-option-trophy{flex:none;width:20px;height:20px;color:var(--pl-win)}
+.poll-option-label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.poll-option-label .mooted-twemoji{flex:none;width:21px;height:21px;margin:0}
+.poll-option-result{display:flex;align-items:center;gap:10px;flex:none}
+:root body .poll-card .poll-option-result b{min-width:42px;color:var(--pl-text);font-size:15px;font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+.poll-faces{display:flex}
+:root body .poll-card .poll-faces img{box-sizing:border-box;width:24px;height:24px;margin:0 0 0 -7px;border:2px solid var(--pl-row);border-radius:50%;object-fit:cover}
+:root body .poll-card>.poll-error{margin-top:12px}
+:root body .poll-card footer.poll-footer{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;height:auto;min-height:36px;margin:12px 0 0;padding:0;border:0;background:none;box-shadow:none;color:var(--pl-muted);font-size:14px}
+:root body .poll-card footer.poll-footer>span{flex:1;min-width:max-content;margin:0;padding:0;color:var(--pl-muted)}
+.poll-footer>span>i{margin:0 6px;font-style:normal}
+:root body .poll-card .poll-footer>span>.poll-text{padding-inline:0}
+@media(max-width:480px){
+ .poll-faces{display:none}
+ .poll-dialog-body{padding-inline:18px}
+ :root body .poll-dialog>footer{flex-wrap:wrap;justify-content:flex-end;padding-inline:18px}
+ :root body .poll-dialog>footer p{flex:1 0 100%}
+ :root body .poll-dialog>footer p:empty{display:none}
+}
+
+/* The app turns motion off globally with !important, so the poll's own movement has to say so too. */
+@media(prefers-reduced-motion:no-preference){
+ :root body.has-mooted-app .poll-card.poll-card.poll-card .poll-option-bar{transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .2s!important}
+ :root body.has-mooted-app .poll-card.poll-card.poll-card .poll-option-mark svg{transition:transform .2s cubic-bezier(.3,1.6,.5,1)!important}
+ :root body.has-mooted-app .poll-dialog.poll-dialog.poll-dialog .poll-toggle>i::after{transition:transform .18s ease!important}
+}
+
+/* Highlight the poll after View poll jumps to it. */
+@keyframes poll-jump-flash{0%,100%{background-color:transparent}20%,65%{background-color:rgb(108 99 255 / 18%)}}
+:root body .mooted-app .community-messages .reply-target-flash{animation:poll-jump-flash 1.4s ease!important}
+
+/* "poll has closed" notice: the same line as the pin notice (profile-card-refresh.css, chat-type.css). */
+:root body .mooted-app .community-messages .poll-closed-notice{position:relative;display:flex;align-items:flex-start;gap:16px;padding:6px 56px 6px 24px;color:var(--pl-muted);font-size:15px;line-height:1.4}
+:root body .mooted-app .community-messages .poll-closed-notice:hover{background:var(--pl-row)}
+.poll-closed-icon{flex:none;width:18px;height:18px;margin-top:2px;color:var(--pl-muted);stroke-width:3}
+.poll-closed-notice>div{min-width:0;overflow-wrap:anywhere}
+:root body .mooted-app .community-messages .poll-closed-notice>div>:is(b,button){display:inline;height:auto;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--pl-text)!important;font:inherit!important;font-weight:700!important;text-align:start;white-space:normal}
+:root body .mooted-app .community-messages .poll-closed-notice>div>button{cursor:pointer}
+:root body .mooted-app .community-messages .poll-closed-notice>div>button:hover{text-decoration:underline}
+:root body .mooted-app .community-messages .poll-closed-notice time{margin-inline-start:6px;color:var(--pl-muted);font-size:12px!important;font-weight:500}
+.poll-closed-notice .mooted-twemoji{width:1.1em;height:1.1em;margin:0;vertical-align:-.2em}
+.poll-closed-delete{position:absolute;inset-inline-end:16px;top:3px;display:none;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:var(--pl-hover);color:var(--pl-muted);cursor:pointer}
+.poll-closed-notice:is(:hover,:focus-within) .poll-closed-delete{display:grid}
+.poll-closed-delete:hover{color:var(--pl-bad)}
+.poll-closed-delete svg{width:16px;height:16px}
+/* Generic message rules shrink times and bold text; the card keeps its own sizes. */
+:root body .mooted-app .community-messages .poll-card :is(footer,.poll-option) time,:root body .mooted-app .community-messages .poll-card footer time{margin:0;color:inherit;font:inherit!important}

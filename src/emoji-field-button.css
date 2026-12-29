@@ -1,0 +1,8 @@
+/* The emoji picker opened from a text box. Its size is worked out in emoji-field-button.jsx, so the picker always fills exactly that. */
+.emoji-field-popout{position:fixed;z-index:1100040}
+:root body .emoji-field-popout>.mooted-emoji-picker.emoji-field-picker:not(#_p):not(#_q){position:static!important;inset:auto!important;transform:none!important;width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;box-shadow:0 16px 48px rgb(0 0 0 / 45%)!important}
+.bot-modal-input{position:relative;display:flex}
+:root body .bot-modal-input>.emoji-field-button:not(#_p){position:absolute;top:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;min-height:0;margin:0;padding:0;border:0;border-radius:7px;background:none;color:var(--ct-muted,#b7b1bf);cursor:pointer}
+:root body .bot-modal-input>.emoji-field-button:not(#_p):is(:hover,[aria-expanded=true]){background:rgb(128 122 152 / 22%);color:inherit}
+:root body .bot-modal-input>.emoji-field-button>svg{width:19px;height:19px}
+:root body .bot-modal-input.has-emoji>:is(input,textarea):not(#_p){padding-right:44px}

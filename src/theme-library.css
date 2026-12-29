@@ -1,0 +1,39 @@
+/* Settings → Appearance → Your themes */
+.theme-library{--tl-text:var(--ct-text,var(--theme-text,#f1eef6));--tl-muted:var(--ct-muted,var(--theme-muted,#aaa4b1));--tl-line:var(--ct-border,var(--theme-border,#ffffff1f));--tl-soft:color-mix(in srgb,var(--tl-text) 8%,transparent);--tl-accent:var(--mooted-settings-action,#625bea);margin:8px 0 28px;color:var(--tl-text)}
+.theme-library>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+:root body .theme-library.theme-library h3{margin:0;font-size:15px;font-weight:700;line-height:20px;letter-spacing:0;text-transform:none;color:inherit}
+:root body .theme-library.theme-library>header p{margin:2px 0 0;font-size:13px;line-height:18px;color:var(--tl-muted)}
+:root body .theme-library.theme-library button{box-sizing:border-box;width:auto;min-width:0;min-height:0;margin:0;border:0;box-shadow:none;font-family:inherit;color:inherit;cursor:pointer}
+:root body .theme-library.theme-library button:disabled{cursor:default;opacity:.6}
+:root body .theme-library.theme-library button:focus-visible{outline:2px solid #8f88ff;outline-offset:2px}
+:root body .theme-library.theme-library>header>button{display:flex;align-items:center;gap:7px;flex:none;height:36px;padding:0 14px;border-radius:8px;background:var(--tl-soft);font-size:14px;font-weight:600}
+:root body .theme-library.theme-library>header>button:hover{background:color-mix(in srgb,var(--tl-text) 14%,transparent)}
+.theme-library>header>button>svg{width:17px;height:17px}
+.theme-library>ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.theme-library>ul>li{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--tl-line);border-radius:12px;background:var(--tl-soft)}
+.theme-library>ul>li.on{border-color:var(--tl-accent);box-shadow:0 0 0 1px var(--tl-accent)}
+:root body .theme-library.theme-library .theme-library-preview{position:relative;display:block;width:100%;height:112px;padding:0;overflow:hidden;border-radius:11px 11px 0 0;background:none;opacity:1}
+.theme-library-check{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--tl-accent);color:#fff}
+.theme-library-check>svg{width:13px;height:13px;stroke-width:3.4}
+.theme-library-badge{position:absolute;left:8px;bottom:8px;padding:3px 7px;border-radius:6px;background:#000000a8;color:#fff;font-size:11px;font-weight:600;line-height:14px}
+.theme-library-name{display:flex;align-items:baseline;gap:8px;min-width:0;padding:10px 12px 0}
+:root body .theme-library.theme-library .theme-library-name>button{flex:1;padding:0;overflow:hidden;background:none;font-size:14px;font-weight:600;line-height:20px;text-align:start;text-overflow:ellipsis;white-space:nowrap;cursor:text}
+.theme-library-name>small{flex:none;font-size:12px;color:var(--tl-muted)}
+:root body .theme-library.theme-library .theme-library-name>input{flex:1;box-sizing:border-box;width:0;min-width:0;height:24px;margin:-2px 0 -2px -6px;padding:0 5px;border:1px solid var(--tl-accent);border-radius:5px;background:var(--ct-raised,var(--theme-panel,#17151b));color:inherit;font:600 14px/20px inherit;font-family:inherit}
+.theme-library-actions{display:flex;gap:2px;padding:6px 7px 7px}
+:root body .theme-library.theme-library .theme-library-actions>button{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:7px;background:none;color:var(--tl-muted)}
+:root body .theme-library.theme-library .theme-library-actions>button:hover:not(:disabled){background:var(--tl-soft);color:var(--tl-text)}
+:root body .theme-library.theme-library .theme-library-actions>button.published{color:var(--ct-accent,#8d86ff)}
+:root body .theme-library.theme-library .theme-library-actions>button.danger{margin-inline-start:auto}
+:root body .theme-library.theme-library .theme-library-actions>button.danger:hover:not(:disabled){color:#ff7f87}
+.theme-library-actions svg{width:17px;height:17px}
+.theme-library>ul>li.theme-library-new{border:1.5px dashed var(--tl-line);background:none}
+:root body .theme-library.theme-library .theme-library-new>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:1;width:100%;min-height:150px;padding:12px;border-radius:11px;background:none;color:var(--tl-muted)}
+:root body .theme-library.theme-library .theme-library-new>button:hover{background:var(--tl-soft);color:var(--tl-text)}
+.theme-library-new svg{width:24px;height:24px}.theme-library-new b{font-size:14px;font-weight:600}.theme-library-new small{font-size:12px}
+.theme-library-link{display:block;margin-top:14px;font-size:13px}
+:root body .theme-library.theme-library .theme-library-link>input{box-sizing:border-box;display:block;width:100%;height:40px;margin:6px 0;padding:0 12px;border:1px solid var(--tl-line);border-radius:8px;background:var(--tl-soft);color:inherit;font:inherit;font-size:14px}
+.theme-library-link>small{color:var(--tl-muted)}
+:root body .theme-library.theme-library .theme-library-error{margin:12px 0 0;font-size:13px;color:#ff8d92}
+:root[data-theme=light] body .theme-library.theme-library .theme-library-error{color:#b3262e}
+@media(max-width:480px){.theme-library>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}:root body .theme-library.theme-library .theme-library-preview{height:96px}.theme-library-name>small{display:none}.theme-library-actions{padding:4px 3px 5px;gap:0;justify-content:space-between}:root body .theme-library.theme-library .theme-library-actions>button{width:36px;height:40px}}

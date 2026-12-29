@@ -1,0 +1,28 @@
+/* Forums on phones: one send button, a back arrow that closes the post, and a post menu above the chat bar. */
+.forum-thread-back{display:none}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ /* The channel icon sat underneath the back arrow. */
+ :root body .mooted-app .mooted-forum:not(#_f)>header{padding-left:56px!important}
+ :root body .mooted-app .mooted-forum:not(#_f)>header>svg{display:none!important}
+ :root body .mooted-app:not(#_f):has(>.mooted-forum.thread-open)>.mobile-navigation-toggle{display:none!important}
+
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread-dock{border:0!important;border-radius:0!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread>header{gap:4px!important;padding:6px 8px!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread>header>button.forum-thread-back{display:grid!important;place-items:center;flex:none;width:40px!important;height:40px!important;padding:0!important;border:0;border-radius:50%;background:none!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread>header>button.forum-thread-close{display:none!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread>header h2{display:block!important;min-width:0;overflow:hidden}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread>header h2>svg{display:none!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread>header h2>span{display:block;overflow:hidden;font-size:16px!important;text-overflow:ellipsis;white-space:nowrap}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread-menu-wrap>button{width:40px!important;height:40px!important}
+
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread>header:has(.forum-thread-menu){z-index:1000!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread-menu .forum-full-view{display:none!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread-menu button{justify-content:flex-start!important;gap:14px!important;text-align:left!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-thread-menu button>svg:not(:first-child){margin-left:auto!important}
+
+ /* The chat bar inserts its own phone send button; the forum one also knows about attachments, so keep that. */
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-reply-composer .mobile-send-message{display:none!important}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-reply-composer>.forum-send-reply{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;margin:0!important;border-radius:50%!important;background:var(--accent,#625bea)!important;color:#fff!important;opacity:1}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-reply-composer>.forum-send-reply:disabled{opacity:.45}
+ :root body .mooted-app .mooted-forum:not(#_f) .forum-reply-composer>.forum-send-reply>svg{width:19px!important;height:19px!important}
+}

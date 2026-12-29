@@ -1,0 +1,156 @@
+/* Day 2 batch (21 Nov 2026): settings */
+
+/* ---------- Shared card tokens for these settings pages (dark, then light) ---------- */
+.language-picker-trigger,.language-picker-menu,.a11y-preview,.keybind-settings{
+ --d2s-card:#222027;--d2s-card-border:#35323d;--d2s-divider:#2f2c36;--d2s-field:#26242c;--d2s-field-border:#3d3946;
+ --d2s-text:#f1eef5;--d2s-muted:#a9a3b3;--d2s-hover:#2d2b34;--d2s-selected:rgba(108,99,255,.14);--d2s-accent:#6c63ff;
+ --d2s-chip:#101014;--d2s-chip-text:#f4f2f7;--d2s-chip-border:#2a2830;--d2s-menu:#1f1e24;--d2s-menu-border:#3a3641;
+}
+:root[data-theme=light] :is(.language-picker-trigger,.language-picker-menu,.a11y-preview,.keybind-settings){
+ --d2s-card:#f7f6fa;--d2s-card-border:#dedae5;--d2s-divider:#e6e3ec;--d2s-field:#fff;--d2s-field-border:#d5d0dd;
+ --d2s-text:#1d1b22;--d2s-muted:#6b6575;--d2s-hover:#efedf4;--d2s-selected:rgba(91,81,232,.1);--d2s-accent:#625bea;
+ --d2s-chip:#2a2830;--d2s-chip-text:#fff;--d2s-chip-border:#2a2830;--d2s-menu:#fff;--d2s-menu-border:#dedae5;
+}
+
+/* ---------- Task 13: interface language picker ---------- */
+.language-time-settings>.language-picker-trigger{
+ box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;height:44px;margin:0;padding:0 12px 0 14px;
+ border:1px solid var(--d2s-field-border);border-radius:8px;background:var(--d2s-field);color:var(--d2s-text);
+ font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;text-align:left;cursor:pointer;box-shadow:none;
+}
+.language-time-settings>.language-picker-trigger:hover:not(:disabled){border-color:color-mix(in srgb,var(--d2s-field-border) 55%,var(--d2s-muted))}
+.language-time-settings>.language-picker-trigger:focus-visible,.language-time-settings>.language-picker-trigger[aria-expanded=true]{outline:none;border-color:var(--d2s-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--d2s-accent) 22%,transparent)}
+.language-picker-trigger .language-picker-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.language-picker-trigger .language-picker-chevron{flex:none;width:18px;height:18px;color:var(--d2s-muted)}
+.language-picker-trigger[aria-expanded=true] .language-picker-chevron{transform:rotate(180deg)}
+.language-picker-flag{flex:none;width:22px;height:16px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+
+.language-picker-menu{
+ position:fixed;z-index:1000010;box-sizing:border-box;display:flex;flex-direction:column;
+ border:1px solid var(--d2s-menu-border);border-radius:10px;background:var(--d2s-menu);color:var(--d2s-text);
+ box-shadow:0 16px 40px rgba(0,0,0,.45);overflow:hidden;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+:root[data-theme=light] .language-picker-menu{box-shadow:0 14px 36px rgba(48,35,65,.16)}
+.language-picker-menu:focus{outline:none}
+.language-picker-search{flex:none;display:flex;align-items:center;gap:8px;margin:8px 8px 4px;padding:0 10px;height:36px;border:1px solid var(--d2s-field-border);border-radius:7px;background:var(--d2s-field);color:var(--d2s-muted);cursor:text}
+.language-picker-search:focus-within{border-color:var(--d2s-accent)}
+.language-picker-search>svg{flex:none;width:16px;height:16px}
+.language-picker-search>input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0!important;background:transparent!important;color:var(--d2s-text)!important;font-family:inherit;font-weight:500;font-size:13px;line-height:1;outline:none!important;box-shadow:none!important}
+.language-picker-search>input::placeholder{color:var(--d2s-muted)}
+.language-picker-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 6px;scrollbar-width:thin}
+.language-picker-option{display:flex;align-items:center;gap:11px;min-height:40px;padding:6px 10px;border-radius:7px;cursor:pointer;color:var(--d2s-text);user-select:none}
+.language-picker-option.active{background:var(--d2s-hover)}
+.language-picker-option.selected{background:var(--d2s-selected)}
+.language-picker-option.selected.active{background:color-mix(in srgb,var(--d2s-selected) 100%,var(--d2s-hover) 40%)}
+.language-picker-label{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;gap:6px;overflow:hidden;white-space:nowrap}
+.language-picker-label>b{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.language-picker-label>small{font-size:13px;font-weight:500;color:var(--d2s-muted);overflow:hidden;text-overflow:ellipsis}
+.language-picker-label>small::before{content:"·";margin-right:6px}
+.language-picker-check{flex:none;width:17px;height:17px;color:var(--d2s-accent);stroke-width:2.6}
+.language-picker-empty{margin:0;padding:14px 12px 18px;color:var(--d2s-muted);font-size:13px;text-align:center}
+
+/* ---------- Task 14: accessibility preview card ---------- */
+.a11y-preview{
+ box-sizing:border-box;display:flex;flex-direction:column;gap:22px;margin:0 0 24px;padding:18px 16px;
+ border:1px solid var(--d2s-card-border);border-radius:10px;background:var(--d2s-card);color:var(--d2s-text);
+}
+.a11y-preview-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.a11y-preview .a11y-preview-button{
+ height:32px;margin:0 4px 0 0;padding:0 12px;border:1px solid transparent;border-radius:7px;
+ background:var(--ct-accent,var(--d2s-accent));color:#fff;font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer;box-shadow:none;
+}
+.a11y-preview .a11y-preview-avatar{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:#625bea;overflow:visible}
+.a11y-preview .a11y-preview-avatar>img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+:root body .a11y-preview .a11y-preview-avatar>i:is(.status-online,.status-idle,.status-dnd):not(._){
+ position:absolute!important;right:-3px!important;bottom:-3px!important;left:auto!important;top:auto!important;
+ box-sizing:border-box!important;width:15px!important;height:15px!important;margin:0!important;transform:none!important;
+ border:3px solid var(--d2s-card)!important;
+}
+/* Sample message: the real community message classes, without hover/row chrome. */
+.a11y-preview article.a11y-preview-message{
+ position:relative;display:flex;align-items:flex-start;gap:14px;margin:0!important;padding:2px 4px!important;min-height:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none;
+}
+.a11y-preview .a11y-preview-message .community-message-profile-button{flex:none;display:block;width:40px;height:40px;margin:0!important;padding:0!important;border:0;background:none}
+.a11y-preview .a11y-preview-message .community-message-avatar{position:static!important;width:40px!important;height:40px!important;margin:0!important;border-radius:50%!important;overflow:hidden;display:grid;place-items:center}
+.a11y-preview .a11y-preview-message .community-message-avatar>img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.a11y-preview .a11y-preview-message .community-message-content{flex:1;min-width:0;margin:0!important;padding:0!important}
+.a11y-preview .a11y-preview-message header{display:flex;align-items:baseline;gap:8px;margin:0 0 2px}
+.a11y-preview .a11y-preview-message .community-message-author{padding:0;border:0;background:none;font-size:15px;font-weight:600}
+:root body .a11y-preview .a11y-preview-message .a11y-preview-role{color:#eb459e!important}
+:root body .a11y-preview .a11y-preview-message time{color:var(--d2s-muted)!important;font-size:12px;font-weight:500}
+.a11y-preview .a11y-preview-markdown{color:var(--d2s-text);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.a11y-preview .a11y-preview-markdown a.message-link{color:#00a8fc;text-decoration:none}
+/* High contrast: stronger edges and text, underlined links, outlined button. */
+.a11y-preview.a11y-high-contrast{--d2s-card-border:#8d8799;--d2s-muted:#dcd8e3;--d2s-text:#fff}
+:root[data-theme=light] .a11y-preview.a11y-high-contrast{--d2s-card-border:#4d4857;--d2s-muted:#2d2934;--d2s-text:#000}
+.a11y-preview.a11y-high-contrast .a11y-preview-button{border-color:#fff;box-shadow:0 0 0 1px #000}
+.a11y-preview.a11y-high-contrast .a11y-preview-markdown a.message-link{text-decoration:underline;text-underline-offset:2px;color:#4cc2ff}
+:root[data-theme=light] body .a11y-preview.a11y-high-contrast .a11y-preview-markdown a.message-link{color:#4b2a8a!important}
+:root body .a11y-preview.a11y-high-contrast .a11y-preview-message .a11y-preview-role{color:#ff6fbf!important}
+:root[data-theme=light] body .a11y-preview.a11y-high-contrast .a11y-preview-message .a11y-preview-role{color:#b0156b!important}
+
+/* ---------- Task 15: keybinds page ---------- */
+.keybind-settings{display:flex;flex-direction:column;gap:0;max-width:740px;color:var(--d2s-text)}
+.keybind-settings .keybind-search{
+ box-sizing:border-box;display:flex;align-items:center;gap:10px;height:44px;margin:0 0 10px;padding:0 14px;
+ border:1px solid var(--d2s-field-border);border-radius:9px;background:var(--d2s-field);color:var(--d2s-muted);cursor:text;
+}
+.keybind-settings .keybind-search:focus-within{border-color:var(--d2s-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--d2s-accent) 20%,transparent)}
+.keybind-settings .keybind-search>svg{flex:none;width:17px;height:17px}
+.keybind-settings .keybind-search>input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0!important;background:transparent!important;color:var(--d2s-text)!important;font-family:inherit;font-weight:500;font-size:14px;line-height:1;outline:none!important;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+.keybind-settings .keybind-search>input::placeholder{color:var(--d2s-muted)}
+.keybind-settings .keybind-search>input::-webkit-search-cancel-button{cursor:pointer}
+.keybind-settings>.keybind-intro{margin:0 0 6px;color:var(--d2s-muted);font-size:12px;line-height:1.45}
+.keybind-settings>.username-error{margin:6px 0 0}
+.keybind-settings .keybind-group{margin:18px 0 0}
+.keybind-settings .keybind-group>h2{margin:0 0 8px;padding:0;color:var(--d2s-text);font-size:15px;font-weight:700;letter-spacing:0;text-transform:none}
+.keybind-settings .keybind-card{border:1px solid var(--d2s-card-border);border-radius:9px;background:var(--d2s-card);overflow:hidden}
+.keybind-settings .keybind-row{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 8px 0 14px;border-top:1px solid var(--d2s-divider)}
+.keybind-settings .keybind-row:first-child{border-top:0}
+.keybind-settings .keybind-row.recording{background:color-mix(in srgb,var(--d2s-accent) 8%,transparent)}
+.keybind-settings .keybind-label{flex:1 1 auto;min-width:0;font-size:14px;font-weight:500;color:var(--d2s-text);overflow-wrap:anywhere}
+.keybind-settings .keybind-keys{
+ flex:none;display:flex;align-items:center;justify-content:flex-end;min-width:0;height:auto;min-height:30px;margin:0;padding:3px 5px;
+ border:1px solid transparent;border-radius:7px;background:transparent;color:var(--d2s-text);font:inherit;cursor:pointer;box-shadow:none;
+}
+.keybind-settings .keybind-keys:hover:not(:disabled){background:var(--d2s-hover)}
+.keybind-settings .keybind-keys:focus-visible{outline:2px solid var(--d2s-accent);outline-offset:1px}
+.keybind-settings .keybind-keys.recording{border-color:var(--d2s-accent);background:color-mix(in srgb,var(--d2s-accent) 12%,transparent)}
+.keybind-settings .keybind-combo{display:inline-flex;align-items:center;gap:4px}
+.keybind-settings kbd.keybind-chip{
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin:0;padding:0 6px;
+ border:1px solid var(--d2s-chip-border);border-radius:4px;background:var(--d2s-chip);color:var(--d2s-chip-text);
+ font:700 11px/1 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:none;white-space:nowrap;
+}
+.keybind-settings .keybind-disabled,.keybind-settings .keybind-recording{padding:0 4px;color:var(--d2s-muted);font-size:12px;font-weight:600}
+.keybind-settings .keybind-recording{color:var(--d2s-accent)}
+.keybind-settings .keybind-more{
+ flex:none;display:grid;place-items:center;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:6px;
+ background:transparent;color:var(--d2s-muted);cursor:pointer;box-shadow:none;
+}
+.keybind-settings .keybind-more:hover:not(:disabled),.keybind-settings .keybind-more[aria-expanded=true]{background:var(--d2s-hover);color:var(--d2s-text)}
+.keybind-settings .keybind-more>svg{width:17px;height:17px}
+.keybind-settings>.keybind-empty{margin:26px 0 8px;color:var(--d2s-muted);font-size:13px;text-align:center}
+.keybind-settings>footer.keybind-footer{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:24px 0 4px;padding:18px 0 0;border:0;border-top:1px solid var(--d2s-divider);background:none}
+.keybind-settings>.keybind-footer>button{
+ height:34px;margin:0;padding:0 14px;border:1px solid var(--d2s-field-border);border-radius:7px;background:var(--d2s-field);
+ color:var(--d2s-text);font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer;
+}
+.keybind-settings>.keybind-footer>button:hover:not(:disabled){background:var(--d2s-hover)}
+.keybind-settings>.keybind-footer>button:disabled{opacity:.5;cursor:default}
+.keybind-settings>.keybind-footer>small{margin:0;padding:0;color:var(--d2s-muted);font-size:12px}
+
+/* ---------- Task 23: one bottom edge per emoji row in community settings ----------
+   community-modal.css draws a bordered box around the whole .emoji-library (from the old table
+   layout). Each row is now its own rounded card, so that outer box showed up as a second line
+   under the last card. emoji-manager.css already drops it for .emoji-manager; do the same here. */
+.emoji-reference .emoji-library,.emoji-settings-v2 .emoji-library{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+
+.a11y-preview .a11y-preview-button:hover{
+ background:color-mix(in srgb,var(--ct-accent,var(--d2s-accent)) 82%,black);
+}
+.a11y-preview .a11y-preview-button:active{
+ background:color-mix(in srgb,var(--ct-accent,var(--d2s-accent)) 72%,black);
+}
+.accessibility-settings>.accessibility-preview-host{margin-bottom:24px}

@@ -1,0 +1,9 @@
+.birth-date{min-width:0;margin:0;padding:0;border:0}
+.birth-date>legend{padding:0;margin-bottom:9px;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#b8b4c1;font-weight:800}
+.birth-date>legend b{color:#ff727e}
+.birth-date-fields{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:10px}
+.birth-date-fields>label{position:relative;display:block;min-width:0}
+.birth-date-fields :is(select,.mooted-select){appearance:none;width:100%;min-width:0;height:47px;padding:0 31px 0 12px;background:#111017;border:1px solid #35323e;border-radius:7px;color:#f2f0f6;color-scheme:dark;font:500 14px 'DM Sans',sans-serif;cursor:pointer}
+.birth-date-fields :is(select,.mooted-select):focus-visible{outline:0;border-color:#7770ff;box-shadow:0 0 0 3px #7770ff21}
+.birth-date-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:380px){.birth-date-fields{gap:6px}.birth-date-fields :is(select,.mooted-select){font-size:12px;padding-left:9px}}

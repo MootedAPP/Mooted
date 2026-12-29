@@ -1,0 +1,11 @@
+.mooted-emoji-favourites{margin:0 0 16px;padding:0;border:0;background:transparent}
+.mooted-emoji-picker .emoji-favourites-heading{display:flex;align-items:center;gap:6px;width:100%;padding:6px 0 10px;border:0;background:transparent;color:var(--ct-text,#dedbea);font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.emoji-favourites-heading span{font-size:16px;font-weight:400}
+.emoji-favourites-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:3px}
+.mooted-emoji-picker .emoji-favourites-grid>button{display:grid;place-items:center;width:100%;aspect-ratio:1;padding:4px;border:0;border-radius:6px;background:transparent;color:inherit;font-size:30px;cursor:pointer}
+.mooted-emoji-picker .emoji-favourites-grid>button:hover,.mooted-emoji-picker .emoji-favourites-grid>button:focus-visible{background:var(--ct-hover,#ffffff14);outline:none}
+.mooted-emoji-picker .emoji-favourites-grid>button img{display:block;width:30px;height:30px;object-fit:contain;margin:0}
+.emoji-favourite-menu{position:fixed;z-index:500000;width:220px;padding:6px;border:1px solid var(--ct-border,#ffffff20);border-radius:9px;background:var(--ct-panel,#242230);color:var(--ct-text,#eeeaf7);box-shadow:0 12px 32px #0006}
+.emoji-favourite-menu>button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.emoji-favourite-menu>button:hover,.emoji-favourite-menu>button:focus-visible{background:var(--ct-hover,#ffffff14);outline:none}
+.emoji-favourite-menu svg{width:18px;height:18px;color:var(--ct-muted,#b6aecb)}

@@ -1,0 +1,67 @@
+/* Member mini profile (CommunityMemberProfile). One place for its whole layout, modelled on the reference card:
+   colour band, avatar overlapping the band, name / username / pronouns on their own lines, then evenly spaced
+   label + value blocks, role chips and a full-width Edit profile button. */
+:root body .mooted-app .note-author-card.community-member-profile{
+  --mp-pad:16px;
+  box-sizing:border-box;width:288px!important;max-width:calc(100vw - 24px);
+  padding:132px var(--mp-pad) 14px!important;border-radius:8px!important;
+}
+:root body .mooted-app .note-author-card.community-member-profile .note-author-banner{height:84px!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+
+/* Avatar: 78px ring (5px border) with a 68px photo, half over the band. */
+:root body .mooted-app .note-author-card.community-member-profile .note-author-avatar.profile-full-trigger{
+  top:44px!important;left:12px!important;width:78px!important;height:78px!important;
+  min-width:78px!important;min-height:78px!important;max-width:78px!important;max-height:78px!important;
+}
+:root body .mooted-app .note-author-card.community-member-profile .note-author-avatar.profile-full-trigger>img{width:68px!important;height:68px!important;min-width:68px!important}
+:root body .mooted-app .note-author-card.community-member-profile .note-author-avatar.profile-full-trigger>i[class^="status-"]{width:20px!important;height:20px!important;right:0!important;bottom:0!important;left:auto!important;top:auto!important}
+
+/* Identity */
+:root body .mooted-app .note-author-card.community-member-profile h2.profile-full-trigger{margin:0!important;font-size:19px!important;line-height:24px!important;font-weight:700!important}
+:root body .mooted-app .note-author-card.community-member-profile .note-author-username{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin:4px 0 0!important}
+:root body .mooted-app .note-author-card.community-member-profile .note-author-username span{font-size:13px!important;line-height:18px!important;color:#b5b0bd!important;white-space:normal!important}
+:root body .mooted-app .note-author-card.community-member-profile .note-author-username .mini-profile-pronouns{font-size:12.5px!important}
+
+/* Two lines when there are pronouns, so the row grows instead of running into the mutual servers below. */
+:root body .note-author-card.community-member-profile>.note-author-username:not(#_p){height:auto!important;min-height:22px!important;flex:none!important}
+:root body .note-author-card.community-member-profile>.note-author-username:not(#_p) span{flex:none!important}
+
+/* Body: every block is a bold label with its value right under it, 12px between blocks. */
+:root body .mooted-app .note-author-card.community-member-profile>section{display:flex!important;flex-direction:column!important;gap:0!important;margin:10px 0 0!important;padding:0!important}
+:root body .mooted-app .note-author-card.community-member-profile>section>b,
+:root body .mooted-app .note-author-card.community-member-profile .profile-local-time>b,
+:root body .mooted-app .note-author-card.community-member-profile .community-profile-role-heading b{
+  display:block!important;margin:12px 0 0!important;font-size:13.5px!important;line-height:18px!important;font-weight:700!important;
+  letter-spacing:0!important;text-transform:none!important;color:#f2f0f5!important;
+}
+:root body .mooted-app .note-author-card.community-member-profile>section>b.mini-profile-about-heading{display:none!important}
+/* Bio sits straight under the pronouns, in bold white like the reference. */
+:root body .mooted-app .note-author-card.community-member-profile>section>.message-markdown{margin:10px 0 0!important;font-size:13px!important;line-height:18px!important;font-weight:600!important;color:#f2f0f5!important}
+:root body .mooted-app .note-author-card.community-member-profile .profile-local-time{display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important}
+:root body .mooted-app .note-author-card.community-member-profile .profile-local-time>span{margin-top:3px!important;font-size:13px!important;line-height:18px!important;color:#f2f0f5!important}
+:root body .mooted-app .note-author-card.community-member-profile .profile-local-time>small{font-size:11.5px!important;line-height:16px!important;color:#b5b0bd!important}
+:root body .mooted-app .note-author-card.community-member-profile .community-member-since{display:flex!important;gap:12px!important;margin:4px 0 0!important}
+:root body .mooted-app .note-author-card.community-member-profile .community-member-since>span{display:flex!important;align-items:center!important;gap:6px!important;width:auto!important;font-size:13px!important;line-height:18px!important;color:#f2f0f5!important}
+:root body .mooted-app .note-author-card.community-member-profile .community-member-since i,
+:root body .mooted-app .note-author-card.community-member-profile .community-member-since img{width:18px!important;height:18px!important;min-width:18px!important;font-size:8px!important}
+:root body .mooted-app .note-author-card.community-member-profile .community-profile-role-heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;height:auto!important;margin:0!important}
+:root body .mooted-app .note-author-card.community-member-profile .community-profile-roles{margin:6px 0 0!important}
+:root body .mooted-app .note-author-card.community-member-profile .community-profile-roles em{font-size:12px!important;line-height:16px!important}
+
+/* Footer button */
+:root body .mooted-app .note-author-card.community-member-profile>footer{margin:0!important;padding:14px 0 0!important}
+:root body .mooted-app .note-author-card.community-member-profile .note-edit-profile{width:100%!important;height:34px!important;border-radius:6px!important;font-size:13.5px!important;font-weight:700!important}
+
+/* Mutual servers sit on the left, in line with the other sections. */
+:root body .mooted-app .note-author-card.community-member-profile .mini-profile-mutual-servers.mini-profile-mutual-servers.mini-profile-mutual-servers{align-items:flex-start!important;justify-content:center!important}
+
+/* Same margins, banner and picture size as your own card at the bottom left. */
+:root body .mooted-app .note-author-card.community-member-profile h2.profile-full-trigger{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;font-size:18px!important;line-height:26px!important}
+:root body .mooted-app .note-author-card.community-member-profile h2.profile-full-trigger>*{margin:0!important}
+@media(min-width:768px){
+ :root body .mooted-app .note-author-card.community-member-profile{--mp-pad:22px;width:300px!important;padding-top:152px!important;padding-bottom:22px!important}
+ :root body .mooted-app .note-author-card.community-member-profile .note-author-banner{height:104px!important}
+ :root body .mooted-app .note-author-card.community-member-profile .note-author-avatar.profile-full-trigger{top:60px!important}
+}
+@media(min-width:768px){:root body .mooted-app .note-author-card.community-member-profile>.profile-status-bubble.profile-status-bubble:not(#_p){top:34px!important;left:104px!important}}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){:root body .note-author-card.community-member-profile>.note-author-username:not(#_p){column-gap:8px!important}}

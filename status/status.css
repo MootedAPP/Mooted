@@ -1,0 +1,97 @@
+.mooted-status{--ms-bg:#080714;--ms-panel:#161323;--ms-line:#302944;--ms-ink:#f4efff;--ms-muted:#c2b8d5;min-height:100vh;background:radial-gradient(circle at 70% 10%,#3a2d863e,transparent 36%),radial-gradient(circle at 15% 42%,#3e329b24,transparent 35%),var(--ms-bg);color:var(--ms-ink);font:15px/1.55 "DM Sans",sans-serif}
+.mooted-status a{color:inherit}
+.mooted-status :focus-visible,.ms-staff :focus-visible{outline:2px solid #a7a0ff;outline-offset:4px}
+.ms-nav,.ms-main{width:min(100% - 36px,900px);margin-inline:auto}
+.ms-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;border-bottom:1px solid var(--ms-line)}
+.ms-nav>a{display:inline-flex;align-items:center;gap:8px}
+.ms-nav .ms-brand img{display:block;width:144px;height:auto;margin-inline-start:-9px}
+.ms-nav>a:last-child{font-size:13px;color:#cbc7ee}
+.ms-main{padding-block:38px 52px}
+.ms-main h1{font:800 clamp(30px,6vw,45px)/1.15 Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 22px}
+.ms-main h2,.ms-main h3{margin:0;font-weight:750}
+.ms-main h2{font-size:20px}
+.ms-main h3{font-size:16px}
+.ms-summary{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid color-mix(in srgb,var(--state,#adaec7) 42%,var(--ms-line));border-radius:14px;background:color-mix(in srgb,var(--state,#adaec7) 8%,var(--ms-panel))}
+.ms-summary strong{font-size:17px}
+.ms-summary>svg{flex:none;color:var(--state,#adaec7)}
+.ms-summary p,.ms-service-top p,.ms-update p{margin:3px 0 0;color:var(--ms-muted)}
+.ms-summary button{margin-inline-start:auto;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--ms-line);border-radius:8px;background:var(--ms-panel);color:inherit;cursor:pointer;flex:none}
+.ms-summary button:hover{background:#2b2e49}
+.ms-section{margin-top:32px}
+.ms-section-heading,.ms-service-top,.ms-scale,.ms-incident>summary{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ms-section-heading>span,.ms-scale,.ms-muted,.ms-history,.ms-update time{color:var(--ms-muted);font-size:13px}
+.ms-service,.ms-incident{margin-top:11px;padding:15px 17px;background:var(--ms-panel);border:1px solid var(--ms-line);border-radius:12px}
+.ms-pill{font-size:12px;font-weight:700;color:var(--state,#c4c4dd);background:color-mix(in srgb,var(--state,#c4c4dd) 13%,transparent);padding:3px 9px;border-radius:20px;text-align:center}
+.mooted-status .operational,.ms-bars [data-result=operational]{--state:#61d9a2}
+.mooted-status .degraded,.ms-bars [data-result=degraded]{--state:#f1bf74}
+.mooted-status .outage,.ms-bars [data-result=outage]{--state:#ff91a0}
+.mooted-status .maintenance{--state:#a9a0ff}
+.ms-bars{display:grid;grid-template-columns:repeat(90,minmax(0,1fr));gap:2px;margin:13px 0 6px}
+.ms-bars>span{height:21px;border-radius:2px;background:var(--state,#383b53)}
+.ms-bars>span:hover{outline:1px solid #fff}
+.ms-scale>strong{color:var(--ms-ink);text-align:center}
+.ms-history{margin-top:8px}
+.ms-history summary,.ms-incident summary{cursor:pointer}
+.ms-history ul{max-height:150px;overflow:auto;margin-block:8px}
+.ms-incident>summary{list-style:none}
+.ms-incident>summary::before{content:"›";color:#a7a0ff}
+.ms-incident[open]>summary::before{transform:rotate(90deg)}
+.ms-incident>summary>strong{flex:1}
+.ms-update{margin-top:12px;padding:8px 0 4px 13px;border-left:2px solid #6961b0}
+.ms-update time{margin-inline-start:10px}
+.ms-update p{white-space:pre-wrap;overflow-wrap:anywhere}
+.ms-staff{max-width:650px}
+.ms-staff>a{display:inline-flex;align-items:center;gap:5px;margin-bottom:16px}
+.ms-staff form,.ms-staff label{display:grid;gap:8px}
+.ms-staff form{margin-top:14px;gap:14px}
+.ms-staff :is(input,select,textarea){width:100%;padding:9px 10px;border:1px solid #56526a;border-radius:6px;background:#242239;color:#f2efff;font:inherit}
+.ms-staff button{justify-self:start;padding:8px 14px;border:1px solid #7770ff;border-radius:6px;background:#524ac0;color:#fff;cursor:pointer}
+@media(max-width:480px){.ms-bars{gap:1px}.ms-bars>span{height:18px}.ms-service,.ms-incident{padding:12px}.ms-scale{font-size:11px}.ms-service-top{align-items:flex-start}.ms-service-top p{font-size:12px}.ms-summary{gap:9px;padding:12px}}
+
+.mooted-status { position: relative; isolation: isolate; }
+.mooted-status::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 820px;
+  pointer-events: none;
+  opacity: .34;
+  background: radial-gradient(#fff .7px, transparent .8px) 13px 19px / 97px 83px;
+  mask-image: linear-gradient(#000, transparent 95%);
+}
+.ms-nav { width: min(100% - 36px, 1224px); }
+.ms-nav > a:last-child { text-decoration: none; border: 1px solid #afa0e757; border-radius: 10px; padding: 9px 13px; background: #7663bf2e; }
+.ms-nav > a:last-child:hover { background: #7663bf50; }
+.ms-footer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 2.35fr);
+  gap: 42px clamp(28px, 7vw, 100px);
+  padding: 90px max(22px, calc((100% - 1224px) / 2)) 42px;
+  color: #e0d9f1;
+}
+.ms-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(165deg, #211a42, #34276b 62%, #44338b);
+  clip-path: polygon(0 24px, 5% 16px, 10% 11px, 15% 10px, 20% 13px, 25% 20px, 30% 28px, 35% 34px, 40% 36px, 45% 34px, 50% 28px, 55% 20px, 60% 13px, 65% 8px, 70% 7px, 75% 9px, 80% 15px, 85% 22px, 90% 27px, 95% 28px, 100% 25px, 100% 100%, 0 100%);
+}
+.ms-footer-intro img { display: block; width: 164px; margin-inline-start: -10px; }
+.ms-footer-intro p { max-width: 275px; margin: 16px 0 0; }
+.ms-footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 115px), 1fr)); gap: 24px 18px; }
+.ms-footer-links section { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ms-footer-links h2 { font-size: 14px; margin: 0 0 4px; color: #fff; }
+.ms-footer-links a { font-size: 14px; text-decoration: none; }
+.ms-footer-links a:hover, .ms-footer-links a[aria-current] { text-decoration: underline; }
+.ms-footer-base { grid-column: 1 / -1; border-top: 1px solid #eee5ff26; padding-top: 18px; font-size: 12px; }
+.ms-footer-base img { display: inline-block; vertical-align: -1px; margin-inline: 3px; }
+@media (max-width: 760px) {
+  .ms-footer { grid-template-columns: minmax(0, 1fr); padding-top: 72px; }
+}

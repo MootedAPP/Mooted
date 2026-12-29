@@ -1,0 +1,65 @@
+.company-page .lp-masthead-dark {
+  --lp-brand-blue: #191530;
+  min-height: auto;
+}
+
+.company-intro,
+.company-content {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.company-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 80px);
+  padding-block: clamp(42px, 7vw, 100px);
+}
+
+.company-intro h1 {
+  margin: 0 0 16px;
+  font: 800 clamp(42px, 6vw, 76px)/1 Manrope, sans-serif;
+  letter-spacing: -.055em;
+}
+
+.company-intro p { max-width: 45ch; margin: 0; color: #ded5ec; font-size: 17px; }
+
+.company-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ffffff29;
+  border-radius: 15px;
+  box-shadow: 0 22px 48px #09061780;
+}
+
+.company-content { padding-block: 90px 55px; }
+
+.company-section {
+  display: grid;
+  grid-template-columns: minmax(180px, .65fr) minmax(0, 1.35fr);
+  gap: clamp(24px, 6vw, 80px);
+  padding-block: 34px;
+  border-bottom: 1px solid currentColor;
+  border-bottom-color: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.company-section h2 { margin: 0; font: 750 clamp(24px, 3vw, 34px)/1.2 Manrope, sans-serif; }
+.company-section-copy > :first-child { margin-top: 0; }
+.company-section-copy > :last-child { margin-bottom: 0; }
+.company-section-copy ul { padding-inline-start: 22px; }
+.company-section-copy li + li { margin-top: 7px; }
+.company-section-copy .ps-inline-link { color: inherit; text-decoration: underline; }
+.company-section-copy .ps-btn { color: inherit; border: 1px solid currentColor; }
+.company-section-copy .ps-btn-primary { background: #4740ad; color: white; border-color: transparent; }
+.company-links { display: flex; flex-wrap: wrap; gap: 14px 28px; padding-top: 28px; }
+.company-links a { display: inline-flex; align-items: center; gap: 6px; color: inherit; }
+.company-links a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .company-intro, .company-section { grid-template-columns: 1fr; }
+  .company-intro, .company-content { padding-inline: 20px; }
+  .company-section { gap: 14px; }
+}

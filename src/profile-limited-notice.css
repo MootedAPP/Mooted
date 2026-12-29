@@ -1,0 +1,8 @@
+:root body .profile-limited-notice{display:flex;align-items:flex-start;gap:10px;margin:8px 0 12px;padding:8px 10px 8px 12px;border-left:3px solid #f5b82e;text-align:left}
+:root body .profile-limited-notice>svg{flex:none;width:16px;height:16px;margin-top:1px;color:#f5b82e}
+:root body .profile-limited-notice>p{margin:0;padding:0;font-size:12.5px;line-height:17px;font-weight:500!important;color:inherit;opacity:.95;white-space:normal}
+:root body .full-profile-modal>.profile-limited-notice{flex:none;margin:14px 24px 0}
+/* The phone sheet orders its parts: the notice follows the avatar. */
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+:root body .mobile-profile-sheet :is(.community-member-profile,.dm-member-profile-card)>.profile-limited-notice{order:1;flex:none;margin:0 0 12px}
+}

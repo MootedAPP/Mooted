@@ -1,0 +1,26 @@
+/* Server results belong to the workspace grid, never viewport-scale offsets. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results){--server-search-width:clamp(300px,29vw,390px);grid-template-columns:72px min(var(--chat-sidebar-width,300px), max(170px,var(--chat-sidebar-limit))) minmax(0,1fr) var(--server-search-width)!important}
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-view{grid-column:3/4!important;min-width:0}
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-view>.community-channel-header{width:calc(100% + var(--server-search-width))!important;max-width:none}
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-members.dm-search-results{position:relative!important;inset:auto!important;grid-column:4/5!important;grid-row:1!important;align-self:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;margin:58px 0 0!important;padding:0!important;z-index:40!important;box-shadow:none!important}
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-members.dm-search-results>.community-search-results-rail{position:static!important;inset:auto!important;width:100%!important;height:100%!important;padding:0!important}
+ :root body .community-view.dm-searching .community-messages{margin-right:0!important}
+ :root body .community-view.dm-searching>.community-composer-area{margin-right:0!important;min-width:0}
+ :root body .community-view.dm-searching>.community-composer{margin-right:8px!important}
+}
+:root body .community-channel-header>.community-search-wrap>.community-search-panel{position:absolute!important;top:calc(100% + 8px)!important;right:0!important;left:auto!important;width:min(380px,calc(100vw - 32px))!important;max-height:min(480px,calc(100dvh - 150px))!important;overflow-y:auto!important;box-sizing:border-box}
+:root body .community-members.dm-search-results .community-search-results-rail>header{flex-wrap:wrap;gap:8px;padding:12px!important}
+:root body .community-members.dm-search-results .community-search-results-rail>header>b{font-size:15px!important;white-space:nowrap}
+:root body .community-members.dm-search-results .community-search-results-rail>header>div{margin-left:auto;flex-wrap:wrap}
+:root body .community-search-panel .community-search-filters>button{min-height:34px!important;height:auto!important;padding:5px 10px!important}
+
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-view{width:auto!important;max-width:none!important;height:100%;min-height:0;overflow:visible}
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-view>.community-channel-header{box-sizing:border-box;height:58px!important;min-height:58px!important;max-height:58px!important;flex:0 0 58px!important;flex-wrap:nowrap!important;z-index:60}
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-view>.community-composer-area{position:relative!important;inset:auto!important;box-sizing:border-box;width:100%!important;max-width:100%!important;margin:0!important;align-self:stretch;flex:none;z-index:30}
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-view .community-messages{width:100%!important;box-sizing:border-box;margin:0!important;flex:1;min-height:0}
+ :root body .mooted-app.mooted-app.community-mode:has(>.community-members.dm-search-results)>.community-view>.community-channel-header>.community-search-wrap{flex:0 1 250px;min-width:150px;max-width:250px;margin-left:auto!important}
+}
+:root body .mooted-app .community-channel-header .community-search-query-preview{display:none!important}
+:root body .mooted-app .community-channel-header .community-search-wrap>input{color:var(--ct-text,var(--theme-text,#eeeaf4))!important;opacity:1!important;text-shadow:none!important;caret-color:currentColor;-webkit-text-fill-color:currentColor}

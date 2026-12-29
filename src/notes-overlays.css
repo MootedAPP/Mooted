@@ -1,0 +1,236 @@
+/* Keep every home surface constrained to one viewport-height grid row. */
+.mooted-app{grid-template-rows:minmax(0,1fr)}
+.notes-view{grid-row:1;min-height:0;height:100%;overflow:hidden}
+
+/* Personal Notes overlays live here so legacy card rules cannot leak into them. */
+.mooted-message-menu {
+  width: 204px;
+  max-height: min(460px, calc(100vh - 24px));
+  padding: 5px;
+  border-radius: 7px;
+}
+.mooted-message-menu > button {
+  height: 29px !important;
+  padding: 0 7px !important;
+  gap: 7px !important;
+  border-radius: 4px;
+  font-size: 10px !important;
+  line-height: 1 !important;
+}
+.mooted-message-menu > button > svg:first-child { width: 14px; height: 14px; }
+.mooted-message-menu hr { margin: 2px 5px; }
+.quick-reactions { height: 37px; gap: 4px; margin-bottom: 2px; }
+.quick-reactions button { height: 35px; border-radius: 5px; font-size: 18px; }
+
+.note-author-card {
+  width: 304px;
+  min-height: 0;
+  padding: 158px 17px 15px;
+  border: 3px solid var(--profile-accent, #7168f5);
+  border-radius: 8px;
+  background: #0d0c11;
+  box-shadow: 0 20px 64px rgba(0, 0, 0, .72);
+  overflow: hidden;
+}
+.note-author-card > .note-author-banner {
+  position: absolute !important;
+  inset: 0 0 auto !important;
+  width: auto !important;
+  height: 105px !important;
+  padding: 0 !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+.note-author-card > .note-author-avatar {
+  position: absolute !important;
+  inset: 55px auto auto 11px !important;
+  width: 84px !important;
+  height: 84px !important;
+  min-width: 84px !important;
+  padding: 0 !important;
+  border: 5px solid #0d0c11 !important;
+  border-radius: 50% !important;
+  background: #7168ed !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: visible !important;
+  isolation: isolate;
+  font-size: 0;
+}
+.note-author-card > .note-author-avatar img { position:relative; z-index:1; display:block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; clip-path:circle(50%); }
+.note-author-card > .note-author-avatar i { position: absolute; z-index:2; display:block; right: 0; bottom: 3px; width: 16px; height: 16px; padding:0; border: 4px solid #0d0c11; border-radius: 50%; background: #24b87a; }
+.note-author-card > h2 { margin: 0 0 3px; color: #f3f1f5; font: 800 20px/1.2 Manrope, inherit; }
+.note-author-card > .note-author-username {
+  position: static !important;
+  inset: auto !important;
+  width: auto !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  color: #a7a2ae;
+  font-size: 13px;
+}
+.note-author-card > .note-author-username span { flex: 1; }
+.note-author-card > .note-author-username button { display:none!important; }
+.note-author-card > small { margin-top: 3px; color:#b7b2c0; font-size: 12px; line-height:1.5; }
+.note-author-card > em { margin-top: 12px; padding: 0; border-radius: 0; background: transparent; color:#f0edf3; font-size: 12px; line-height: 1.55; }
+.note-author-card > section { margin-top: 18px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.note-author-card > section b { font-size: 11px; letter-spacing: 0; color:#f1eef4; }
+.note-author-card > section p { margin: 6px 0 17px; color:#eeeaf1; font-size: 12px; line-height: 1.55; }
+.note-author-card > footer { padding-top: 7px; }
+.note-author-card > footer .note-edit-profile { height: 40px; border: 1px solid color-mix(in srgb,var(--profile-accent,#7168f5) 80%,white); background: var(--profile-accent, #7168f5); color:#fff; font-size: 12px; font-weight:850; }
+.note-author-card > footer .note-edit-profile { transition:background-color .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease; }
+.note-author-card > footer .note-edit-profile:hover { filter:none; background:color-mix(in srgb,var(--profile-accent,#7168f5) 46%,#66626d);border-color:#85808c;box-shadow:0 7px 18px rgba(0,0,0,.25) }
+.note-author-card > footer .note-edit-profile svg { width:15px; }
+@media (max-width: 760px) {
+  .note-author-card { left: 84px !important; width: min(304px, calc(100vw - 96px)); }
+}
+
+/* Mooted-like note interaction polish. */
+.notes-welcome > i { display:none; }
+.notes-welcome h1 { margin-bottom:18px; }
+.note-author-card > h2 { margin-bottom:0; }
+.note-author-card > .note-author-username { height:22px!important; min-height:22px!important; }
+.note-author-card > section { margin-top:10px; }
+.note-edit { display:flex; flex-direction:column; align-items:flex-start; }
+.note-edit { animation:inlineEditIn .16s cubic-bezier(.2,.85,.2,1) both; }
+.note-edit textarea {
+  box-sizing:border-box;
+  min-height:38px;
+  max-height:160px;
+  overflow-y:auto;
+  padding:8px 10px;
+  resize:none;
+  field-sizing:content;
+  font-size:13px;
+  line-height:20px;
+}
+.note-edit small { margin-top:4px; }
+.edited-label { margin-left:4px; color:#8e8996; font-size:9px; font-style:normal; }
+.notes-composer textarea { font-size:14px; }
+.note-item.pinned { box-shadow:none; }
+.note-body header .lucide-pin { color:#958eff; }
+
+.pin-message-shade{position:fixed;z-index:12000;inset:0;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:20px;animation:modalShade .16s ease both}
+.pin-message-modal{width:min(570px,calc(100vw - 32px));padding:22px;border:1px solid #4a4652;border-radius:10px;background:#1d1b22;box-shadow:0 26px 90px rgba(0,0,0,.72);animation:usernameModalIn .2s cubic-bezier(.2,.85,.2,1) both}
+.pin-message-modal>header{display:flex;align-items:center}.pin-message-modal h2{flex:1;margin:0;font-size:21px}.pin-message-modal header button{width:34px;height:34px;border:0;background:transparent;color:#99949f}.pin-message-modal header svg{width:24px}.pin-message-modal>p{margin:25px 0 18px;color:#c6c2cc;font-size:14px}.pin-message-preview{min-height:82px;padding:15px;border:1px solid #48444f;border-radius:8px;background:#18171d;display:flex;align-items:flex-start;gap:12px}.pin-message-avatar{width:43px;height:43px;flex:none;border-radius:50%;overflow:hidden;background:#7168ed;display:grid;place-items:center;font-weight:900}.pin-message-avatar img{width:100%;height:100%;object-fit:cover}.pin-message-preview>span{min-width:0;flex:1}.pin-message-preview b{font-size:14px}.pin-message-preview time{margin-left:8px;color:#8f8a96;font-size:11px}.pin-message-preview small{display:block;margin-top:8px;color:#ece9ef;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.pin-message-modal .pin-pro-tip{margin:16px 0 25px;font-size:12px;line-height:1.5}.pin-pro-tip b{color:#39c886}.pin-message-modal>footer{display:flex;justify-content:flex-end;gap:9px}.pin-message-modal>footer button{height:42px;padding:0 16px;border:1px solid #4a4652;border-radius:7px;background:#302d36;color:#eee;font-weight:800}.pin-message-modal>footer button:last-child{border-color:#7168f5;background:#625bea;color:#fff}
+
+.notes-emoji-picker{animation:emojiPanelIn .18s cubic-bezier(.2,.85,.2,1) both}.notes-emoji-picker>header button:not(.active){display:none}.notes-emoji-picker>header{height:48px}.notes-emoji-picker>header button.active{height:32px;padding:0 11px}.notes-emoji-picker .epr-search-container{margin:9px 62px 9px 10px!important}.notes-emoji-picker .epr-search{height:40px!important;font-size:13px!important}.notes-emoji-picker .epr-category-nav{top:116px;width:50px!important}.notes-emoji-picker .epr-category-nav>button{width:36px!important;height:36px!important}.notes-emoji-picker .epr-body{padding-left:51px!important}.notes-emoji-picker .epr-emoji{font-size:24px!important}.notes-emoji-picker .epr-emoji-category-content{grid-template-columns:repeat(10,1fr)!important}
+@keyframes emojiPanelIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes inlineEditIn{from{opacity:.35;transform:translateY(-2px)}to{opacity:1;transform:none}}
+.note-author-card{animation:profileCardIn .19s cubic-bezier(.2,.9,.25,1.08) both;transform-origin:top left}
+@keyframes profileCardIn{from{opacity:0;transform:translateY(5px) scale(.975)}to{opacity:1;transform:none}}
+
+.status-input{position:relative}.status-input>button{width:28px;height:28px;flex:none;border:0;border-radius:5px;background:transparent;color:#cbc7d0;font-size:20px}.status-input>button:hover{background:#393540}.status-emoji-picker{position:absolute;z-index:12020;left:20px;bottom:92px;width:390px;border:1px solid #4a4652;border-radius:9px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.65);animation:emojiPanelIn .18s ease both}.status-emoji-picker .epr-main{border:0!important;background:#211f27!important}.status-profile-preview{overflow:visible}.status-profile-preview>.status-preview-banner{border-radius:5px 5px 0 0}.status-preview-avatar{top:63px!important;left:20px!important;z-index:2;overflow:visible!important}.status-preview-avatar img{display:block;clip-path:circle(50%)}
+
+@media(prefers-reduced-motion:reduce){.notes-emoji-picker,.status-emoji-picker,.pin-message-modal,.note-author-card,.note-edit{animation:none}}
+
+/* Final interaction and geometry corrections. */
+.note-author-card > .note-author-banner{inset:0 0 auto!important;border-radius:4px 4px 0 0!important}
+.note-author-card > .note-author-avatar>i{clip-path:none!important;margin:0!important;background-image:none!important}
+.note-author-card > .note-author-avatar>i.status-idle{-webkit-mask:radial-gradient(circle at 69% 31%,transparent 0 38%,#000 41%);mask:radial-gradient(circle at 69% 31%,transparent 0 38%,#000 41%)}
+.account-strip .app-avatar{overflow:visible!important}
+.account-strip .app-avatar>img{display:block;clip-path:circle(50%)}
+.account-strip .app-avatar>i{right:0!important;bottom:0!important;clip-path:none!important;margin:0!important;background-image:none!important}
+.account-strip .app-avatar>i.status-idle{-webkit-mask:radial-gradient(circle at 69% 31%,transparent 0 38%,#000 41%);mask:radial-gradient(circle at 69% 31%,transparent 0 38%,#000 41%)}
+
+.notes-composer>div button[title="Media"]{display:none!important}
+
+.note-body p{font-size:14.5px;line-height:1.5}
+.note-body>header button{font-size:13.5px}
+.note-item{animation:none}
+.note-item>.note-avatar-button,.note-item>.note-body{animation:messageSendIn .2s cubic-bezier(.2,.85,.2,1) both}
+@keyframes messageSendIn{from{opacity:0;translate:0 5px}to{opacity:1;translate:none}}
+
+.quick-reactions{height:32px;gap:3px}
+.quick-reactions button{height:30px;font-size:16px}
+.note-actions button:first-child{font-size:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23c5c1cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 14s1.5 2 4 2 4-2 4-2'/%3E%3Cline x1='9' y1='9' x2='9.01' y2='9'/%3E%3Cline x1='15' y1='9' x2='15.01' y2='9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:18px}
+.note-actions button:first-child:hover{background-color:#3a3741;background-size:20px}
+.note-body header .lucide-pin{display:none!important}
+.mooted-message-menu{transform:translate(54px,36px)}
+
+.notes-emoji-picker>header button:not(.active){display:block}
+.notes-emoji-picker,.status-emoji-picker{background:#292730;border-color:#504b58}
+.notes-emoji-picker>header,.status-emoji-picker>header{height:48px;display:flex;align-items:center;gap:4px;padding:0 12px;border-bottom:1px solid #413d48;background:#292730}
+.notes-emoji-picker>header button,.status-emoji-picker>header button{height:32px;padding:0 11px;border:0;border-radius:6px;background:transparent;color:#c8c4ce;font-size:12px;font-weight:800}
+.notes-emoji-picker>header button.active,.status-emoji-picker>header button.active{background:#45414c;color:#fff}
+.notes-emoji-picker .epr-main,.status-emoji-picker .epr-main{border:0!important;border-radius:0!important;background:#211f27!important}
+.notes-emoji-picker .epr-main,.status-emoji-picker .epr-main{--epr-bg-color:#292730;--epr-category-label-bg-color:#292730;--epr-search-input-bg-color:#24222b;--epr-search-input-bg-color-active:#24222b;--epr-category-icon-active-color:#f0edf3;--epr-hover-bg-color:#45414c;--epr-focus-bg-color:#45414c}
+.notes-emoji-picker .epr-search-container,.status-emoji-picker .epr-search-container{margin:8px 58px 8px 10px!important}
+.notes-emoji-picker .epr-search,.status-emoji-picker .epr-search{height:38px!important;border-color:#514d58!important;background:#292630!important;font-size:13px!important}
+.notes-emoji-picker .epr-category-nav,.status-emoji-picker .epr-category-nav{position:absolute!important;z-index:2;left:0;top:104px;bottom:0;width:48px!important;height:auto!important;padding:5px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:2px;border-right:1px solid #3d3944;background:#1a191f}
+.notes-emoji-picker .epr-category-nav>button,.status-emoji-picker .epr-category-nav>button{width:36px!important;height:30px!important;flex:none!important}
+.notes-emoji-picker .epr-category-nav>button svg,.status-emoji-picker .epr-category-nav>button svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important}
+.notes-emoji-picker .epr-body,.status-emoji-picker .epr-body{padding-left:49px!important}
+.notes-emoji-picker .epr-emoji-category-label,.status-emoji-picker .epr-emoji-category-label{padding-left:10px!important;background:#211f27!important;font-size:11px!important}
+.notes-emoji-picker .epr-emoji,.status-emoji-picker .epr-emoji{font-size:23px!important}
+.notes-emoji-picker .epr-skin-tones,.status-emoji-picker .epr-skin-tones{position:absolute!important;right:14px!important;top:61px!important}
+.notes-emoji-picker .epr-preview,.status-emoji-picker .epr-preview{min-height:48px!important;height:48px!important;padding:0 12px!important;gap:9px!important;background:#0d0c11!important;border-top:1px solid #38343f!important;font-size:11px!important}
+.notes-emoji-picker .epr-preview .epr-emoji-img,.status-emoji-picker .epr-preview .epr-emoji-img{width:28px!important;height:28px!important;max-width:28px!important;max-height:28px!important}
+.status-emoji-picker{width:480px;max-width:calc(100vw - 48px);left:20px;bottom:76px}
+
+.settings-overlay{animation:settingsOpenIn .22s cubic-bezier(.2,.85,.2,1) both}
+@keyframes settingsOpenIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.settings-overlay button,.notes-header button,.notes-composer button,.note-actions button,.pinned-notes-panel button{transition:background-color .14s ease,color .14s ease,filter .14s ease,transform .14s ease}
+.settings-overlay button:hover,.notes-header button:hover,.notes-composer button:hover,.pinned-notes-panel>button:hover{filter:brightness(1.12)}
+.settings-overlay button:active,.notes-header button:active,.notes-composer button:active{}
+
+/* Expression picker: independent, scrollable rail/grid and compact Mooted geometry. */
+.notes-emoji-picker .epr-main,.status-emoji-picker .epr-main{
+  --epr-category-navigation-button-size:28px;
+  --epr-preview-height:42px;
+  --epr-preview-text-size:10px;
+  --epr-emoji-size:22px;
+  position:relative!important;
+}
+.notes-emoji-picker .epr-category-nav,.status-emoji-picker .epr-category-nav{
+  top:104px!important;
+  bottom:42px!important;
+  width:43px!important;
+  padding:4px!important;
+  gap:1px!important;
+  align-items:center!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+}
+.notes-emoji-picker .epr-category-nav::-webkit-scrollbar,.status-emoji-picker .epr-category-nav::-webkit-scrollbar{display:none}
+.notes-emoji-picker .epr-category-nav>button,.status-emoji-picker .epr-category-nav>button,
+.notes-emoji-picker .epr-cat-btn,.status-emoji-picker .epr-cat-btn{
+  width:31px!important;
+  min-width:31px!important;
+  height:28px!important;
+  min-height:28px!important;
+  padding:0!important;
+  border-radius:6px!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 28px!important;
+}
+.notes-emoji-picker .epr-category-nav>button:hover,.status-emoji-picker .epr-category-nav>button:hover,
+.notes-emoji-picker .epr-cat-btn.epr-active,.status-emoji-picker .epr-cat-btn.epr-active{background:#45414c!important}
+.notes-emoji-picker .epr-category-nav>button svg,.status-emoji-picker .epr-category-nav>button svg,
+.notes-emoji-picker .epr-cat-btn svg,.status-emoji-picker .epr-cat-btn svg{
+  width:15px!important;
+  min-width:15px!important;
+  height:15px!important;
+  max-width:15px!important;
+  max-height:15px!important;
+}
+.notes-emoji-picker .epr-body,.status-emoji-picker .epr-body{padding-left:44px!important;overflow-y:auto!important;overscroll-behavior:contain}
+.notes-emoji-picker .epr-emoji,.status-emoji-picker .epr-emoji{font-size:22px!important}
+.notes-emoji-picker .epr-emoji-category-content,.status-emoji-picker .epr-emoji-category-content{grid-auto-rows:31px!important}
+.notes-emoji-picker .epr-preview,.status-emoji-picker .epr-preview{height:42px!important;min-height:42px!important;padding:0 10px!important;gap:7px!important}
+.notes-emoji-picker .epr-preview .epr-emoji-img,.status-emoji-picker .epr-preview .epr-emoji-img{width:21px!important;height:21px!important;max-width:21px!important;max-height:21px!important}
+.notes-emoji-picker .epr-preview .epr-preview-content,.status-emoji-picker .epr-preview .epr-preview-content{min-width:0;font-size:10px!important;line-height:1.2!important}
+
+/* Keep all eight Mooted-style category shortcuts visible in the compact picker. */
+.notes-emoji-picker .epr-category-nav,.status-emoji-picker .epr-category-nav{width:46px!important;padding:5px 7px!important;gap:1px!important;visibility:visible!important;opacity:1!important}
+.notes-emoji-picker .epr-category-nav>button,.status-emoji-picker .epr-category-nav>button,.notes-emoji-picker .epr-cat-btn,.status-emoji-picker .epr-cat-btn{width:30px!important;min-width:30px!important;height:24px!important;min-height:24px!important;flex-basis:24px!important;color:#c7c3cd!important;visibility:visible!important;opacity:1!important}
+.notes-emoji-picker .epr-cat-btn.epr-active,.status-emoji-picker .epr-cat-btn.epr-active{color:#fff!important;background:#45414c!important}
+.notes-emoji-picker .epr-cat-btn>svg,.status-emoji-picker .epr-cat-btn>svg{display:block!important;width:15px!important;height:15px!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;visibility:visible!important;opacity:1!important}
+.notes-emoji-picker .epr-body,.status-emoji-picker .epr-body{padding-left:47px!important}

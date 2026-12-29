@@ -1,0 +1,100 @@
+/* Create event: look of the steps, plus the small amount of motion the events windows have.
+   quiet-motion.css switches animation off across the app, so the rules here are deliberately stronger. Reduced motion still wins (a11y-modes.css). */
+.mooted-event-shade{--ev-accent:var(--accent,#6c63ff);--ev-line:var(--ct-border,var(--theme-border,#34343b));--ev-field:var(--ct-raised,var(--theme-panel-alt,#202024));--ev-text:var(--ct-text,var(--theme-text,#eeeef0));--ev-muted:var(--ct-muted,var(--theme-muted,#aaaab4));--ev-ease:cubic-bezier(.2,.8,.25,1)}
+.ev-steps{flex:0 1 auto;min-height:0;overflow:hidden auto;scrollbar-width:thin}
+.ev-steps[data-moving]{overflow:hidden}
+.mooted-event-wizard .ev-steps>.event-wizard-body{box-sizing:border-box;min-height:0;overflow:visible}
+.event-wizard-body>h2{font-size:22px;font-weight:650;letter-spacing:-.3px}
+/* Progress */
+:root body .mooted-event-wizard .event-stepper>button{display:block;width:100%;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--ev-muted);font:600 12px/1.3 inherit;font-family:inherit;text-align:left;cursor:default;opacity:1;filter:none}
+:root body .mooted-event-wizard .event-stepper>button.done{cursor:pointer}
+:root body .mooted-event-wizard .event-stepper>button.active,:root body .mooted-event-wizard .event-stepper>button.done:hover{color:var(--ev-text)}
+.event-stepper>button>span{display:flex;align-items:center;gap:5px}
+.event-stepper>button svg{width:13px;height:13px;color:var(--ev-accent);stroke-width:3}
+:root body .mooted-event-wizard .event-stepper i{position:relative;overflow:hidden;background:var(--ev-line)!important}
+:root body .mooted-event-wizard .event-stepper i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--ev-accent);transform:scaleX(0);transform-origin:left}
+:root body .mooted-event-wizard .event-stepper :is(.active,.done) i::after{transform:none}
+/* Where: two cards to choose from */
+:root body .mooted-event-wizard .event-radio{margin:0 0 10px;padding:14px;border:1px solid var(--ev-line);border-radius:11px;background:var(--ev-field)}
+:root body .mooted-event-wizard .event-radio:hover{border-color:color-mix(in srgb,var(--ev-accent) 45%,var(--ev-line))}
+:root body .mooted-event-wizard .event-radio:has(input:checked){border-color:var(--ev-accent);background:color-mix(in srgb,var(--ev-accent) 9%,var(--ev-field))}
+:root body .mooted-event-wizard .event-radio:has(input:focus-visible){outline:2px solid var(--ev-accent);outline-offset:2px}
+.event-radio>svg{order:-1;box-sizing:border-box;flex:none;width:40px!important;height:40px;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--ev-text) 7%,transparent);color:var(--ev-muted)}
+.event-radio>input:checked~svg{background:var(--ev-accent);color:#fff}
+.event-radio>span{flex:1;min-width:0}
+.event-radio b{font-size:15px;font-weight:650}
+:root body .mooted-event-wizard .event-radio input{order:2;appearance:none;display:grid;place-items:center;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--ev-muted);border-radius:50%;background:none;outline:0;box-shadow:none;cursor:pointer}
+:root body .mooted-event-wizard .event-radio input::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ev-accent);transform:scale(0)}
+:root body .mooted-event-wizard .event-radio input:checked{border-color:var(--ev-accent)}
+:root body .mooted-event-wizard .event-radio input:checked::before{transform:none}
+/* Fields */
+.mooted-event-wizard .event-field{margin-top:18px;font-size:13px;font-weight:650}
+.mooted-event-wizard .event-field :is(input,textarea,.mooted-select){margin-top:7px;font-weight:500}
+.mooted-event-wizard .event-duration{flex-wrap:wrap;gap:7px;margin-top:14px}
+.mooted-event-wizard .event-duration>span{color:var(--ev-muted);font-size:12px;font-weight:600}
+:root body .mooted-event-wizard .event-duration>button{height:30px;padding:0 12px;border-radius:15px;font-size:12px;font-weight:600}
+:root body .mooted-event-wizard .event-duration>button[aria-pressed=true]{border-color:var(--ev-accent)!important;background:var(--ev-accent)!important;color:#fff!important}
+.ev-note{margin:10px 0 0;color:#ff8c91;font-size:13px}
+:root[data-theme=light] .ev-note{color:#b3261e}
+.event-wizard-footer button{font-size:14px;font-weight:650!important}
+:root body .mooted-event-wizard .event-wizard-footer button{height:40px;min-width:96px}
+/* Finished */
+.mooted-event-orbit>.ev-tick{position:absolute;right:-9px;bottom:-9px;display:grid;place-items:center;width:30px;height:30px;border:3px solid var(--ct-solid,var(--theme-panel,#17171c));border-radius:50%;background:#23a55a}
+:root body .mooted-event-orbit>.ev-tick svg{width:16px;height:16px;color:#fff!important;stroke-width:3.5}
+.mooted-event-success .mooted-event-orbit:after{content:none}
+.mooted-event-success .mooted-event-orbit:before{content:none}
+.ev-copied{display:inline-flex;align-items:center;gap:6px}
+.mooted-event-copy button{min-width:104px}
+.mooted-event-copy .ev-copied{flex:none;overflow:visible}
+.ev-copied svg{width:15px;height:15px;stroke-width:3}
+.ev-count{display:inline-block}
+
+@keyframes ev-window{from{opacity:0;transform:translateY(8px) scale(.985)}}
+@keyframes ev-next{from{opacity:0;transform:translateX(18px)}}
+@keyframes ev-back{from{opacity:0;transform:translateX(-18px)}}
+@keyframes ev-rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes ev-pop{from{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}}
+@keyframes ev-draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+ :root body .mooted-event-shade>section.ev-window{animation:ev-window .2s var(--ev-ease) backwards!important}
+ :root body .mooted-event-shade .ev-steps{transition:height .24s var(--ev-ease)!important}
+ :root body .mooted-event-shade .event-wizard-body[data-from=next]{animation:ev-next .24s var(--ev-ease) backwards!important}
+ :root body .mooted-event-shade .event-wizard-body[data-from=back]{animation:ev-back .24s var(--ev-ease) backwards!important}
+ :root body .mooted-event-shade .event-stepper i::after{transition:transform .32s var(--ev-ease)!important}
+ :root body .mooted-event-shade .event-stepper>button svg{animation:ev-pop .22s var(--ev-ease) backwards!important}
+ :root body .mooted-event-shade :is(.event-radio,.event-radio>svg,.event-radio input,.event-field input,.event-field textarea,.mooted-event-card){transition:border-color .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease!important}
+ :root body .mooted-event-shade .event-radio input::before{transition:transform .18s var(--ev-ease)!important}
+ :root body .mooted-event-shade button{transition:background-color .14s ease,border-color .14s ease,color .14s ease,opacity .14s ease!important}
+ :root body .mooted-event-shade :is(.ev-swap,.ev-note,.event-review-card,.mooted-event-card){animation:ev-rise .22s var(--ev-ease) backwards!important}
+ :root body .mooted-event-shade .event-review-copy{animation:ev-rise .24s var(--ev-ease) 60ms backwards!important}
+ :root body .mooted-event-shade .mooted-event-card:nth-child(2){animation-delay:35ms!important}
+ :root body .mooted-event-shade .mooted-event-card:nth-child(n+3){animation-delay:70ms!important}
+ :root body .mooted-event-shade :is(.ev-copied svg,button.interested>svg){animation:ev-pop .24s var(--ev-ease) backwards!important}
+ :root body .mooted-event-shade .ev-count{animation:ev-rise .18s var(--ev-ease) backwards!important}
+ :root body .mooted-event-success .mooted-event-orbit{animation:ev-pop .32s var(--ev-ease) 60ms backwards!important}
+ :root body .mooted-event-success .ev-tick{animation:ev-pop .28s var(--ev-ease) .26s backwards!important}
+ :root body .mooted-event-success .ev-tick svg path{stroke-dasharray:24;animation:ev-draw .24s ease-out .38s backwards!important}
+}
+/* On phones the events live in a sheet that already slides and sizes itself. */
+:root body .mobile-app-sheet .ev-steps{height:auto!important;overflow:visible}
+:root body .mobile-app-sheet .mooted-event-shade>section.ev-window{animation-name:ev-rise!important}
+:root body .mooted-event-wizard .event-field :is(input,textarea){font-family:inherit;font-size:14px}
+/* The list window is only as tall as what is in it, and as wide as the create window. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-events-modal.ev-window{width:min(620px,calc(100vw - 32px));height:auto;min-height:260px;max-height:min(620px,calc(100dvh - 48px))}
+ :root body .mooted-events-modal.ev-window>header{height:58px;padding:0 14px 0 20px}
+ .mooted-events-modal.ev-window>header>div{gap:10px}
+ .mooted-events-modal.ev-window>header svg{width:20px}
+ .mooted-events-modal.ev-window h2{font-size:17px}
+ :root body .mooted-events-modal.ev-window>header>div>button{height:32px;margin-left:6px;padding:0 12px;border-radius:7px}
+ .mooted-events-modal.ev-window .mooted-event-close{width:32px;height:32px}
+ .mooted-events-modal.ev-window .mooted-event-close svg{width:20px!important}
+ .mooted-events-modal.ev-window>main{display:flex;flex-direction:column;padding:16px 20px 20px}
+ .mooted-events-modal.ev-window>main>*{flex:none}
+ .mooted-events-modal.ev-window .mooted-event-card:last-child{margin-bottom:0}
+ .mooted-events-modal.ev-window .mooted-events-empty{flex:1;justify-content:center;height:auto;padding:20px 0}
+ .mooted-events-modal.ev-window .mooted-events-empty h2{font-size:19px}
+ .mooted-events-modal.ev-window .mooted-events-empty p{margin:6px 0}
+ .mooted-events-modal.ev-window .mooted-events-empty small{max-width:none}
+}
+:root body .mooted-event-shade .mooted-event-card>footer{border-radius:0 0 10px 10px}

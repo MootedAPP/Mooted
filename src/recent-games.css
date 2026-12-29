@@ -1,0 +1,24 @@
+/* Activity tab on a big profile (recent-games.jsx). Older profile styles are very specific, so these insist. */
+.recent-games{--rg-soft:color-mix(in srgb,currentColor 68%,transparent)}
+:root:root body .recent-games h2:not(#_p){margin:0;font-size:13px!important;font-weight:650;line-height:18px;color:var(--rg-soft)!important}
+:root:root body .recent-games header>p:not(#_p){margin:2px 0 14px!important;font-size:13px!important;line-height:18px!important;color:inherit!important}
+.recent-games ul{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.recent-games li{display:flex;align-items:center;gap:14px;min-width:0;padding:12px;border-radius:18px;background:color-mix(in srgb,currentColor 6%,transparent)}
+:root:root body .recent-games .rich-presence-icon:not(#_p){flex:none;width:60px;height:60px;border-radius:14px!important;overflow:hidden}
+:root:root body .recent-games .rich-presence-icon.is-small:not(#_p)>img{width:48px;height:48px;margin:auto}
+.recent-games .rich-presence-icon svg{width:30px;height:30px}
+.recent-game-text{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+:root:root body .recent-game-text>b:not(#_p){font-size:15px;font-weight:650;line-height:20px;overflow-wrap:anywhere}
+.recent-game-text>span{display:flex;flex-wrap:wrap;gap:4px 14px}
+:root:root body .recent-game-text small:not(#_p){display:inline-flex;align-items:center;gap:5px;font-size:13px!important;line-height:18px;color:var(--rg-soft)!important}
+.recent-game-text small>svg{flex:none;width:15px;height:15px}
+:root:root body .recent-game-text small.is-playing:not(#_p){color:#3ecf82!important}
+:root[data-theme="light"] body .recent-game-text small.is-playing:not(#_p):not(#_q){color:#15803d!important}
+:root:root body .recent-game-remove:not(#_p){flex:none;align-self:flex-start;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:9px;background:none!important;color:var(--rg-soft);cursor:pointer}
+:root:root body .recent-game-remove:not(#_p):is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 12%,transparent)!important;color:inherit}
+.recent-game-remove>svg{width:16px;height:16px}
+.recent-games-error{margin:0 0 12px;color:#ff8494;font-size:13px}
+.recent-games-empty{margin:48px auto 0;max-width:300px;text-align:center}
+.recent-games-empty>svg{width:32px;height:32px;opacity:.55}
+.recent-games-empty>b{display:block;margin-top:10px;font-size:15px;line-height:20px}
+:root:root body .recent-games-empty>p:not(#_p){margin:6px 0 0;font-size:13px!important;line-height:19px;color:var(--rg-soft)!important}

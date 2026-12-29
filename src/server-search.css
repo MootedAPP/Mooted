@@ -1,0 +1,115 @@
+/* Message search in a server: the box in the channel bar, its suggestions, and the results panel. */
+.srv-search,.srv-results,.srv-results-menu{--sr-box:#1b1a20;--sr-panel:#2a2831;--sr-hover:#3a3742;--sr-chip:#1f1d25;--sr-mark:#45414f;--sr-line:#ffffff17;--sr-rail:#1a191f;--sr-card:#222128;--sr-text:#f1eff5;--sr-muted:#aca8b7}
+:root[data-theme=light] :is(.srv-search,.srv-results,.srv-results-menu){--sr-box:#fff;--sr-panel:#fff;--sr-hover:#e8eaf3;--sr-chip:#eceef5;--sr-mark:#dfe2ee;--sr-line:#d2d6e2;--sr-rail:#f3f4f9;--sr-card:#fff;--sr-text:#1c1d26;--sr-muted:#5c5f70}
+:root[data-colour-theme=true] :is(.srv-search,.srv-results,.srv-results-menu){--sr-box:var(--ct-hover,#1b1a20);--sr-panel:var(--ct-solid,#2a2831);--sr-hover:var(--ct-selected,#3a3742);--sr-chip:var(--ct-hover,#1f1d25);--sr-mark:var(--ct-selected,#45414f);--sr-line:var(--ct-border,#ffffff17);--sr-rail:var(--ct-raised,#1a191f);--sr-card:var(--ct-hover,#222128);--sr-text:var(--ct-text,#f1eff5);--sr-muted:var(--ct-muted,#aca8b7)}
+
+/* Box */
+:root body .mooted-app.mooted-app.community-mode:not(#_s) .community-channel-header>.srv-search,:root body .mooted-app.mooted-app:not(#_s):not(#_t) .dm-view>header>.srv-search{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:8px;flex:0 1 244px!important;width:auto;min-width:140px!important;max-width:244px!important;height:36px;margin-left:6px!important;padding:0 8px 0 10px;border:1px solid var(--sr-line)!important;border-radius:9px;background:var(--sr-box)!important;box-shadow:none!important;outline:0!important}
+:root body .mooted-app.mooted-app.community-mode:not(#_s) .community-channel-header>.srv-search:focus-within,:root body .mooted-app.mooted-app:not(#_s):not(#_t) .dm-view>header>.srv-search:focus-within{border-color:#7a73ff!important}
+.srv-search>.srv-search-glass{width:17px!important;height:17px;flex:none;color:var(--sr-muted)!important;cursor:text}
+.srv-search-field{position:relative;flex:1;min-width:0;height:100%}
+:root body .srv-search .srv-search-field :is(input,.srv-search-chips){position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0 3px;border:0;background:transparent!important;font:500 14px/34px "Segoe UI Variable Text","Segoe UI",Inter,sans-serif!important;letter-spacing:0;white-space:pre}
+:root body .srv-search .srv-search-field input{color:var(--sr-text)!important;-webkit-text-fill-color:currentColor;outline:0!important;box-shadow:none!important}
+:root body .srv-search .srv-search-field input::placeholder{color:var(--sr-muted)!important;-webkit-text-fill-color:currentColor;opacity:1}
+.srv-search-chips{overflow:hidden;pointer-events:none;color:transparent}
+.srv-search-chips mark{padding:2px 0;border-radius:3px;background:var(--sr-mark);color:transparent;box-shadow:0 0 0 2px var(--sr-mark)}
+:root body .srv-search>.srv-search-clear{display:grid;place-items:center;flex:none;width:22px;height:22px;min-width:0;margin:0;padding:0;border:0;border-radius:5px;background:transparent;color:var(--sr-muted);cursor:pointer}
+:root body .srv-search>.srv-search-clear:hover{background:var(--sr-hover);color:var(--sr-text)}
+.srv-search>.srv-search-clear svg{width:16px;height:16px}
+
+/* Suggestions */
+/* While its menu is open, the header sits above the message box so the last rows stay reachable. */
+:root body .mooted-app.mooted-app:not(#_s):not(#_t) :is(.community-channel-header,.dm-view>header):has(>.srv-search.open){position:relative;z-index:110!important}
+.srv-search-panel{position:absolute;z-index:90;top:calc(100% + 8px);right:0;box-sizing:border-box;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 104px));overflow-y:auto;padding:6px;border:1px solid var(--sr-line);border-radius:10px;background:var(--sr-panel);box-shadow:0 14px 36px #0007;color:var(--sr-text);scrollbar-width:thin}
+:root body .srv-search .srv-search-panel>header{display:flex;align-items:center;gap:8px;height:28px;min-height:0;margin:0;padding:0 8px;border:0;background:none;color:var(--sr-muted);font-size:12px;font-weight:600}
+.srv-search-panel>header svg{width:14px;height:14px;flex:none}
+:root body .srv-search .srv-search-panel>header button{display:inline-flex;align-items:center;gap:4px;width:auto;height:24px;margin:0 0 0 auto;padding:0 6px;border:0;border-radius:5px;background:none;color:var(--sr-text);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+:root body .srv-search .srv-search-panel>header button:hover{background:var(--sr-hover)}
+:root body .srv-search .srv-search-panel>.srv-search-option{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:30px;height:auto;margin:0;padding:3px 8px;border:0;border-radius:6px;background:transparent;color:var(--sr-text);text-align:left;font-family:inherit;cursor:pointer}
+:root body .srv-search .srv-search-panel>.srv-search-option.active{background:var(--sr-hover)}
+.srv-search-option kbd{flex:none;padding:2px 7px;border:0;border-radius:5px;background:var(--sr-chip);box-shadow:none;color:var(--sr-text);font:600 13px/18px "Segoe UI Variable Text","Segoe UI",sans-serif}
+:root body .srv-search .srv-search-option small{min-width:0;overflow:hidden;color:var(--sr-muted)!important;font-size:13px!important;font-weight:500;line-height:18px;text-overflow:ellipsis;white-space:nowrap}
+:root body .srv-search .srv-search-option strong{flex:none;max-width:60%;overflow:hidden;color:var(--sr-text)!important;font-size:14px!important;font-weight:600;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
+:root body .srv-search .srv-search-option .srv-search-date{width:110px}
+.srv-search-option .srv-search-plus{flex:none;width:15px;height:15px;margin-left:auto;color:var(--sr-muted)}
+.srv-search-option .srv-search-hash{flex:none;width:17px;height:17px;color:var(--sr-muted)}
+:root body .srv-search .srv-search-panel>.srv-search-option.tall{position:relative;flex-wrap:wrap;gap:2px 8px;padding:5px 30px 5px 8px}
+.srv-search-option.tall small{flex:0 0 100%}
+.srv-search-option.tall .srv-search-plus{position:absolute;top:50%;right:8px;translate:0 -50%}
+:root body .srv-search .srv-search-face{display:grid;place-items:center;flex:none;width:22px;height:22px;min-width:0;overflow:hidden;border-radius:50%;font-size:11px}
+.srv-search-face img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+:root body .srv-search .srv-search-panel>.srv-search-recent:not(:first-child){margin-top:4px}
+.srv-search-recent-text{min-width:0;overflow:hidden;font-size:14px;font-weight:500;line-height:22px;text-overflow:ellipsis;white-space:nowrap}
+.srv-search-recent-text mark{margin-right:1px;padding:1px 5px;border-radius:4px;background:var(--sr-chip);color:inherit}
+
+/* Results */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app.mooted-app.community-mode:not(#_s):has(>.community-members.dm-search-results){--server-search-width:clamp(300px,30vw,420px)}
+}
+:root body :is(.community-members,.dm-view)>.dm-search-results.dm-search-results>.srv-results.srv-results,:root body .community-members.dm-search-results.dm-search-results>.srv-results.srv-results{display:flex!important;flex-direction:column;box-sizing:border-box;min-height:0;padding:0!important;border-left:1px solid var(--sr-line)!important;background:var(--sr-rail)!important;color:var(--sr-text)}
+:root body .srv-results.srv-results.srv-results>header{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;flex:none;box-sizing:border-box;height:52px;min-height:0;margin:0;padding:0 10px 0 16px!important;border-bottom:1px solid var(--sr-line);background:none}
+:root body .srv-results.srv-results.srv-results>header>b{flex:1;color:var(--sr-text)!important;font-size:15px!important;font-weight:600}
+:root body .srv-results .srv-results-tool{display:grid;place-items:center;flex:none;width:32px;height:32px;margin:0;padding:0;border:1px solid var(--sr-line);border-radius:7px;background:var(--sr-card);color:var(--sr-text);cursor:pointer}
+:root body .srv-results .srv-results-tool:is(:hover,[aria-expanded=true]){background:var(--sr-hover)}
+.srv-results-tool svg{width:17px;height:17px}
+:root body .srv-results>.srv-results-list{flex:1;min-height:0;overflow-y:auto;padding:0 6px 12px;scrollbar-width:thin;scrollbar-color:var(--sr-hover) transparent}
+:root body .srv-results .srv-results-list>section{margin:0;padding:0;background:none}
+:root body .srv-results .srv-results-list h3{display:flex;align-items:center;gap:7px;height:34px;margin:0;padding:0 10px;color:var(--sr-text)!important;font-size:14px!important;font-weight:600;letter-spacing:0;text-transform:none}
+.srv-results-list h3 svg{width:16px;height:16px;flex:none;color:var(--sr-muted)}
+.srv-results-list h3 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srv-results-list h3 small{min-width:0;margin-left:auto;overflow:hidden;color:var(--sr-muted);font-size:12px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+:root body .srv-results .srv-result{position:relative;display:flex;gap:12px;box-sizing:border-box;margin:0 0 6px;padding:12px;border:1px solid var(--sr-line);border-radius:9px;background:var(--sr-card)}
+:root body .srv-results .srv-result-face{display:grid;place-items:center;flex:none;width:40px;height:40px;min-width:0;margin:0;overflow:hidden;border-radius:50%}
+.srv-result-face img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.srv-result-body{flex:1;min-width:0}
+:root body .srv-results .srv-result-body>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;height:auto;min-height:0;margin:0;padding:0;border:0;background:none}
+:root body .srv-results .srv-result-body>header strong{color:var(--sr-text)!important;font-size:15px!important;font-weight:600;line-height:20px}
+:root body .srv-results .srv-result-body>header time{color:var(--sr-muted)!important;font-size:12px!important;font-weight:400;line-height:18px}
+.srv-result-body>header em{padding:1px 4px;border-radius:4px;background:#625bea;color:#fff;font-size:10px;font-style:normal;font-weight:700}
+:root body .srv-results .srv-result-text,:root body .srv-results .srv-result-text .message-markdown{max-width:100%;margin:0!important;overflow-wrap:anywhere;color:var(--sr-text);font-family:"Segoe UI Variable Text","Segoe UI",sans-serif!important;font-size:15px!important;line-height:22px!important}
+::highlight(srv-search){background-color:#6d6420;color:#fff}
+:root[data-theme=light] *::highlight(srv-search){background-color:#ffe680;color:#1c1d26}
+/* The member list lays out every span as a row; message text needs them inline again. */
+:root body .srv-results .srv-result-text span:not(.math-block,[class*=spoiler]){display:inline}
+:root body .srv-results .srv-result-poll{flex-direction:row;display:flex;align-items:center;gap:5px;margin:2px 0;color:var(--sr-muted);font-size:12px;font-weight:600}
+:root body .srv-results .srv-result-poll svg{margin:0;width:14px;height:14px}
+.srv-result-image{display:block;max-width:100%;max-height:220px;margin-top:6px;border-radius:8px;object-fit:contain}
+:root body .srv-results .srv-result-file{display:flex;flex-direction:row;align-items:center;gap:7px;box-sizing:border-box;width:fit-content;max-width:100%;margin-top:6px;padding:7px 10px;border-radius:7px;background:var(--sr-hover);font-size:13px;font-weight:500}
+.srv-result-file svg{width:16px;height:16px;flex:none}
+:root body .srv-results .srv-result-jump{position:absolute;top:8px;right:8px;width:auto;min-width:0;height:26px;margin:0;padding:0 9px;border:0;border-radius:6px;background:var(--sr-panel);box-shadow:0 0 0 1px var(--sr-line);color:var(--sr-text);font:600 12px/1 "Segoe UI",sans-serif;cursor:pointer;opacity:0}
+:root body .srv-results .srv-result:hover .srv-result-jump,:root body .srv-results .srv-result-jump:focus-visible{opacity:1}
+:root body .srv-results .srv-result-jump:hover{background:var(--sr-hover)}
+@media(hover:none){:root body .srv-results .srv-result-jump{opacity:1}}
+.srv-results-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 24px;text-align:center}
+.srv-results-empty>svg{width:34px;height:34px;color:var(--sr-muted)}
+:root body .srv-results .srv-results-empty b{color:var(--sr-text)!important;font-size:16px!important;font-weight:600}
+:root body .srv-results :is(.srv-results-empty p,.srv-results-note){margin:0;color:var(--sr-muted)!important;font-size:13px!important;line-height:19px}
+.srv-results-note{padding:8px 10px;text-align:center}
+:root body .srv-results .srv-results-empty button{width:auto;height:34px;padding:0 14px;border:0;border-radius:7px;background:var(--sr-hover);color:var(--sr-text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+:root body .srv-results.srv-results>footer{display:flex;align-items:center;justify-content:center;gap:12px;flex:none;height:48px;margin:0;padding:0;border-top:1px solid var(--sr-line);background:none;color:var(--sr-muted);font-size:13px}
+:root body .srv-results.srv-results>footer button{display:grid;place-items:center;width:30px;height:30px;min-width:0;padding:0;border:0;border-radius:7px;background:var(--sr-card);color:var(--sr-text);cursor:pointer}
+:root body .srv-results.srv-results>footer button:disabled{opacity:.4;cursor:default}
+.srv-results>footer svg{width:17px;height:17px}
+.srv-results-menu{position:fixed;z-index:200000;box-sizing:border-box;min-width:240px;padding:6px;border:1px solid var(--sr-line);border-radius:10px;background:var(--sr-panel);box-shadow:0 14px 36px #0007}
+:root body .srv-results-menu>button{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;height:36px;margin:0;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--sr-text);text-align:left;font:500 14px/1 "Segoe UI Variable Text","Segoe UI",sans-serif;cursor:pointer}
+:root body .srv-results-menu>button:is(:hover,:focus-visible){background:var(--sr-hover);outline:0}
+.srv-results-menu svg{width:17px;height:17px;flex:none;color:var(--sr-muted)}
+.srv-results-menu .picked{margin-left:auto;color:#7a73ff}
+
+/* Narrow desktop windows, such as a vertical monitor: the description is hidden there, so the name has to push the
+   buttons and the search box to the right, above the member list. The box gives up its width before the name does. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app.mooted-app.community-mode:not(#_s) .community-channel-header>b{flex:0 1 auto;margin-right:auto!important}
+ :root body .mooted-app.mooted-app.community-mode:not(#_s) .community-channel-header>.srv-search{flex-shrink:40!important}
+}
+
+/* Direct messages: the results sit beside the chat, or in the search sheet on phones. */
+:root body .dm-view.dm-view-rich>.dm-search-results.dm-search-results{top:58px;padding:0;overflow:hidden;border:0;background:none;box-shadow:none}
+:root body .dm-view.dm-view-rich>.dm-search-results>.srv-results{position:static;flex:1;width:100%;height:100%}
+:root body .mobile-app-sheet-search .srv-search.srv-search{inset:auto!important;display:flex!important;align-items:center;gap:8px;margin:0 12px 12px;padding:0 10px;border:1px solid var(--sr-line)!important;border-radius:10px;background:var(--sr-box)!important}
+.mobile-app-sheet-search .srv-search .srv-search-field{height:44px}
+:root body .mobile-app-sheet-search .srv-search .srv-search-field :is(input,.srv-search-chips){width:100%!important;font-size:16px!important;line-height:42px!important}
+:root body .mobile-app-sheet-search .srv-search .srv-search-panel{position:static;flex:0 0 100%;width:100%;max-height:none;margin:0;padding:6px 0;border-width:1px 0 0;border-radius:0;background:none;box-shadow:none}
+:root body .mobile-app-sheet-search .srv-search .srv-search-panel>.srv-search-option{min-height:44px}
+:root body .mobile-app-sheet-search .srv-results.srv-results{position:static;display:flex;flex-direction:column;width:100%;height:auto;max-height:none;padding:0;border:0;background:none;color:var(--sr-text)}
+:root body .mobile-app-sheet-search .srv-results :is(.srv-results-tool,.srv-result-jump){min-height:36px}

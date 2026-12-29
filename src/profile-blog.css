@@ -1,0 +1,32 @@
+/* Blog tab (profile-blog.jsx). Older profile styles are very specific, so these insist. */
+.profile-blog{--pb-soft:color-mix(in srgb,currentColor 66%,transparent);--rg-soft:var(--pb-soft);display:flex;flex-direction:column;gap:10px}
+.pb-writer{display:flex;flex-direction:column;gap:8px;margin:0;padding:12px;border-radius:18px;background:color-mix(in srgb,currentColor 5%,transparent)}
+.pb-post .pb-writer{padding:0;background:none}
+:root:root body .pb-writer>textarea:not(#_p){box-sizing:border-box;width:100%;min-height:64px;margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:12px;background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;font:inherit;font-size:14px;line-height:20px;resize:none;outline-offset:1px}
+.pb-writer>textarea:focus-visible{outline:2px solid #8a82ff}
+@media(pointer:coarse){:root:root body .pb-writer>textarea:not(#_p){font-size:16px}}
+:root:root body .pb-writer>footer:not(#_p){display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;background:none}
+:root:root body .pb-writer small:not(#_p){margin-right:auto;font-size:12px!important;color:var(--pb-soft)!important}
+:root:root body .pb-writer small.is-near:not(#_p){color:#ff8494!important}
+:root:root body .pb-writer>footer>button:not(#_p){width:auto;min-height:34px;padding:0 14px;border:0;border-radius:11px;background:color-mix(in srgb,currentColor 10%,transparent);color:inherit;font-size:13px;font-weight:650;cursor:pointer}
+:root:root body .pb-writer>footer>button.is-main:not(#_p){background:#625bea;color:#fff}
+:root:root body .pb-writer>footer>button:disabled:not(#_p){opacity:.45;cursor:default}
+.pb-post{display:flex;gap:12px;padding:14px;border-radius:18px;background:color-mix(in srgb,currentColor 5%,transparent)}
+:root:root body .pb-post>.pb-avatar:not(#_p){position:relative;flex:0 0 40px;width:40px;height:40px;min-width:40px;border-radius:50%}
+:root:root body .pb-post>.pb-avatar>img:not(#_p){display:block;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.pb-post>div{flex:1;min-width:0}
+:root:root body .pb-post header:not(#_p){display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 0 3px;padding:0;border:0;background:none}
+:root:root body .pb-post header>b:not(#_p){font-size:14px;line-height:20px;font-weight:700;overflow-wrap:anywhere}
+.pb-post time{font-size:12px;line-height:18px;color:var(--pb-soft)}
+.pb-text{font-size:14px;line-height:21px;overflow-wrap:anywhere;white-space:pre-wrap}
+:root:root body .pb-text p:not(#_p){margin:0!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important}
+:root:root body .pb-post>div>footer:not(#_p){display:flex;align-items:center;justify-content:space-between;margin:8px 0 -4px -8px;padding:0;border:0;background:none}
+.pb-post>div>footer>span{display:flex;gap:2px}
+:root:root body .pb-post>div>footer button:not(#_p){display:inline-flex;align-items:center;gap:6px;width:auto;min-width:32px;height:32px;min-height:0;padding:0 8px;border:0;border-radius:10px;background:none!important;color:var(--pb-soft);font-size:13px;font-weight:600;cursor:pointer}
+:root:root body .pb-post>div>footer button:not(#_p):is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 11%,transparent)!important;color:inherit}
+:root:root body .pb-post>div>footer .pb-like.is-liked:not(#_p){color:#ff5c7f}
+.pb-post footer svg{width:16px;height:16px}
+.pb-like>svg{transition:transform .16s ease}.pb-like:active>svg{transform:scale(.8)}
+:root:root body .pb-more:not(#_p){align-self:center;height:36px;padding:0 16px;border:0;border-radius:11px;background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.pb-error{margin:0;color:#ff8494;font-size:13px;line-height:18px}
+:root[data-theme="light"] .pb-error{color:#c02638}

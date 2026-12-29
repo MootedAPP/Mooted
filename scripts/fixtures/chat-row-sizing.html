@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chat row sizing regression</title><link rel="stylesheet" href="/src/community-modal.css"><link rel="stylesheet" href="/src/overrides.css"><link rel="stylesheet" href="/src/settings-mooted.css"><style>body{margin:0;background:#1e1d24;color:#eee;font:14px Arial}.mooted-app{display:block!important;padding:20px}.community-messages{height:400px;width:700px;max-width:90vw;border:1px solid #555;flex:none}.community-message-content{max-width:600px}.fixture-attachment{height:140px;background:#6555a0;border-radius:8px}.fixture-markdown{line-height:24px}.fixture-markdown p{margin-bottom:16px!important}</style></head><body><main class="mooted-app" data-dense-chat><h1>Compact chat row heights</h1><div class="community-messages" id="messages"></div></main><script>
+const list=document.querySelector('#messages');
+for(let i=0;i<30;i++){const row=document.createElement('article');row.className='community-message';row.innerHTML='<div class="community-message-avatar">'+i+'</div><div class="community-message-content"><header><b>Example user '+i+'</b></header><div class="fixture-markdown"><p>A message with several lines of text.</p><p>Another paragraph that must remain inside this row.</p></div>'+(i%5===0?'<div class="fixture-attachment">Attachment preview</div>':'')+'</div>';list.append(row)}
+requestAnimationFrame(()=>{
+  const rows=[...list.querySelectorAll('.community-message')];
+  const overlap=rows.some((row,index)=>index&&rows[index-1].getBoundingClientRect().bottom>row.getBoundingClientRect().top+.5);
+  const clipped=rows.some(row=>row.querySelector('.community-message-content').getBoundingClientRect().bottom>row.getBoundingClientRect().bottom+.5);
+  const result=document.createElement('p');result.setAttribute('role','status');result.textContent=overlap||clipped?'FAIL: message rows overlap or content escapes':'PASS: all 30 compact message rows contain their text and attachments without overlapping';list.before(result);
+});
+</script></body></html>

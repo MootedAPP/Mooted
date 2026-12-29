@@ -1,0 +1,281 @@
+/* Settings › Accessibility modes (see motion-preference.js). Imported last in main.jsx.
+ *
+ * html.reduce-motion  — "Reduce motion", or the system preference while "Follow system motion
+ *                       preference" is on. Script animations check prefersReducedMotion(); this file
+ *                       stops the CSS animations and transitions that other layers re-enable with
+ *                       !important (menu/settings fades, typing dots, spinners, mobile slides).
+ * html.high-contrast  — "High contrast": stronger borders, lighter secondary text, clear focus
+ *                       outlines, underlined text links and more distinct hover/selected states, for
+ *                       the dark, light and colour themes. It raises contrast; it does not restyle.
+ *
+ * Both classes sit on <html>, so the rules also reach the body-level portals (menus, dialogs,
+ * sheets). `:not(#a11y):not(#modes)` adds ID specificity so these rules beat the many earlier
+ * `:root body … !important` and `:not(#_p)` overrides without depending on import order alone.
+ */
+
+/* ---------------------------------------------------------------------------------------------
+ * Reduced motion
+ * ------------------------------------------------------------------------------------------- */
+html.reduce-motion.has-mooted-app:not(#a11y):not(#modes) *,
+html.reduce-motion.has-mooted-app:not(#a11y):not(#modes) *::before,
+html.reduce-motion.has-mooted-app:not(#a11y):not(#modes) *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html.reduce-motion.has-mooted-app:not(#a11y):not(#modes) {
+  scroll-behavior: auto !important;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * High contrast — palette
+ * The app's own variables are raised too (!important beats the inline colour-theme variables).
+ * ------------------------------------------------------------------------------------------- */
+html.high-contrast:not(#a11y):not(#modes) {
+  --hc-text: #f6f4f9;
+  --hc-muted: #dad6e2;
+  --hc-placeholder: #c3bece;
+  --hc-border: #77727f;
+  --hc-border-strong: #a29dab;
+  --hc-hover: rgba(255, 255, 255, .11);
+  --hc-hover-edge: rgba(255, 255, 255, .42);
+  --hc-selected: rgba(255, 255, 255, .19);
+  --hc-selected-edge: #e9e6ee;
+  --hc-focus: #ffffff;
+  --hc-focus-halo: #000000;
+  --hc-link: #7cc8ff;
+
+  --ct-muted: var(--hc-muted) !important;
+  --ct-border: var(--hc-border) !important;
+  --theme-muted: var(--hc-muted) !important;
+  --theme-border: var(--hc-border) !important;
+  --set-muted: var(--hc-muted) !important;
+  --set-line: var(--hc-border) !important;
+  --text-muted: var(--hc-muted) !important;
+  --d2s-muted: var(--hc-muted) !important;
+  --d2s-card-border: var(--hc-border-strong) !important;
+}
+html.high-contrast[data-theme="light"]:not(#a11y):not(#modes) {
+  --hc-text: #0f0d13;
+  --hc-muted: #36313f;
+  --hc-placeholder: #4f4958;
+  --hc-border: #858090;
+  --hc-border-strong: #5d5866;
+  --hc-hover: rgba(20, 14, 30, .08);
+  --hc-hover-edge: rgba(20, 14, 30, .45);
+  --hc-selected: rgba(20, 14, 30, .14);
+  --hc-selected-edge: #2c2833;
+  --hc-focus: #111014;
+  --hc-focus-halo: #ffffff;
+  --hc-link: #0a4fb5;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Focus: a clear two-tone outline on everything that can be focused from the keyboard
+ * ------------------------------------------------------------------------------------------- */
+html.high-contrast:not(#a11y):not(#modes) :is(button, a[href], :is(select,.mooted-select), summary, [tabindex]:not([tabindex="-1"]), [role="button"], [role="menuitem"], [role="tab"], [role="option"], [role="switch"]):focus-visible,
+html.high-contrast:not(#a11y):not(#modes) :is(input:not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]):not(:is(.community-composer, .dm-composer, .notes-composer) *):focus-visible {
+  outline: 2px solid var(--hc-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px var(--hc-focus-halo) !important;
+}
+/* Toggle switches hide their checkbox: ring the visible switch instead. */
+html.high-contrast:not(#a11y):not(#modes) label:has(> input[type="checkbox"]:focus-visible) {
+  outline: 2px solid var(--hc-focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Links in text: always underlined (navigation buttons that happen to be <a> are left alone)
+ * ------------------------------------------------------------------------------------------- */
+html.high-contrast:not(#a11y):not(#modes) :is(a.message-link, :is(.message-markdown, .md-lines, .a11y-preview-markdown, .settings-overlay p, .settings-overlay small, .settings-sidebar-bottom, .server-dialog p, .community-modal p, [role="dialog"] p, .mobile-app-sheet p) a[href]) {
+  text-decoration-line: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 2px !important;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Secondary text: lighter (darker in light mode) wherever the app uses greyed-out text
+ * ------------------------------------------------------------------------------------------- */
+html.high-contrast:not(#a11y):not(#modes) :is(
+  /* channel list + server header */
+  .community-channel-list .channel-row-name,
+  .community-channel-list .members-shortcut,
+  .community-channel-list .members-shortcut *,
+  .community-category > header,
+  .community-category > header button,
+  .community-category > header span,
+  .community-category > header svg,
+  .server-tag-community-counts span,
+  /* DM list, friends, account strip, top bar */
+  .dm-panel .quick-switch,
+  .dm-panel .quick-switch kbd,
+  .dm-nav button:not(.selected):not(.active),
+  .dm-heading,
+  .dm-heading button,
+  .dm-heading span,
+  .dm-conversation-list button:not(.selected):not(.active) b,
+  .dm-conversation-list small,
+  .friends-view p,
+  .friends-view button:not(.active):not(.add-friend):not([class*="primary"]),
+  .account-strip .account-name > span,
+  .account-strip .account-name > b,
+  .desktop-chat-tabs-hint,
+  .desktop-clock span,
+  /* messages */
+  .community-message-date,
+  .community-message time,
+  .community-message .grouped-message-time,
+  .community-channel-header p,
+  .community-search-wrap p,
+  .md-blockquote,
+  .community-invite-card small,
+  .community-invite-card span,
+  .invite-unknown-body p,
+  .dm-view time,
+  .dm-view .dm-message-date,
+  .community-composer-status,
+  /* member list */
+  .member-group-header,
+  .community-member-row small,
+  .community-member-row [class*="status-text"],
+  /* settings */
+  .settings-sidebar b,
+  .settings-sidebar small,
+  .settings-sidebar .settings-subnav button:not(.selected),
+  .settings-sidebar-bottom span,
+  .settings-content small:not([data-selected="true"] > small),
+  .settings-content p,
+  .settings-content .toggle-row small,
+  .a11y-preview time,
+  /* menus, dialogs and sheets */
+  .server-context-menu small,
+  .server-context-menu kbd,
+  .server-context-menu header span,
+  .mooted-select-menu small,
+  .community-dropdown small,
+  .moot-user-card small,
+  .server-dialog p,
+  .server-dialog small,
+  .community-modal p,
+  .community-modal small,
+  [role="dialog"] p:not([class*="error"]):not([role="alert"]),
+  [role="dialog"] small,
+  .mobile-app-sheet p,
+  .mobile-app-sheet small,
+  .mobile-bottom-navigation button:not(.active):not([aria-current="page"])
+) {
+  color: var(--hc-muted) !important;
+}
+
+/* Placeholders (input, textarea and the rich composer's data-placeholder). */
+html.high-contrast:not(#a11y):not(#modes) :is(input, textarea)::placeholder {
+  color: var(--hc-placeholder) !important;
+  opacity: 1 !important;
+}
+html.high-contrast:not(#a11y):not(#modes) [contenteditable="true"][data-placeholder]::before {
+  color: var(--hc-placeholder) !important;
+  opacity: 1 !important;
+}
+
+/* Offline members are faded out; keep them readable. */
+html.high-contrast:not(#a11y):not(#modes) .community-member-row.offline {
+  opacity: .78 !important;
+}
+/* Struck-through text is faded by default (dimStrikethrough dims it on purpose: leave that one). */
+html.high-contrast:not(#a11y):not(#modes) .mooted-app:not([data-dim-strikethrough]) .message-markdown :is(s, del) {
+  opacity: 1 !important;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Borders: panel edges, cards, controls and floating surfaces
+ * ------------------------------------------------------------------------------------------- */
+html.high-contrast:not(#a11y):not(#modes) :is(
+  .server-rail, .dm-panel, .community-sidebar, .community-identity, .community-channel-header,
+  .community-members, .desktop-chat-tabs, .desktop-chat-utilities > *, .account-strip,
+  .community-search-wrap, .community-composer, .dm-composer, .notes-composer,
+  .community-invite-card, .invite-unknown-body, .discover-card, .message-embed, .community-embed,
+  .md-blockquote, .md-inline-code, .community-message-reactions > button,
+  .settings-sidebar, .settings-content, .settings-title, .settings-search, .settings-sidebar-bottom,
+  .settings-page-section, .toggle-row, .a11y-preview, .settings-content input, .settings-content :is(select,.mooted-select),
+  .settings-content textarea, .language-picker-trigger,
+  .server-dialog, .community-modal, .username-modal, .delete-message-modal, .security-modal,
+  .community-delete-modal, .pin-message-modal, .external-link-modal, .embed-remove-modal,
+  .server-dialog :is(input, :is(select,.mooted-select), textarea), .community-modal :is(input, :is(select,.mooted-select), textarea),
+  .mobile-bottom-navigation, .mobile-app-sheet, .mobile-community-sheet, .mobile-profile-sheet,
+  .mobile-channel-action-sheet, .mobile-message-action-sheet, .mobile-status-sheet
+) {
+  border-color: var(--hc-border) !important;
+}
+html.high-contrast:not(#a11y):not(#modes) :is(.community-message-date, .rail-divider)::before,
+html.high-contrast:not(#a11y):not(#modes) :is(.community-message-date)::after {
+  border-color: var(--hc-border) !important;
+}
+html.high-contrast:not(#a11y):not(#modes) .rail-divider {
+  background: var(--hc-border) !important;
+}
+html.high-contrast:not(#a11y):not(#modes) .md-blockquote {
+  border-left-color: var(--hc-border-strong) !important;
+}
+
+/* Floating surfaces get a crisp edge drawn inside them (no layout shift, keeps their shadow). */
+html.high-contrast:not(#a11y):not(#modes) :is(
+  .server-context-menu, .image-context-menu, .emoji-favourite-menu, .forum-card-context,
+  .forum-thread-menu, .mooted-event-menu, .note-message-menu, .server-composer-menu,
+  .notes-plus-menu, .voice-member-menu, .mooted-select-menu, .community-dropdown, .moot-user-card,
+  .moot-status-menu, .account-menu, .friend-actions-menu, .desktop-calendar-popover,
+  .desktop-chat-tab-picker, .mooted-emoji-picker, .server-hover-card, .language-picker-menu,
+  .server-dialog, .community-modal, .username-modal, .delete-message-modal, .security-modal,
+  .community-delete-modal, .pin-message-modal, .external-link-modal, .embed-remove-modal,
+  .settings-overlay.settings-mooted, [data-m3-sheet-panel], .mobile-app-sheet
+) {
+  outline: 1px solid var(--hc-border-strong) !important;
+  outline-offset: -1px !important;
+}
+/* Grouped rows inside mobile sheets and the mobile settings menu. */
+html.high-contrast:not(#a11y):not(#modes) :is(.mobile-community-action-group, .mobile-channel-action-group, .mobile-message-action-group, .mobile-settings-group, .mobile-devices-card, .mobile-role-card) {
+  outline: 1px solid var(--hc-border) !important;
+  outline-offset: -1px !important;
+}
+html.high-contrast:not(#a11y):not(#modes) :is(.server-context-menu, .mooted-select-menu, .community-dropdown, .image-context-menu, .mobile-app-sheet) :is(hr, [role="separator"]) {
+  border-color: var(--hc-border) !important;
+  background: var(--hc-border) !important;
+  opacity: 1 !important;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Hover and selected states: an edge you can see, not just a faint tint
+ * ------------------------------------------------------------------------------------------- */
+html.high-contrast:not(#a11y):not(#modes) :is(
+  .community-channel-list .community-channel-row,
+  .community-channel-list .members-shortcut,
+  .dm-nav button,
+  .dm-conversation-list button,
+  .community-member-row,
+  .settings-sidebar button,
+  .server-context-menu button,
+  .mooted-select-menu button,
+  .mooted-select-menu [role="option"],
+  .community-dropdown button,
+  .moot-user-card button,
+  .mobile-app-sheet button,
+  .friends-view button
+):hover:not(:disabled):not(.selected):not(.active) {
+  background-color: var(--hc-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--hc-hover-edge) !important;
+}
+html.high-contrast:not(#a11y):not(#modes) :is(
+  .community-channel-list .community-channel-row.channel-selected:not(_),
+  .dm-nav button:is(.selected, .active),
+  .dm-conversation-list :is(button, a):is(.selected, .active, [aria-current="page"]),
+  .settings-sidebar button.selected,
+  .friends-view button.active,
+  .mooted-select-menu [aria-selected="true"]
+) {
+  background-color: var(--hc-selected) !important;
+  box-shadow: inset 0 0 0 1px var(--hc-selected-edge) !important;
+  color: var(--hc-text) !important;
+}
+html.high-contrast:not(#a11y):not(#modes) .community-channel-list .community-channel-row.channel-selected:not(_) .channel-row-name {
+  color: var(--hc-text) !important;
+}

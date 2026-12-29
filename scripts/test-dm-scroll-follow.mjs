@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {dmAtBottom} from '../src/dm-scroll-follow.js';
+const list=gap=>({scrollHeight:1000+gap,scrollTop:500,clientHeight:500});
+assert.equal(dmAtBottom(list(0)),true);
+assert.equal(dmAtBottom(list(16)),true,'Rounding still counts as the bottom');
+assert.equal(dmAtBottom(list(17)),false);
+assert.equal(dmAtBottom(list(400)),false,'Part way up one tall message is not the bottom');
+assert.equal(dmAtBottom(null),false);
+assert.match(fs.readFileSync(new URL('../src/dm.jsx',import.meta.url),'utf8'),/stickToBottomRef\.current=dmAtBottom\(list\)/,'Scrolling up stops following straight away');
+console.log('DM follow rule: only the exact bottom follows new content.');

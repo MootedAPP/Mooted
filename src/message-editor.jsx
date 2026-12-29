@@ -1,0 +1,32 @@
+import React from 'react';
+import {messageEditKey} from './message-edit.js';
+import {CommunityComposerInput} from './community-composer-input.jsx';
+import {TimestampButton} from './timestamp-editor.jsx';
+import {ComposerLengthCounter} from './plus-ui.jsx';
+import './message-editor.css';
+
+const phone=()=>matchMedia('(max-width:767px),(max-width:1023px) and (pointer:coarse)').matches;
+
+// Editing uses the same input as the chat bar, so mentions, emojis and timestamps look the way they will in the message.
+export function MessageEditor({value,onChange,original='',onSave,onCancel,className='',maxLength=4000,emojis,members,channels,roles,massMentions}){
+ const [busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
+ const saving=React.useRef(false),form=React.useRef(null),input=React.useRef(null);
+ const text=String(value??''),tooLong=text.length>maxLength;
+ const submit=async event=>{event.preventDefault();event.stopPropagation();if(saving.current||tooLong)return;if(text===original){onCancel();return}saving.current=true;setBusy(true);setError('');try{await onSave(text)}catch(reason){setError(reason.message||'Could not save your message.')}finally{saving.current=false;setBusy(false)}};
+ React.useEffect(()=>{
+  const editor=input.current,range=document.createRange();
+  editor.focus({preventScroll:true});range.selectNodeContents(editor);range.collapse(false);getSelection().removeAllRanges();getSelection().addRange(range);
+  form.current.scrollIntoView({block:'nearest'});
+  // Afterwards you can carry on typing in the chat bar.
+  return()=>{if(!phone())setTimeout(()=>{if(document.activeElement===document.body)document.querySelector('form:is(.community-composer,.dm-composer) .community-composer-rich')?.focus({preventScroll:true})})};
+ },[]);
+ return <form ref={form} className={'message-edit-editor '+className} onSubmit={submit} onClick={event=>event.stopPropagation()} onKeyDown={event=>{if(event.key==='Escape'&&!event.defaultPrevented)messageEditKey(event,{busy,cancel:onCancel})}}>
+  <div className="message-edit-box" aria-busy={busy}>
+   <CommunityComposerInput inputRef={input} value={text} onChange={next=>{setError('');onChange(next)}} placeholder="Edit message" disabled={busy} emojis={emojis} members={members} channels={channels} roles={roles} massMentions={massMentions}/>
+   <ComposerLengthCounter value={text} limit={maxLength}/>
+   <TimestampButton editorRef={input} value={text} onChange={onChange} disabled={busy}/>
+  </div>
+  {error&&<p className="message-edit-error" role="alert">{error}</p>}
+  <div className="message-edit-controls"><small><kbd>Esc</kbd> to cancel<i aria-hidden="true">·</i><kbd>Enter</kbd> to save</small><button type="button" disabled={busy} onClick={onCancel}>Cancel</button><button type="submit" disabled={busy||tooLong} className="message-edit-save">{busy?'Saving…':'Save'}</button></div>
+ </form>;
+}

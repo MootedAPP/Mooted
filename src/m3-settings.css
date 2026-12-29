@@ -1,0 +1,95 @@
+/* Mobile batch (22 Nov 2026): settings */
+/* Mobile settings open in a 3/4-height bottom sheet (MobileAppSheet kind="settings"), styled like the community sheet. */
+.mobile-app-sheet-settings{--ms-bg:#1b1821;--ms-card:#27232e;--ms-card-press:#332d3b;--ms-line:#ffffff12;--ms-text:#ece7f2;--ms-muted:#a39cad;--ms-icon:#e6e0ee;--ms-field:#141118;--ms-field-line:#3f3848;--ms-grip:#77717e}
+:root[data-theme="light"] .mobile-app-sheet-settings{--ms-bg:#f4f3f7;--ms-card:#ffffff;--ms-card-press:#ebe8f1;--ms-line:#0000001a;--ms-text:#1d1b22;--ms-muted:#5d5868;--ms-icon:#3b3645;--ms-field:#ffffff;--ms-field-line:#d3cfdc;--ms-grip:#aaa4b4}
+:root[data-colour-theme="true"] .mobile-app-sheet-settings{--ms-bg:var(--ct-solid,var(--ct-panel,#1b1821));--ms-card:var(--ct-raised,#27232e);--ms-card-press:var(--ct-hover,#332d3b);--ms-line:var(--ct-border,#ffffff12);--ms-text:var(--ct-text,#ece7f2);--ms-muted:var(--ct-muted,#a39cad);--ms-icon:var(--ct-text,#e6e0ee)}
+
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+ /* Sheet frame */
+ .mobile-app-sheet-backdrop>.mobile-app-sheet.mobile-app-sheet-settings{width:100%;max-width:none;height:75dvh;max-height:100%;border:1px solid #39333f;border-bottom:0;border-radius:24px 24px 0 0;background:var(--ms-bg);color:var(--ms-text);box-shadow:0 -10px 40px #0003;padding-bottom:0}
+ :root[data-theme="light"] .mobile-app-sheet-backdrop>.mobile-app-sheet.mobile-app-sheet-settings{border-color:#dcd8e3}
+ .mobile-app-sheet-settings>.mobile-app-sheet-grip{position:absolute;z-index:30;top:0;left:50%;translate:-50% 0;width:96px;height:22px;cursor:grab}
+ .mobile-app-sheet-settings>.mobile-app-sheet-grip>span{width:40px;height:4px;background:var(--ms-grip);opacity:1}
+ .mobile-app-sheet-settings{position:relative}
+ .mobile-app-sheet-settings>.mobile-app-sheet-content{position:relative;flex:1;min-height:0;overflow:hidden}
+
+ /* The settings overlay fills the sheet instead of the screen. */
+ :root body .mobile-app-sheet.mobile-app-sheet-settings.mobile-app-sheet-settings .settings-overlay.settings-mooted{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;padding:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;scale:1!important;zoom:1!important;animation:none!important;z-index:auto!important;overflow:hidden!important;box-sizing:border-box}
+
+ /* Settings list */
+ .mobile-app-sheet-settings .mobile-settings-index{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:0;background:var(--ms-bg)!important;color:var(--ms-text)!important;overflow:hidden}
+ .mobile-app-sheet-settings .mobile-settings-index>header{display:flex!important;align-items:center;gap:14px;height:auto!important;min-height:0!important;padding:22px 16px 10px!important;background:transparent!important;border:0!important}
+ .mobile-app-sheet-settings .mobile-settings-index>header>button{display:grid;place-items:center;flex:none;width:40px;height:40px;margin-left:-6px;border:0;border-radius:50%;background:transparent!important;color:var(--ms-text)!important}
+ .mobile-app-sheet-settings .mobile-settings-index>header>button:active{background:var(--ms-card)!important}
+ .mobile-app-sheet-settings .mobile-settings-index>header svg{width:24px;height:24px}
+ .mobile-app-sheet-settings .mobile-settings-index>header h1{margin:0;font-size:22px;font-weight:800;line-height:1.2;text-align:left;color:var(--ms-text)}
+ .mobile-app-sheet-settings .mobile-settings-index-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px calc(28px + env(safe-area-inset-bottom))!important;background:transparent!important}
+
+ .mobile-settings-search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border:1px solid var(--ms-field-line);border-radius:12px;background:var(--ms-field);color:var(--ms-muted);box-sizing:border-box}
+ .mobile-settings-search:focus-within{border-color:#8b7dff}
+ .mobile-settings-search>svg{flex:none;width:20px;height:20px}
+ .mobile-app-sheet-settings .mobile-settings-search>input{flex:1;min-width:0;height:100%;padding:0;border:0!important;outline:0;background:transparent!important;color:var(--ms-text);font-size:17px!important;box-shadow:none!important}
+ .mobile-settings-search>input::placeholder{color:var(--ms-muted);opacity:1}
+ .mobile-settings-search>input::-webkit-search-cancel-button{filter:invert(.7)}
+
+ .mobile-app-sheet-settings .mobile-settings-index-body>section{margin-top:22px}
+ .mobile-app-sheet-settings .mobile-settings-index-body>section>h2{margin:0 2px 9px;color:var(--ms-muted)!important;font-size:15px;font-weight:500;letter-spacing:0;text-transform:none}
+ .mobile-app-sheet-settings .mobile-settings-group{padding:0!important;border:0!important;border-radius:16px!important;background:var(--ms-card)!important;overflow:hidden}
+ .mobile-app-sheet-settings .mobile-settings-group>button{position:relative;display:flex;align-items:center;gap:0;width:100%;min-height:58px;padding:0 14px 0 16px!important;border:0!important;background:transparent!important;color:var(--ms-text)!important;text-align:left;font-size:17px;font-weight:400}
+ .mobile-app-sheet-settings .mobile-settings-group>button:not(:last-child)::after{content:'';position:absolute;left:56px;right:0;bottom:0;height:1px;background:var(--ms-line);pointer-events:none}
+ .mobile-app-sheet-settings .mobile-settings-group>button:active{background:var(--ms-card-press)!important}
+ .mobile-app-sheet-settings .mobile-settings-group>button>span.mobile-settings-row-icon{display:grid;place-items:center;flex:none;width:24px;margin-right:16px;color:var(--ms-icon)}
+ .mobile-app-sheet-settings .mobile-settings-group>button .mobile-settings-row-icon>svg{width:22px;height:22px;color:inherit}
+ .mobile-app-sheet-settings .mobile-settings-group>button>span.mobile-settings-row-label{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mobile-app-sheet-settings .mobile-settings-group>button>svg.mobile-settings-row-chevron{flex:none;width:20px;height:20px;margin-left:8px;color:var(--ms-muted)}
+ .mobile-settings-no-results{margin:28px 0 0;text-align:center;color:var(--ms-muted);font-size:15px}
+ .mobile-app-sheet-settings .mobile-settings-signout{justify-content:flex-start;gap:16px;min-height:58px;margin-top:24px;padding:0 16px;border:0!important;border-radius:16px;background:var(--ms-card)!important;font-size:17px;font-weight:400}
+ .mobile-app-sheet-settings .mobile-settings-signout svg{width:22px;height:22px}
+
+ /* Sub-pages sit on top of the list and slide up over it (main.jsx animates .settings-content). */
+ .mobile-app-sheet-settings .settings-mooted.mobile-settings-page:not(.mobile-settings-animating)>.mobile-settings-index{visibility:hidden}
+ :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page>.settings-content{position:absolute!important;inset:0!important;z-index:2;display:block!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--ms-bg)!important;box-shadow:0 -8px 24px #0000002e;will-change:transform}
+ .mobile-app-sheet-settings .settings-mooted.mobile-settings-page>.settings-content>.community-sidebar-scroll{padding:0!important;box-sizing:border-box}
+ :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page>.settings-content>.community-sidebar-scroll>div{padding:0 16px calc(28px + env(safe-area-inset-bottom))!important;box-sizing:border-box}
+ .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-close{display:none!important}
+ /* Page header: back arrow, large bold title, thin divider. */
+ :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title{position:sticky!important;top:0;z-index:20;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px;min-height:0!important;max-height:none!important;height:auto!important;margin:0 -16px 18px!important;padding:22px 16px 12px!important;border:0!important;border-bottom:1px solid var(--ms-line)!important;background:var(--ms-bg)!important;color:var(--ms-text)!important}
+ :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title>.mobile-settings-back{position:static!important;display:grid!important;place-items:center;flex:none;width:40px!important;height:40px!important;margin:0 0 0 -6px!important;padding:0!important;border:0!important;border-radius:50%;background:transparent!important;color:var(--ms-text)!important}
+ .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title>.mobile-settings-back svg{width:24px;height:24px}
+ :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title h1{width:auto!important;margin:0!important;font-size:22px!important;font-weight:800!important;line-height:1.2!important;text-align:left!important;color:var(--ms-text)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+ /* Change username lives under Account on mobile. */
+ .mobile-app-sheet-settings .account-edit-form>.username-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--ms-line)}
+ .mobile-app-sheet-settings .account-edit-form>.username-setting>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+ :root body .mobile-app-sheet-settings .account-edit-form>.username-setting small{display:block!important;overflow-wrap:anywhere;color:var(--ms-muted)}
+ :root body .mobile-app-sheet-settings .account-edit-form>.username-setting>button{flex:none;height:auto!important;min-height:36px;padding:8px 12px!important;border:0!important;border-radius:6px!important;background:#37343e!important;color:#f3f1f6!important;font-size:13px!important;font-weight:700}
+ :root[data-theme="light"] body .mobile-app-sheet-settings .account-edit-form>.username-setting>button{background:#e9e7ef!important;color:#1d1b22!important}
+
+ /* Devices page */
+ .mobile-devices-page{color:var(--ms-text)}
+ .mobile-devices-page>p{margin:0 0 18px;color:var(--ms-text);font-size:16px;line-height:1.45;font-weight:400}
+ .mobile-devices-page>p.mobile-devices-error{color:#ff8b9b}
+ .mobile-devices-page>p:is(.mobile-devices-loading,.mobile-devices-empty){color:var(--ms-muted)}
+ .mobile-devices-page>h2{margin:6px 2px 10px;color:var(--ms-muted);font-size:16px;font-weight:500}
+ .mobile-devices-card{margin-bottom:24px;border-radius:16px;background:var(--ms-card);overflow:hidden}
+ .mobile-device-row{position:relative;display:flex;align-items:center;gap:16px;padding:14px 12px 14px 18px}
+ .mobile-device-row:not(:last-child)::after{content:'';position:absolute;left:58px;right:0;bottom:0;height:1px;background:var(--ms-line)}
+ .mobile-device-icon{display:grid;place-items:center;flex:none;width:24px;color:var(--ms-icon)}
+ .mobile-device-icon>svg{width:24px;height:24px}
+ .mobile-device-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+ .mobile-device-text>b{font-size:17px;font-weight:700;line-height:1.3;color:var(--ms-text);overflow-wrap:anywhere}
+ .mobile-device-text>span{font-size:15px;line-height:1.35;color:var(--ms-text);opacity:.88;overflow-wrap:anywhere}
+ .mobile-app-sheet-settings .mobile-device-logout{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ms-text)}
+ .mobile-app-sheet-settings .mobile-device-logout:active{background:var(--ms-card-press)}
+ .mobile-app-sheet-settings .mobile-device-logout:disabled{opacity:.45}
+ .mobile-device-logout>svg{width:24px;height:24px}
+ .mobile-app-sheet-settings .mobile-devices-logout-others{display:block;width:100%;min-height:50px;margin:0 0 8px;border:0;border-radius:14px;background:var(--ms-card);color:#ff8b9b;font-size:16px;font-weight:600}
+ .mobile-app-sheet-settings .mobile-devices-logout-others:disabled{opacity:.55}
+
+ /* Popups opened from settings must sit above the settings sheet. */
+ .settings-popout-layer{z-index:1100020!important}
+ /* The unsaved-changes bar is portalled after the settings sheet, so the sheets' own z-index keeps it above settings
+    while sheets opened later (emoji picker, crop dialog) still cover it. */
+ /* Dropdown menus are portalled to <body>; on mobile they open from inside sheets (z-index 1100000), so they must sit above every sheet. */
+ .mooted-select-menu,.language-picker-menu{z-index:1100030!important}
+}

@@ -1,0 +1,24 @@
+.mobile-message-action-backdrop{position:fixed;inset:0;background:#0009;z-index:350000;display:flex;align-items:flex-end}
+.mobile-message-action-backdrop>.mobile-message-action-sheet{position:relative;box-sizing:border-box;width:100%;height:65dvh;max-height:94dvh;transition:height 180ms ease-out;background:#1b1821;color:#eeeaf2;border-radius:24px 24px 0 0;overflow:hidden;display:flex;flex-direction:column;animation:messageSheetRise .25s cubic-bezier(.2,.8,.2,1)}
+.mobile-message-action-grip{flex:none;height:32px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.mobile-message-action-grip>span{width:40px;height:4px;background:#817a88;border-radius:4px}
+.mobile-message-action-scroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:16px 16px max(24px,env(safe-area-inset-bottom));min-height:0}
+.mobile-message-reactions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 22px 30px}
+.mobile-message-reactions>button{height:66px;border:0;border-radius:9px;background:#28242d;color:#b6afc0;font-size:24px;display:grid;place-items:center;cursor:pointer}
+.mobile-message-action-group{background:#25212b;border-radius:13px;overflow:hidden;margin-bottom:16px}
+.mobile-message-action-group>button{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:16px;border:0;background:transparent;color:#eeeaf2;text-align:left;font-family:inherit;font-size:15px;font-weight:600;line-height:1.4;cursor:pointer}
+.mobile-message-action-group>button+button{border-top:1px solid #ffffff02}
+.mobile-message-action-group>button>svg{width:20px;height:20px;flex:none}
+.mobile-message-action-group>button>svg:last-child:not(:first-child){display:none}
+.mobile-message-action-group>button.danger{color:#ff4775}
+.mobile-message-action-group>button:hover,.mobile-message-reactions>button:hover{background:#332d3c}
+.mobile-message-action-group>button:focus-visible,.mobile-message-reactions>button:focus-visible{outline:2px solid #b9a4ff;outline-offset:-3px}
+@keyframes messageSheetRise{from{translate:0 100dvh}to{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.mobile-message-action-backdrop>.mobile-message-action-sheet{animation:none}}
+
+
+
+.mobile-message-action-backdrop>.mobile-message-action-sheet[data-expanded="true"]{height:94dvh}
+@media(prefers-reduced-motion:reduce){.mobile-message-action-backdrop>.mobile-message-action-sheet{transition:none}}
+
+.mobile-message-reactions>button>img:not(.twemoji){width:30px;height:30px;object-fit:contain}

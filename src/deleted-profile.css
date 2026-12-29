@@ -1,0 +1,13 @@
+.deleted-profile{background:transparent;color:inherit;text-align:left}
+.deleted-profile-banner{height:105px;background:var(--profile-accent,#dca144)}
+.deleted-profile .deleted-profile-avatar{display:block;position:relative;box-sizing:border-box;width:84px;height:84px;margin:-48px 0 0 14px;border:6px solid var(--profile-avatar-ring,var(--profile-theme-bg,#111015));border-radius:50%;background:var(--profile-accent,#dca144);object-fit:cover}
+.deleted-profile-body{padding:10px 16px 18px}
+.deleted-profile .deleted-profile-body>h2{margin:0;color:inherit;font-size:20px;font-weight:800;line-height:1.3}
+.deleted-profile .deleted-profile-username{display:block;margin-top:2px;font-size:13px;color:var(--profile-theme-muted,#b4aabc)}
+.deleted-profile-notice{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 11px;border:1px solid #80531d;border-radius:8px;background:#ffa51e0d;color:#ffe1b8;font-size:13px;line-height:1.4}
+.deleted-profile-notice>svg{flex:none;color:#ffc56b}
+.deleted-profile-since{margin-top:16px}
+.deleted-profile-since>b{display:block;margin-bottom:5px;font-size:12px;font-weight:700}
+.deleted-profile-since>p{margin:0;font-size:13px;color:var(--profile-theme-muted,#c9c2d2)}
+/* Full profile modal: the notice sits at the top of the regular content area. */
+.full-profile-modal.deleted-full-profile>main>.deleted-profile-notice{margin:0 0 4px}

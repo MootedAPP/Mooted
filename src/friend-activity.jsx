@@ -1,0 +1,8 @@
+import React from 'react';
+import {Volume2,Users} from 'lucide-react';
+import {useLiveEffect} from './live-updates.js';
+export function FriendActivity({onOpen}){
+ const [activities,setActivities]=React.useState([]),[error,setError]=React.useState(''),[loading,setLoading]=React.useState(true);
+ useLiveEffect(()=>{let active=true;fetch('/api/friends/activity').then(async response=>{if(!response.ok)throw new Error('Could not load activity.');return response.json()}).then(data=>{if(active){setActivities(data.activities||[]);setError('')}}).catch(e=>{if(active){setActivities([]);setError(e.message)}}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[]);
+ return <aside className="friends-active-now"><h2>Active now</h2>{activities.length?<div className="friend-activity-list">{activities.map(activity=><button className="friend-activity-card" key={activity.channel.id} onClick={()=>onOpen(activity)}><div className="friend-activity-people">{activity.friends.map(friend=><span key={friend.id} title={friend.displayName}>{friend.avatarUrl?<img src={friend.avatarUrl} alt=""/>:friend.displayName[0]}</span>)}<b>{activity.friends.map(friend=>friend.displayName).join(', ')}</b></div><div className="friend-activity-channel"><Volume2/><span><b>{activity.channel.name}</b><small>{activity.community.name}</small></span><Users/></div></button>)}</div>:<div className="friend-activity-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true"><path d="M4 12h7l-7 8h7M14 4h6l-6 7h6"/></svg><b>{loading?'Loading activity…':error||'It’s quiet for now…'}</b><p>When friends are in voice channels you can see, their activity appears here.</p></div>}</aside>
+}

@@ -1,0 +1,9 @@
+/* The "Pause invites" row on the server's Invites page. */
+:root body .pause-invites.pause-invites{position:static;display:flex;align-items:center;gap:14px;width:auto;height:auto;box-sizing:border-box;margin:0 0 20px;padding:14px 16px;border:1px solid var(--ct-border,var(--theme-border,#ffffff14));border-radius:10px;background:transparent;color:var(--ct-text,var(--theme-text,#f1eff5))}
+.pause-invites>svg{flex:none;width:22px;height:22px;color:var(--ct-muted,var(--theme-muted,#a5a1ae))}
+.pause-invites>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+:root body .pause-invites>span>b{margin:0;font-size:15px;font-weight:650;color:inherit}
+:root body .pause-invites>span>small{margin:0;font-size:13px;line-height:1.4;color:var(--ct-muted,var(--theme-muted,#a5a1ae))}
+:root body .pause-invites.pause-invites.on{border-color:#e0a03066;background:#e0a03014}
+.pause-invites.on>svg{color:#e0a030}
+:root body .pause-invites>span>.pause-invites-error{color:#f0706f}

@@ -1,0 +1,7 @@
+.camera-test-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:18px 0 24px}
+.camera-test-controls>label{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:700}
+.camera-test-controls input{accent-color:var(--ct-accent,#625bea);width:18px;height:18px}
+.camera-test-controls>button{border:0;border-radius:9px;padding:11px 16px;background:var(--ct-accent,#625bea);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.camera-test-controls>button:disabled{opacity:.5;cursor:default}
+.camera-test-controls>button:hover:not(:disabled){filter:brightness(.9)}
+.camera-settings-preview{display:block;width:100%;max-height:320px;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#101014;margin:12px 0 24px}

@@ -1,0 +1,5 @@
+/* Shown while a page that is loaded on demand arrives, or when it could not be fetched. */
+.lazy-part-state{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:240px;padding:24px;color:var(--ct-muted,var(--theme-muted,#a39cad));text-align:center;font-size:15px}
+.lazy-part-state>i{width:26px;height:26px;border:3px solid #8882;border-top-color:#7a72ff;border-radius:50%;animation:lazy-part-spin .8s linear infinite}
+.lazy-part-state>button{min-height:42px;padding:0 18px;border:0;border-radius:10px;background:#6158f0;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+@keyframes lazy-part-spin{to{transform:rotate(1turn)}}

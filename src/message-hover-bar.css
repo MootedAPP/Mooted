@@ -1,0 +1,29 @@
+/* The bar over a hovered message. The ids in :not() outrank the older per-page rules. */
+.message-hover-tip{position:fixed;z-index:70000;transform:translate(-50%,-100%);padding:7px 11px;border:1px solid var(--ct-border,var(--theme-border,#ffffff1f));border-radius:8px;background:var(--ct-layer-header,var(--theme-panel,#2a2730));color:var(--ct-text,var(--theme-text,#f4f4f6));font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none;box-shadow:0 6px 14px #0000002e}
+:root body .message-hover-bar:not(#_h){z-index:9;align-items:center;gap:0;padding:2px!important;border:1px solid var(--ct-border,#c9c5d326)!important;border-radius:8px!important;background:var(--ct-layer-header,#2a2730)!important;overflow:visible;box-shadow:0 6px 14px #0000002e!important}
+:root body .message-hover-bar:not(#_h)>button{flex:none;display:grid;place-items:center;box-sizing:border-box;width:28px;height:28px;margin:0;padding:0;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:var(--ct-muted,#b1acbb)!important;cursor:pointer}
+:root body .message-hover-bar:not(#_h)>button:is(:hover,:focus-visible){background:var(--ct-hover,#ffffff0d)!important;color:var(--ct-text,#f4f4f6)!important}
+:root body .message-hover-bar:not(#_h)>button>svg{width:20px!important;height:20px!important}
+:root body .message-hover-bar:not(#_h)>button>svg.lucide{width:18px!important;height:18px!important}
+:root body .message-hover-bar:not(#_h)>button.hover-quick img{display:block;width:20px!important;height:20px!important;margin:0!important;object-fit:contain}
+:root body .message-hover-bar:not(#_h)>.hover-danger{color:#e8605f!important}
+:root body .message-hover-bar:not(#_h)>.hover-danger:is(:hover,:focus-visible){background:#e8605f1f!important;color:#f47d7c!important}
+:root body .message-hover-bar:not(#_h)>button:disabled{opacity:.5;cursor:default}
+:root body .message-hover-bar:not(#_h)>.hover-divider{flex:none;width:1px;height:20px;margin:0 4px;background:var(--ct-border,#c9c5d326)}
+:root body .message-hover-bar:not(#_h)>.hover-extra{display:none}
+:root[data-shift-held] body .message-hover-bar:not(#_h)>.hover-extra{display:grid}
+:root[data-theme=light]:not([data-colour-theme=true]) body .message-hover-bar:not(#_h){background:#fff!important;border-color:#d3d9e2!important}
+:root[data-theme=light]:not([data-colour-theme=true]) body .message-hover-bar:not(#_h)>button:not(.hover-danger){color:#5a6270!important}
+:root[data-theme=light]:not([data-colour-theme=true]) body .message-hover-bar:not(#_h)>button:not(.hover-danger):is(:hover,:focus-visible){background:#e8ecf2!important;color:#101217!important}
+:root[data-theme=light]:not([data-colour-theme=true]) body .message-hover-bar:not(#_h)>.hover-divider{background:#d3d9e2}
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body :is(.community-message,.dm-message)>.message-hover-bar:not(#_h){top:-24px!important;right:14px!important}
+ :root body :is(.community-message,.dm-message)>.message-hover-bar[data-open]:not(#_h){display:flex!important}
+}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .message-hover-bar:not(#_h)>:is(.hover-quick,.hover-divider,.hover-extra){display:none}
+ :root body .message-hover-bar:not(#_h)>button{width:36px;height:36px}
+ .message-hover-tip{display:none}
+}
+/* Colour themes: a solid bar, so messages and the wallpaper do not show through it. */
+:root[data-colour-theme=true] body .message-hover-bar:not(#_h),:root[data-colour-theme=true] .message-hover-tip{background:var(--ct-solid,#2a2730)!important}

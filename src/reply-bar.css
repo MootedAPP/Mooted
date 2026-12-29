@@ -1,0 +1,19 @@
+/* "Replying to" bar above the message box. */
+:root body .community-replying-bar:not(#_r){height:42px!important;min-height:42px!important;gap:14px;padding:0 14px 0 16px;border:1px solid var(--ct-border,var(--theme-border,#ffffff14));border-bottom-color:color-mix(in srgb,var(--ct-text,var(--theme-text,#fff)) 6%,transparent);background:var(--ct-raised,var(--theme-panel-alt,#252329));color:var(--ct-text,var(--theme-text,#e5e4e9));font-size:14px;line-height:20px}
+:root body .community-replying-bar:not(#_r)>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root body .community-replying-bar:not(#_r) b{color:var(--ct-text,var(--theme-text,#f4f4f6));font-size:14px;font-weight:700}
+:root body .community-replying-bar:not(#_r)>button{position:relative;flex:none;margin:0!important}
+:root body .community-replying-bar:not(#_r)>button::after{content:"";position:absolute;inset:-11px -7px}
+:root body .community-replying-bar:not(#_r)>.reply-ping-toggle{display:flex;align-items:center;gap:5px;width:auto;height:20px;padding:0;border:0;border-radius:4px;background:none;color:var(--ct-muted,var(--theme-muted,#9d97aa));font-family:inherit;font-size:13px;font-weight:600;line-height:20px;letter-spacing:0}
+:root body .community-replying-bar:not(#_r)>.reply-ping-toggle.active{color:#5c9dff}
+:root body .community-replying-bar:not(#_r)>.reply-ping-toggle:hover{background:none;filter:brightness(1.15)}
+:root body .community-replying-bar:not(#_r)>.reply-ping-toggle>svg{width:16px;height:16px;stroke-width:2.4}
+:root body .community-replying-bar:not(#_r)>.reply-cancel{width:18px;height:18px;padding:0;background:var(--ct-text,var(--theme-text,#d9d7de));color:var(--ct-panel,var(--theme-panel,#252329))}
+:root body .community-replying-bar:not(#_r)>.reply-cancel>svg{width:11px;height:11px;stroke-width:3.5}
+:root[data-theme=light]:not([data-colour-theme=true]) body .community-replying-bar:not(#_r)>.reply-ping-toggle.active{color:#1f66d1}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .community-replying-bar:not(#_r){height:46px!important;min-height:46px!important;gap:18px;font-size:15px}
+ :root body .community-replying-bar:not(#_r) b{font-size:15px}
+ :root body .community-replying-bar:not(#_r)>.reply-ping-toggle{font-size:14px}
+ :root body .community-replying-bar:not(#_r)>.reply-cancel{width:20px;height:20px}
+}

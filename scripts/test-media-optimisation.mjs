@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import sharp from 'sharp';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import ffmpeg from 'ffmpeg-static';
+import ffprobe from 'ffprobe-static';
+import {optimiseUploadedFile,canOptimiseVideo,probe} from '../src/media-optimisation.js';
+const run=promisify(execFile),directory=await fs.mkdtemp(path.join(os.tmpdir(),'mooted-compression-'));
+async function upload(name,data,mimetype){const file=path.join(directory,name);await fs.writeFile(file,data);return {filename:name,path:file,size:data.length,mimetype}}
+try{
+ const png=await sharp(Buffer.from('<svg width="900" height="300"><rect width="900" height="300" fill="white"/><text x="20" y="100" font-size="16">Small words must stay perfectly readable: 0123456789</text><path d="M0 150 H900" stroke="black"/></svg>')).png({compressionLevel:0}).toBuffer();
+ const image=await optimiseUploadedFile(await upload('text.png',png,'image/png'));
+ assert.equal(image.mimetype,'image/webp');assert.ok(image.size<png.length*.92);
+ assert.deepEqual(await sharp(await fs.readFile(image.path)).ensureAlpha().raw().toBuffer(),await sharp(png).ensureAlpha().raw().toBuffer(),'Screenshot pixels must be identical');
+ const efficient=await fs.readFile(image.path),again=await optimiseUploadedFile(await upload('small.webp',efficient,'image/webp'));
+ assert.equal(again.filename,'small.webp');assert.deepEqual(await fs.readFile(again.path),efficient);
+ const frames=Buffer.concat([Buffer.alloc(48*48*3,40),Buffer.alloc(48*48*3,180)]);
+ const gif=await sharp(frames,{raw:{width:48,height:96,channels:3,pageHeight:48}}).gif({delay:[100,250],loop:2}).toBuffer();
+ const animation=await optimiseUploadedFile(await upload('motion.gif',gif,'image/gif'));
+ const before=await sharp(gif,{animated:true}).metadata(),after=await sharp(await fs.readFile(animation.path),{animated:true}).metadata();
+ assert.equal(after.pages,before.pages);assert.deepEqual(after.delay,before.delay);assert.equal(after.loop,before.loop);
+ assert.deepEqual(await sharp(await fs.readFile(animation.path),{animated:true}).ensureAlpha().raw().toBuffer(),await sharp(gif,{animated:true}).ensureAlpha().raw().toBuffer());
+ const pdf=Buffer.from('%PDF-1.7\nSigned document text and forms stay untouched.');
+ const document=await optimiseUploadedFile(await upload('document.pdf',pdf,'application/pdf'));
+ assert.deepEqual(await fs.readFile(document.path),pdf);assert.equal(document.filename,'document.pdf');
+ const base={streams:[{codec_type:'video',pix_fmt:'yuv420p'}],format:{duration:'1'}};
+ assert.equal(canOptimiseVideo(base),true);
+ assert.equal(canOptimiseVideo({...base,streams:[{...base.streams[0],color_transfer:'smpte2084'}]}),false);
+ assert.equal(canOptimiseVideo({...base,streams:[...base.streams,{codec_type:'subtitle'}]}),false);
+ const source=path.join(directory,'clip.mp4');
+ await run(ffmpeg,['-hide_banner','-loglevel','error','-f','lavfi','-i','testsrc2=size=320x180:rate=24','-f','lavfi','-i','sine=frequency=440','-t','1','-c:v','libx264','-preset','ultrafast','-crf','0','-pix_fmt','yuv420p','-c:a','aac',source],{windowsHide:true});
+ // A concat list disguised as an MP4 must not make FFmpeg read the file it names: only the upload's own demuxers run.
+ const playlist=Buffer.from('ffconcat version 1.0\nfile clip.mp4\n');
+ const disguised=await upload('playlist.mp4',playlist,'video/mp4');
+ await assert.rejects(probe(disguised.path),/not on whitelist/,'ffprobe refuses the concat demuxer');
+ assert.equal((await probe(source)).format.format_name.split(',')[0],'mov','the accepted container still probes');
+ const kept=await optimiseUploadedFile({...disguised,size:1e9});
+ assert.equal(kept.filename,'playlist.mp4');assert.deepEqual(await fs.readFile(kept.path),playlist,'A concat list is kept as uploaded');
+ assert.equal(canOptimiseVideo({...base,streams:[{...base.streams[0],width:7680,height:4320}]}),false,'Videos above 4K are kept as uploaded');
+ assert.equal(canOptimiseVideo({...base,format:{duration:'301'}}),false);
+ const originalSize=(await fs.stat(source)).size;
+ const video=await optimiseUploadedFile({path:source,filename:'clip.mp4',size:originalSize,mimetype:'video/mp4'});
+ assert.ok(video.size<originalSize*.92,'A large lossless clip should compress');
+ const {stdout}=await run(ffprobe.path,['-v','error','-show_streams','-of','json',video.path],{windowsHide:true});
+ const streams=JSON.parse(stdout).streams;assert.equal(streams[0].width,320);assert.equal(streams[0].height,180);assert.equal(streams[0].avg_frame_rate,'24/1');assert.equal(streams[1].codec_name,'aac');
+ console.log('Lossless screenshot pixels, efficient originals, animated frames/timing, intact PDFs, HDR/subtitle safeguards and real video compression passed.');
+}finally{await fs.rm(directory,{recursive:true,force:true})}

@@ -1,0 +1,6 @@
+.browser-voice-device>span{min-width:0;flex:1}
+.browser-voice-device small{display:block;margin-top:5px;line-height:1.5;color:var(--ct-muted,var(--theme-muted,#aaa4b1))}
+.browser-voice-device :is(select,.mooted-select){max-width:100%;min-width:0;padding:9px 12px;border:1px solid var(--ct-border,var(--theme-border,#484451));border-radius:9px;background:var(--ct-raised,var(--theme-panel-alt,#292730));color:inherit;font:inherit}
+.browser-voice-device:has(select:disabled,.mooted-select:disabled){opacity:.65}
+.microphone-access-error{color:#ff9da9;font-size:13px}
+@media(max-width:600px){.browser-voice-device{flex-wrap:wrap;gap:12px}.browser-voice-device :is(select,.mooted-select){width:100%}}

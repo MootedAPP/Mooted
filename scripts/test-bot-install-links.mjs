@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {botInstallLink,botInstallChatUrl,pendingBotInstall} from '../src/bot-install-links.js';
+const origin='http://localhost:5173';
+const link='/developers/authorize?application_id=bot_123&community_id=42&permissions=view_channels,send_messages&redirect_uri=https://example.com';
+const intent=botInstallLink(link,origin);
+assert.equal(intent.id,'bot_123');
+assert.equal(intent.communityId,'42');
+assert.deepEqual(intent.permissions,['view_channels','send_messages']);
+const route=botInstallChatUrl(link,origin);
+assert.ok(route.startsWith('/channels/@me?'));
+assert.ok(!route.includes('redirect_uri'));
+assert.deepEqual(pendingBotInstall(new URLSearchParams(route.split('?')[1])),intent);
+assert.equal(botInstallLink('https://mooted.app/developers/authorize?client_id=bot_123',origin).id,'bot_123');
+for(const url of ['https://example.com'+link,'https://user:password@mooted.app'+link,'javascript:alert(1)','/developers/authorize?application_id=x','/developers/oauth2/authorize?client_id=bot_123'])assert.equal(botInstallLink(url,origin),null);
+assert.equal(pendingBotInstall(new URLSearchParams('install_bot=invalid!')),null);
+console.log('Bot install routing checks passed');

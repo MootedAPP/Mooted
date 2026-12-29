@@ -1,0 +1,68 @@
+/* Readable server settings without scaling dialogs or the rest of the app. */
+.community-settings-shade.server-settings{font-size:15px}
+.server-settings.community-settings-shade>main>h1{font-size:28px;line-height:1.3;margin-bottom:30px}
+.server-settings.community-settings-shade h2{font-size:19px;margin-top:30px;margin-bottom:16px}
+.server-settings.community-settings-shade h3{font-size:16px}
+.server-settings.community-settings-shade p{font-size:14px;line-height:1.7}
+.server-settings.community-settings-shade small{font-size:12px;line-height:1.6}
+.server-settings .community-settings-nav button{font-size:14px;min-height:44px;padding:11px 14px}
+.server-settings .community-settings-nav>section>small{font-size:11px;letter-spacing:.6px}
+.server-settings.community-settings-shade>aside header b{font-size:14px}
+.server-settings :is(.community-overview,.community-setup,.community-moderation,.server-tag-settings,.community-feature-manager,.community-feature-panel){width:100%;max-width:1050px}
+.server-settings .community-overview>label{font-size:12px;gap:10px;margin:22px 0}
+.server-settings .community-overview :is(input,textarea,.mooted-select){font-size:15px;min-height:48px;padding:13px 15px}
+.server-settings .community-overview textarea{min-height:120px;line-height:1.7}
+.server-settings :is(.branding-upload,.branding-remove,.branding-row button){font-size:13px;min-height:44px;padding:0 17px}
+.server-settings .branding-row small{font-size:12px}
+.server-settings .community-icon-preview{width:96px;height:96px;flex:none}
+.server-settings .community-overview .toggle-row b{font-size:15px}
+.server-settings .community-overview .toggle-row small{font-size:12px}
+.server-settings .server-tag-settings .server-tag-badges{grid-template-columns:repeat(5,68px);gap:12px}
+.server-settings .server-tag-settings .server-tag-badges button{height:66px}
+.server-settings .server-tag-settings .server-tag-badges .server-tag-art{width:44px;height:44px}
+@media(min-width:901px){
+ .community-settings-shade.server-settings{grid-template-columns:270px minmax(0,1fr)}
+ .server-settings.community-settings-shade>aside{padding:32px 18px;min-width:0}
+ .server-settings.community-settings-shade>main{padding:36px 72px 110px 44px;min-width:0}
+}
+@media(min-width:1500px){
+ .community-settings-shade.server-settings{grid-template-columns:290px minmax(0,1fr)}
+ .server-settings.community-settings-shade>main{padding-left:64px;padding-right:88px}
+ .server-settings :is(.community-overview,.community-setup,.community-moderation,.server-tag-settings){max-width:1200px}
+}
+@media(max-width:600px){
+ .server-settings.community-settings-shade>main>h1{font-size:24px}
+ .server-settings .server-tag-settings .server-tag-badges{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .server-settings .server-tag-settings .server-tag-badges button{height:58px}
+ .server-settings .branding-row{flex-wrap:wrap}
+}
+.role-color-palette .role-no-color{display:grid;place-items:center;background:repeating-conic-gradient(#ffffff16 0% 25%,transparent 0% 50%) 0 0/8px 8px!important;color:var(--theme-text,#d4cede);font-size:22px;line-height:1;border:1px solid #aaa3b65c;flex:none}.role-color-palette .role-no-color.active{outline:2px solid #a797ff;outline-offset:2px}
+/* Channel settings use a little more of the desktop and larger type. */
+.community-settings-shade.channel-settings{font-size:14px}
+.community-settings-shade.channel-settings>main>h1{font-size:26px;margin-bottom:28px}
+.community-settings-shade.channel-settings h2{font-size:18px}
+.channel-settings .channel-overview{width:100%;max-width:1000px}
+.channel-settings .channel-overview>label:not(.mooted-slowmode){font-size:12px;gap:9px;margin:20px 0}
+.channel-settings .channel-overview :is(input:not([type=range]):not([type=checkbox]),textarea,.mooted-select){font-size:15px;min-height:48px;padding:12px 14px}
+.channel-settings .channel-overview textarea{height:185px;line-height:1.6}
+.channel-settings .channel-overview>label>small{font-size:11px}
+.channel-settings .mooted-slowmode:before{font-size:18px}
+.channel-settings .mooted-slowmode:after{font-size:14px;line-height:1.5}
+.channel-settings .mooted-slowmode-scale{font-size:12px}
+.channel-settings .channel-overview :is(.server-switch,.role-toggle,.toggle-row) b{font-size:14px}
+.channel-settings .channel-overview :is(.server-switch,.role-toggle,.toggle-row) small{font-size:12px;line-height:1.6}
+.channel-settings.community-settings-shade>aside>button{font-size:14px;min-height:43px}
+.channel-settings.community-settings-shade>aside header b{font-size:13px}
+@media(min-width:1000px){
+ .community-settings-shade.channel-settings{grid-template-columns:280px minmax(0,1fr)}
+ .channel-settings.community-settings-shade>aside{padding:30px 18px}
+ .channel-settings.community-settings-shade>main{padding:36px 76px 110px 46px}
+}
+@media(max-width:600px){.channel-settings .mooted-slowmode:after{font-size:12px}.channel-settings .channel-overview textarea{height:160px}}
+.role-color-palette button.role-no-color{width:30px;height:30px;border:1px solid #8f879b66;border-radius:50%;background:var(--theme-panel,#292630)!important;display:grid;place-items:center;padding:0;box-shadow:inset 0 0 0 3px var(--theme-panel,#292630)}.role-no-color-mark{display:block;position:relative;width:18px;height:18px;border:1.5px solid #a9a2b6;border-radius:50%;overflow:hidden;background:conic-gradient(#aca3bc20 25%,transparent 0 50%,#aca3bc20 0 75%,transparent 0) 0 0/6px 6px}.role-no-color-mark:after{content:'';position:absolute;left:7px;top:-3px;width:1.5px;height:23px;background:#bfb6ce;transform:rotate(42deg)}.role-color-palette button.role-no-color.active{outline:2px solid #a797ff;outline-offset:2px;border-color:#c5b6ff}
+.preference-dialog .compact-notifications .server-switch{padding:10px 0;margin:4px 0;min-height:42px}.compact-notifications .server-switch b{font-size:12px}.compact-notifications .server-switch small{font-size:10px;line-height:1.5}.compact-notifications .notification-level{display:flex;flex-direction:column;gap:8px;margin:15px 0;font-size:11px;font-weight:700}.compact-notifications .notification-level .mooted-select{width:100%;min-height:40px}.server-dialog.preference-dialog{box-sizing:border-box;max-height:min(680px,80dvh);}.preference-dialog>header:has(~.compact-notifications){margin-bottom:12px}.preference-dialog>.compact-notifications~footer{margin-top:16px}
+.private-access-modal>div>label>input[type=checkbox]{appearance:none!important;position:relative!important;width:20px!important;height:20px!important;min-width:20px!important;flex:0 0 20px!important;padding:0!important;margin:0 3px 0 0!important;border:1.5px solid #8c829d!important;border-radius:5px!important;background:transparent!important;cursor:pointer;box-sizing:border-box}.private-access-modal>div>label>input[type=checkbox]:before{content:none!important}.private-access-modal>div>label>input[type=checkbox]:after{content:'';display:none;position:absolute;left:5px;top:2px;width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);border-radius:0;background:transparent}.private-access-modal>div>label>input[type=checkbox]:checked{background:var(--ct-accent,#7562ed)!important;border-color:var(--ct-accent,#7562ed)!important}.private-access-modal>div>label>input[type=checkbox]:checked:after{display:block!important}.private-access-modal>div>label>input[type=checkbox]:focus-visible{outline:2px solid #bdabff;outline-offset:3px}
+.role-colour-field{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;margin:18px 0 22px}
+.role-colour-field>.role-colour-label{display:block;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;color:var(--text-normal,#eeeaf4)}
+.role-colour-field>small{display:block;font-size:13px;font-weight:400;line-height:1.5;color:var(--text-muted,#aaa4b5);margin:0 0 4px;max-width:65ch}
+.role-colour-field>.role-color-palette{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:2px 0 0;padding:3px;min-width:0}

@@ -1,0 +1,64 @@
+/* Channel categories: brighter text on hover, no hover background or glow */
+:root body .mooted-app .community-category>header>button,
+:root body .mooted-app .community-category>header>button:hover,
+:root body .mooted-app .community-category>header:hover,
+:root body .mooted-app .community-category:hover>header{background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+:root body .mooted-app .community-category>header:hover,
+:root body .mooted-app .community-category>header:hover>.category-collapse,
+:root body .mooted-app .community-category>header>button:hover{color:#f4f2f7!important}
+
+/* Message bar and account strip: a little darker than the original, lighter than the first pass */
+:root body .mooted-app .community-composer.community-composer,
+:root body .mooted-app form.dm-composer{background:#1d1c23!important}
+:root body .mooted-app .account-strip.account-strip{background:#1d1c23!important}
+
+/* Channel list icons: plain grey glyphs, no tile behind them; brighter on hover and when selected. */
+:root body .mooted-app .community-channel-row .mooted-channel-tile.mooted-channel-tile{width:20px!important;height:20px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#8f8a99!important}
+:root body .mooted-app .community-channel-row .mooted-channel-tile.mooted-channel-tile>svg{width:19px!important;height:19px!important;stroke-width:2.1!important;color:inherit!important}
+:root body .mooted-app .community-channel-row>button:hover .mooted-channel-tile.mooted-channel-tile{color:#c9c5d1!important}
+:root body .mooted-app .community-channel-row>button.active .mooted-channel-tile.mooted-channel-tile{color:#f1eef4!important}
+
+/* Channel header and channel welcome icons: same plain grey glyph style as the channel list. */
+:root body .mooted-app .community-channel-header-icon .mooted-channel-tile.mooted-channel-tile,
+:root body .mooted-app .channel-welcome-icon .mooted-channel-tile.mooted-channel-tile{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#8f8a99!important}
+:root body .mooted-app .community-channel-header-icon .mooted-channel-tile.mooted-channel-tile{width:22px!important;height:22px!important}
+:root body .mooted-app .community-channel-header-icon .mooted-channel-tile.mooted-channel-tile>svg{width:21px!important;height:21px!important;stroke-width:2.1!important;color:inherit!important}
+:root body .mooted-app .channel-welcome-icon,
+:root body .mooted-app .channel-welcome-icon .mooted-channel-tile.mooted-channel-tile{background:transparent!important;border:0!important;box-shadow:none!important}
+:root body .mooted-app .channel-welcome-icon .mooted-channel-tile.mooted-channel-tile>svg{width:44px!important;height:44px!important;stroke-width:2!important;color:inherit!important}
+
+/* Chat scrollbar: slim rounded thumb in a dark rounded track, with small arrow buttons at each end. */
+:root body .mooted-app :is(.community-messages,.dm-messages){scrollbar-width:auto!important;scrollbar-color:auto!important}
+:root body .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar{width:14px;background:transparent}
+:root body .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-track{margin:2px 0;border:4px solid transparent;border-radius:8px;background:#18171d padding-box}
+:root body .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-thumb{min-height:40px;border:4px solid transparent;border-radius:8px;background:#3d3b45 padding-box}
+:root body .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-thumb:hover{background:#55525f padding-box}
+:root body .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-button:single-button{display:block;height:12px;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:7px 5px}
+:root body .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 5'%3E%3Cpath d='M3.5 0 7 5H0z' fill='%234a4853'/%3E%3C/svg%3E")}
+:root body .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 5'%3E%3Cpath d='M0 0h7L3.5 5z' fill='%234a4853'/%3E%3C/svg%3E")}
+:root body .mooted-app :is(.community-messages,.dm-messages)::-webkit-scrollbar-button:single-button:hover{filter:brightness(1.6)}
+
+/* Server name with no banner: a divider line under the title row. */
+:root body .mooted-app .server-title-row:not(.has-banner){border-bottom:1px solid #2a2930;margin-bottom:8px}
+/* Server name row lines up with the channel header: same 48px + 1px line, so the two dividers join. */
+:root body .mooted-app .server-title-row:not(.has-banner){box-sizing:border-box;height:49px;min-height:49px;max-height:49px;overflow:hidden}
+:root body .mooted-app .server-title-row:not(.has-banner) .server-scrolled-header{height:48px;min-height:48px;font-size:14px}
+:root body .mooted-app .server-title-row:not(.has-banner) .server-scrolled-header>span{font-size:14px;line-height:18px}
+/* Welcome icon: glyph on a lighter grey circle. */
+:root body .mooted-app .channel-welcome-icon.channel-welcome-icon{display:grid!important;place-items:center!important;width:68px!important;height:68px!important;border-radius:50%!important;background:#34323b!important;overflow:hidden}
+:root body .mooted-app .channel-welcome-icon .mooted-channel-tile.mooted-channel-tile{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;color:#c9c5d1!important}
+:root body .mooted-app .channel-welcome-icon .mooted-channel-tile.mooted-channel-tile>svg{width:36px!important;height:36px!important}
+
+/* Member list starts exactly at the channel header's bottom line, so its left border meets that line. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){:root body .mooted-app>.community-view.members-open~aside.community-members:not(.dm-search-results){margin-top:49px!important}}
+
+/* Pin notice: grey pin, white bold name and links, grey connecting words, small grey timestamp. */
+:root body .mooted-app :is(.community-messages,.dm-messages) .pin-chat-notice{display:flex;align-items:center;gap:16px;padding:6px 16px 6px 24px;font-size:15px;line-height:1.4;color:#a3a0aa}
+:root body .mooted-app :is(.community-messages,.dm-messages) .pin-chat-notice>svg{flex:none;width:18px;height:18px;color:#a3a0aa;fill:#a3a0aa;transform:rotate(45deg)}
+:root body .mooted-app :is(.community-messages,.dm-messages) .pin-chat-notice>div:first-of-type b,
+:root body .mooted-app :is(.community-messages,.dm-messages) .pin-chat-notice>div:first-of-type>button{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;font-weight:700;color:var(--ct-text,var(--theme-text,#f2f0f5));cursor:pointer}
+:root body .mooted-app :is(.community-messages,.dm-messages) .pin-chat-notice>div:first-of-type>button:hover{text-decoration:underline}
+:root body .mooted-app :is(.community-messages,.dm-messages) .pin-chat-notice time{margin-left:6px;font-size:12px;font-weight:500;color:#8f8c97}
+
+
+

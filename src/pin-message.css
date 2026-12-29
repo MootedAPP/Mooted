@@ -1,0 +1,38 @@
+.pin-confirm-layer { position: fixed; inset: 0; z-index: 1200000; display: grid; place-items: center; padding: 16px; background: #000a; }
+@keyframes pin-confirm-out { from { opacity: 1; } to { opacity: 0; } }
+.pin-confirm-panel { box-sizing: border-box; width: min(100%, 480px); max-height: 90dvh; overflow: auto; padding: 22px; border-radius: 12px; border: 1px solid var(--ct-border, #4b4755); background: var(--ct-solid, var(--theme-panel, #27242e)); color: var(--ct-text, var(--theme-text, #f3eff7)); }
+.pin-confirm-panel header, .pin-confirm-panel footer { display: flex; align-items: center; gap: 10px; }
+.pin-confirm-panel header { justify-content: space-between; }
+.pin-confirm-panel h2 { margin: 0; font-size: 18px; }
+.pin-confirm-panel p { margin: 8px 0 18px; }
+.pin-confirm-preview { display: flex; gap: 10px; padding: 12px; border-radius: 8px; background: color-mix(in srgb, currentColor 7%, transparent); }
+.pin-confirm-preview div { min-width: 0; }
+.pin-confirm-preview time { margin-inline-start: 8px; font-size: 11px; opacity: .72; }
+.pin-confirm-panel .pin-confirm-shortcut { font-size: 12px; opacity: .82; }
+.pin-confirm-shortcut kbd { font: inherit; font-weight: 700; }
+.pin-confirm-preview small { display: block; max-height: 70px; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.pin-confirm-avatar { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
+.pin-confirm-image { display: block; margin-top: 6px; max-width: 100%; max-height: 100px; border-radius: 6px; }
+.pin-confirm-panel footer { margin-top: 18px; }
+.pin-confirm-panel button { border: 0; border-radius: 6px; background: #ffffff1a; color: inherit; cursor: pointer; }
+.pin-confirm-panel header button { display: grid; place-items: center; padding: 5px; background: transparent; }
+.pin-confirm-panel footer button { flex: 1; padding: 10px; font-weight: 650; }
+.pin-confirm-panel footer button:last-child { background: #5545ce; color: #fff; }
+.pin-chat-notice { position: relative; display: flex; align-items: baseline; gap: 12px; padding: 8px 18px; font-size: 13px; color: var(--ct-muted, var(--theme-muted, #b3adbd)); }
+.pin-chat-notice > svg { flex: 0 0 17px; align-self: flex-start; }
+.pin-chat-notice b, .pin-chat-notice button { color: var(--ct-text, var(--theme-text, #f2eef6)); }
+.pin-chat-notice button { border: 0; padding: 0; background: transparent; cursor: pointer; font: inherit; font-weight: 650; }
+.pin-chat-notice button:hover { text-decoration: underline; }
+.pin-chat-notice time { margin-inline-start: 8px; font-size: 11px; }
+.pin-chat-notice > .community-message-actions.pin-notice-actions { display: flex; opacity: 0 !important; pointer-events: none; }
+.pin-chat-notice:is(:hover, :focus-within) > .community-message-actions.pin-notice-actions { opacity: 1 !important; pointer-events: auto; }
+.pin-confirm-panel footer > .pin-notice-delete-confirm { background: #c63148; }
+
+/* Match the Server Settings fade and opt in through the app-wide quiet-motion rule. */
+html:not(.reduce-motion) body :is(.pin-confirm-layer,.pin-popout-fade:not(.mobile-app-sheet *),.mobile-app-sheet-backdrop:has(.mobile-app-sheet-pins)) {
+  animation: server-settings-fade-in 180ms ease-out both !important;
+}
+html:not(.reduce-motion) body :is(.pin-confirm-layer[data-closing],.pin-popout-fade[data-closing]:not(.mobile-app-sheet *),.mobile-app-sheet-backdrop:has(.mobile-app-sheet-pins .pin-popout-fade[data-closing])) {
+  animation: pin-confirm-out 180ms cubic-bezier(.4,0,1,1) both !important;
+}
+.pin-popout-fade[data-closing], .mobile-app-sheet-backdrop:has(.mobile-app-sheet-pins .pin-popout-fade[data-closing]) { pointer-events: none; }

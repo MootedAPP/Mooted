@@ -1,0 +1,111 @@
+.profile-theme-controls{margin:22px 0}.profile-theme-controls>b{font-size:13px}.profile-theme-controls .toggle-row{margin:12px 0 18px}.profile-theme-controls .toggle-row small{font-size:11px;line-height:1.5}
+.profile-colour-pair{display:flex;gap:14px}.profile-colour-pair>label,.profile-basic-accent{display:flex;flex-direction:column;gap:7px;flex:1;font-size:12px;margin:0!important}.profile-theme-controls input[type=color]{display:block;width:100%;height:48px;padding:3px;border:1px solid #8b76a550;border-radius:7px;background:transparent;cursor:pointer}.profile-basic-accent{max-width:180px}.profile-theme-controls small{font-size:10px;opacity:.75}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(.dm-sidebar-message,.profile-preview-message,.note-author-message,.community-profile-message,.full-profile-message,.note-edit-profile,.moot-edit-profile,.full-profile-edit){color:var(--profile-theme-text)!important}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"]{background:var(--profile-theme-bg)!important;color:var(--profile-theme-text)!important;border-color:var(--profile-accent)!important}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(.note-author-body,.full-profile-body,.profile-preview-body){background:transparent!important;color:inherit!important}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(h2,h3,b,strong){color:var(--profile-theme-text)!important}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(p,small,.note-author-username){color:var(--profile-theme-muted)!important}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(.dm-sidebar-message,.profile-preview-message,.note-author-message,.community-profile-message,.full-profile-message,.note-edit-profile,.moot-edit-profile,.full-profile-edit){background:#ffffff20!important;color:var(--profile-theme-text)!important;border-color:#ffffff20!important}
+
+/* Profile form field styles must not stretch the custom-theme switch. */
+:root:has(.mooted-app) .settings-mooted .profile-theme-controls .toggle-row>input[type=checkbox]{appearance:none!important;display:block!important;position:relative!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;max-width:38px!important;height:22px!important;min-height:22px!important;padding:0!important;margin:0!important;border:0!important;border-radius:999px!important;box-sizing:border-box!important;box-shadow:none!important;align-self:center!important;background:#4a4652!important;cursor:pointer}
+:root:has(.mooted-app) .settings-mooted .profile-theme-controls .toggle-row>input[type=checkbox]:checked{background:#7960ed!important}
+:root:has(.mooted-app) .settings-mooted .profile-theme-controls .toggle-row>input[type=checkbox]:after{content:'';position:absolute!important;top:3px!important;left:3px!important;width:16px!important;height:16px!important;border-radius:50%!important;background:#fff!important;transform:translateX(0);transition:transform .15s}
+:root:has(.mooted-app) .settings-mooted .profile-theme-controls .toggle-row>input[type=checkbox]:checked:after{transform:translateX(16px)}
+:root:has(.mooted-app) .settings-mooted .profile-theme-controls .toggle-row>input[type=checkbox]:focus-visible{outline:2px solid #b4a3fa!important;outline-offset:3px}
+
+/* Consistent profile framing, with colour confined to a dark, readable shell. */
+:is(.note-author-card,.dm-profile-card,.dm-member-profile-card){--profile-frame-width:4px}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card){border-width:var(--profile-frame-width,3px)!important;border-style:solid!important;box-sizing:border-box}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"]{border:var(--profile-frame-width,3px) solid transparent!important;background:var(--profile-theme-bg) padding-box,var(--profile-theme-border) border-box!important;box-shadow:0 10px 30px #0004!important}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(.dm-sidebar-message,.profile-preview-message,.note-author-message,.community-profile-message,.full-profile-message,.note-edit-profile,.moot-edit-profile,.full-profile-edit){background:#ffffff14!important;border:1px solid #ffffff24!important;color:#fff!important}
+
+/* Keep profile copy on one uninterrupted surface. */
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(.profile-preview-bio,.profile-local-time){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+:root:has(.mooted-app) :is(.note-author-card,.full-profile-modal,.moot-user-card)[style*="--profile-theme-bg"]>:is(section,main,.moot-user-content){background:transparent!important;box-shadow:none!important}
+
+/* Banner-led profiles: colour emerges gradually below a near-black header. */
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"]{border-radius:11px!important;box-shadow:0 12px 36px #0005!important}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(.profile-preview-banner,.note-author-banner,.full-profile-banner,.moot-user-banner){border-radius:8px 8px 0 0!important}
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(.dm-sidebar-message,.profile-preview-message,.note-author-message,.community-profile-message,.full-profile-message,.note-edit-profile,.moot-edit-profile,.full-profile-edit){min-height:42px;border-radius:9px!important;background:#ffffff1c!important;border-color:transparent!important;font-weight:500!important}
+:root:has(.mooted-app) .settings-profile-preview[style*="--profile-theme-bg"] h2{margin-bottom:5px!important}
+:root:has(.mooted-app) .note-author-card[style*="--profile-theme-bg"]>section{margin-top:18px!important;line-height:1.55}
+
+:root:has(.mooted-app) :is(.settings-profile-preview,.note-author-card,.full-profile-modal,.moot-user-card,.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"] :is(.note-edit-profile,.moot-edit-profile,.full-profile-edit,.community-profile-message):hover{background:#ffffff2a!important;color:#fff!important}
+
+/* Slim profile scrollbars with a quiet track and no native arrow buttons. */
+:root:has(.mooted-app) :is(.full-profile-modal,.full-profile-modal>main,.note-author-card,.moot-user-content){scrollbar-width:thin;scrollbar-color:rgb(255 255 255 / 13%) transparent;scrollbar-gutter:stable}
+:root:has(.mooted-app) :is(.full-profile-modal,.full-profile-modal>main,.note-author-card,.moot-user-content)::-webkit-scrollbar{width:5px;height:5px}
+:root:has(.mooted-app) :is(.full-profile-modal,.full-profile-modal>main,.note-author-card,.moot-user-content)::-webkit-scrollbar-track{background:transparent;margin:8px 0;border:0}
+:root:has(.mooted-app) :is(.full-profile-modal,.full-profile-modal>main,.note-author-card,.moot-user-content)::-webkit-scrollbar-thumb{background:rgb(255 255 255 / 13%);border:1px solid transparent;background-clip:padding-box;border-radius:20px;min-height:32px}
+:root:has(.mooted-app) :is(.full-profile-modal,.full-profile-modal>main,.note-author-card,.moot-user-content)::-webkit-scrollbar-thumb:hover{background-color:rgb(255 255 255 / 27%)}
+:root:has(.mooted-app) :is(.full-profile-modal,.full-profile-modal>main,.note-author-card,.moot-user-content)::-webkit-scrollbar-button{display:none;width:0;height:0}
+:root:has(.mooted-app) :is(.full-profile-modal,.full-profile-modal>main,.note-author-card,.moot-user-content)::-webkit-scrollbar-corner{background:transparent}
+
+:root:has(.mooted-app) :is(.full-profile-modal,.full-profile-modal>main,.note-author-card,.moot-user-content):hover{scrollbar-color:rgb(255 255 255 / 22%) transparent}
+
+/* Chromium uses the native scrollbar when either standard property is non-auto. */
+@supports selector(::-webkit-scrollbar) {
+  :root:has(.mooted-app) :is(.full-profile-modal, .full-profile-modal > main) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  :root:has(.mooted-app) :is(.full-profile-modal, .full-profile-modal > main):hover {
+    scrollbar-color: auto;
+  }
+
+  :root:has(.mooted-app) :is(.full-profile-modal, .full-profile-modal > main)::-webkit-scrollbar {
+    width: 6px;
+  }
+}
+
+.moot-user-avatar[role=button]:focus-visible{outline:2px solid #b9a4f5;outline-offset:3px}
+
+/* Keep the profile action icons and buttons on the same baseline. */
+:root:has(.mooted-app) .full-profile-modal .full-profile-actions{align-items:center!important;gap:8px!important}
+:root:has(.mooted-app) .full-profile-modal .full-profile-actions>button{height:36px!important;min-height:36px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+:root:has(.mooted-app) .full-profile-modal .full-profile-actions>.full-profile-edit{padding:0 12px!important;font-size:11px!important;line-height:1!important}
+:root:has(.mooted-app) :is(.full-profile-edit,.note-edit-profile,.moot-edit-profile)>svg{display:block!important;flex:0 0 16px!important;width:16px!important;height:16px!important;stroke-width:1.8;align-self:center}
+
+:root:has(.mooted-app) :is(.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"]>section{background:transparent!important;border:0!important;box-shadow:none!important}
+:root:has(.mooted-app) :is(.dm-profile-card,.dm-member-profile-card)[style*="--profile-theme-bg"]>button:not([aria-label="Close profile"]){background:#ffffff1c!important;color:#fff!important;border:0!important;border-radius:9px!important}
+
+/* Community initials match the rail avatars rather than italic profile text. */
+:root:has(.mooted-app) :is(.full-profile-dates,.community-member-since) i.community-member-icon{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-style:normal!important;font-weight:900!important;font-size:9px!important;line-height:1!important;letter-spacing:0;display:inline-grid!important;place-items:center;text-transform:uppercase}
+
+/* Only the scrolling body reserves scrollbar space, never the banner shell. */
+:root:has(.mooted-app) .full-profile-modal{scrollbar-gutter:auto!important}
+:root:has(.mooted-app) .full-profile-modal>.full-profile-banner{width:100%!important;max-width:none!important;box-sizing:border-box;margin:0!important;border-radius:0!important}
+
+/* Compact profile shells must keep their banners flush with both edges. */
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card,.moot-user-card){scrollbar-gutter:auto!important}
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card,.moot-user-card)>:is(.note-author-banner,.dm-profile-banner,.moot-user-banner),:root:has(.mooted-app) .dm-member-profile-card>.dm-member-profile-banner{width:100%!important;max-width:none!important;box-sizing:border-box;margin:0!important}
+
+/* Reserve equal scroll space on each side of the account card's content. */
+:root:has(.mooted-app) .moot-user-card>.moot-user-content{scrollbar-gutter:stable both-edges!important;box-sizing:border-box!important;padding-left:12px!important;padding-right:12px!important}
+:root:has(.mooted-app) .moot-user-content>:is(.moot-action-group,.moot-edit-profile){width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+.mooted-bot-tag{display:inline-flex!important;align-items:center;gap:2px;vertical-align:middle}
+.staff-bot-verifications article{margin:18px 0;padding:18px;border:1px solid #89749f55;border-radius:9px}.staff-bot-verifications article h3{margin:0}.staff-bot-verifications article small{font-size:11px;text-transform:uppercase;opacity:.65}.staff-bot-verifications textarea{display:block;width:100%;min-height:70px;margin:12px 0;background:transparent;color:inherit;border:1px solid #89749f55;border-radius:6px;padding:10px}.staff-bot-verifications article button{margin-right:8px}
+.dev-bot-card form textarea{display:block;width:100%;min-height:100px;margin:8px 0 18px;background:#1b1921;color:#eee;border:1px solid #4b4257;border-radius:7px;padding:12px;font:inherit}
+
+/* Verified bot tags stay compact even inside member-row flex layouts. */
+:root:has(.mooted-app) .mooted-app .mooted-bot-tag,:root:has(.mooted-app) .mooted-bot-tag{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;gap:3px!important;width:auto!important;min-width:0!important;height:15px!important;padding:1px 4px!important;box-sizing:border-box!important;white-space:nowrap!important;line-height:1!important;font-size:9px!important;color:#fff!important;vertical-align:middle}
+:root:has(.mooted-app) .mooted-bot-tag>svg{display:block!important;width:10px!important;height:10px!important;min-width:10px!important;flex:0 0 10px!important;margin:0!important;color:#fff!important;stroke:#fff!important;opacity:1!important}
+
+.verification-toolbar{display:flex;align-items:flex-end;gap:12px;margin:24px 0 8px}.verification-toolbar>label{display:flex;flex-direction:column;gap:7px;font-size:11px;color:inherit}.verification-toolbar>label:first-child{flex:1}.verification-toolbar input,.verification-toolbar :is(select,.mooted-select){box-sizing:border-box;width:100%;height:40px;padding:9px 12px;border:1px solid #9781b245;border-radius:8px;background:var(--ct-raised,var(--theme-panel,#24202e));color:inherit;font:inherit;font-size:12px}.verification-toolbar input:focus,.verification-toolbar :is(select,.mooted-select):focus{outline:2px solid #9d80dc55;outline-offset:1px}.verification-toolbar input::placeholder{color:inherit;opacity:.5}
+:root:has(.mooted-app) .staff-bot-verifications button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 14px;border:1px solid #9781b245;border-radius:7px;background:var(--ct-raised,var(--theme-panel,#302938));color:inherit;font:600 12px/1.4 Inter,ui-sans-serif,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+:root:has(.mooted-app) .staff-bot-verifications button:hover:not(:disabled){background:#9781b225;border-color:#ae94d56b}
+:root:has(.mooted-app) .staff-bot-verifications button:disabled{opacity:.45;cursor:default}
+:root:has(.mooted-app) .staff-bot-verifications .verification-decision.approved{background:#287a58;color:#fff;border-color:#409e76}
+:root:has(.mooted-app) .staff-bot-verifications .verification-decision.approved:hover{background:#318b66}
+:root:has(.mooted-app) .staff-bot-verifications .verification-decision:is(.rejected,.revoked){background:#b64f6720;color:#f09aab;border-color:#bd5d7455}
+.verification-status{display:inline-block;padding:3px 7px;margin-left:7px;border-radius:5px;background:#9781b21c}.verification-status.approved{color:#70caa2}.verification-status.pending{color:#dbbf83}.verification-status.rejected,.verification-status.revoked{color:#e591a3}
+.verification-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0;font-size:12px}.verification-toolbar+ p{font-size:12px;opacity:.65}
+@media(max-width:650px){.verification-toolbar{flex-wrap:wrap}.verification-toolbar>label:first-child{flex-basis:100%}.verification-toolbar>label:nth-child(2){flex:1}}
+
+/* Balance the leaf's fuller silhouette against the other profile badges. */
+
+/* Keep the banner flush with the profile frame. */
+:root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card,.moot-user-card)[style*="--profile-theme-bg"]{outline:none!important}
+:root:has(.mooted-app) .note-author-card[style*="--profile-theme-bg"]>.note-author-banner{border-radius:8px 8px 0 0!important;border:0!important;outline:0!important;box-shadow:none!important;background-clip:border-box!important}

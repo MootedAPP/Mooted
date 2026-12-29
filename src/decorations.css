@@ -1,0 +1,33 @@
+/* Where profile decorations sit on avatars, rows and cards. The art is drawn by decoration-canvas.jsx. */
+.has-mdec{overflow:visible!important;container-type:inline-size;isolation:isolate}
+:where(.has-mdec){position:relative}
+.has-mdec>img{border-radius:inherit}
+.has-mdec>i{z-index:3}
+.mdec-av{position:absolute;inset:0;pointer-events:none;line-height:1;font-size:100cqi}
+.mdec-av::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 .028em #08060cd9,inset 0 .08em .14em -.05em #000c,inset 0 -.04em .08em -.04em #ffffff30;pointer-events:none}
+.has-mdec-np{isolation:isolate;overflow:hidden}
+:where(.has-mdec-np){position:relative}
+.has-mdec-np>*:not(.mdec-np){position:relative;z-index:1}
+.mdec-np{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;overflow:hidden}
+.has-mdec-np :is(b,strong,small,span){text-shadow:0 1px 2px #000a}
+/* A gradient name is see-through text, so a text shadow is painted over its colours. This one goes behind. */
+:is(.has-mdec-np,.has-account-nameplate) [style*="background-clip"]{text-shadow:none!important;filter:drop-shadow(0 1px 1px #000a)}
+:is(.has-mdec-np,.has-account-nameplate) [style*="background-clip"] *{text-shadow:none!important}
+.has-mdec-frame{border-color:transparent!important;isolation:isolate}
+.mdec-pf{position:absolute;left:0;top:0;width:100%;height:100%;z-index:30;pointer-events:none;border-radius:inherit;overflow:hidden}
+.mdec-np::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff24,inset 0 -10px 16px -12px #000c;pointer-events:none}
+@media (prefers-reduced-motion:reduce){html:not(#mdec-motion) :is(.mdec-av,.mdec-np,.mdec-pf) :is(*,*::before,*::after){animation-play-state:paused!important}}
+html.reduce-motion:not(#mdec-motion) :is(.mdec-av,.mdec-np,.mdec-pf) :is(*,*::before,*::after){animation-play-state:paused!important}
+.account-nameplate{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.has-account-nameplate>:is(button,.account-identity){position:relative;z-index:1}
+.has-account-nameplate .account-name :is(b,span){text-shadow:0 1px 2px #000a}
+.has-account-nameplate>button:not(.account-identity) svg{filter:drop-shadow(0 1px 2px #000c)}
+.dm-list-has-np{position:relative;isolation:isolate}
+.dm-list-nameplate{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
+.dm-list-has-np:is(.active,:hover) .dm-list-nameplate::after{content:"";position:absolute;inset:0;background:#ffffff12;pointer-events:none}
+.dm-list-has-np :is(b,small){text-shadow:0 1px 2px #000a}
+:root body .dm-conversation-list>.dm-list-has-np>.dm-list-nameplate{opacity:0;visibility:hidden}
+:root body .dm-conversation-list>.dm-list-has-np:is(:hover,:focus-visible)>.dm-list-nameplate{opacity:.35;visibility:visible}
+:root body .dm-conversation-list>.dm-list-has-np.active>.dm-list-nameplate{opacity:1;visibility:visible}
+:root body .dm-conversation-list>.dm-list-has-np:not(.active):not(:hover):not(:focus-visible) :is(b,small){text-shadow:none}
+.has-mdec-frame :is(.full-profile-close,.dm-person-close,button[aria-label="Close profile"]){z-index:31!important}

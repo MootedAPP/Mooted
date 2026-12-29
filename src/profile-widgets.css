@@ -1,0 +1,99 @@
+/* Profile widgets (profile-widgets.jsx). Older profile styles are very specific, so these insist. */
+.pw-card{--pw-soft:color-mix(in srgb,currentColor 66%,transparent)}
+:root:root body section.pw-card:not(#_p):not(#_q){box-sizing:border-box;margin:0!important;padding:16px 18px 18px!important;border:0;border-radius:18px;background:color-mix(in srgb,currentColor 5%,transparent)}
+:root:root body .full-profile-modal:not(.fpb) section.pw-card:not(#_p):not(#_q){margin:0 0 10px!important}
+:root:root body .pw-card>header:not(#_p){display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:0}
+:root:root body .pw-card>header>h2:not(#_p){display:flex;align-items:center;gap:10px;min-width:0;margin:0;font-size:14px!important;font-weight:700;line-height:20px;color:inherit!important}
+.pw-card>header>h2>:last-child{min-width:0;overflow-wrap:anywhere}
+:root:root body .pw-card>header a:not(#_p){color:inherit!important;text-decoration:none}
+:root:root body .pw-card>header a:not(#_p):hover{text-decoration:underline}
+:root:root body .pw-edit:not(#_p){flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:9px;background:none!important;color:var(--pw-soft);cursor:pointer}
+:root:root body .pw-edit:not(#_p):is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 12%,transparent)!important;color:inherit}
+.pw-edit>svg{width:15px;height:15px}
+.pw-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:0}
+.pw-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;min-width:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,currentColor 5%,transparent)}
+:root:root body .pw-stats dt:not(#_p){font-size:12px;line-height:16px;font-weight:500;color:var(--pw-soft)}
+:root:root body .pw-stats dd:not(#_p){margin:0;font-size:18px;line-height:24px;font-weight:700;overflow-wrap:anywhere}
+.pw-calendar{display:block;width:100%;height:auto;margin-top:14px}
+.pw-calendar>rect{fill:color-mix(in srgb,currentColor 9%,transparent)}
+.pw-calendar>rect[data-level="1"]{fill:#625bea66}.pw-calendar>rect[data-level="2"]{fill:#625beaa6}.pw-calendar>rect[data-level="3"]{fill:#7f79f2}.pw-calendar>rect[data-level="4"]{fill:#aaa6ff}
+:root[data-theme="light"] .pw-calendar>rect[data-level="3"]{fill:#625bea}:root[data-theme="light"] .pw-calendar>rect[data-level="4"]{fill:#3b33b8}
+.pw-countdown{display:flex;align-items:center;gap:14px}
+.pw-countdown>strong{font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.02em}
+.pw-countdown>span{display:flex;flex-direction:column;font-size:15px;line-height:20px;font-weight:600}
+:root:root body .pw-countdown small:not(#_p){font-size:13px!important;line-height:18px;font-weight:500;color:var(--pw-soft)!important}
+:root:root body .pw-card>:is(.pw-text,.pw-note):not(#_p){margin:0!important;font-size:14px!important;line-height:20px!important;color:inherit!important;white-space:pre-wrap;overflow-wrap:anywhere}
+:root:root body .pw-card>.pw-note:not(#_p){font-size:13px!important;color:var(--pw-soft)!important}
+.pw-text+.pw-stats,.pw-card>*+.pw-links{margin-top:12px}
+.pw-links{display:flex;flex-wrap:wrap;gap:8px}
+:root:root body .pw-links>a:not(#_p){display:inline-flex;align-items:center;gap:7px;max-width:100%;box-sizing:border-box;padding:7px 12px;border-radius:10px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit!important;font-size:13px;font-weight:600;line-height:18px;text-decoration:none;overflow-wrap:anywhere}
+:root:root body .pw-links>a:not(#_p):hover{background:color-mix(in srgb,currentColor 15%,transparent)}
+.pw-links svg{flex:none;width:13px;height:13px;opacity:.7}
+:root:root body :is(.pw-card,.pw-dialog) .pw-quiet:not(#_p){margin:12px 0 0;padding:0;border:0;background:none!important;color:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}
+:root:root body .pw-add:not(#_p){flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:0;border:1.5px dashed color-mix(in srgb,currentColor 24%,transparent);border-radius:18px;background:none!important;color:inherit;font-size:14px;font-weight:650;cursor:pointer}
+:root:root body .full-profile-modal:not(.fpb) .pw-add:not(#_p){margin-bottom:12px}
+:root:root body .pw-add:not(#_p):is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 6%,transparent)!important}
+.pw-add>svg{width:17px;height:17px}
+.pw-error{margin:10px 0 0;color:#ff8494;font-size:13px;line-height:18px}
+:root[data-theme="light"] .pw-error{color:#c02638}
+
+.pw-dialog{--pw-soft:color-mix(in srgb,currentColor 68%,transparent);box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 24px));margin:auto;padding:0;overflow:hidden;border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:20px;background:var(--ct-solid,var(--theme-panel,#232228));color:var(--ct-text,var(--theme-text,#f4f2f7));font-family:inherit;box-shadow:0 24px 70px #0009}
+.pw-dialog::backdrop{background:#000a}
+.pw-dialog>form{display:flex;flex-direction:column;max-height:inherit;margin:0}
+:root:root body .pw-dialog header:not(#_p){flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px 20px;border:0;background:none}
+:root:root body .pw-dialog h2:not(#_p){margin:0;font-size:18px;line-height:24px;font-weight:700;color:inherit}
+.pw-body{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 20px;display:flex;flex-direction:column;gap:14px}
+:root:root body .pw-dialog button:not(#_p){font-family:inherit;cursor:pointer}
+:root:root body .pw-dialog button:not(#_p):disabled{opacity:.45;cursor:default}
+:root:root body .pw-dialog :is(header>button,.pw-row>button,.pw-tools>button):not(#_p){flex:none;display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:10px;background:none;color:var(--pw-soft)}
+:root:root body .pw-dialog :is(header>button,.pw-row>button,.pw-tools>button):not(#_p):hover:enabled{background:color-mix(in srgb,currentColor 12%,transparent)}
+.pw-dialog svg{width:18px;height:18px}
+.pw-kinds{display:flex;flex-direction:column;gap:8px}
+:root:root body .pw-kinds>button:not(#_p){display:flex;align-items:center;gap:14px;width:100%;height:auto;padding:14px;border:0;border-radius:16px;background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;text-align:left}
+:root:root body .pw-kinds>button:not(#_p):is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 11%,transparent)}
+.pw-kinds span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pw-kinds b{font-size:15px;line-height:20px}.pw-dialog small{font-size:13px;line-height:18px;color:var(--pw-soft)}
+:root:root body .pw-dialog .pw-field:not(#_p),.pw-dialog legend{display:flex;flex-direction:column;gap:7px;margin:0;font-size:13px;font-weight:650;line-height:18px;color:inherit}
+.pw-dialog fieldset{min-width:0;margin:0;padding:0;border:0}.pw-dialog legend{margin-bottom:7px;padding:0}
+:root:root body .pw-dialog :is(input:not([type=checkbox],[type=color]),textarea):not(#_p){box-sizing:border-box;width:100%;min-width:0;min-height:42px;margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:12px;background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;font:500 14px/20px inherit;font-family:inherit;resize:vertical}
+:root:not([data-theme="light"]) .pw-dialog input[type=date]{color-scheme:dark}
+@media(pointer:coarse){:root:root body .pw-dialog :is(input:not([type=checkbox],[type=color]),textarea):not(#_p){font-size:16px}}
+.pw-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 36px;align-items:center;gap:8px;margin-bottom:8px}
+:root:root body .pw-dialog .pw-more:not(#_p){display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:0;border-radius:10px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;font-size:13px;font-weight:650}
+.pw-more>svg{width:15px;height:15px}
+:root:root body .pw-dialog .pw-switch:not(#_p){display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,currentColor 5%,transparent);cursor:pointer}
+.pw-switch>span{display:flex;flex-direction:column;gap:2px}.pw-switch b{font-size:14px;line-height:20px}
+:root:root body .pw-switch>input:not(#_p){appearance:none;flex:none;position:relative;width:40px;height:24px;margin:0;border:0;border-radius:12px;background:color-mix(in srgb,currentColor 28%,transparent);cursor:pointer;transition:background .15s}
+.pw-switch>input::before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+:root:root body .pw-switch>input:checked:not(#_p){background:#625bea}.pw-switch>input:checked::before{transform:translateX(16px)}
+:root:root body .pw-dialog .pw-help:not(#_p){margin:0;font-size:13px;line-height:19px;color:var(--pw-soft)}
+:root:root body .pw-dialog .pw-body>.pw-quiet:not(#_p){margin:0;align-self:flex-start}
+:root:root body .pw-dialog footer:not(#_p){flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0;padding:14px 20px 18px;border:0;border-top:1px solid color-mix(in srgb,currentColor 9%,transparent);background:none}
+.pw-tools{display:flex;gap:2px;margin-right:auto}
+:root:root body .pw-dialog footer>button:not(#_p){flex:none;width:auto;min-height:40px;padding:0 16px;border:0;border-radius:12px;background:color-mix(in srgb,currentColor 10%,transparent);color:inherit;font-size:14px;font-weight:650}
+:root:root body .pw-dialog footer>button.is-main:not(#_p){background:#625bea;color:#fff}
+.pw-dialog :is(button,input,textarea):focus-visible,:is(.pw-add,.pw-edit):focus-visible{outline:2px solid #8a82ff;outline-offset:2px}
+
+/* The dots for dragging a widget. */
+:root:root body .pw-card>header>h2:not(#_p){flex:1}
+:root:root body .pw-grip:not(#_p){position:relative;flex:none;display:grid;place-items:center;width:24px;height:28px;min-height:0;margin:-4px -4px -4px -8px;padding:0;border:0;border-radius:8px;background:none!important;color:var(--pw-soft);cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}
+:root:root body .pw-grip:not(#_p):is(:hover,:focus-visible){color:inherit;background:color-mix(in srgb,currentColor 12%,transparent)!important}
+.pw-grip>svg{width:18px;height:18px}
+.pw-grip:focus-visible{outline:2px solid #8a82ff;outline-offset:1px}
+.pw-grip>span{position:absolute;z-index:4;bottom:calc(100% + 8px);left:-6px;width:max-content;padding:8px 12px;border:1px solid #ffffff1f;border-radius:10px;background:#17161b;color:#d5d2dc;font-size:13px;font-weight:500;line-height:19px;text-align:center;box-shadow:0 8px 24px #0007;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s .25s,visibility 0s .4s}
+.pw-grip>span>b{color:#fff}
+@media(hover:hover){.pw-grip:hover>span{opacity:1;visibility:visible;transition:opacity .12s .25s,visibility 0s .25s}}
+.pw-sorting .pw-grip>span{display:none}
+.pw-sorting{user-select:none}
+.pw-sorting>*{transition:transform .16s ease}
+:root:root body .pw-sorting>.is-dragging:not(#_p):not(#_q){position:relative;z-index:3;transition:none;background:color-mix(in srgb,currentColor 13%,var(--ct-raised,var(--theme-panel-alt,#29282f)));box-shadow:0 14px 36px #0007}
+.pw-sorting>.is-dragging .pw-grip{cursor:grabbing}
+@media(pointer:coarse){:root:root body .pw-grip:not(#_p){width:36px;height:40px;margin:-10px -6px -10px -12px}}
+@media(prefers-reduced-motion:reduce){.pw-sorting>*,:root:root body .gw-suggested button:not(#_p){transition:none}}
+
+.pw-dialog[data-closing]{opacity:0;transform:translateY(4px) scale(.985);transition:opacity .14s ease-in,transform .14s ease-in;pointer-events:none}
+.pw-dialog[data-closing]::backdrop{opacity:0;transition:opacity .14s ease-in}
+
+.pw-image{display:block;max-width:100%;max-height:340px;width:auto;height:auto;border-radius:12px}
+.pw-dialog .pw-image{max-height:160px;margin-bottom:8px}
+.pw-picture{display:flex;flex-wrap:wrap;gap:8px}

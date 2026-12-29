@@ -1,0 +1,128 @@
+/* Friday batch (20 Nov 2026): profile */
+
+/* ---------- Task 12: status bubble prompt uses a pencil instead of the white dot ---------- */
+:root .moot-user-card>.account-status-bubble>span>svg.account-status-pencil{
+  width:1.05em!important;height:1.05em!important;
+  margin:0 5px 0 0!important;padding:0!important;
+  vertical-align:-.15em!important;
+  border-radius:0!important;background:none!important;
+  stroke:currentColor!important;fill:none!important;opacity:.85;
+}
+
+/* ---------- Task 9: edit/delete pill sits beside the status bubble (left/top set by status-toolbar-anchor.js) ---------- */
+:root .account-strip .moot-user-card>.account-status-toolbar{z-index:6}
+/* Bridge the small gap so moving from the bubble to the pill keeps it open. */
+:root .account-strip .moot-user-card>.account-status-toolbar:before{inset:-6px -6px -10px -12px!important}
+
+/* ---------- Task 11: name, tag and badges in one row with small even gaps ---------- */
+:root:has(.mooted-app) .account-strip .moot-user-card .moot-user-name{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
+  gap:6px 6px!important;column-gap:6px!important;row-gap:6px!important;
+}
+:root:has(.mooted-app) .account-strip .moot-user-card .moot-user-name>*{margin:0!important;flex:0 0 auto}
+:root:has(.mooted-app) .account-strip .moot-user-card .moot-user-name>span:first-child{flex:0 1 auto;min-width:0}
+:root:has(.mooted-app) .account-strip .moot-user-card .moot-user-name>.server-tag-chip{
+  position:static!important;inset:auto!important;transform:none!important;
+  align-self:center;padding:1px 5px!important;font-size:10px!important;line-height:16px!important;
+}
+:root:has(.mooted-app) .account-strip .moot-user-card .moot-user-name>.profile-badges{margin:0!important;align-self:center}
+
+/* ---------- Task 17: menu hover highlight spans the full row, following the card corners ---------- */
+:root:has(.mooted-app) .moot-user-card .moot-action-group{padding:0!important;overflow:hidden}
+:root:has(.mooted-app) .moot-user-card .moot-action-group>button{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding-left:14px!important;padding-right:14px!important;box-sizing:border-box!important;
+  border-radius:0!important;
+}
+:root:has(.mooted-app) .moot-user-card .moot-action-group>button:first-child{border-top-left-radius:inherit!important;border-top-right-radius:inherit!important}
+:root:has(.mooted-app) .moot-user-card .moot-action-group>button:last-child{border-bottom-left-radius:inherit!important;border-bottom-right-radius:inherit!important}
+
+/* ---------- Task 34: inline tag pill no taller than the name and centred on it ----------
+   Compact rows (messages, member/DM/friend lists, user panel). Profile headers and tag pickers keep their own size. */
+:root:has(.mooted-app) .server-tag-chip:not(:is(.full-profile-identity,.profile-display-name,.moot-user-name,.note-author-card>h2,.dm-person-panel,.server-tag-popover,.server-tag-dropdown,.server-tag-preview,.settings-profile-preview,.server-tag-community-identity,.tag-studio-layout) *){
+  position:static!important;top:auto!important;transform:none!important;
+  display:inline-flex!important;align-items:center!important;vertical-align:middle!important;align-self:center!important;
+  box-sizing:border-box!important;height:15px!important;min-height:0!important;max-height:15px!important;
+  margin-block:0!important;padding:0 4px!important;gap:3px!important;
+  font-size:9.5px!important;line-height:13px!important;border-radius:4px!important;
+}
+:root:has(.mooted-app) .server-tag-chip:not(:is(.full-profile-identity,.profile-display-name,.moot-user-name,.note-author-card>h2,.dm-person-panel,.server-tag-popover,.server-tag-dropdown,.server-tag-preview,.settings-profile-preview,.server-tag-community-identity,.tag-studio-layout) *)>img.server-tag-art{width:11px!important;height:11px!important}
+/* The message author button is a plain block; centre its name and tag on one axis. */
+:root:has(.mooted-app) .community-message-author:has(>.server-tag-chip){display:inline-flex!important;align-items:center!important;max-width:100%}
+:root:has(.mooted-app) .community-message-author>.message-author-name:has(~.server-tag-chip){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root:has(.mooted-app) :is(.community-message header,.dm-message header,.dm-message-rich header)>.server-tag-chip{align-self:center!important}
+
+/* ---------- Status icons ----------
+   Plain solid dots that differ only by colour: green Online, amber Idle, red Do Not Disturb, grey Offline and
+   Invisible. Each sits in a ring at the bottom-right of the picture. */
+:root{
+  --fri-status-online:#2fbf71;
+  --fri-status-idle:#f5b13d;
+  --fri-status-dnd:#f0525f;
+  --fri-status-offline:#8a8693;
+}
+/* Shapes, everywhere an avatar carries a status badge, plus the plain dots in status menus. */
+:root body:has(.mooted-app) :is([class*="avatar"],.friend-avatar)>i:is(.status-online,.status-idle,.status-dnd):not(.status-typing):not(._),
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence:is(.online,.idle,.dnd):not(._),
+:root body:has(.mooted-app) .presence-dot:is(.status-online,.status-idle,.status-dnd):not(._){
+  border-radius:50%!important;box-shadow:none!important;opacity:1!important;
+  -webkit-mask:none!important;mask:none!important;clip-path:none!important;
+  background-clip:padding-box!important;background-origin:padding-box!important;
+}
+:root body:has(.mooted-app) :is([class*="avatar"],.friend-avatar)>i.status-online:not(.status-typing):not(._),
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence.online:not(._),
+:root body:has(.mooted-app) .presence-dot.status-online:not(._){background:var(--fri-status-online)!important}
+:root body:has(.mooted-app) :is([class*="avatar"],.friend-avatar)>i.status-dnd:not(.status-typing):not(._),
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence.dnd:not(._),
+:root body:has(.mooted-app) .presence-dot.status-dnd:not(._){background:var(--fri-status-dnd)!important;background-clip:padding-box!important}
+:root body:has(.mooted-app) :is([class*="avatar"],.friend-avatar)>i.status-idle:not(.status-typing):not(._),
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence.idle:not(._),
+:root body:has(.mooted-app) .presence-dot.status-idle:not(._){
+  background:var(--fri-status-idle)!important;background-clip:padding-box!important;
+}
+:root body:has(.mooted-app) :is([class*="avatar"],.friend-avatar)>i:is(.status-offline,.status-invisible,.presence-invisible):not(.status-typing),
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence.offline,
+:root body:has(.mooted-app) .mobile-status-sheet i.presence-invisible,
+:root body:has(.mooted-app) .presence-dot:is(.status-offline,.status-invisible){
+  background:var(--fri-status-offline) padding-box!important;
+  border-radius:50%;
+}
+:root body:has(.mooted-app) :is(.app-avatar,.moot-user-avatar,.status-preview-avatar)>i.status-invisible:not(.status-typing){
+  border-color:var(--profile-avatar-ring,#111522)!important;
+}
+:root body:has(.mooted-app) .presence-dot:is(.status-offline,.status-invisible){
+  border-color:transparent;
+  background-clip:border-box!important;
+}
+/* Older bars and masks were drawn with pseudo-elements; the background now draws them. */
+:root body:has(.mooted-app) :is([class*="avatar"],.friend-avatar)>i:is(.status-online,.status-idle,.status-dnd):not(.status-typing)::before,
+:root body:has(.mooted-app) :is([class*="avatar"],.friend-avatar)>i:is(.status-online,.status-idle,.status-dnd):not(.status-typing)::after,
+:root body:has(.mooted-app) .presence-dot:is(.status-online,.status-idle,.status-dnd)::before,
+:root body:has(.mooted-app) .presence-dot:is(.status-online,.status-idle,.status-dnd)::after,
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence::before,
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence::after{content:none!important;display:none!important}
+
+/* Profile avatars: the badge is about a third of the avatar, in a dark ring overlapping the edge. */
+:root body:has(.mooted-app) :is(.moot-user-avatar,.note-author-avatar,.dm-profile-card>.dm-avatar,.dm-member-profile-card>.dm-avatar,.dm-sidebar-profile>.dm-avatar,.status-preview-avatar,.dm-person-avatar>.dm-avatar)>i:not(.status-typing):not(._){
+  position:absolute!important;box-sizing:border-box!important;
+  width:42%!important;height:42%!important;min-width:0!important;min-height:0!important;
+  border-width:var(--fri-status-ring,5px)!important;border-style:solid!important;
+  right:-3%!important;bottom:-3%!important;left:auto!important;top:auto!important;
+  transform:none!important;margin:0!important;
+}
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence:not(._){
+  box-sizing:border-box!important;width:25%!important;height:25%!important;
+  border-width:4px!important;right:3%!important;bottom:3%!important;cursor:default;
+}
+/* Small lists keep the same shapes at list size: ~10px dot in a 3px ring on ~32-36px avatars. */
+:root body:has(.mooted-app) :is(.community-members,.member-table-name) .community-member-avatar>i:is(.status-online,.status-idle,.status-dnd):not(.status-typing):not(._){
+  box-sizing:border-box!important;width:16px!important;height:16px!important;border-width:3px!important;
+}
+
+/* ---------- Tasks 18-20: deleted profile cards use the orange logo accent like a regular orange profile ---------- */
+:root body:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card,.dm-person-panel):has(>.deleted-profile){--profile-accent:#dca144!important}
+/* The cards reserve top padding for their absolutely placed banner; the deleted profile brings its own. */
+:root body:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card,.dm-person-panel):has(>.deleted-profile){padding:0!important;min-height:0!important}
+
+/* Friends list: the status dot is sized for its 40px picture, with a ring in the page colour. */
+:root body .mooted-app .friends-view .friend-avatar>i:not(.status-typing):not(.status-mobile){right:-3px;bottom:-3px;box-sizing:border-box;width:17px;height:17px;border:3px solid var(--dm-ring,#1e1d23)!important}

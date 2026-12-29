@@ -1,0 +1,244 @@
+/* Light mode belongs to the signed-in app, including its body-level portals.
+   Landing/auth pages and the developer portal keep their own appearance. */
+:root[data-theme="light"]:has(.mooted-app){
+ --theme-bg:#f7f8fb;--theme-panel:#fff;--theme-panel-alt:#f0f1f6;
+ --theme-raised:#e8e7f0;--theme-border:#d8d6e2;--theme-text:#252230;
+ --theme-muted:#6b6477;--theme-glow:#f1eef9;--theme-glow-strong:#e5def5;
+ --theme-glow-ink:#594086;--light-accent:#7046bb;--light-danger:#b72d48;
+ color-scheme:light;
+}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-app,.settings-overlay,.community-settings-shade,.channel-settings){color:var(--theme-text)}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-app,.settings-overlay,.community-settings-shade,.channel-settings) ::selection{background:#d6c5f5;color:#302043}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-app,.settings-overlay,.community-settings-shade,.channel-settings,.desktop-calendar-popover,.mooted-events-modal,.mooted-event-wizard,.community-dropdown){scrollbar-color:#b4a9c5 transparent}
+
+/* Workspace, channel rows, and desktop favourites. */
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-chat-tabs,.desktop-chat-tab-picker,.desktop-calendar-popover,.mooted-select-menu){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important;box-shadow:0 12px 35px #3023411a}
+:root[data-theme="light"]:has(.mooted-app) .desktop-chat-tabs{box-shadow:none}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-chat-tab,.desktop-chat-tab-picker label){background:var(--theme-panel-alt)!important;color:var(--theme-muted)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .desktop-chat-tab.selected{background:var(--theme-glow-strong)!important;color:#493367!important;box-shadow:inset 0 2px #8963c8}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-chat-tab-add,.desktop-chat-tabs-hint,.desktop-clock,.desktop-chat-tab-picker small,.desktop-chat-tab-picker p){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-clock:hover,.desktop-clock[aria-expanded=true],.desktop-chat-tab-close:hover,.desktop-chat-tab-add:hover,.desktop-chat-tab-picker button:hover,.mooted-select-menu>button:is(:hover,.active,.selected)){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-clock>span,.desktop-clock time,.desktop-chat-tab-picker input){color:inherit!important}
+:root[data-theme="light"]:has(.mooted-app) .community-channel-list .community-channel-row:is(:hover,:focus-within){background:#eae7f0!important;box-shadow:none}
+:root[data-theme="light"]:has(.mooted-app) .community-channel-list .community-channel-row.channel-selected:not(_){background:#ddd6e9!important;box-shadow:inset 0 0 0 1px #cfc3df}
+:root[data-theme="light"]:has(.mooted-app) .community-channel-list .community-channel-row:is(:hover,:focus-within,.channel-selected:not(_))>button{background:transparent!important;color:#40314f!important}
+:root[data-theme="light"]:has(.mooted-app) .community-channel-row:is(:hover,:focus-within) .community-channel-icon{--channel-lock-bg:#eae7f0}
+:root[data-theme="light"]:has(.mooted-app) .community-channel-row.channel-selected:not(_) .community-channel-icon{--channel-lock-bg:#ddd6e9}
+:root[data-theme="light"]:has(.mooted-app) :is(.voice-connection-panel,.voice-panel-empty,.voice-panel-channel,.community-members-page,.community-members-toolbar,.community-members-table-head){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.voice-panel-person,.voice-channel-members>button,.voice-panel-empty p,.community-members-table-row>span){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) .voice-channel-members>button:hover{background:var(--theme-glow)!important;color:var(--theme-text)!important}
+
+/* Calendar, events, and their notifications. */
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-calendar-agenda,.calendar-notifications){border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-calendar-weekdays,.desktop-calendar-popover footer,.desktop-calendar-agenda p,.calendar-notification-content>small,.calendar-notifications-empty){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) .desktop-calendar-grid button{color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) .desktop-calendar-grid button.muted{color:#8e8599!important}
+:root[data-theme="light"]:has(.mooted-app) .desktop-calendar-grid button.today{border-color:#946dc6!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-calendar-grid button:hover,.desktop-calendar-popover>header button:hover,.calendar-notification-filters button:is(:hover,[aria-pressed=true])){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) .desktop-calendar-grid button.selected{background:#7952ba!important;color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .desktop-calendar-grid i{background:#7952ba}
+:root[data-theme="light"]:has(.mooted-app) .desktop-calendar-grid .selected i{background:#fff}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-calendar-agenda article,.calendar-notification-card,.mooted-event-card,.event-review-card,.mooted-event-embed){background:var(--theme-panel-alt)!important;border-color:var(--theme-border)!important;color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) .calendar-notification-card:hover{background:var(--theme-glow)!important;border-color:#b6a1cf!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-calendar-agenda small,.desktop-calendar-agenda-heading button,.calendar-notification-filters button,.calendar-notification-icon){color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) .calendar-notification-icon{background:var(--theme-glow-strong)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-calendar-agenda article button,.calendar-notification-more,.event-duration>button,.mooted-event-card>footer button){background:var(--theme-glow)!important;border-color:#cfc0e3!important;color:#593c7c!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.desktop-calendar-agenda article button.calendar-interest-button[aria-pressed=true],.mooted-event-card>footer button.interested){background:#e4d8f4!important;border-color:#aa88cf!important;color:#57317f!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-events-modal,.mooted-event-wizard,.mooted-event-success,.mooted-event-menu){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important;box-shadow:0 22px 70px #30234133}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-events-modal>header,.event-wizard-footer,.mooted-event-card>footer,.event-review-card>footer,.mooted-event-embed>footer){background:var(--theme-panel-alt)!important;border-color:var(--theme-border)!important;color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-events-empty p,.mooted-events-empty small,.event-wizard-body>p,.event-radio small,.event-review-copy p,.mooted-event-success>p,.mooted-event-main p,.event-review-card>p,.event-stepper>div){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.event-field,.event-radio b,.mooted-event-main>header>b,.event-review-card>header>b,.mooted-event-embed h3,.calendar-notification-content>p){color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-events-empty small b,.event-stepper .active,.mooted-event-host,.mooted-event-close,.mooted-event-menu button){color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) .mooted-event-orbit{background:var(--theme-glow)!important;border-color:#d2c0e5!important;box-shadow:none}
+:root[data-theme="light"]:has(.mooted-app) .mooted-event-orbit svg{color:#8055b5!important}
+:root[data-theme="light"]:has(.mooted-app) .event-stepper i{background:#d6cfdf}
+:root[data-theme="light"]:has(.mooted-app) .event-stepper :is(.active,.done) i{background:#9872c5}
+:root[data-theme="light"]:has(.mooted-app) .event-field :is(input,textarea,.mooted-select){background:#fff!important;border-color:#c8bfd4!important;color:var(--theme-text)!important;color-scheme:light}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-event-close:hover,.mooted-event-menu button:hover){background:var(--theme-glow)!important}
+:root[data-theme="light"]:has(.mooted-app) .mooted-event-menu-group{border-color:var(--theme-border)!important}
+
+/* Forums and all thread menus use the same light surfaces as chat. */
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-view,.mooted-forum,.forum-thread-dock,.forum-thread){background:var(--theme-bg)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-toolbar,.forum-thread>header,.forum-thread-intro,.forum-guidelines,.forum-post,.forum-create,.forum-edit,.forum-thread-menu,.forum-thread-context,.forum-card-context){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-tag-editor,.forum-tag-list>div,.forum-tag-add,.forum-settings-section,.forum-layout-setting,.forum-reaction-setting,.forum-slowmode-grid>label,.forum-layout-preview,.forum-default-reaction){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-post p,.forum-post small,.forum-empty p,.forum-guidelines p,.forum-thread-intro p,.forum-create label,.forum-edit label,.forum-overview-inline label){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-tags button,.forum-toolbar button,.forum-thread-menu button,.forum-thread-context button,.forum-card-context button,.forum-follow-row button,.forum-thread-actions button){background:var(--theme-panel-alt)!important;color:var(--theme-muted)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-tags button.active,.forum-post:hover,.forum-thread-menu button:hover,.forum-card-context button:hover,.forum-thread-context button:hover){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-post em,.forum-count,.forum-tags em){background:var(--theme-glow-strong)!important;color:var(--theme-glow-ink)!important}
+
+/* Settings, account dialogs, integrations, emoji management and staff tools. */
+:root[data-theme="light"]:has(.mooted-app) :is(.settings-mooted .settings-content,.community-settings-shade>main,.channel-settings>main){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.settings-mooted .settings-sidebar,.settings-mooted .settings-title,.settings-mooted .settings-navigation-scroll,.community-settings-shade>aside,.channel-settings>aside){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.settings-mooted .settings-close,.settings-mooted .settings-title button,.settings-mooted .settings-sidebar nav button,.settings-mooted .settings-sidebar nav section>b){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.settings-mooted .settings-user:hover,.settings-mooted .settings-sidebar nav button:hover,.settings-mooted .settings-subnav button.selected,.settings-mooted .settings-sidebar nav button.active){background:var(--theme-glow-strong)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.settings-page-section,.settings-subnav,.settings-sidebar-bottom,.setting-section,.channel-unsaved-bar,.profile-unsaved-bar,.settings-content hr){border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.username-modal,.security-modal,.profile-time-modal,.manage-accounts-modal,.status-editor-modal,.server-dialog,.community-delete-modal,.delete-channel-dialog,.private-access-modal,.ban-dialog,.unban-dialog,.delete-message-modal,.preference-dialog,.invite-create-modal,.discovery-application-dialog){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important;box-shadow:0 20px 60px #30234126}
+:root[data-theme="light"]:has(.mooted-app) :is(.settings-profile-card,.profile-settings-grid,.profile-action-card,.profile-preview-column,.username-setting,.private-field,.session-list>article,.devices-panel,.standing-summary,.standing-details,.gift-redeem-section,.gift-availability,.gift-inventory-empty,.subscription-details,.subscription-empty,.subscription-credits,.subscription-empty-credit,.gift-inventory article,.staff-gift-create,.gift-link-history,.gift-period-group,.gift-group-links,.gift-links-empty,.staff-badge-list article,.staff-community-updates form,.staff-update-history article,.channel-integrations-overview,.channel-webhooks-view,.integration-followed,.integration-empty,.webhook-fields,.emoji-slot-card,.emoji-slot-progress,.emoji-upload-preview,.emoji-reference,.emoji-cloning-setting,.community-feature-manager,.feature-message,.private-channel-card,.channel-permission-workspace,.channel-permission-detail,.channel-overview,.role-permission-group,.mooted-role-editor,.mooted-audit-log,.audit-day,.community-members-table-head){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.profile-local-time,.profile-time-editor,.profile-time-actions,.language-time-settings,.gift-code-row,.emoji-library-search,.emoji-name-input,.webhook-fields input,.community-members-toolbar label,.role-picker-search,.role-member-manager,.override-role-tabs,.role-editor-tabs,.delete-message-preview,.pin-message-preview,.server-dialog .invite-link){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.section-copy p,.section-intro,.empty-settings,.empty-inline,.username-rules,.session-list small,.devices-panel p,.standing-details p,.emoji-empty,.emoji-library-heading,.integration-empty p,.channel-integrations-overview p,.settings-mooted .setting-section small,.settings-mooted .settings-page-section>p){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.setting-action,.avatar-actions button,.profile-media-buttons button,.profile-time-actions button,.devices-panel button,.gift-link-actions button,.staff-badge-actions button,.role-picker-search button,.role-editor-tabs button,.override-role-tabs button,.permission-save-state button,.channel-unsaved-bar,.profile-unsaved-bar){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important;border-color:#d4c6e6!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.role-editor-tabs button.active,.override-role-tabs button.active,.staff-badge-actions button.active,.shortcut-setting-row.recording){background:var(--theme-glow-strong)!important;color:var(--theme-glow-ink)!important}
+
+/* Popouts and message tools rendered outside the app root. */
+:root[data-theme="light"]:has(.mooted-app) :is(.server-context-menu,.server-community-menu,.community-context-menu,.server-composer-menu,.mooted-message-menu,.note-message-menu,.dm-message-menu,.profile-badge-popout,.mooted-badge-tooltip,.profile-since-tooltip,.moot-status-menu,.dm-group-members-panel,.dm-group-edit-modal,.dm-group-invite-modal,.dm-create-polished,.dm-group-members-panel,.reaction-details-modal){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important;box-shadow:0 12px 35px #30234124}
+:root[data-theme="light"]:has(.mooted-app) :is(.server-context-menu,.server-community-menu,.community-context-menu,.server-composer-menu,.mooted-message-menu,.note-message-menu,.moot-status-menu,.profile-badge-popout) button{background:transparent!important;color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.server-context-menu,.server-community-menu,.community-context-menu,.server-composer-menu,.mooted-message-menu,.note-message-menu,.moot-status-menu) button:hover{background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.note-author-username,.dm-profile-trigger,.dm-name-trigger,.dm-detail-member,.dm-sidebar-message,.dm-group-title,.dm-group-edit-modal label,.reaction-details-list button){color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.dm-selected-people,.dm-friend-picker button:hover,.dm-create-kicker,.dm-group-identity,.status-profile-preview,.current-account,.managed-account){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.message-link,.dm-message-content .message-link,.message-link-preview-title){color:#6441a5!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-template-embed,.mooted-template-preview,.community-message-pinned,.mooted-invite-embed,.mooted-gift-embed){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.composer-format-list,.composer-format-subtext,.composer-format-codeblock,.message-codeblock){color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.composer-format-codeblock,.message-codeblock){background:#eeeaf4!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .composer-custom-scrollbar{background:#d9d3e3!important}
+:root[data-theme="light"]:has(.mooted-app) .composer-custom-scrollbar>div{background:#aa9cbb!important}
+
+/* Phone navigation and sheets, including elements portaled to body. */
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-you-page,.mobile-notifications-page,.mobile-settings-index,.mobile-settings-index-body,.mobile-settings-page,.mobile-community-sheet,.mobile-status-sheet,.mobile-channel-action-sheet,.mobile-message-action-sheet){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) body>.mobile-bottom-navigation{background:#f7f5fb!important;color:var(--theme-muted)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-bottom-navigation button,.mobile-bottom-navigation button span,.mobile-you-identity p,.mobile-notifications-caption,.mobile-settings-version,.mobile-notifications-empty p,.mobile-member-description){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) .mobile-bottom-navigation button.active{color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-settings-group,.mobile-community-action-group,.mobile-channel-action-group,.mobile-message-action-group,.mobile-member-quick-actions,.mobile-you-status,.mobile-you-notes,.mobile-you-settings,.mobile-status-sheet>button,.mobile-notifications-page>button){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-settings-group,.mobile-community-action-group,.mobile-channel-action-group,.mobile-message-action-group) button{background:transparent!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-community-action-group,.mobile-channel-action-group,.mobile-message-action-group) button>svg{color:inherit!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-profile-grip,.mobile-member-grip,.mobile-community-sheet-grip,.mobile-message-action-grip,.mobile-channel-action-grip){background:#c6bdd2!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-settings-back,.mobile-settings-dismiss,.mobile-profile-dismiss,.mobile-member-more,.mobile-navigation-toggle){color:var(--theme-muted)!important;background:var(--theme-panel)!important}
+
+/* Focus, semantic states and library controls keep readable contrast. */
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-app,.settings-overlay,.community-settings-shade,.channel-settings,.desktop-calendar-popover,.mooted-event-shade) :is(button,input,textarea,[contenteditable=true]):focus-visible{outline-color:#8956c5!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.danger,.danger-button,.settings-signout,.settings-mooted .signout,.mobile-settings-signout,.community-error,.forum-error,.dm-error,.dm-send-error,.username-error,.emoji-settings-error,.server-dialog-error){color:var(--light-danger)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(button.danger:hover,.danger-button:hover){background:#f8e4e9!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mooted-app,.settings-overlay,.community-settings-shade,.channel-settings) :is(input[type=checkbox],input[type=radio]){accent-color:#8155b8}
+:root[data-theme="light"]:has(.mooted-app) .EmojiPickerReact{--epr-bg-color:#fff;--epr-text-color:#342c40;--epr-search-input-bg-color:#f5f1fa;--epr-search-input-text-color:#342c40;--epr-search-input-placeholder-color:#776783;--epr-category-label-bg-color:#fff;--epr-category-label-text-color:#655372;--epr-hover-bg-color:#eee5f8;--epr-focus-bg-color:#eee5f8;--epr-picker-border-color:#d8cee4;--epr-highlight-color:#8658bf;--epr-skin-tone-picker-menu-color:#f5f1fa}
+
+/* Readable switches, branded marks, and profile previews. */
+:root[data-theme="light"]:has(.mooted-app) .toggle-row input[type=checkbox]{background:#a69bb4!important;border:1px solid #92849f!important}
+:root[data-theme="light"]:has(.mooted-app) .toggle-row input[type=checkbox]:checked{background:#8052bd!important;border-color:#8052bd!important}
+:root[data-theme="light"]:has(.mooted-app) .toggle-row input[type=checkbox]:after{background:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .server-switch>i{background:#a69bb4!important}
+:root[data-theme="light"]:has(.mooted-app) .server-switch>input:checked~i{background:#8052bd!important}
+:root[data-theme="light"]:has(.mooted-app) .server-button.home{background:#7955c4!important;color:#fff!important;border-color:#7955c4!important}
+:root[data-theme="light"]:has(.mooted-app) .server-button.home:is(:hover,.active){background:#6744b0!important;color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .server-button.home .mark,:root[data-theme="light"]:has(.mooted-app) .server-button.home .mark *{color:#fff!important;fill:currentColor!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.app-avatar,.tiny-avatar,.dm-avatar,.profile-avatar,.note-avatar,.community-message-avatar,.community-member-avatar,.voice-channel-member-avatar){color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .settings-profile-preview>.profile-preview-message{background:#e5d9f5!important;color:#5d3b89!important}
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .settings-profile-preview>.profile-preview-message :is(span,svg){color:inherit!important}
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .settings-profile-preview>i{border-color:#fff!important;color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .profile-settings-grid{background:transparent!important}
+
+/* Discovery, subscriptions and in-app Plus; decorative demo artwork is retained. */
+:root[data-theme="light"]:has(.mooted-app) :is(.discover-sidebar,.discover-tools,.discover-tabs,.discover-results,.discover-language,.discover-language>div,.discover-preview,.discover-preview>main,.mooted-plus-page,.plus-reference,.plus-new-page){background:var(--theme-bg)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.discover-card,.discover-preview-close,.discovery-requirements,.discovery-application-state,.discovery-application-dialog,.discovery-terms,.staff-reports article,.staff-discovery-details,.staff-community-updates form,.staff-update-history article,.subscription-settings article,.subscription-empty,.gift-availability,.gift-group-links,.plus-reference footer,.plus-reference .plus-new-comparison,.plus-perk-grid>article,.plus-status,.plus-classic,.plus-classic-actions){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.discover-card-description,.discover-card-footer,.discover-empty,.discover-card-tags,.discover-preview p,.discovery-requirements small,.discovery-application-state p,.staff-discovery-details p,.staff-reports p,.subscription-details p,.subscription-empty p,.gift-inventory-empty p,.gift-availability p,.plus-reference p,.plus-reference small,.plus-membership-note,.plus-membership-caption,.plus-legal){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.discover-tools button,.discover-language>button,.discover-sidebar button,.discover-tabs button,.discover-card-tags span,.plus-reference .plus-new-comparison thead,.plus-reference .plus-new-comparison td:last-child){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.discover-sidebar button.active,.discover-tabs button.active,.discover-language>div>button:hover){background:var(--theme-glow-strong)!important;color:var(--theme-glow-ink)!important}
+
+/* Smaller text, controls and separators in modal families. */
+:root[data-theme="light"]:has(.mooted-app) :is(.username-modal,.security-modal,.profile-time-modal,.manage-accounts-modal,.status-editor-modal,.server-dialog,.community-delete-modal,.delete-channel-dialog,.private-access-modal,.ban-dialog,.unban-dialog,.delete-message-modal,.preference-dialog,.invite-create-modal,.discovery-application-dialog,.forum-create,.forum-edit,.dm-group-edit-modal,.dm-group-invite-modal,.reaction-details-modal) :is(h1,h2,h3,label,b,strong){color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.username-modal,.security-modal,.profile-time-modal,.manage-accounts-modal,.status-editor-modal,.server-dialog,.community-delete-modal,.delete-channel-dialog,.private-access-modal,.ban-dialog,.unban-dialog,.delete-message-modal,.preference-dialog,.invite-create-modal,.discovery-application-dialog,.forum-create,.forum-edit,.dm-group-edit-modal,.dm-group-invite-modal,.reaction-details-modal) :is(p,small){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-sort-menu,.forum-guidelines-panel,.forum-tag-menu,.forum-tag-list,.emoji-slot-progress,.emoji-library-search,.emoji-upload-card,.channel-integrations-overview>article,.channel-webhooks-view>article,.webhook-editor,.community-invite-block,.invite-example,.private-access,.community-delete-warning,.preference-choice,.server-dialog .invite-expiry){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-sort-menu,.forum-guidelines-panel,.forum-tag-menu) button{color:var(--theme-text)!important;background:transparent!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.forum-sort-menu,.forum-tag-menu) button:hover{background:var(--theme-glow)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.emoji-slot-progress>i,.emoji-slot-progress>div){background:#ddd5e7!important}
+:root[data-theme="light"]:has(.mooted-app) .emoji-slot-progress :is(i,div)>span{background:#9169c6!important}
+:root[data-theme="light"]:has(.mooted-app) .mooted-app *{scrollbar-color:#b8afc6 #f0edf5}
+:root[data-theme="light"]:has(.mooted-app) .mooted-app *::-webkit-scrollbar{background:#f0edf5}
+:root[data-theme="light"]:has(.mooted-app) .mooted-app *::-webkit-scrollbar-thumb{background:#b8afc6;border-color:#f0edf5}
+:root[data-theme="light"]:has(.mooted-app) .mooted-app *::-webkit-scrollbar-track{background:#f0edf5}
+
+/* Nested headers must not retain the old dark strip above a light dialog. */
+:root[data-theme="light"]:has(.mooted-app) :is(.dm-create-modal,.dm-create-polished,.dm-group-edit-modal,.dm-group-invite-modal,.username-modal,.security-modal,.manage-accounts-modal,.status-editor-modal,.community-modal,.server-dialog,.private-access-modal,.community-forward-modal,.reaction-details-modal,.forum-create,.forum-edit)>:is(header,footer){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.dm-create-modal,.dm-create-polished,.dm-group-edit-modal,.dm-group-invite-modal,.username-modal,.security-modal,.manage-accounts-modal,.status-editor-modal,.community-modal,.server-dialog,.private-access-modal,.community-forward-modal,.reaction-details-modal,.forum-create,.forum-edit)>header :is(h1,h2,h3,p,button){color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.dm-create-modal,.dm-create-polished,.dm-group-edit-modal,.dm-group-invite-modal)>footer button:not(.primary){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important;border-color:#d4c6e6!important}
+:root[data-theme="light"]:has(.mooted-app) .event-wizard-footer button:not(.primary):not(.back){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.friends-active-now,.friends-active-now>header,.friends-active-now article,.friends-active-now .activity-empty){background:var(--theme-bg)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .friends-active-now :is(p,small,svg){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-channel-list>.members-shortcut:is(:hover,.active){background:var(--theme-glow-strong)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) .discover-tools>label{background:var(--theme-panel)!important;color:var(--theme-muted)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .discover-tools>label>input{background:transparent!important;color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.notes-avatar,.settings-user .tiny-avatar){color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.plus-feature-art,.plus-demo-profile,.plus-demo-profile-copy,.plus-retention-demo,.plus-community-demo,.plus-demo-rail,.plus-discovery-demo){background-color:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .plus-discovery-demo{background:var(--theme-glow)!important}
+:root[data-theme="light"]:has(.mooted-app) .plus-reference .plus-primary-link :is(span,svg){color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.app-toast,.shortcut-setting-row kbd,.shortcut-row kbd){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+
+/* Mobile page headers and profile content are separate from desktop panels. */
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-messages-header,.mobile-settings-index>header,.mobile-settings-page>header,.mobile-you-page>article,.mobile-notifications-page>header,.mobile-you-page article){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-messages-header>button,.mobile-settings-account,.mobile-status-sheet>header,.mobile-member-channel-icon,.mobile-member-more){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .mobile-you-page article{border:1px solid var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .mobile-you-page article :is(p,span){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.mobile-you-avatar,.mobile-settings-account-avatar){border-color:var(--theme-panel)!important;color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .mobile-edit-profile{background:#7952ba!important;color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .mobile-edit-profile :is(span,svg){color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .mobile-bottom-navigation .mobile-nav-avatar{color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) .community-identity:not(.has-banner){border-bottom:1px solid var(--theme-border)!important;box-shadow:none!important;box-sizing:border-box}
+:root[data-theme="light"]:has(.mooted-app) .community-identity:not(.has-banner)>.community-name{border-bottom:0!important;box-shadow:none!important}
+
+/* Settings layout wrappers are not cards. Keep one continuous page surface. */
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .settings-content :is(.profile-settings,.profile-settings-grid,.settings-form,.profile-preview-column,.username-setting,.profile-time-editor,.profile-time-actions,.profile-local-time,.language-time-settings,.settings-page-section,.setting-section,.section-copy,.section-intro,.avatar-actions,.profile-media-editor,.plus-banner-editor){background:transparent!important;border:0!important;box-shadow:none!important}
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .toggle-row{background:transparent!important;border:0!important;box-shadow:none!important}
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .settings-content .settings-profile-preview{border-color:var(--theme-border)!important;box-shadow:none!important}
+
+/* Flatten settings rows across account, privacy, server and channel pages.
+   Inputs, permissions toggles, preview cards and tables retain their own edges. */
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .settings-content :is(.account-sections,.privacy-sections,.settings-stack,.private-field,.setting-action,.setting-select,.connection-card,.shortcut-setting-row,.username-setting,.settings-page-section,.setting-section,.profile-action-card,.gift-redeem-section,.language-time-settings){background:transparent!important;border:0!important;box-shadow:none!important}
+:root[data-theme="light"]:has(.mooted-app) .community-settings-shade>main :is(.community-overview,.community-moderation,.channel-overview,.channel-integrations-overview,.channel-webhooks-view,.integration-followed,.integration-empty,.webhook-fields,.community-feature-manager,.community-feature-panel,.private-channel-card,.channel-permission-workspace,.channel-permission-detail,.role-permission-group,.permission-group,.moderation-choice,.channel-permissions>p,.emoji-cloning-setting,.emoji-slot-card,.discovery-settings-v3>form,.safety-sections>article,.safety-detail-panel,.automod-settings,.automod-rule-home,.forum-settings-section,.forum-layout-setting,.forum-reaction-setting,.forum-overview-inline){background:transparent!important;border:0!important;box-shadow:none!important}
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .settings-content :is(.private-field,.setting-action,.connection-card)>button:not(.danger){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important;border-color:#d4c6e6!important}
+:root[data-theme="light"]:has(.mooted-app) .settings-mooted .settings-content .private-field>button:last-child{background:#7952ba!important;color:#fff!important}
+
+/* The full-screen overlay is a translucent backdrop on every desktop tab.
+   Mobile page-class names are also present on desktop, so do not use them
+   to paint this entire overlay with a solid panel colour. */
+:root[data-theme="light"]:has(.mooted-app) .settings-overlay.settings-mooted{background:rgb(31 25 43 / 36%)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-settings-shade>main :is(.safety-sections,.safety-detail-panel,.automod-rule-list>article,.automod-rule-editor,.automod-step>section,.automod-step details,.automod-response,.community-feature-manager>form){background:transparent!important;border:0!important;box-shadow:none!important}
+:root[data-theme="light"]:has(.mooted-app) .community-settings-shade :is(.safety-sections article>button,.automod-advanced-toggle,.automod-levels>button,.automod-rule-editor>footer button:not(:last-child)){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-settings-shade .automod-levels>button.active{background:var(--theme-glow-strong)!important;border-color:#b09acb!important}
+:root[data-theme="light"]:has(.mooted-app) .community-settings-shade :is(.automod-rule-editor>header>div,.automod-step-number,.automod-rule-symbol,.automod-body code){background:var(--theme-panel-alt)!important;color:var(--theme-muted)!important}
+
+/* Members table: include its empty body, pagination and role popouts. */
+:root[data-theme="light"]:has(.mooted-app) :is(.community-members-table,.community-members-page>main>footer,.community-members-page>header,.member-table-role-menu){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important;box-shadow:none!important}
+:root[data-theme="light"]:has(.mooted-app) .community-members-table-head{background:var(--theme-panel-alt)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-members-table-row{background:var(--theme-panel)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-members-table-row:hover{background:var(--theme-glow)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.community-members-table-row em,.member-table-role-chip,.member-table-role-add,.community-members-page>main>footer button,.member-table-role-search){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important;border-color:#d5cae3!important}
+:root[data-theme="light"]:has(.mooted-app) .member-table-role-option:hover{background:var(--theme-glow)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.member-table-role-menu p,.member-table-role-option,.community-members-page>main>footer span){color:var(--theme-muted)!important}
+:root[data-theme="light"]:has(.mooted-app) .member-table-name .community-member-avatar i{border-color:var(--theme-panel)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-members-page>header{border-bottom-color:var(--theme-border)!important}
+
+/* Community creation, template imports and invitation flow. */
+:root[data-theme="light"]:has(.mooted-app) .community-modal{background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-modal>header{background:transparent!important}
+:root[data-theme="light"]:has(.mooted-app) .community-menu-options>button{background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-menu-options>button:hover{background:var(--theme-glow)!important;border-color:#b9a4d2!important}
+:root[data-theme="light"]:has(.mooted-app) .community-menu-options>button>span:first-child{background:var(--theme-glow-strong)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.community-option-copy small,.community-option-copy b,.community-menu-options>button>svg,.community-icon-input em,.community-icon-input>small,.community-guidelines){color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) .community-icon-input>span{background:var(--theme-panel-alt)!important;color:var(--theme-glow-ink)!important;border-color:#baa8d1!important}
+:root[data-theme="light"]:has(.mooted-app) .community-icon-input:hover>span{background:var(--theme-glow)!important;border-color:#926abd!important}
+:root[data-theme="light"]:has(.mooted-app) .community-icon-input>span :is(small,svg){color:inherit!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.community-invite-block button,.community-form>footer button:not(:last-child),.mooted-template-preview>div span){background:var(--theme-glow)!important;color:var(--theme-glow-ink)!important;border-color:#d5cae3!important}
+:root[data-theme="light"]:has(.mooted-app) .community-form>footer button:last-child{background:#7952ba!important;color:#fff!important;border-color:#7952ba!important}
+
+/* Voice and video: light stage surfaces; live video keeps its media backdrop. */
+:root[data-theme="light"]:has(.mooted-app) .voice-channel-view,:root[data-theme="light"]:has(.mooted-app) .voice-channel-view>main{background:var(--theme-bg)!important;color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) .voice-channel-view>header{background:var(--theme-panel)!important;border-color:var(--theme-border)!important;color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) .voice-channel-view .voice-call-controls{background:#ffffffed!important;border-color:var(--theme-border)!important;box-shadow:0 5px 20px #38264b14!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.voice-channel-view .voice-call-controls>button,.voice-channel-view .voice-options-wrap>button,.voice-connection-panel>header>div button,.voice-connection-panel>footer button){background:var(--theme-panel-alt)!important;color:#62566f!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.voice-channel-view .voice-call-controls>button:hover,.voice-channel-view .voice-options-wrap>button:hover,.voice-connection-panel>header>div button:hover){background:var(--theme-glow-strong)!important;color:var(--theme-glow-ink)!important}
+:root[data-theme="light"]:has(.mooted-app) .voice-channel-view .voice-call-controls button.active{background:#f4dfe6!important;color:#a52b48!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.voice-channel-view .voice-call-controls>button.disconnect,.voice-connection-panel button.disconnect){background:#cf3d55!important;color:#fff!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.voice-options-menu,.voice-channel-view .voice-options-menu.voice-call-settings){background:var(--theme-panel)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important;box-shadow:0 12px 35px #38264b22!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.voice-options-menu :is(select,.mooted-select),.voice-call-settings :is(select,.mooted-select),.voice-config-features span){background:var(--theme-panel-alt)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important;color-scheme:light}
+:root[data-theme="light"]:has(.mooted-app) .voice-channel-view .voice-options-menu.voice-call-settings>button{color:var(--theme-text)!important}
+:root[data-theme="light"]:has(.mooted-app) .dm-panel>.voice-connection-panel:after{background:var(--theme-panel-alt)!important}
+:root[data-theme="light"]:has(.mooted-app) .voice-connection-panel>header span{color:#17794f!important}
+:root[data-theme="light"]:has(.mooted-app) .voice-limit-badge{background:var(--theme-glow)!important;color:var(--theme-muted)!important;border-color:var(--theme-border)!important}
+:root[data-theme="light"]:has(.mooted-app) .voice-limit-badge i{background:#c9bfd7!important}
+
+/* Date dividers sit directly on the conversation surface, not a white bar. */
+:root[data-theme="light"]:has(.mooted-app) :is(.community-message-date,.dm-message-date,.note-date){background:transparent!important;color:var(--theme-muted)!important;border:0!important;box-shadow:none!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.community-message-date,.dm-message-date,.note-date)>span{background:var(--theme-border)!important;border:0!important;box-shadow:none!important;height:1px}
+
+/* Muted/deafened account controls need a readable light-mode warning state. */
+:root[data-theme="light"]:has(.mooted-app) .mooted-app .account-strip>button.voice-control-active{background:#f7e2e8!important;color:#ae2f4b!important;box-shadow:inset 0 0 0 1px #e7bdc9}
+:root[data-theme="light"]:has(.mooted-app) .mooted-app .account-strip>button.voice-control-active:hover{background:#efd0da!important;color:#92223c!important}
+:root[data-theme="light"]:has(.mooted-app) .mooted-app .account-strip>button.voice-control-active>svg{color:inherit!important;stroke:currentColor}

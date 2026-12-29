@@ -1,0 +1,10 @@
+/* Mobile batch (22 Nov 2026): gestures */
+/* While the drawer and the content view move together (swipe or open/close slide, see
+   src/mobile-drawer-motion.js), both are on screen: the content view is stacked above the drawer.
+   The moving itself is done with inline transforms + the Web Animations API. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ body.m3-drawer-motion:not(.mobile-profile-page) .mooted-app>:is(.community-view,.dm-view,.notes-view,.friends-view,.discover-view,.mooted-forum,.voice-channel-view,.plus-reference){visibility:visible!important;pointer-events:auto!important;z-index:130!important;box-shadow:-14px 0 30px #00000047}
+ body.m3-drawer-motion .mooted-app>:is(.mobile-you-page,.mobile-notifications-page){z-index:130!important;box-shadow:-14px 0 30px #00000047}
+ body.m3-drawer-motion .mooted-app>.mobile-navigation-toggle{display:grid!important;z-index:140!important}
+ body.m3-drawer-motion .mooted-app>:is(.server-rail,.dm-panel){backface-visibility:hidden}
+}

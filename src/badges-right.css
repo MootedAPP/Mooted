@@ -1,0 +1,19 @@
+/* Badges sit on the name's row, over at the right-hand side. The big profile keeps them beside the name. */
+:root:root:root body :is(.profile-display-name:not(.full-profile-modal *),.moot-user-name,.community-member-profile>h2,.dm-person-title,.mobile-you-name,.deco-preview-name,.status-preview-identity):has(>.profile-badges):not(#_p){display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;box-sizing:border-box;width:100%!important;max-width:100%!important}
+:root:root:root body :is(.profile-display-name:not(.full-profile-modal *),.moot-user-name,.community-member-profile>h2,.dm-person-title,.mobile-you-name,.deco-preview-name,.status-preview-identity):not(#_p)>.profile-badges.profile-badges:not(#_p){position:static!important;inset:auto!important;flex:0 0 auto!important;align-self:center!important;margin:0 0 0 auto!important}
+.dm-person-title>.dm-person-name{flex:0 1 auto;min-width:0}
+
+/* The blue badges need a dark background to be seen; it takes a tint from the profile's own colours. */
+:root:root:root body .profile-badges.profile-badges:not(#_p):not(#_q){border-color:#ffffff14!important;background:color-mix(in srgb,var(--profile-theme-top,#2c2934) 66%,#0e0c13)!important}
+:root[data-theme="light"]:root:root body .profile-badges.profile-badges:not(#_p):not(#_q):not([style*="--profile-theme"] *){border-color:#00000012!important;background:#00000009!important}
+
+/* Small profile cards: badges sit right beside the username, so a long name or a server tag never pushes them onto a row of their own. */
+:root:root:root body .mini-username-row:not(#_p){display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px 8px!important;max-width:100%}
+:root:root:root body .mini-username-row:not(#_p)>span:first-child{flex:0 1 auto!important;min-width:0;width:auto!important;overflow-wrap:anywhere}
+:root:root:root body .mini-username-row:not(#_p)>.profile-badges.profile-badges:not(#_p){position:static!important;inset:auto!important;flex:0 0 auto!important;margin:0!important}
+:root:root:root body .moot-user-card .moot-username.mini-username-row:not(#_p){height:auto!important;min-height:26px!important;margin:3px 0 10px!important}
+/* A long name in the member list ends in … before the server tag, instead of sliding under it. */
+:root:root:root body .community-member-row b>span:first-child:has(+.server-tag-chip):not(#_p){display:block!important;flex:0 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+
+/* The card of somebody who has left the server. */
+.community-member-profile .community-profile-outside{margin:14px 0 0;color:var(--ct-muted,#aaa5b3);font-size:12px}

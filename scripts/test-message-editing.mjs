@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {saveMessageEdit,messageEditKey} from '../src/message-edit.js';
+let request;
+await saveMessageEdit('/api/dm-messages/1','Updated message',async(url,options)=>{request={url,...options};return {ok:true,status:204}});
+assert.equal(request.method,'PATCH');assert.deepEqual(JSON.parse(request.body),{content:'Updated message'});
+await assert.rejects(saveMessageEdit('/api/community-messages/1','Denied',async()=>({ok:false,json:async()=>({error:'Missing permission'})})),/Missing permission/);
+await assert.rejects(saveMessageEdit('/api/notes/1','Offline',async()=>{throw Error('Offline')}),/Offline/);
+let saves=0,cancels=0,prevented=0;
+const key=(key,extras={})=>({key,preventDefault(){prevented++},stopPropagation(){},...extras});
+const callbacks={save:()=>saves++,cancel:()=>cancels++};
+messageEditKey(key('Enter'),callbacks);assert.equal(saves,1);
+messageEditKey(key('Enter',{shiftKey:true}),callbacks);assert.equal(saves,1,'Shift+Enter inserts a newline');
+messageEditKey(key('Escape'),callbacks);assert.equal(cancels,1);
+messageEditKey(key('Enter',{isComposing:true}),callbacks);assert.equal(saves,1,'IME composition does not submit');
+messageEditKey(key('Enter'),{...callbacks,busy:true});assert.equal(saves,1,'Busy editor does not submit again');
+messageEditKey(key('Escape'),{...callbacks,busy:true});assert.equal(cancels,1,'Busy editor stays open');
+const {createServer}=await import('vite'),React=await import('react'),{renderToStaticMarkup}=await import('react-dom/server');
+const server=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
+try{const {MessageEditor}=await server.ssrLoadModule('/src/message-editor.jsx');const html=renderToStaticMarkup(React.createElement(MessageEditor,{value:'Message',original:'Original',onChange(){},onSave(){},onCancel(){}}));assert.match(html,/type="button"[^>]*>Cancel/);assert.match(html,/type="submit"[^>]*>Save/);assert.match(html,/aria-label="Edit message"/)}finally{await server.close()}
+console.log('Message editing checks passed: PATCH payload, server/network errors, Save/Cancel buttons, Enter, Escape, newlines, IME and duplicate submission guard.');

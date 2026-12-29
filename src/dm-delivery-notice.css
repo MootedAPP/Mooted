@@ -1,0 +1,26 @@
+.dm-delivery-notice{margin:8px 0 16px;color:var(--ct-text,var(--theme-text,#dddde4));font:14px/1.5 inherit}
+.dm-delivery-notice>div{display:flex;align-items:flex-start;gap:14px;padding:9px 16px}
+.dm-delivery-avatar{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;background:#625bea}
+.dm-delivery-avatar img{width:100%;height:100%;object-fit:cover}.dm-delivery-avatar.system img{object-fit:contain}
+.dm-delivery-notice>div>div{min-width:0;flex:1}.dm-delivery-notice header{display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:20px}.dm-delivery-notice header b{font-size:14px;font-weight:650}.dm-delivery-notice time{margin-left:3px;font-size:10px;color:var(--ct-muted,#9999a5)}
+.dm-delivery-notice p{margin:2px 0;line-height:1.5;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:850px}.dm-delivery-notice .dm-failed-message p{color:#f04747!important}
+.dm-delivery-notice>.dm-system-message{margin-top:4px;padding-top:12px;padding-bottom:12px;background:var(--ct-hover,#ffffff06);border:0;border-radius:3px;box-shadow:inset 2px 0 #8b80ff45,0 0 10px #7865ff0a}
+.dm-system-label{background:#625bea;border-radius:3px;padding:0 4px;font-size:9px;line-height:15px;font-weight:700;color:#fff}
+.dm-delivery-notice small{display:flex;align-items:center;flex-wrap:wrap;gap:4px;color:var(--ct-muted,#9999a5);font-size:10px;margin-top:4px}.dm-delivery-notice small svg{width:13px;height:13px}.dm-delivery-notice small button{padding:0;border:0;background:none;color:#7eb8f8;font:inherit;cursor:pointer}
+
+.dm-delivery-notice{margin:0 0 16px;font:inherit}.dm-delivery-notice>.dm-failed-local{margin:0}.dm-failed-local .dm-message-content>.message-markdown,.dm-failed-local .dm-message-content>.message-markdown *{color:#f04747!important}.dm-delivery-notice>.dm-system-message{margin-top:0}
+
+.dm-view>.dm-delivery-notice{flex:none;margin:8px 18px 4px;max-height:180px;overflow:auto}.dm-view>.dm-delivery-notice>.dm-system-message{margin:0}.dm-failed-local{position:relative}.dm-failed-local>.dm-failed-actions{position:absolute;right:12px;top:-12px;display:flex;gap:2px;padding:3px;border:1px solid var(--ct-border,#48424f);border-radius:6px;background:var(--theme-panel,#292630);box-shadow:0 4px 12px #0003;opacity:0;pointer-events:none}.dm-failed-local:hover>.dm-failed-actions,.dm-failed-local:focus-within>.dm-failed-actions{opacity:1;pointer-events:auto}.dm-failed-actions>button{border:0;border-radius:4px;background:transparent;color:inherit;padding:5px 9px;font:600 11px Inter,Segoe UI,sans-serif;cursor:pointer}.dm-failed-actions>button:last-child{color:#ff7888}.dm-failed-actions>button:hover{background:#ffffff12}.dm-failed-actions>button:disabled{opacity:.5;cursor:wait}@media(hover:none){.dm-failed-local>.dm-failed-actions{opacity:1;pointer-events:auto}}
+
+.dm-failed-local>.dm-failed-actions{padding:3px;gap:0;border-radius:7px;background:var(--ct-raised,var(--theme-panel,#292630));backdrop-filter:blur(12px)}.dm-failed-actions>button{display:grid;place-items:center;width:30px;height:30px;padding:0;color:var(--ct-muted,#b3adbd)}.dm-failed-actions>button>svg{width:17px;height:17px;stroke-width:1.8}.dm-failed-actions>button:last-child{color:var(--ct-muted,#b3adbd)}.dm-failed-actions>button:last-child:hover{color:#ff7888;background:#ff788817}
+
+.dm-messages>.dm-delivery-notice{flex:none;margin:0 0 12px}.dm-delivery-notice>.dm-system-message{display:flex;align-items:flex-start;gap:14px;margin:0;padding:10px 16px}.dm-system-message .dm-message-content{min-width:0;flex:1}
+
+/* Reserve an avatar column so regular message positioning cannot overlap the notice. */
+.dm-delivery-notice>.dm-message.dm-system-message{display:grid!important;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:14px;padding:10px 16px!important;min-height:58px;box-sizing:border-box}
+.dm-delivery-notice>.dm-system-message>.dm-delivery-avatar{position:static!important;inset:auto!important;transform:none!important;width:38px!important;height:38px!important;margin:0;grid-column:1;grid-row:1}
+.dm-delivery-notice>.dm-system-message>.dm-message-content{position:static!important;grid-column:2;grid-row:1;min-width:0;margin:0!important;padding:0!important}
+.dm-system-message .dm-message-content>header{min-height:20px}.dm-system-message .dm-message-content>small{display:flex;align-items:center;gap:4px;margin-top:6px}
+
+
+.dm-delivery-notice>.dm-message.dm-system-message{padding-left:7px!important;gap:9px}

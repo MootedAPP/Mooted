@@ -1,0 +1,68 @@
+/* Folders in the server list. An open folder is a soft track behind its servers. */
+.rail-folder{--folder-tint:color-mix(in srgb,var(--folder,#8d89a3) 16%,transparent);--folder-face:color-mix(in srgb,var(--folder,#8d89a3) 32%,var(--ct-sidebar,#1d1b22));display:flex;flex-direction:column;align-items:center;gap:10px;flex:none;box-sizing:border-box;width:54px}
+:root[data-theme=light]:not([data-colour-theme=true]) .rail-folder{--folder-face:color-mix(in srgb,var(--folder,#8d89a3) 26%,#fff)}
+.rail-folder.open{padding-block:5px;border-radius:19px;background:var(--folder-tint)}
+.rail-folder.moving{overflow-y:clip}
+.rail-folder.moving>[data-rail-server]{pointer-events:none}
+:root:has(.mooted-app) body .mooted-app.mooted-app .server-rail .server-button.rail-folder-button{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;padding:0!important;border:0!important;border-radius:14px!important;background:var(--folder-face)!important;color:var(--ct-text,var(--theme-text,#f4f2f7))!important;overflow:visible;cursor:pointer}
+:root:has(.mooted-app) body .mooted-app.mooted-app .server-rail .server-button.rail-folder-button:hover{filter:brightness(1.12)}
+:root[data-theme=light]:has(.mooted-app) body .mooted-app.mooted-app .server-rail .server-button.rail-folder-button:hover{filter:brightness(.96)}
+.rail-folder-button>.rail-folder-icon{width:22px!important;height:22px!important;margin:0!important;pointer-events:none}
+.rail-folder-pictures{display:grid;grid-template-columns:repeat(2,16px);grid-auto-rows:16px;gap:3px;pointer-events:none}
+.rail-folder-pictures>span{display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#625bea;color:#fff;font-size:9px;font-weight:700;line-height:1}
+.rail-folder-pictures img{width:100%;height:100%;object-fit:cover}
+.rail-folder-button.holds-current::before{content:"";position:absolute;left:-13px;top:50%;width:4px;height:20px;border-radius:0 4px 4px 0;background:var(--ct-text,var(--theme-text,#fff));translate:0 -50%}
+.rail-folder-button.holds-current>.server-unread-dot{display:none}
+/* Sub folders: each one is a little narrower, so its track sits inside the one around it. */
+.rail-folder .rail-folder{width:48px}
+.rail-folder .rail-folder.open{padding-block:3px;border-radius:17px}
+.rail-folder.open>.rail-folder{--rail-base:color-mix(in srgb,var(--folder,#8d89a3) 16%,var(--rail-ring))}
+/* Where a dragged server or folder will land */
+.rail-drop-line{position:fixed;z-index:17000;height:4px;border-radius:2px;background:#8c86ff;pointer-events:none}
+:root:has(.mooted-app) body .mooted-app.mooted-app .server-rail .server-button.rail-drop-inside{outline:3px solid #8c86ff!important;outline-offset:2px!important}
+.rail-folder-tip{position:fixed;z-index:17000;max-width:260px;padding:9px 13px;border:1px solid var(--ct-border,var(--theme-border,#ffffff1f));border-radius:9px;background:var(--ct-solid,var(--theme-panel,#2a2831));box-shadow:0 8px 22px #0005;color:var(--ct-text,var(--theme-text,#f4f2f7));font:600 14px/1.35 Inter,"Segoe UI",sans-serif;overflow-wrap:anywhere;pointer-events:none;translate:0 -50%}
+/* Menu and settings */
+.rail-folder-menu{position:fixed;z-index:17005;box-sizing:border-box;width:224px;padding:7px;border:1px solid var(--cs-line);border-radius:11px;background:var(--cs-side);box-shadow:0 14px 38px #0007}
+:root body .chset.rail-folder-menu.rail-folder-menu>button{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;width:100%;height:36px;min-height:0;margin:0;padding:0 10px;border:0;border-radius:7px;background:none;color:var(--cs-text);font-size:14px;font-weight:600;text-align:left}
+:root body .chset.rail-folder-menu.rail-folder-menu>button:is(:hover,:focus-visible):not(:disabled){background:var(--cs-hover)}
+.rail-folder-menu svg{width:17px;height:17px}
+.rail-folder-menu>hr{height:1px;margin:6px 4px;border:0;background:var(--cs-line)}
+.rail-folder-settings{gap:18px;overflow-y:auto!important}
+:root body .chset.chset .rail-folder-field{display:flex;flex-direction:column;gap:8px;margin:0;color:var(--cs-text);font-size:14px}
+.rail-folder-field>b{font-weight:650}
+.rail-folder-colours{display:flex;flex-wrap:wrap;gap:9px}
+:root body .chset.chset .rail-folder-colours>:is(button,label){position:relative;display:grid;place-items:center;box-sizing:border-box;width:32px;height:32px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;color:#fff;cursor:pointer}
+:root body .chset.chset .rail-folder-colours>button.none{border:2px solid var(--cs-muted);background:none;color:var(--cs-text)}
+:root body .chset.chset .rail-folder-colours>label{background:conic-gradient(#f55,#fd5,#5d7,#5cf,#75f,#f5c,#f55)}
+.rail-folder-colours>label.on{box-shadow:0 0 0 2px var(--cs-page),0 0 0 4px #8c86ff}
+:root body .chset.chset .rail-folder-colours input{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;padding:0;opacity:0;cursor:pointer}
+.rail-folder-colours svg{width:16px;height:16px;stroke-width:3}
+.rail-folder-settings .chset-reactions svg{width:20px;height:20px}
+:root body .chset.chset .rail-folder-settings .chset-reactions{flex-wrap:nowrap;gap:6px}
+:root body .chset.chset .rail-folder-settings .chset-reactions>button{flex:1;min-width:0;padding:0}
+:root body .chset.chset .rail-folder-settings>footer{align-items:center;gap:8px;margin-top:0}
+.rail-folder-settings>footer>span{flex:1}
+.rail-folder-choice{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Phones: a held server or folder lifts off, and a copy follows the finger. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){.server-rail :is([data-rail-server],.rail-folder-button){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.server-rail :is([data-rail-server],.rail-folder-button) img{pointer-events:none}}
+.rail-held{scale:1.1;transition:scale .15s ease-out}
+.rail-moving{opacity:.35}
+.rail-touch-copy{position:fixed!important;z-index:17001;margin:0!important;pointer-events:none!important;opacity:.92}
+/* Wide server list */
+[data-server-rail-expanded=true] .rail-folder{align-items:stretch;width:100%}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){.rail-folder{width:62px}.rail-folder .rail-folder{width:56px}:root:has(.mooted-app) body .mooted-app.mooted-app .server-rail .server-button.rail-folder-button{width:52px;height:52px;border-radius:16px!important}.rail-folder-pictures{grid-template-columns:repeat(2,18px);grid-auto-rows:18px}}
+
+/* Voice badge: the ring takes the colour behind the icon, so it looks cut out of it. */
+.server-rail{--rail-ring:#1a181e}
+:root[data-theme=midnight] .server-rail{--rail-ring:#0d0d13}
+:root[data-theme=light] .server-rail{--rail-ring:#f8f9fb}
+:root[data-colour-theme=true] .server-rail{--rail-ring:var(--ct-layer-rail)}
+.rail-folder.open>.community-rail-button{--rail-ring:color-mix(in srgb,var(--folder,#8d89a3) 16%,var(--rail-base))}
+.server-list-dropzone{--rail-base:var(--rail-ring)}
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ /* A matching clear border on the left puts the icons on whole pixels, dead centre. */
+ :root body .mooted-app:not(#_r):not([data-server-rail-expanded=true])>.server-rail{border-left:1px solid transparent!important}
+ :root body .mooted-app:not(#_r):not([data-server-rail-expanded=true])>.server-rail .server-button>.server-mention-badge{border-color:var(--rail-ring)!important}
+ /* Room for a badge above the first server; the list clips what sticks out. */
+ :root body .mooted-app:not(#_r):not([data-server-rail-expanded=true])>.server-rail .server-list-dropzone{margin-top:-9px;padding-top:9px}
+}

@@ -1,0 +1,52 @@
+/* Media channels: a gallery of square image/video tiles, and a media-first post composer. */
+
+/* Gallery grid: as many ~190px tiles per row as fit. */
+:root body .mooted-app .media-channel .forum-posts.gallery{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:12px!important;align-content:start}
+:root body .mooted-app .media-channel .forum-post.media-tile{display:flex!important;flex-direction:column!important;min-width:0;padding:0!important;overflow:hidden;border:1px solid #2e2d34!important;border-radius:10px!important;background:#1c1b21!important;cursor:pointer;transition:border-color .15s,transform .15s}
+:root body .mooted-app .media-channel .forum-post.media-tile:hover{border-color:#45434d!important;transform:translateY(-1px)}
+:root body .mooted-app .media-channel .forum-post.media-tile.active{border-color:#6c63ff!important}
+:root body .mooted-app .media-channel .forum-post.media-tile .forum-card-image{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1;max-height:none!important;margin:0!important;border-radius:0!important;object-fit:cover!important;background:#111015}
+:root body .mooted-app .media-channel .forum-post.media-tile .forum-card-image video,
+:root body .mooted-app .media-channel .forum-post.media-tile .forum-card-image img{width:100%!important;height:100%!important;object-fit:cover!important}
+:root body .mooted-app .media-channel .forum-post.media-tile .forum-card-content{display:flex;flex-direction:column;gap:4px;padding:10px 12px 10px!important}
+:root body .mooted-app .media-channel .forum-post.media-tile h3{margin:0!important;font-size:14px!important;line-height:18px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root body .mooted-app .media-channel .media-tile-author{display:flex;align-items:center;gap:6px;min-width:0;margin:0!important;font-size:12.5px;line-height:18px;color:#b5b0bd}
+:root body .mooted-app .media-channel .media-tile-author>span{flex:none;font-weight:600;color:#d8d5de}
+:root body .mooted-app .media-channel .media-tile-author>em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}
+:root body .mooted-app .media-channel .media-tile-avatar{flex:none;width:18px!important;height:18px!important;border-radius:50%}
+:root body .mooted-app .media-channel .forum-post.media-tile .forum-card-meta{margin-top:2px!important;font-size:12px!important}
+
+/* Composer: drop zone, then preview once a file is chosen. */
+.media-post-drop-wrap{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.media-post-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:150px;padding:18px;box-sizing:border-box;border:2px dashed #3d3b45;border-radius:10px;background:#1c1b21;color:#b5b0bd;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.media-post-drop:hover,.media-post-drop.dragging{border-color:#6c63ff;background:#23222a;color:#ecebef}
+.media-post-drop svg{width:30px;height:30px;color:#a9a3ff}
+.media-post-drop b{font-size:14px;color:#ecebef}
+.media-post-drop small{font-size:12.5px}
+.media-post-preview{position:relative;display:flex;justify-content:center;max-height:260px;overflow:hidden;border-radius:10px;background:#111015}
+.media-post-preview img,.media-post-preview video{display:block;max-width:100%;max-height:260px;object-fit:contain}
+.media-post-remove{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:rgb(0 0 0 / 65%);color:#fff;cursor:pointer}
+.media-post-remove:hover{background:#d83c3e}
+.media-post-remove svg{width:16px;height:16px}
+.media-post-preview-badge{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:rgb(0 0 0 / 65%);color:#fff;font-size:12px;font-weight:700}
+.media-post-preview-badge svg{width:11px;height:11px}
+.media-post-name{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 8px;border-radius:6px;background:rgb(0 0 0 / 65%);color:#fff;font-size:12px}
+.media-post-error{color:#ff7b7b;font-size:12.5px}
+:root body .mooted-app .media-channel .media-tile-author .media-tile-avatar{width:18px!important;height:18px!important;min-width:18px!important;overflow:hidden;border-radius:50%!important;padding:0!important;background:none!important}
+:root body .mooted-app .media-channel .media-tile-author .media-tile-avatar img{display:block;width:18px!important;height:18px!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;border-radius:50%!important;object-fit:cover}
+:root body .mooted-app .media-channel .media-tile-author>span{background:none!important;padding:0!important}
+
+/* Empty state (No posts yet / No posts found) spans the whole gallery and sits in the middle of it. */
+:root body .mooted-app .forum-view .forum-posts:has(>.forum-empty){display:flex!important;align-items:center!important;justify-content:center!important}
+:root body .mooted-app .forum-view .forum-posts>.forum-empty{grid-column:1/-1;width:100%;max-width:420px;margin:auto!important;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+/* Upload box polish: never show the browser's raw file input; softer drop zone with an icon tile. */
+:root body .mooted-app input.media-post-file-input{display:none!important}
+:root body .mooted-app .media-post-composer .media-post-drop-wrap{margin:0 0 12px}
+:root body .mooted-app .media-post-composer .media-post-drop{min-height:170px;gap:8px;border:1.5px dashed #3a3842;border-radius:12px;background:linear-gradient(180deg,#201f26,#1b1a20)}
+:root body .mooted-app .media-post-composer .media-post-drop:hover,
+:root body .mooted-app .media-post-composer .media-post-drop.dragging{border-color:#6c63ff;background:linear-gradient(180deg,#25233a,#1e1d27)}
+:root body .mooted-app .media-post-composer .media-post-drop svg{box-sizing:content-box;width:24px;height:24px;padding:12px;margin-bottom:4px;border-radius:12px;background:#2c2a3d;color:#a9a3ff;transition:transform .15s}
+:root body .mooted-app .media-post-composer .media-post-drop:hover svg{transform:translateY(-2px)}
+:root body .mooted-app .media-post-composer .media-post-drop b{font-size:15px}
+:root body .mooted-app .media-post-composer .media-post-drop small{font-size:12.5px;color:#8f8c97}

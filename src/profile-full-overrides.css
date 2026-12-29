@@ -1,0 +1,289 @@
+.full-profile-modal {
+  height: min(510px, calc(100dvh / 1.15 - 36px));
+  border: 3px solid var(--profile-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--profile-accent) 35%, transparent),
+    0 24px 70px #000c;
+}
+
+.full-profile-modal > nav button {
+  color: #a19ca9;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.full-profile-modal > .full-profile-banner {
+  height: 120px;
+}
+
+.full-profile-modal .full-profile-avatar-wrap {
+  top: 86px;
+}
+
+.full-profile-modal > main {
+  height: calc(100% - 253px);
+}
+
+@media (max-width: 650px) {
+  .full-profile-modal {
+    height: min(495px, calc(100dvh / 1.15 - 26px));
+  }
+
+  .full-profile-modal > .full-profile-banner {
+    height: 112px;
+  }
+
+  .full-profile-modal .full-profile-avatar-wrap {
+    top: 81px;
+  }
+
+  .full-profile-modal > main {
+    height: calc(100% - 245px);
+  }
+}
+
+.full-profile-modal > .full-profile-close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.full-profile-modal > .full-profile-close > svg {
+  display: block;
+  height: auto;
+  margin: 0;
+}
+
+:root body:has(.mooted-app) :is(.note-author-card,.community-member-profile,.dm-profile-card,.dm-member-profile-card,.moot-user-card,.full-profile-modal,.settings-profile-preview,.dm-person-panel) {
+  --profile-avatar-ring: #111522;
+}
+
+:root body:has(.mooted-app) :is(.note-author-card,.community-member-profile,.dm-profile-card,.dm-member-profile-card,.moot-user-card) {
+  border: 2px solid var(--profile-accent, #7168f5) !important;
+  outline: none !important;
+  background-clip: padding-box !important;
+}
+
+:root body:has(.mooted-app) :is(.note-author-card,.community-member-profile,.dm-profile-card,.dm-member-profile-card,.moot-user-card)[style*="--profile-theme-bg"] {
+  border: 2px solid transparent !important;
+  background: var(--profile-theme-bg) padding-box, var(--profile-theme-border) border-box !important;
+  background-clip: padding-box, border-box !important;
+}
+
+:root body:has(.mooted-app) :is(.note-author-card,.community-member-profile,.dm-profile-card,.dm-member-profile-card,.moot-user-card,.full-profile-modal) :is(.note-author-avatar,.full-profile-avatar,.moot-user-avatar,.dm-avatar),
+:root body:has(.mooted-app) .settings-mooted .settings-profile-preview > i,
+:root body:has(.mooted-app) .dm-person-panel > .dm-person-avatar {
+  box-sizing: border-box;
+  padding: 0 !important;
+  border: 5px solid var(--profile-avatar-ring) !important;
+  border-radius: 50%;
+  background-clip: padding-box;
+  box-shadow: none !important;
+}
+
+:root body:has(.mooted-app) .full-profile-modal .full-profile-avatar {
+  border-width: 6px !important;
+}
+
+:root body:has(.mooted-app) :is(.note-author-card,.community-member-profile,.moot-user-card,.dm-profile-card,.dm-member-profile-card,.full-profile-modal) :is(.note-author-avatar,.moot-user-avatar,.dm-avatar) > i:not(.status-invisible),
+:root body:has(.mooted-app) .full-profile-modal .full-profile-presence {
+  border-color: var(--profile-avatar-ring) !important;
+}
+
+:root body:has(.mooted-app) :is(.note-author-card,.community-member-profile,.moot-user-card,.dm-profile-card,.dm-member-profile-card) :is(.note-author-avatar,.moot-user-avatar,.dm-avatar) > i.status-invisible {
+  box-shadow: 0 0 0 3px var(--profile-avatar-ring) !important;
+}
+
+/* Mini-profile avatars visibly darken before opening the full profile. */
+.note-author-card .note-author-avatar.profile-full-trigger,
+.dm-profile-card .profile-full-trigger .dm-avatar,
+.dm-sidebar-profile .profile-full-trigger .dm-avatar,
+.dm-profile-card > .dm-avatar,
+.dm-sidebar-profile > .dm-avatar {
+  transition: filter 150ms ease, transform 150ms ease;
+  cursor: pointer;
+}
+
+.note-author-card .note-author-avatar.profile-full-trigger:hover,
+.dm-profile-card .profile-full-trigger:hover .dm-avatar,
+.dm-sidebar-profile .profile-full-trigger:hover .dm-avatar,
+.dm-profile-card > .dm-avatar:hover,
+.dm-sidebar-profile > .dm-avatar:hover {
+  filter: brightness(0.52) !important;
+}
+
+.dm-profile-card > h2,
+.dm-sidebar-profile > h2 {
+  cursor: pointer;
+}
+
+.dm-profile-card > h2:hover,
+.dm-sidebar-profile > h2:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.full-profile-avatar-wrap.clickable,
+.full-profile-avatar-wrap:has(.full-profile-avatar > img) {
+  cursor: pointer;
+}
+
+/* The viewer is drawn at the end of the page, not inside its opener, so it has to outrank the big profile itself. */
+:root body > .image-lightbox {
+  z-index: 700000;
+}
+
+.full-profile-mooted-since > p {
+  margin-top: 7px !important;
+  color: #e5e1e8 !important;
+  font-size: 11px !important;
+}
+
+.full-profile-dates i.mooted-member-icon,
+.full-profile-dates i.community-member-icon {
+  overflow: hidden;
+  padding: 0;
+  background: #302d37;
+}
+
+.full-profile-dates i.mooted-member-icon > img,
+.full-profile-dates i.community-member-icon > img,
+.community-member-since i.mooted-member-icon > img,
+.community-member-since i.community-member-icon > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.community-member-since i.mooted-member-icon,
+.community-member-since i.community-member-icon {
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Consistent motion and hover feedback across full and compact profiles. */
+.full-profile-modal button,
+.note-author-card button,
+.community-member-profile button,
+.dm-profile-card button,
+.dm-sidebar-profile button,
+.moot-user-card button {
+  transition:
+    filter 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease !important;
+}
+
+.full-profile-modal button:hover:not(:disabled),
+.note-author-card button:hover:not(:disabled),
+.community-member-profile button:hover:not(:disabled),
+.dm-profile-card button:hover:not(:disabled),
+.dm-sidebar-profile button:hover:not(:disabled),
+.moot-user-card button:hover:not(:disabled) {
+  filter: brightness(0.82);
+}
+
+.full-profile-modal button:not(.primary):not(.community-profile-message):not(.note-edit-profile):hover:not(:disabled),
+.note-author-card button:not(.primary):not(.community-profile-message):not(.note-edit-profile):hover:not(:disabled),
+.dm-profile-card button:not(.primary):hover:not(:disabled),
+.dm-sidebar-profile button:not(.primary):hover:not(:disabled),
+.moot-user-card button:not(.primary):hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
+.full-profile-modal button:active:not(:disabled),
+.note-author-card button:active:not(:disabled),
+.community-member-profile button:active:not(:disabled),
+.dm-profile-card button:active:not(:disabled),
+.dm-sidebar-profile button:active:not(:disabled),
+.moot-user-card button:active:not(:disabled) {
+  filter: brightness(0.7);
+}
+
+.full-profile-message > svg {
+  fill: currentColor;
+  stroke-width: 0;
+}
+
+.full-profile-add-friend {
+  width: 34px;
+  padding: 0 !important;
+  justify-content: center;
+}
+
+.full-profile-add-friend.pending,
+.full-profile-add-friend.sending,
+.full-profile-add-friend.cancelling {
+  border-color: #756d52 !important;
+  background: #373225 !important;
+  color: #e7bd58 !important;
+}
+
+.full-profile-add-friend.friends {
+  border-color: #35664f !important;
+  background: #20382e !important;
+  color: #58d79a !important;
+}
+
+.full-profile-add-friend:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.full-profile-add-friend.sending svg,
+.full-profile-add-friend.cancelling svg {
+  animation: friend-state-spin .9s linear infinite;
+}
+
+@keyframes friend-state-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Discovery uses the same bottom-left account panel geometry as home and servers. */
+.mooted-app.discover-mode .account-strip {
+  position: absolute;
+  z-index: 35;
+  left: -64px;
+  right: 8px;
+  bottom: 8px;
+  width: auto;
+  height: 58px;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid #302d37;
+  border-radius: 9px;
+  background: #19181f;
+  box-shadow: 0 8px 24px #0005;
+}
+
+.mooted-app.discover-mode .account-strip .account-identity {
+  max-width: none;
+}
+
+.mooted-app.discover-mode .account-strip .app-avatar {
+  width: 38px;
+  height: 38px;
+}
+
+.mooted-invite-embed-row {
+  width: min(490px, 100%);
+}
+
+/* Profile navigation stays clickable without underlining names or nested tags. */
+:is(.profile-full-trigger,.profile-display-name,.dm-profile-card>h2,.dm-sidebar-profile>h2,.dm-name-trigger,.dm-header-profile-name,.community-message-author,.server-tag-chip,.mutual-servers-trigger,.mutual-servers-trigger>span):is(:hover,:focus,:active){text-decoration:none!important}
+
+.full-profile-modal .full-profile-identity{padding-top:12px}
+
+/* Fill more of a big screen. Zoom keeps the picture, banner and text in proportion to the window. */
+@media(min-width:900px) and (min-height:700px) and (pointer:fine){
+ :root:has(.mooted-app) body .full-profile-shade>.full-profile-modal.full-profile-modal{--grow:1.15;zoom:var(--grow);width:min(560px,calc((100vw - 64px)/var(--grow)))!important;height:min(530px,calc((100dvh - 64px)/var(--grow)))!important;max-width:none!important;max-height:none!important}
+ :root:has(.mooted-app) body .full-profile-shade>.full-profile-modal>.full-profile-banner{height:120px}
+ :root:has(.mooted-app) body .full-profile-shade>.full-profile-modal>main{height:calc(100% - 274px)}
+ :root:has(.mooted-app) body .full-profile-shade>.full-profile-modal .full-profile-avatar-wrap{top:86px}
+}
+@media(min-width:1900px) and (min-height:1150px) and (pointer:fine){
+ :root:has(.mooted-app) body .full-profile-shade>.full-profile-modal.full-profile-modal{--grow:1.3}
+}

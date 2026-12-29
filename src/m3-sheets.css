@@ -1,0 +1,33 @@
+/* Mobile batch (22 Nov 2026): sheets */
+
+/* Layer scale on mobile (body-level layers; popups inside .mooted-app share its layer):
+   120       bottom navigation bar (body > .mobile-bottom-navigation)
+   1000+     popups portaled to body (sheets, dialogs, menus)
+   .mooted-app is position:fixed, so nothing rendered inside it can paint above the bar.
+   Instead mobile-sheet-motion.js marks the body with .m3-popup-open while any popup covers the
+   bottom of the screen; the bar then fades out and is inert, so taps land on the popup's backdrop. */
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+ body.m3-popup-open>.mobile-bottom-navigation{pointer-events:none!important}
+
+ /* Centred modal dialogs become bottom sheets (attributes set by mobile-sheet-motion.js). */
+ :root body [data-m3-sheet][data-m3-sheet]{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;padding:max(24px,env(safe-area-inset-top)) 0 0!important;box-sizing:border-box!important;overflow:hidden!important;transform:none!important;place-items:normal!important}
+ :root body [data-m3-sheet]>[data-m3-sheet-panel][data-m3-sheet-panel]{position:relative!important;inset:auto!important;flex:0 1 auto!important;align-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:100%!important;margin:0!important;box-sizing:border-box!important;border-width:1px 0 0!important;border-radius:22px 22px 0 0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;transform:none!important;scale:none!important;box-shadow:0 -12px 40px #0006!important}
+ :root body [data-m3-sheet-panel]>[data-m3-grip]{position:absolute;top:0;left:0;right:0;z-index:3;display:grid;place-items:center;height:22px;margin:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+ :root body [data-m3-sheet-panel]>[data-m3-grip]>span{width:36px;height:4px;border-radius:4px;background:currentColor;opacity:.35;pointer-events:none}
+
+ /* Sheets that slide with the Web Animations API don't also run their old CSS entrance. */
+ :root body [data-m3-motion][data-m3-motion]{animation:none!important}
+
+ /* Task 26: the community icon in the community sheet is a rounded square like everywhere else. */
+ :root body .mobile-community-sheet-icon.mobile-community-sheet-icon{border-radius:14px!important}
+ :root body .mobile-community-sheet-icon>img{border-radius:inherit}
+
+ /* Task 30: transparent community icons keep their transparency. Initials-only icons (no image)
+    keep their fallback colour. */
+ :root body .mobile-community-sheet-icon:has(>img){background:transparent!important}
+ :root body :is([class*="icon"],[class*="avatar"],.server-button,.mark):has(>img[src*="/community-uploads/"]){background-color:transparent!important}
+ :root body img[src*="/community-uploads/"]{background-color:transparent!important}
+
+ /* Task 20: a bigger Mooted "M" in the home tile at the top of the server rail. */
+ :root body .mooted-app .server-rail .server-button.home>.mark img{width:36px!important;height:36px!important;max-width:none!important;max-height:none!important;object-fit:contain!important}
+}

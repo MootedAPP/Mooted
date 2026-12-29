@@ -1,0 +1,12 @@
+/* Painted decorations (decoration-canvas.jsx). A profile effect lies over everything on its card and lets clicks through. */
+.has-mdec-effect{isolation:isolate}
+:where(.has-mdec-effect){position:relative}
+.mdec-scene{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:29}
+.mdec-paint-avatar{position:absolute;left:var(--paint-out);top:var(--paint-out);width:var(--paint-size);height:var(--paint-size);max-width:none;pointer-events:none}
+.mdec-paint-plate{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+
+/* Frames stand round the outside of a card (ProfileFrame places them beside it). */
+.mdec-outer{position:absolute;left:0;top:0;display:block;contain:layout;pointer-events:none;opacity:0}
+.mdec-outer.is-placed{opacity:1;transition:opacity .22s ease}
+.mdec-pf.mdec-frame-tile{overflow:visible;inset:-33px -20px -22px;width:auto;height:auto}
+.deco-picker-preview>.has-mdec-frame{margin-bottom:34px}

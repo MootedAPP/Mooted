@@ -1,0 +1,94 @@
+/* The big profile on a computer (full-profile-board.jsx). Older profile styles are very specific, so these insist. */
+:root:root:root body .full-profile-shade>.full-profile-modal.fpb:not(#_p){--fpb-line:color-mix(in srgb,currentColor 10%,transparent);--fpb-card:color-mix(in srgb,currentColor 5%,transparent);--fpb-soft:color-mix(in srgb,currentColor 66%,transparent);zoom:1;display:grid;grid-template-columns:372px minmax(0,1fr);width:min(960px,calc(100vw - 64px))!important;height:min(740px,calc(100dvh - 64px))!important;padding-left:32px;border-width:1px!important;border-radius:22px!important;max-width:none!important;max-height:none!important;overflow:hidden!important}
+@media(max-width:991px){:root:root:root body .full-profile-shade>.full-profile-modal.fpb:not(#_p){grid-template-columns:310px minmax(0,1fr);padding-left:16px}.fpb>.fpb-side{margin-top:16px}}
+@media(min-width:1900px) and (min-height:1150px){:root:root:root body .full-profile-shade>.full-profile-modal.fpb:not(#_p){zoom:1.15}}
+.fpb :is(.fpb-side,.fpb-panel){min-width:0;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
+/* The left panel starts a little below the top, with the banner rounded into it. */
+.fpb-side{margin-top:32px;border-radius:18px 18px 0 0;background:color-mix(in srgb,currentColor 3%,transparent)}
+/* No scrollbars: they pushed the banner and cards in. The bottom fades while there is more to read. */
+:root:root body .fpb :is(.fpb-side,.fpb-panel):not(#_p){scrollbar-width:none!important}
+:root:root body .fpb :is(.fpb-side,.fpb-panel):not(#_p)::-webkit-scrollbar{display:none!important;width:0!important}
+@property --fpb-more{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes fpb-more{0%,85%{--fpb-more:44px}100%{--fpb-more:0px}}
+@supports (animation-timeline:scroll()){:root:root body .fpb :is(.fpb-side,.fpb-panel):not(#_p){-webkit-mask-image:linear-gradient(#000 calc(100% - var(--fpb-more)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--fpb-more)),transparent);animation:fpb-more linear both!important;animation-timeline:scroll(self)!important}}
+
+/* Left: who they are */
+:root:root body .fpb .fpb-side>.full-profile-banner:not(#_p){height:148px!important;width:100%!important;border-radius:0!important;opacity:1}
+:root:root body .fpb .full-profile-head:not(#_p){display:block;height:auto;padding:0 24px}
+:root:root:root body .fpb .full-profile-avatar-wrap.full-profile-avatar-wrap:not(#_p){position:relative;inset:auto;top:auto;left:auto;width:128px;height:128px;margin:-66px 0 0 -6px}
+:root:root:root body .fpb .full-profile-avatar-wrap .full-profile-avatar:not(#_p){width:128px;height:128px;border-width:6px!important;font-size:36px}
+:root:root:root body .fpb .full-profile-avatar-wrap>.profile-status-bubble:not(#_p){top:76px!important;left:calc(100% + 8px);max-width:178px!important;font-size:13px!important}
+:root:root:root body .fpb .full-profile-avatar-wrap>.profile-status-bubble:not(#_p):before{top:-6px!important;bottom:auto!important;left:10px}
+:root:root:root body .fpb .full-profile-avatar-wrap>.profile-status-bubble:not(#_p):after{top:-13px!important;bottom:auto!important;left:1px}
+:root:root body .fpb .full-profile-identity:not(#_p){display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:14px 24px 0}
+:root:root body .fpb .full-profile-identity h1:not(#_p){display:flex;flex-wrap:wrap;align-items:center;gap:7px;width:100%;margin:0;font-size:24px;line-height:30px;font-weight:750;overflow-wrap:anywhere}
+:root:root body .fpb .full-profile-identity h1>*:not(#_p){margin:0!important}
+:root:root body .fpb .full-profile-identity>span:not(#_p){display:block;margin-top:0;font-size:14px;line-height:20px;overflow-wrap:anywhere;color:inherit!important}
+:root:root body .fpb .full-profile-identity>.fpb-badge-row:not(#_p){display:flex!important;flex-wrap:wrap;width:fit-content!important;height:auto!important;min-height:26px;margin:0!important;padding:3px 7px!important;gap:5px!important;border:0!important;border-radius:10px;background:var(--fpb-card)}
+:root:root body .fpb .full-profile-actions:not(#_p){justify-content:flex-start;flex-wrap:wrap;padding:18px 24px 0}
+:root:root body .fpb .full-profile-actions>button:not(#_p){min-width:36px;border-color:transparent!important;border-radius:11px!important;font-size:14px!important;font-weight:650!important}
+:root:root body .fpb .full-profile-actions>button:not(.primary):not(.full-profile-add-friend.friends):not(#_p){background:color-mix(in srgb,currentColor 9%,transparent)!important;color:inherit!important}
+:root:root body .fpb .full-profile-actions>.full-profile-more:not(#_p){right:auto;left:24px;top:60px;width:200px}
+:root:root body .fpb .full-profile-more>button:not(#_p){font-size:12px}
+:root:root body .fpb .fpb-side>.profile-limited-notice:not(#_p){margin:14px 24px 0}
+.fpb-about{display:flex;flex-direction:column;gap:22px;padding:22px 24px 28px}
+:root:root body .fpb .fpb-about>section:not(#_p){margin:0!important}
+:root:root body .fpb .fpb-about>section>b:not(#_p){display:block;margin:0 0 6px;font-size:12px;font-weight:600;line-height:16px;color:var(--fpb-soft)!important}
+:root:root body .fpb .fpb-about :is(p,.message-markdown,.md-lines):not(#_p){margin:0;font-size:14px!important;line-height:20px!important;overflow-wrap:anywhere}
+:root:root body .fpb .fpb-about>.profile-local-time:not(#_p)>span{display:block;margin:0;font-size:14px;line-height:20px}
+:root:root body .fpb .fpb-about>.profile-local-time:not(#_p)>small{display:block;font-size:12px!important;line-height:16px;color:var(--fpb-soft)!important}
+:root:root body .fpb .full-profile-dates:not(#_p){flex-wrap:wrap;gap:6px 16px!important;margin:0!important}
+:root:root body .fpb .full-profile-mooted-since>p:not(#_p):not(#_q){color:inherit!important}
+:root:root body .fpb .full-profile-dates>span:not(#_p){font-size:14px!important;color:inherit}
+
+/* Right: tabs and cards */
+.fpb-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+:root:root body .fpb .fpb-tabs:not(#_p){flex:none;display:flex;gap:24px;margin:0 28px 0 24px;padding:44px 0 0;border-bottom:1px solid var(--fpb-line);overflow:auto hidden;scrollbar-width:none}
+:root:root body .fpb .fpb-tabs>button:not(#_p){flex:none;height:40px;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none!important;color:var(--fpb-soft);font-size:14px;font-weight:650;white-space:nowrap;cursor:pointer;transform:none!important}
+:root:root body .fpb .fpb-tabs>button:not(#_p):is(:hover,.active){color:inherit}
+:root:root body .fpb .fpb-tabs>button.active:not(#_p){border-bottom-color:currentColor}
+.fpb-panel{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px 28px 28px 24px}
+.fpb-panel>*{flex:none}
+.fpb-card,:root:root body .fpb .fpb-panel>.rich-presence-card:not(#_p){box-sizing:border-box;margin:0!important;padding:16px 18px 18px;border:0;border-radius:18px;background:var(--fpb-card)}
+.fpb-card>header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:24px;margin-bottom:10px}
+:root:root body .fpb .fpb-card h2:not(#_p),:root:root body .fpb .rich-presence-card h3:not(#_p){margin:0;font-size:14px!important;font-weight:650;line-height:20px;letter-spacing:0;text-transform:none;color:inherit!important}
+:root:root body .fpb .rich-presence-card small:not(#_p){display:inline-flex;align-items:center;gap:5px;width:fit-content;max-width:100%;box-sizing:border-box;padding:3px 9px;border-radius:9px;background:var(--fpb-card);color:var(--fpb-soft)!important;font-size:12px!important;font-weight:550;line-height:16px;overflow-wrap:anywhere}
+:root:root body .fpb .rich-presence-card:not(#_p){gap:12px}
+:root:root body .fpb .rich-presence-card>div:not(#_p){gap:16px}
+:root:root body .fpb .rich-presence-card>div>span:last-child:not(#_p){gap:7px}
+:root:root body .fpb .rich-presence-card .rich-presence-icon:not(.is-small):not(#_p){width:88px;height:88px;border-radius:16px!important;overflow:hidden}
+:root:root body .fpb .rich-presence-card .rich-presence-icon>svg:not(#_p){width:40px;height:40px}
+.fpb-roles>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+:root:root body .fpb .fpb-roles>header>b:not(#_p){font-size:12px;font-weight:600;line-height:16px;color:var(--fpb-soft)}
+:root:root body .fpb .fpb-roles .full-profile-roles:not(#_p){margin:0!important}
+:root:root body .fpb .fpb-roles :is(.full-profile-roles>span,.profile-role-chip):not(#_p){font-size:12px}
+:root:root body .fpb .fpb-roles :is(.community-profile-roles,.full-profile-roles):not(#_p){margin:0!important}
+.fpb-empty{margin:auto;padding:24px;max-width:300px;text-align:center}
+.fpb-empty>svg{width:32px;height:32px;opacity:.55}
+.fpb-empty>b{display:block;margin-top:10px;font-size:15px;line-height:20px}
+.fpb-empty>p{margin:6px 0 0;font-size:13px;line-height:19px;color:var(--fpb-soft)}
+:root:root body .fpb .full-profile-mutual-list>button:not(#_p){font-size:14px}
+:root:root body .fpb .full-profile-mutual-list>button:not(#_p)>:is(img,i){width:36px;height:36px}
+.fpb :is(.fpb-tabs,.fpb-card,.fpb-roles) button:focus-visible{outline:2px solid #8f88ff!important;outline-offset:-2px}
+/* The older card's title is typed in capitals. */
+:root:root body .fpb .rich-presence-card h3:not(#_p){text-transform:lowercase}
+.fpb .rich-presence-card h3::first-letter{text-transform:uppercase}
+/* Light theme: these keep dark-theme colours otherwise. */
+:root:root body .fpb>.full-profile-close:not(#_p){top:12px;right:12px;width:32px;height:32px;border-color:transparent!important;border-radius:11px!important;background:color-mix(in srgb,currentColor 8%,transparent)!important;color:inherit!important}
+:root:root body .fpb .full-profile-identity>span:not(#_p){color:var(--fpb-soft)}
+/* Without a profile theme: one soft surface with a thin edge. */
+:root:root:root body .full-profile-shade>.full-profile-modal.fpb:not([style*="--profile-theme-bg"]):not(#_p){--fpb-bg:var(--ct-raised,var(--theme-panel-alt,#29282f));--profile-avatar-ring:color-mix(in srgb,currentColor 3%,var(--fpb-bg));border-color:var(--fpb-line)!important;background:var(--fpb-bg)!important}
+/* Connections: plain rows, not boxes. */
+:root:root body .fpb .profile-connection-links:not(#_p){flex-direction:column;align-items:flex-start;gap:12px;margin-top:8px}
+:root:root body .fpb .github-connection-link:not(#_p){display:flex;align-items:center;gap:10px;padding:0;border:0;background:none!important;color:inherit;font-size:14px}
+:root:root body .fpb .github-connection-link.has-stats:not(#_p){align-items:flex-start}
+:root:root body .fpb .github-connection-link:not(.has-stats):not(#_p)>svg:first-child{box-sizing:border-box;width:32px;height:32px;padding:6px;border-radius:11px;background:#fff;color:#1b1a20}
+/* Status bubble and role tags sit softly on the lighter surface. */
+:root:root:root body .fpb:not([style*="--profile-theme-bg"]) .full-profile-avatar-wrap>.profile-status-bubble:not(#_p){border-color:transparent;background:color-mix(in srgb,currentColor 11%,var(--fpb-bg))!important;color:inherit!important}
+@media(max-width:991px){:root:root:root body .fpb .full-profile-avatar-wrap>.profile-status-bubble:not(#_p){max-width:140px!important}}
+:root:root body .fpb .fpb-roles :is(.full-profile-roles>span,.profile-role-chip):not(#_p){border-color:transparent!important;border-radius:10px!important;background:var(--fpb-card)!important;color:inherit!important}
+/* Light theme: the add friend icon was white on light grey. */
+:root:root:root[data-theme="light"] body .fpb .full-profile-actions>.full-profile-add-friend:not(.friends):not(#_p):not(#_q){color:var(--theme-text,#252230)!important}
+:root:root:root[data-theme="light"] body .fpb .full-profile-actions>.full-profile-add-friend:not(.friends):not(#_p):not(#_q)>svg{color:inherit!important;stroke:currentColor!important}
+/* On a themed profile the picture's ring matches the colour behind it. */
+:root:root:root body .full-profile-shade>.full-profile-modal.fpb[style*="--profile-theme-top"]:not(#_p){--profile-avatar-ring:var(--profile-theme-top)}

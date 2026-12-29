@@ -1,0 +1,153 @@
+/* Compact channel list: tighter rows, smaller channel tiles (same tile style), subtle active state. */
+:root:has(.mooted-app) body .community-channel-list .community-channel-row {
+  min-height: 30px !important;
+  height: auto !important;
+  margin: 0 0 1px !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+:root:has(.mooted-app) body .community-channel-list .community-channel-row > button:not(.channel-cog) {
+  min-height: 30px !important;
+  height: 30px !important;
+  padding: 0 8px !important;
+  gap: 8px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--ct-muted, #aaa5b1) !important;
+}
+:root:has(.mooted-app) body .community-channel-list .community-channel-row:hover { background: rgb(255 255 255 / 4%) !important; }
+:root:has(.mooted-app) body .community-channel-list .community-channel-row:hover > button:not(.channel-cog) { color: var(--ct-text, #e9e5ee) !important; }
+:root:has(.mooted-app) body .community-channel-list .community-channel-row.channel-selected:not(_) {
+  background: rgb(255 255 255 / 7%) !important;
+  box-shadow: none !important;
+}
+:root:has(.mooted-app) body .community-channel-list .community-channel-row > button.active { color: var(--ct-text, #fff) !important; font-weight: 700 !important; }
+:root:has(.mooted-app) body .community-channel-list .community-channel-icon {
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+}
+:root:has(.mooted-app) body .community-channel-list .mooted-channel-tile {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+:root:has(.mooted-app) body .community-channel-list .mooted-channel-tile svg { width: 13px !important; height: 13px !important; }
+:root:has(.mooted-app) body .community-channel-list .community-channel-row > button.active .mooted-channel-tile { box-shadow: none !important; filter: none !important; }
+
+/* Category headers: sentence case, a little larger, less spacing */
+:root:has(.mooted-app) body .community-channel-list .community-category { margin-top: 4px !important; }
+:root:has(.mooted-app) body .community-channel-list .community-category > header {
+  min-height: 24px !important;
+  height: 24px !important;
+  margin: 0 0 2px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+:root:has(.mooted-app) body .community-channel-list .community-category > header * { text-transform: none !important; letter-spacing: 0 !important; }
+:root:has(.mooted-app) body .community-channel-list .community-category > header span { font-size: 12px !important; font-weight: 700 !important; }
+
+/* Category headers only highlight when the header itself is hovered (not while hovering its channels). */
+:root:has(.mooted-app) body .community-channel-list .community-category:hover > header { color: var(--ct-muted, #9c97a6) !important; text-shadow: none !important; }
+:root:has(.mooted-app) body .community-channel-list .community-category > header { color: var(--ct-muted, #9c97a6) !important; text-shadow: none !important; }
+:root:has(.mooted-app) body .community-channel-list .community-category > header:hover { color: var(--ct-text, #e9e5ee) !important; }
+:root:has(.mooted-app) body .community-channel-list .community-category > header > button:hover { box-shadow: none !important; }
+/* Hover/selected icons (invite, settings) must fit inside the 30px row so rows never grow and push the list down. */
+:root:has(.mooted-app) body .community-channel-list .community-channel-row > button.channel-cog { width: 24px !important; height: 24px !important; min-height: 0 !important; max-height: 24px !important; padding: 0 !important; align-self: center !important; flex: none !important; }
+:root:has(.mooted-app) body .community-channel-list .community-channel-row > button.channel-cog svg { width: 14px !important; height: 14px !important; }
+@media (min-width: 768px) and (pointer: fine), (min-width: 1024px) {
+  .mobile-channel-sort-heading {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--ct-solid, var(--theme-panel, #211f27));
+    font-size: 13px;
+  }
+
+  .mobile-channel-sort-heading > button {
+    min-height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ct-accent, #a69aff);
+    cursor: pointer;
+  }
+
+  .mobile-channel-sorting .community-channel-row > .channel-sort-handle {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    min-height: 30px;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ct-muted, var(--theme-muted, #aaa5b4));
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .mobile-channel-sorting .channel-sort-handle > svg { width: 17px; height: 17px; }
+  .mobile-channel-sorting .channel-sort-handle:active { cursor: grabbing; }
+  .mobile-channel-sorting .pointer-sort-dragging { opacity: .55; }
+}
+
+.community-channel-list .community-channel-row:is(.channel-drop-target, .channel-drop-target-after, .pointer-sort-before, .pointer-sort-after),
+.community-channel-list .channel-drop-zone {
+  position: relative;
+}
+
+.community-channel-list .community-channel-row:is(.channel-drop-target, .pointer-sort-before)::before,
+.community-channel-list .community-channel-row:is(.channel-drop-target-after, .pointer-sort-after)::after,
+.community-channel-list .channel-drop-zone::after,
+.community-channel-list .channel-uncategorized-drop:is(.active, .pointer-sort-before, .pointer-sort-after)::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  inset-inline: 8px;
+  height: 2px;
+  border-radius: 4px;
+  background: #8178ff;
+  box-shadow: 0 0 12px #776fff, 0 0 4px #fff;
+  pointer-events: none;
+}
+
+.community-channel-list .community-channel-row:is(.channel-drop-target, .pointer-sort-before)::before { top: -2px; }
+.community-channel-list .community-channel-row:is(.channel-drop-target-after, .pointer-sort-after)::after,
+.community-channel-list .channel-drop-zone::after { bottom: -2px; }
+.community-channel-list .channel-drop-zone { box-shadow: none; }
+
+.channel-uncategorized-drop {
+  position: relative;
+  height: 4px;
+  flex: none;
+}
+
+.channel-uncategorized-drop.accepting-drop {
+  z-index: 9;
+}
+
+.channel-uncategorized-drop.accepting-drop::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
+.channel-uncategorized-drop:is(.active, .pointer-sort-before, .pointer-sort-after)::after {
+  top: 1px;
+}
+
+:root:has(.mooted-app) body .community-channel-list .channel-uncategorized-drop + .community-category {
+  margin-top: 0 !important;
+}

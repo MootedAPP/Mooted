@@ -59,9 +59,6 @@ await bot.start();
 
 ## Run it locally
 
-> [!NOTE]
-> The web client and server are coming to this repository. The setup and hosting instructions below apply once the source code is published.
-
 Install Node.js 22.12 or later, then run the following commands.
 
 ```sh
@@ -93,13 +90,15 @@ Copy the `MOOTED_PURPLE=...` line the command prints into `.env` in the project 
 | `deploy/` | Production templates and operations notes |
 | `public/docs/` | Generated API documentation; edit `scripts/public-api-docs.mjs` instead |
 
+The desktop apps have their own repositories: [Windows](https://github.com/MootedAPP/Mooted-Desktop) and [Linux](https://github.com/MootedAPP/Mooted-Linux).
+
 Voice and video go peer to peer over WebRTC, or through a TURN relay if you configure one. Everything else runs in one Node.js process with one SQLite file.
 
 ## Host your own
 
 Run a single instance on a Linux server with persistent storage for SQLite and uploads. You’ll need Node.js 22.12 or later (24 recommended), a domain with HTTPS, FFmpeg and a Resend account for sign-up codes.
 
-The source release will include `docs/SELF-HOSTING.md` and `.env.example`. Before inviting people, set `PUBLIC_ORIGIN` to your own HTTPS address, update the branding, terms, privacy policy and contact details, and point the source code link in `content/footer.json` to your repository.
+Follow [the self-hosting guide](docs/SELF-HOSTING.md). Before inviting people, set `PUBLIC_ORIGIN` to your own HTTPS address, update the branding, terms, privacy policy and contact details, and point the source code links in `content/footer.json` and `src/landing-header.jsx` to your repository.
 
 ## Contribute
 

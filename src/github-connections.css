@@ -1,0 +1,259 @@
+.github-connections-settings > h2 { margin: 0 0 8px; }
+.github-connections-settings > p { margin: 0 0 14px; }
+.github-connections-settings button, .github-connection-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.github-connections-settings .github-provider-button {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #d8d4e4;
+  border-radius: 10px;
+  background: #f1eff7;
+  color: #191721;
+  cursor: pointer;
+}
+.github-connections-settings .github-provider-button:hover:not(:disabled) { background: #ddd6fa; }
+.github-connections-settings .github-provider-button:focus-visible {
+  outline: 2px solid #a99cff;
+  outline-offset: 3px;
+}
+.github-connections-settings .github-provider-button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+.github-connections-settings .github-provider-button svg { width: 23px; height: 23px; }
+.github-connections-settings .github-provider-button:has(.website-provider-icon) {
+  --website-icon-cutout: #fff;
+  background: var(--website-icon-cutout);
+  color: #131218;
+}
+.github-connections-settings .github-provider-button:has(.website-provider-icon):hover:not(:disabled) {
+  --website-icon-cutout: #e8e3fb;
+}
+.connection-provider-row { display: flex; align-items: center; gap: 10px; }
+.connection-provider { position: relative; display: inline-flex; }
+.connection-provider-tooltip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #121117;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+.connection-provider:is(:hover, :focus-within) > .connection-provider-tooltip {
+  visibility: visible;
+}
+.website-connections-settings { margin-bottom: 12px; }
+.website-verification-dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  border: 1px solid var(--ct-border, #3c3845);
+  border-radius: 14px;
+  padding: 22px;
+  background: var(--ct-panel, var(--theme-panel, #201e27));
+  color: var(--ct-text, var(--theme-text, #efedf1));
+  box-shadow: 0 20px 64px #0008;
+}
+.website-verification-dialog::backdrop { background: rgb(0 0 0 / 70%); }
+@media (prefers-reduced-motion: no-preference) {
+  body.has-mooted-app .website-verification-dialog[open] { animation: website-dialog-enter 170ms ease-out both !important; }
+  body.has-mooted-app .website-verification-dialog[open]::backdrop { animation: website-dialog-fade 170ms ease-out both !important; }
+  body.has-mooted-app .website-verification-dialog[open] .website-dialog-step { animation: website-dialog-fade 140ms ease-out both !important; }
+}
+@keyframes website-dialog-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes website-dialog-fade { from { opacity: 0; } to { opacity: 1; } }
+.website-verification-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.website-verification-dialog h3 { margin: 0 0 4px; font-size: 18px; }
+.website-verification-dialog header small, .website-verification-dialog form p { color: var(--ct-muted, var(--theme-muted, #bbb6c4)); }
+.website-verification-dialog header small { font-size: 12px; }
+.website-verification-dialog form, .website-dialog-step { display: grid; gap: 16px; }
+.website-verification-dialog form { margin-top: 18px; }
+.website-verification-dialog form p { margin: 0; font-size: 13px; line-height: 1.5; }
+.website-verification-dialog label { display: grid; gap: 7px; font-size: 13px; font-weight: 650; }
+.website-verification-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--ct-border, #4a4654);
+  border-radius: 8px;
+  background: var(--ct-raised, var(--theme-panel-alt, #2c2934));
+  color: inherit;
+}
+.website-verification-dialog input:focus-visible { outline: 2px solid var(--ct-accent, #8580f5); outline-offset: 1px; }
+.website-dns-record {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--ct-border, #3c3845);
+  border-radius: 10px;
+}
+.website-dns-record h4 { margin: 0; font-size: 14px; }
+.website-dns-field { display: grid; gap: 6px; }
+.website-dns-value { position: relative; }
+.website-dns-value > input { padding-inline-end: 48px; font-family: ui-monospace, monospace; font-size: 12px; }
+.github-connections-settings .website-dns-value > button,
+.github-connections-settings .website-dialog-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(128 128 128 / 14%);
+  color: inherit;
+}
+.github-connections-settings .website-dns-value > button { position: absolute; inset: 6px 6px auto auto; }
+.github-connections-settings :is(.website-dns-value > button, .website-dialog-close):hover { background: rgb(128 128 128 / 28%); }
+.website-dns-copied { font-size: 12px; }
+.website-dialog-error {
+  display: grid;
+  gap: 5px;
+  padding: 11px 13px;
+  border: 1px solid color-mix(in srgb, #d76b80 45%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, #d76b80 9%, transparent);
+}
+.website-verification-dialog .website-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+.website-verification-dialog .website-dialog-actions > button {
+  min-height: 36px;
+  justify-content: center;
+  padding: 0 13px;
+  border: 1px solid var(--ct-border, #484452);
+  border-radius: 8px;
+  background: var(--ct-raised, var(--theme-panel-alt, #2c2934));
+  color: var(--ct-text, var(--theme-text, #efedf1));
+  font-size: 13px;
+  font-weight: 650;
+}
+.website-verification-dialog .website-dialog-actions > .website-dialog-submit {
+  border-color: #776cf3;
+  background: #5347dd;
+  color: #fff;
+}
+.website-verification-dialog .website-dialog-actions > button:hover:not(:disabled) { filter: brightness(1.12); }
+.website-verification-dialog .website-dialog-actions > button:disabled { opacity: .55; cursor: default; }
+.github-connection-card {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--ct-border, #45424d);
+  border-radius: 9px;
+  background: var(--ct-raised, var(--theme-panel-alt, #302e37));
+}
+.github-connection-card header, .connection-card-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.connection-card-icon { display: grid; place-items: center; width: 32px; flex: 0 0 32px; }
+.connection-card-icon svg { width: 22px; height: 22px; }
+.connection-card-identity { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.connection-card-identity > a { color: inherit; font-weight: 700; text-decoration: none; }
+.connection-card-identity > a:hover { text-decoration: underline; }
+.connection-card-identity > small { display: block; margin-top: 2px; color: var(--ct-muted, var(--theme-muted, #bbb6c4)); }
+.github-connections-settings .connection-card-disconnect {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ct-muted, var(--theme-muted, #bbb6c4));
+}
+.github-connections-settings .connection-card-disconnect:hover:not(:disabled) {
+  color: var(--ct-text, var(--theme-text, #fff));
+  background: rgb(127 127 127 / 16%);
+}
+.connection-card-display { justify-content: space-between; }
+.github-connections-settings .connection-card-switch {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 24px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 1px solid var(--ct-border, #57535e);
+  border-radius: 12px;
+  background: var(--ct-panel, #292730);
+}
+.github-connections-settings .connection-card-switch[aria-checked="true"] {
+  background: var(--ct-accent, var(--theme-accent, #5650ea));
+}
+.connection-card-switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+}
+.connection-card-switch[aria-checked="true"]::before {
+  left: auto;
+  right: 3px;
+}
+.github-connection-link {
+  max-width: 100%;
+  border: 1px solid var(--ct-border, #3c3845);
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  background: var(--ct-raised, var(--theme-panel, #25232b));
+  color: var(--ct-text, var(--theme-text, #efedf1));
+  font-size: 13px;
+  text-decoration: none;
+}
+.github-connection-link:hover strong { text-decoration: underline; }
+.github-connection-link strong { overflow-wrap: anywhere; }
+.github-connection-link svg, .github-connections-settings button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.github-connection-link .github-connection-external { color: var(--ct-muted, #aaa5b1); }
+.profile-connection-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* A connected account with its public numbers underneath. */
+.profile-connection-links:has(.has-stats) { align-items: flex-start; }
+.github-connection-link.has-stats { align-items: flex-start; gap: 12px; padding: 10px 14px 10px 10px; }
+.connection-stats-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; background: #fff; color: #1b1a20; }
+.connection-stats-icon > svg { width: 21px; height: 21px; }
+.connection-stats-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.connection-stats-name { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.connection-stats-name > svg { width: 14px; height: 14px; }
+.connection-stats-copy small { margin: 0; font-size: 12px; line-height: 1.4; color: inherit; opacity: .85; }
+.connection-stats-counts { display: flex; flex-wrap: wrap; gap: 2px 12px; }

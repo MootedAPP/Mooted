@@ -1,0 +1,461 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3f27a4"><meta name="description" content="Slash commands with suggestions, buttons, menus and modals, and every way to respond to them."><title>Commands &amp; interactions | Mooted Developers</title><link rel="icon" href="/mooted-favicon-32.png"><link rel="canonical" href="https://mooted.app/docs/commands/"><link rel="alternate" type="text/markdown" href="/docs/commands.md"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"><link rel="stylesheet" href="/docs/docs.css?v=69d7166a"></head><body class="api"><header class="top"><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar"><i></i><i></i></button><a class="brand" href="/" title="Back to Mooted"><img src="/mooted-white-wordmark.png" alt="Mooted"><span>Docs</span></a><div class="search"><label for="search">Search the docs</label><input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-controls="search-results"><kbd>Ctrl K</kbd><ul id="search-results" hidden></ul></div><nav><a href="/docs/reference/">API reference</a><a href="/developers/applications">Developer Portal</a></nav></header><aside id="sidebar"><nav aria-label="Documentation"><h3>Start here</h3><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/quickstart/">Getting started</a></li><li><a href="/docs/authentication/">Authentication</a></li><li><a href="/docs/permissions/">Permissions &amp; intents</a></li><li><a href="/docs/rate-limits/">Rate limits &amp; errors</a></li></ul><h3>API reference</h3><ul><li><a href="/docs/reference/">All endpoints</a></li><li class="group"><div class="tab"><a href="/docs/bot-user/">Bot user</a><button type="button" class="more" aria-label="Bot user endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/bot-user/#discovery"><span class="method GET">GET</span>API discovery</a></li><li><a href="/docs/bot-user/#get-current-bot"><span class="method GET">GET</span>Get the current bot</a></li><li><a href="/docs/bot-user/#update-presence"><span class="method PATCH">PATCH</span>Set the bot’s status</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/communities/">Communities</a><button type="button" class="more" aria-label="Communities endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/communities/#list-communities"><span class="method GET">GET</span>List installed communities</a></li><li><a href="/docs/communities/#get-community"><span class="method GET">GET</span>Get a community</a></li><li><a href="/docs/communities/#update-bot-member"><span class="method PATCH">PATCH</span>Set the bot’s community profile</a></li><li><a href="/docs/communities/#get-bot-member"><span class="method GET">GET</span>Get the bot’s membership</a></li><li><a href="/docs/communities/#leave-community"><span class="method DELETE">DEL</span>Leave a community</a></li><li><a href="/docs/communities/#update-community"><span class="method PATCH">PATCH</span>Rename a community</a></li><li><a href="/docs/communities/#create-invite"><span class="method POST">POST</span>Create an invite</a></li><li><a href="/docs/communities/#list-invites"><span class="method GET">GET</span>List invites</a></li><li><a href="/docs/communities/#delete-invite"><span class="method DELETE">DEL</span>Delete an invite</a></li><li><a href="/docs/communities/#list-audit-log"><span class="method GET">GET</span>Read the audit log</a></li><li><a href="/docs/communities/#list-emojis"><span class="method GET">GET</span>List emojis</a></li><li><a href="/docs/communities/#create-emoji"><span class="method POST">POST</span>Add an emoji</a></li><li><a href="/docs/communities/#update-emoji"><span class="method PATCH">PATCH</span>Rename an emoji</a></li><li><a href="/docs/communities/#delete-emoji"><span class="method DELETE">DEL</span>Delete an emoji</a></li><li><a href="/docs/communities/#list-stickers"><span class="method GET">GET</span>List stickers</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/channels/">Channels</a><button type="button" class="more" aria-label="Channels endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/channels/#private-channels-and-tickets">Private channels and tickets</a></li><li><a href="/docs/channels/#permission-overwrites">Permission overwrites</a></li><li><a href="/docs/channels/#list-channels"><span class="method GET">GET</span>List channels</a></li><li><a href="/docs/channels/#get-channel"><span class="method GET">GET</span>Get a channel</a></li><li><a href="/docs/channels/#create-channel"><span class="method POST">POST</span>Create a channel (public or private)</a></li><li><a href="/docs/channels/#update-channel"><span class="method PATCH">PATCH</span>Edit a channel</a></li><li><a href="/docs/channels/#set-channel-permission"><span class="method PUT">PUT</span>Set a channel permission overwrite</a></li><li><a href="/docs/channels/#delete-channel-permission"><span class="method DELETE">DEL</span>Remove a channel permission overwrite</a></li><li><a href="/docs/channels/#delete-channel"><span class="method DELETE">DEL</span>Delete a channel</a></li><li><a href="/docs/channels/#list-categories"><span class="method GET">GET</span>List categories</a></li><li><a href="/docs/channels/#create-category"><span class="method POST">POST</span>Create a category</a></li><li><a href="/docs/channels/#update-category"><span class="method PATCH">PATCH</span>Edit a category</a></li><li><a href="/docs/channels/#set-category-permission"><span class="method PUT">PUT</span>Set a category permission overwrite</a></li><li><a href="/docs/channels/#delete-category-permission"><span class="method DELETE">DEL</span>Remove a category permission overwrite</a></li><li><a href="/docs/channels/#delete-category"><span class="method DELETE">DEL</span>Delete a category</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/messages/">Messages</a><button type="button" class="more" aria-label="Messages endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/messages/#list-messages"><span class="method GET">GET</span>Read message history</a></li><li><a href="/docs/messages/#get-message"><span class="method GET">GET</span>Get a message</a></li><li><a href="/docs/messages/#create-message"><span class="method POST">POST</span>Send a message</a></li><li><a href="/docs/messages/#edit-message"><span class="method PATCH">PATCH</span>Edit a message</a></li><li><a href="/docs/messages/#delete-message"><span class="method DELETE">DEL</span>Delete a message</a></li><li><a href="/docs/messages/#add-reaction"><span class="method PUT">PUT</span>Add a reaction</a></li><li><a href="/docs/messages/#remove-own-reaction"><span class="method DELETE">DEL</span>Remove the bot’s reaction</a></li><li><a href="/docs/messages/#remove-user-reaction"><span class="method DELETE">DEL</span>Remove someone’s reaction</a></li><li><a href="/docs/messages/#list-reactions"><span class="method GET">GET</span>List who reacted</a></li><li><a href="/docs/messages/#bulk-delete-messages"><span class="method POST">POST</span>Delete many messages</a></li><li><a href="/docs/messages/#trigger-typing"><span class="method POST">POST</span>Show the typing indicator</a></li><li><a href="/docs/messages/#list-pins"><span class="method GET">GET</span>List pinned messages</a></li><li><a href="/docs/messages/#pin-message"><span class="method PUT">PUT</span>Pin a message</a></li><li><a href="/docs/messages/#unpin-message"><span class="method DELETE">DEL</span>Unpin a message</a></li><li><a href="/docs/messages/#embeds">Embeds</a></li><li><a href="/docs/messages/#components">Components</a></li><li><a href="/docs/messages/#mentions">Mentions</a></li><li><a href="/docs/messages/#allowed-mentions">Allowed mentions</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/direct-messages/">Direct messages</a><button type="button" class="more" aria-label="Direct messages endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/direct-messages/#when-a-bot-can-send-a-dm">When a bot can send a DM</a></li><li><a href="/docs/direct-messages/#message-requests">Message requests</a></li><li><a href="/docs/direct-messages/#create-dm"><span class="method POST">POST</span>Send a direct message</a></li><li><a href="/docs/direct-messages/#edit-dm"><span class="method PATCH">PATCH</span>Edit a direct message</a></li><li><a href="/docs/direct-messages/#delete-dm"><span class="method DELETE">DEL</span>Delete a direct message</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/members/">Members</a><button type="button" class="more" aria-label="Members endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/members/#users-and-mentions">Users and mentions</a></li><li><a href="/docs/members/#list-members"><span class="method GET">GET</span>List members</a></li><li><a href="/docs/members/#search-members"><span class="method GET">GET</span>Search members</a></li><li><a href="/docs/members/#get-member"><span class="method GET">GET</span>Get a member</a></li><li><a href="/docs/members/#get-user"><span class="method GET">GET</span>Get a user</a></li><li><a href="/docs/members/#list-presences"><span class="method GET">GET</span>List member presences</a></li><li><a href="/docs/members/#kick-member"><span class="method DELETE">DEL</span>Kick a member</a></li><li><a href="/docs/members/#ban-member"><span class="method PUT">PUT</span>Ban a member</a></li><li><a href="/docs/members/#edit-member"><span class="method PATCH">PATCH</span>Edit a member (nickname or timeout)</a></li><li><a href="/docs/members/#list-bans"><span class="method GET">GET</span>List bans</a></li><li><a href="/docs/members/#get-ban"><span class="method GET">GET</span>Get a ban</a></li><li><a href="/docs/members/#unban-member"><span class="method DELETE">DEL</span>Remove a ban</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/roles/">Roles</a><button type="button" class="more" aria-label="Roles endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/roles/#list-roles"><span class="method GET">GET</span>List roles</a></li><li><a href="/docs/roles/#create-role"><span class="method POST">POST</span>Create a role</a></li><li><a href="/docs/roles/#update-role"><span class="method PATCH">PATCH</span>Edit a role</a></li><li><a href="/docs/roles/#delete-role"><span class="method DELETE">DEL</span>Delete a role</a></li><li><a href="/docs/roles/#add-member-role"><span class="method PUT">PUT</span>Give a member a role</a></li><li><a href="/docs/roles/#remove-member-role"><span class="method DELETE">DEL</span>Take a role from a member</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/forums/">Forums &amp; polls</a><button type="button" class="more" aria-label="Forums &amp; polls endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/forums/#list-forum-posts"><span class="method GET">GET</span>List forum posts</a></li><li><a href="/docs/forums/#get-forum-post"><span class="method GET">GET</span>Get a forum post and its replies</a></li><li><a href="/docs/forums/#create-forum-post"><span class="method POST">POST</span>Create a forum post</a></li><li><a href="/docs/forums/#update-forum-post"><span class="method PATCH">PATCH</span>Edit, tag, pin or lock a forum post</a></li><li><a href="/docs/forums/#delete-forum-post"><span class="method DELETE">DEL</span>Delete a forum post</a></li><li><a href="/docs/forums/#create-forum-reply"><span class="method POST">POST</span>Reply to a forum post</a></li><li><a href="/docs/forums/#delete-forum-reply"><span class="method DELETE">DEL</span>Delete a forum reply</a></li><li><a href="/docs/forums/#create-poll"><span class="method POST">POST</span>Create a poll</a></li><li><a href="/docs/forums/#get-poll"><span class="method GET">GET</span>Get poll results</a></li><li><a href="/docs/forums/#end-poll"><span class="method POST">POST</span>End a poll</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/events/">Events &amp; voice</a><button type="button" class="more" aria-label="Events &amp; voice endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/events/#list-events"><span class="method GET">GET</span>List events</a></li><li><a href="/docs/events/#get-event"><span class="method GET">GET</span>Get an event</a></li><li><a href="/docs/events/#create-event"><span class="method POST">POST</span>Create an event</a></li><li><a href="/docs/events/#update-event"><span class="method PATCH">PATCH</span>Edit, start or end an event</a></li><li><a href="/docs/events/#delete-event"><span class="method DELETE">DEL</span>Delete an event</a></li><li><a href="/docs/events/#list-voice-states"><span class="method GET">GET</span>See who is in voice</a></li><li><a href="/docs/events/#update-voice-state"><span class="method PATCH">PATCH</span>Move or disconnect someone in voice</a></li></ul></div></li><li class="group open"><div class="tab"><a href="/docs/commands/" aria-current="page">Commands &amp; forms</a><button type="button" class="more" aria-label="Commands &amp; forms endpoints" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/commands/#how-interactions-work">How interactions work</a></li><li><a href="/docs/commands/#command-options">Command options</a></li><li><a href="/docs/commands/#subcommands-and-editable-fields">Subcommands and editable fields</a></li><li><a href="/docs/commands/#user-profile-banners">User profile banners</a></li><li><a href="/docs/commands/#user-installed-bots">User-installed bots</a></li><li><a href="/docs/commands/#interaction-create">INTERACTION_CREATE</a></li><li><a href="/docs/commands/#response-types">Response types</a></li><li><a href="/docs/commands/#suggestions-while-typing">Suggestions while typing</a></li><li><a href="/docs/commands/#ephemeral-messages">Ephemeral messages</a></li><li><a href="/docs/commands/#modals">Modals</a></li><li><a href="/docs/commands/#dropdowns-in-modals-channels-roles-and-people">Dropdowns in modals: channels, roles and people</a></li><li><a href="/docs/commands/#text-choices-and-checkboxes-in-modals">Text, choices and checkboxes in modals</a></li><li><a href="/docs/commands/#list-commands"><span class="method GET">GET</span>List slash commands</a></li><li><a href="/docs/commands/#replace-commands"><span class="method PUT">PUT</span>Replace slash commands</a></li><li><a href="/docs/commands/#respond-interaction"><span class="method POST">POST</span>Respond to an interaction</a></li><li><a href="/docs/commands/#edit-interaction-response"><span class="method PATCH">PATCH</span>Edit the original response</a></li><li><a href="/docs/commands/#delete-interaction-response"><span class="method DELETE">DEL</span>Delete the original response</a></li><li><a href="/docs/commands/#create-followup"><span class="method POST">POST</span>Send a follow-up</a></li><li><a href="/docs/commands/#edit-followup"><span class="method PATCH">PATCH</span>Edit a follow-up</a></li><li><a href="/docs/commands/#delete-followup"><span class="method DELETE">DEL</span>Delete a follow-up</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/gateway/">Live events</a><button type="button" class="more" aria-label="Live events endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/gateway/#how-polling-works">How polling works</a></li><li><a href="/docs/gateway/#event-types">Event types</a></li><li><a href="/docs/gateway/#get-gateway"><span class="method GET">GET</span>Get gateway information</a></li><li><a href="/docs/gateway/#poll-events"><span class="method GET">GET</span>Receive events (long poll)</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/webhooks/">Webhooks</a><button type="button" class="more" aria-label="Webhooks endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/webhooks/#create-a-webhook">Create a webhook</a></li><li><a href="/docs/webhooks/#replies-and-relays">Replies and relays</a></li><li><a href="/docs/webhooks/#buttons">Buttons</a></li><li><a href="/docs/webhooks/#create-webhook"><span class="method POST">POST</span>Create a webhook</a></li><li><a href="/docs/webhooks/#list-webhooks"><span class="method GET">GET</span>List a channel’s webhooks</a></li><li><a href="/docs/webhooks/#update-webhook"><span class="method PATCH">PATCH</span>Edit a webhook</a></li><li><a href="/docs/webhooks/#delete-webhook"><span class="method DELETE">DEL</span>Delete a webhook</a></li><li><a href="/docs/webhooks/#execute-webhook"><span class="method POST">POST</span>Post through a webhook</a></li><li><a href="/docs/webhooks/#get-webhook"><span class="method GET">GET</span>Get a webhook</a></li><li><a href="/docs/webhooks/#get-webhook-message"><span class="method GET">GET</span>Get a webhook message</a></li><li><a href="/docs/webhooks/#edit-webhook-message"><span class="method PATCH">PATCH</span>Edit a webhook message</a></li><li><a href="/docs/webhooks/#delete-webhook-message"><span class="method DELETE">DEL</span>Delete a webhook message</a></li></ul></div></li><li class="group"><div class="tab"><a href="/docs/oauth2/">Sign in with Mooted</a><button type="button" class="more" aria-label="Sign in with Mooted endpoints" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div><div class="drop"><ul class="toc"><li><a href="/docs/oauth2/#sign-in-flow">Sign-in flow</a></li><li><a href="/docs/oauth2/#scopes">Scopes</a></li><li><a href="/docs/oauth2/#oauth-token"><span class="method POST">POST</span>Exchange a code or refresh a token</a></li><li><a href="/docs/oauth2/#oauth-revoke"><span class="method POST">POST</span>Revoke a token</a></li><li><a href="/docs/oauth2/#oauth-user"><span class="method GET">GET</span>Get the signed-in user</a></li><li><a href="/docs/oauth2/#oauth-communities"><span class="method GET">GET</span>List the user’s communities</a></li><li><a href="/docs/oauth2/#oauth-presence"><span class="method GET">GET</span>Get the user’s status</a></li><li><a href="/docs/oauth2/#oauth-relationships"><span class="method GET">GET</span>List the user’s friends</a></li><li><a href="/docs/oauth2/#oauth-member"><span class="method GET">GET</span>Get the user’s membership</a></li><li><a href="/docs/oauth2/#oauth-channels"><span class="method GET">GET</span>List channels the user can see</a></li></ul></div></li></ul><h3>Libraries</h3><ul><li><a href="/docs/sdk/">JavaScript client</a></li><li><a href="/docs/mooted-go/">Mooted Go</a></li></ul><p class="portal"><a href="/developers/applications">Developer Portal</a></p></nav></aside><main id="content"><p class="crumb">API reference</p><h1>Commands &amp; interactions</h1><p class="lead">Slash commands with suggestions, buttons, menus and modals, and every way to respond to them.</p><h2 id="how-interactions-work">How interactions work</h2><ul><li>Register slash commands with <code>PUT /applications/@me/commands</code>. They appear when members type / in channels where your bot can view and send messages.</li><li>Add buttons and select menus to your messages with <code>components</code> (see <a href="/docs/messages/#components">Messages</a>). Only your bot receives interactions for its own messages.</li><li>Every interaction arrives as an INTERACTION_CREATE event. Answer it once with <code>POST /interactions/{interactionId}/response</code>, then edit or delete that response or send follow-ups for 15 minutes.</li><li>Components and modal submits must be acknowledged within 15 seconds (the member sees “This interaction failed” otherwise); slash commands have 15 minutes.</li><li>Interaction calls are outside the REST budget, so a registration rush does not starve the rest of your bot.</li></ul><h2 id="command-options">Command options</h2><p>A command can declare up to 10 typed <code>options</code>. Members still type one line, and the composer shows the expected options (<code>&lt;required&gt;</code> and <code>[optional]</code>). Mooted splits the line in order: every option takes one word or a &quot;quoted phrase&quot;, except a last <code>string</code> option without choices, which takes the rest of the line. An optional option whose word does not fit its type is skipped, and the word is tried for the next option. When a required option is missing or invalid the member gets an error and your bot receives nothing.</p><dl class="rows"><div><dt><code>string</code></dt><dd><p>Any text; with <code>choices</code>, a choice name or value</p><p class="side">Value in options: The text or the choice value</p></dd></div><div><dt><code>integer</code> / <code>number</code></dt><dd><p>Whole numbers / decimals within <code>minValue</code>–<code>maxValue</code></p><p class="side">Value in options: A number</p></dd></div><div><dt><code>boolean</code></dt><dd><p>yes, no, true, false, on, off</p><p class="side">Value in options: true or false</p></dd></div><div><dt><code>user</code></dt><dd><p>A mention (<code>&lt;@id&gt;</code> or <code>&lt;@publicId&gt;</code>), a user ID or a username</p><p class="side">Value in options: The user ID; details in <code>resolved.users</code> for members of the community (and, when the bot has Ban members, for people banned from it). The ID of anyone else arrives exactly as it was typed, without details</p></dd></div><div><dt><code>role</code></dt><dd><p><code>&lt;@&amp;id&gt;</code>, a role ID or the role name (spaces allowed)</p><p class="side">Value in options: The role ID; details in <code>resolved.roles</code></p></dd></div><div><dt><code>channel</code></dt><dd><p><code>&lt;#id&gt;</code>, a channel ID or <code>#name</code> of a channel that both the member and the bot can view</p><p class="side">Value in options: The channel ID; details in <code>resolved.channels</code></p></dd></div><div><dt><code>mentionable</code></dt><dd><p>A user or a role</p><p class="side">Value in options: The user or role ID</p></dd></div></dl><p>Each option has a <code>name</code> (lowercase, 1–32), a <code>description</code> (1–100), a <code>type</code> and <code>required</code> (default false; required options come first). <code>choices</code> (1–25 <code>{name, value}</code>) work on string, integer and number options. For lists that are long or change often, set <code>autocomplete: true</code> instead of <code>choices</code> (see Suggestions while typing). Set <code>permission</code> on a command (for example <code>banMembers</code>) to hide it from members without that permission; Mooted also refuses the command for them. The interaction still includes the raw <code>arguments</code> text, so you can parse it yourself.</p><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;name&quot;</i>: <i class="s">&quot;timeout&quot;</i>,
+  <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Time out a member&quot;</i>,
+  <i class="k">&quot;permission&quot;</i>: <i class="s">&quot;moderateMembers&quot;</i>,
+  <i class="k">&quot;options&quot;</i>: [
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;user&quot;</i>,
+      <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Who&quot;</i>,
+      <i class="k">&quot;type&quot;</i>: <i class="s">&quot;user&quot;</i>,
+      <i class="k">&quot;required&quot;</i>: <i class="w">true</i>
+    },
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;minutes&quot;</i>,
+      <i class="k">&quot;description&quot;</i>: <i class="s">&quot;How long&quot;</i>,
+      <i class="k">&quot;type&quot;</i>: <i class="s">&quot;integer&quot;</i>,
+      <i class="k">&quot;required&quot;</i>: <i class="w">true</i>,
+      <i class="k">&quot;minValue&quot;</i>: <i class="n">1</i>,
+      <i class="k">&quot;maxValue&quot;</i>: <i class="n">40320</i>
+    },
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;reason&quot;</i>,
+      <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Why&quot;</i>,
+      <i class="k">&quot;type&quot;</i>: <i class="s">&quot;string&quot;</i>
+    }
+  ]
+}</code></pre><p>Running <code>/timeout @sam 10 spamming links</code> then arrives as:</p><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;name&quot;</i>: <i class="s">&quot;timeout&quot;</i>,
+  <i class="k">&quot;arguments&quot;</i>: <i class="s">&quot;&lt;@104857600123&gt; 10 spamming links&quot;</i>,
+  <i class="k">&quot;options&quot;</i>: {
+    <i class="k">&quot;user&quot;</i>: <i class="n">123</i>,
+    <i class="k">&quot;minutes&quot;</i>: <i class="n">10</i>,
+    <i class="k">&quot;reason&quot;</i>: <i class="s">&quot;spamming links&quot;</i>
+  },
+  <i class="k">&quot;resolved&quot;</i>: {
+    <i class="k">&quot;users&quot;</i>: {
+      <i class="k">&quot;123&quot;</i>: {
+        <i class="k">&quot;id&quot;</i>: <i class="n">123</i>,
+        <i class="k">&quot;publicId&quot;</i>: <i class="s">&quot;104857600123&quot;</i>,
+        <i class="k">&quot;username&quot;</i>: <i class="s">&quot;sam#1024&quot;</i>,
+        <i class="k">&quot;displayName&quot;</i>: <i class="s">&quot;Sam&quot;</i>,
+        <i class="k">&quot;avatarUrl&quot;</i>: <i class="s">&quot;&quot;</i>,
+        <i class="k">&quot;bot&quot;</i>: <i class="n">0</i>,
+        <i class="k">&quot;member&quot;</i>: {
+          <i class="k">&quot;roleIds&quot;</i>: [
+            <i class="n">7</i>
+          ],
+          <i class="k">&quot;nickname&quot;</i>: <i class="w">null</i>,
+          <i class="k">&quot;joinedAt&quot;</i>: <i class="s">&quot;2026-11-08 12:00:00&quot;</i>,
+          <i class="k">&quot;timeoutUntil&quot;</i>: <i class="w">null</i>,
+          <i class="k">&quot;owner&quot;</i>: <i class="w">false</i>,
+          <i class="k">&quot;permissions&quot;</i>: [
+            <i class="s">&quot;viewChannel&quot;</i>,
+            <i class="s">&quot;sendMessages&quot;</i>
+          ]
+        }
+      }
+    },
+    <i class="k">&quot;roles&quot;</i>: {},
+    <i class="k">&quot;channels&quot;</i>: {}
+  }
+}</code></pre><h2 id="subcommands-and-editable-fields">Subcommands and editable fields</h2><p>Commands with options use editable fields in the composer. Required fields appear immediately; optional fields can be added individually. User and mentionable fields accept mentions or IDs and offer people suggestions. Channel and role fields offer the matching suggestions. Boolean and choice fields offer their valid values. Skipping an optional field does not shift later values into it.</p><p>Set <code>type: &quot;subcommand&quot;</code> on an option to define a subsection, with its fields in <code>options</code>. A <code>subcommand_group</code> may contain subcommands for paths such as <code>/afk mod clear</code>. A command cannot mix subcommands with ordinary fields, and a subcommand contains fields rather than more subcommands. Set <code>required: true</code> on required fields and leave it false or omitted for optional fields.</p><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;name&quot;</i>: <i class="s">&quot;afk&quot;</i>,
+  <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Manage AFK status&quot;</i>,
+  <i class="k">&quot;options&quot;</i>: [
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;mod&quot;</i>,
+      <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Moderation commands&quot;</i>,
+      <i class="k">&quot;type&quot;</i>: <i class="s">&quot;subcommand_group&quot;</i>,
+      <i class="k">&quot;options&quot;</i>: [
+        {
+          <i class="k">&quot;name&quot;</i>: <i class="s">&quot;clear&quot;</i>,
+          <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Clear a member’s AFK status&quot;</i>,
+          <i class="k">&quot;type&quot;</i>: <i class="s">&quot;subcommand&quot;</i>,
+          <i class="k">&quot;options&quot;</i>: [
+            {
+              <i class="k">&quot;name&quot;</i>: <i class="s">&quot;member&quot;</i>,
+              <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Member to clear&quot;</i>,
+              <i class="k">&quot;type&quot;</i>: <i class="s">&quot;user&quot;</i>,
+              <i class="k">&quot;required&quot;</i>: <i class="w">true</i>
+            },
+            {
+              <i class="k">&quot;name&quot;</i>: <i class="s">&quot;reason&quot;</i>,
+              <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Reason for clearing&quot;</i>,
+              <i class="k">&quot;type&quot;</i>: <i class="s">&quot;string&quot;</i>
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}</code></pre><p>Nested interactions keep <code>name</code> as the root command for existing handlers. <code>commandPath</code> contains the full path, for example <code>[&quot;afk&quot;,&quot;mod&quot;,&quot;clear&quot;]</code>; <code>subcommandGroup</code> is <code>&quot;mod&quot;</code>, <code>subcommand</code> is <code>&quot;clear&quot;</code>, and <code>options</code> contains the leaf fields. Existing flat commands and positional arguments continue to work.</p><h2 id="user-profile-banners">User profile banners</h2><p>User objects include <code>bannerUrl</code> alongside <code>avatarUrl</code>, including user lookups, message authors, resolved mentions and interaction users. Community member responses use the server profile banner when set, falling back to the account banner. Bot API URLs are absolute; <code>bannerUrl</code> is an empty string when there is no banner. OAuth identify and friend-list responses also include the account banner URL. Existing visibility and scope requirements still apply.</p><h2 id="user-installed-bots">User-installed bots</h2><p>In the developer portal’s Installation tab, enable Account installation. Share <code>/developers/authorize?application_id=YOUR_APP_ID&amp;integration_type=1</code>, or let users choose Add to My Bots in the in-app bot install dialog. When both destinations are supported, the dialog first offers Add to My Bots and Add to Server. Discovery buttons, chat invite cards and shared installation links open this dialog inside Mooted; they do not send users to a separate installation page. Signed-out users sign in and return to the dialog. Server selection, requested permissions and confirmation all stay in the dialog. They can revoke access under Settings → Authorised Bots. Account installation does not add the bot to any conversation, expose DM history, grant server permissions or allow unsolicited messages.</p><p>Registered commands can include <code>contexts: [2]</code> for private DMs or <code>[0,2]</code> for server channels and DMs; the default is <code>[0,1,2]</code> (context 1 is for DMs with the bot). Commands declaring a server member permission cannot run in DMs. In the JavaScript client, pass contexts in the final options argument to <code>bot.command</code>.</p><p>The authorising user can invoke these commands in accepted one-to-one and group DMs by typing /. Interactions include <code>installationType: &quot;user&quot;</code>, <code>authorizingUserId</code>, <code>context: 2</code>, <code>dm: true</code>, and a conversation <code>channelId</code>. Use the interaction reply/defer/follow-up methods to respond. User options resolve only members of that conversation. Responses can be public or ephemeral; other participants may interact with buttons and modals on public replies while the original account authorisation remains valid.</p><p>Access is rechecked on responses and follow-ups. Revocation, leaving the conversation, a pending request, or a participant blocking the bot prevents further responses. Never use general channel-message methods to respond to a user-install DM; they do not grant access to that conversation.</p><h2 id="interaction-create">INTERACTION_CREATE</h2><p><code>type</code> is <code>APPLICATION_COMMAND</code> (slash commands, with <code>name</code>, <code>arguments</code>, <code>options</code>, <code>resolved</code> and <code>messageId</code>), <code>MESSAGE_COMPONENT</code> (with <code>customId</code>, <code>componentType</code>, <code>values</code>, <code>resolved</code> for menus of people, roles and channels, and the <code>message</code> it is on), <code>MODAL_SUBMIT</code> (with the modal’s <code>customId</code>, <code>fields</code> as <code>{ &quot;field custom_id&quot;: value }</code>, <code>resolved</code>, and <code>message</code> when it was opened from a component) or <code>AUTOCOMPLETE</code> (with <code>focused</code>, the option being typed). Every interaction has <code>user</code> and <code>member</code>: role IDs, nickname, joinedAt, whether they own the community and their resolved community-level permissions. For DMs <code>dm</code> is true and <code>communityId</code> and <code>member</code> are null. For slash commands <code>messageId</code> is null until a public response posts the command.</p><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;id&quot;</i>: <i class="s">&quot;int_9f2c&quot;</i>,
+  <i class="k">&quot;type&quot;</i>: <i class="s">&quot;MESSAGE_COMPONENT&quot;</i>,
+  <i class="k">&quot;communityId&quot;</i>: <i class="n">42</i>,
+  <i class="k">&quot;channelId&quot;</i>: <i class="n">100</i>,
+  <i class="k">&quot;userId&quot;</i>: <i class="n">123</i>,
+  <i class="k">&quot;dm&quot;</i>: <i class="w">false</i>,
+  <i class="k">&quot;user&quot;</i>: {
+    <i class="k">&quot;id&quot;</i>: <i class="n">123</i>,
+    <i class="k">&quot;publicId&quot;</i>: <i class="s">&quot;104857600123&quot;</i>,
+    <i class="k">&quot;username&quot;</i>: <i class="s">&quot;sam#1024&quot;</i>,
+    <i class="k">&quot;displayName&quot;</i>: <i class="s">&quot;Sam&quot;</i>,
+    <i class="k">&quot;avatarUrl&quot;</i>: <i class="s">&quot;https://mooted.app/community-uploads/sam.png&quot;</i>,
+    <i class="k">&quot;bot&quot;</i>: <i class="n">0</i>
+  },
+  <i class="k">&quot;member&quot;</i>: {
+    <i class="k">&quot;roleIds&quot;</i>: [
+      <i class="n">7</i>,
+      <i class="n">9</i>
+    ],
+    <i class="k">&quot;nickname&quot;</i>: <i class="w">null</i>,
+    <i class="k">&quot;joinedAt&quot;</i>: <i class="s">&quot;2026-11-08 12:00:00&quot;</i>,
+    <i class="k">&quot;owner&quot;</i>: <i class="w">false</i>,
+    <i class="k">&quot;permissions&quot;</i>: [
+      <i class="s">&quot;viewChannel&quot;</i>,
+      <i class="s">&quot;sendMessages&quot;</i>
+    ]
+  },
+  <i class="k">&quot;customId&quot;</i>: <i class="s">&quot;reg:abc123&quot;</i>,
+  <i class="k">&quot;componentType&quot;</i>: <i class="n">2</i>,
+  <i class="k">&quot;values&quot;</i>: [],
+  <i class="k">&quot;message&quot;</i>: {
+    <i class="k">&quot;id&quot;</i>: <i class="n">205</i>,
+    <i class="k">&quot;channelId&quot;</i>: <i class="n">100</i>,
+    <i class="k">&quot;content&quot;</i>: <i class="s">&quot;Cup #1 starts at 20:00.&quot;</i>,
+    <i class="k">&quot;...&quot;</i>: <i class="s">&quot;the full message object, including embeds and components&quot;</i>
+  }
+}</code></pre><h2 id="response-types">Response types</h2><dl class="rows"><div><dt><code>reply</code></dt><dd><p>Posts a message. <code>ephemeral: true</code> shows it to the invoking member only.</p><p class="side">Allowed for: All</p></dd></div><div><dt><code>defer</code></dt><dd><p>Acknowledges now and shows “Bot is thinking…” (ephemeral if asked). Fill it in later with PATCH.</p><p class="side">Allowed for: All</p></dd></div><div><dt><code>update</code></dt><dd><p>Edits the message the component is on. 403 for messages the bot did not send.</p><p class="side">Allowed for: Components, modal submits from a message</p></dd></div><div><dt><code>defer_update</code></dt><dd><p>Acknowledges without changing anything; you may edit the message later with PATCH.</p><p class="side">Allowed for: Components, modal submits from a message</p></dd></div><div><dt><code>modal</code></dt><dd><p>Opens a form for the member. Not allowed in response to a modal submit.</p><p class="side">Allowed for: Slash commands, components</p></dd></div><div><dt><code>autocomplete</code></dt><dd><p>Shows up to 25 <code>choices</code> to the member who is typing.</p><p class="side">Allowed for: AUTOCOMPLETE only</p></dd></div></dl><h2 id="suggestions-while-typing">Suggestions while typing</h2><p>Set <code>autocomplete: true</code> on a string, integer or number option. While a member fills it in, your bot gets an AUTOCOMPLETE interaction with <code>focused</code> (<code>name</code>, <code>type</code> and the text so far in <code>value</code>) and the <code>options</code> filled in already. Answer within a few seconds with <code>type: &quot;autocomplete&quot;</code> and <code>choices</code>; it is not saved and cannot be edited. Members can still send text that you did not suggest, so check the value when the command runs.</p><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;type&quot;</i>: <i class="s">&quot;AUTOCOMPLETE&quot;</i>,
+  <i class="k">&quot;name&quot;</i>: <i class="s">&quot;signup&quot;</i>,
+  <i class="k">&quot;focused&quot;</i>: {
+    <i class="k">&quot;name&quot;</i>: <i class="s">&quot;cup&quot;</i>,
+    <i class="k">&quot;type&quot;</i>: <i class="s">&quot;string&quot;</i>,
+    <i class="k">&quot;value&quot;</i>: <i class="s">&quot;win&quot;</i>
+  },
+  <i class="k">&quot;options&quot;</i>: {},
+  <i class="k">&quot;resolved&quot;</i>: {
+    <i class="k">&quot;users&quot;</i>: {},
+    <i class="k">&quot;roles&quot;</i>: {},
+    <i class="k">&quot;channels&quot;</i>: {}
+  },
+  <i class="k">&quot;communityId&quot;</i>: <i class="n">42</i>,
+  <i class="k">&quot;channelId&quot;</i>: <i class="n">100</i>,
+  <i class="k">&quot;userId&quot;</i>: <i class="n">123</i>
+}</code></pre><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;type&quot;</i>: <i class="s">&quot;autocomplete&quot;</i>,
+  <i class="k">&quot;choices&quot;</i>: [
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;Winter Cup&quot;</i>,
+      <i class="k">&quot;value&quot;</i>: <i class="s">&quot;winter-cup&quot;</i>
+    },
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;Winners Final&quot;</i>,
+      <i class="k">&quot;value&quot;</i>: <i class="s">&quot;winners-final&quot;</i>
+    }
+  ]
+}</code></pre><h2 id="ephemeral-messages">Ephemeral messages</h2><p>Ephemeral messages are delivered only to the invoking member, marked “Only you can see this” with a dismiss button. They are not in anyone’s history, not in gateway events and do not survive a page reload. They have IDs, can carry embeds and components (which produce normal interactions), and <code>update</code>, PATCH and DELETE change them for that member. For slash commands answered ephemerally, “Name used /command” is shown above the reply, to that member only. The reply appears where the member ran the command, above anything your bot sent to the channel itself before answering.</p><h2 id="modals">Modals</h2><p>A modal has a <code>custom_id</code> (100), a <code>title</code> (45) and 1–5 parts. A part is a label (<code>type: 18</code>) with a <code>label</code> (45), an optional <code>description</code> (100) and one field in <code>component</code>, or a text (<code>type: 10</code>). At least one part must be a field. The older shape, an action row with one text input that has its own <code>label</code>, still works.</p><dl class="rows"><div><dt>10 text</dt><dd><p>A short explanation between the fields: <code>content</code> (2,000). Not a field.</p></dd></div><div><dt>4 text input</dt><dd><p><code>style</code> 1 short or 2 paragraph, <code>placeholder</code>, <code>value</code> to prefill, <code>min_length</code> and <code>max_length</code> (up to 4,000), <code>emoji_button</code> true or false</p><p class="side">Value in fields: Text</p></dd></div><div><dt>3 menu</dt><dd><p>1–25 <code>options</code>, <code>min_values</code>, <code>max_values</code>, <code>placeholder</code></p><p class="side">Value in fields: List of option values</p></dd></div><div><dt>5 / 6 / 8 people, roles, channels</dt><dd><p>As on messages: <code>min_values</code>, <code>max_values</code>, <code>default_values</code>, <code>channel_types</code></p><p class="side">Value in fields: List of IDs, details in <code>resolved</code></p></dd></div><div><dt>21 radio group</dt><dd><p>2–10 <code>options</code>, one answer</p><p class="side">Value in fields: The option value, or null</p></dd></div><div><dt>22 checkbox group</dt><dd><p>1–10 <code>options</code>, <code>min_values</code>, <code>max_values</code></p><p class="side">Value in fields: List of option values</p></dd></div><div><dt>23 checkbox</dt><dd><p><code>default</code> true or false</p><p class="side">Value in fields: true or false</p></dd></div></dl><p>Every field has a <code>custom_id</code>, unique in the modal. Fields are required unless you set <code>required: false</code>; a single checkbox is never required. Text inputs can show an emoji button that opens the emoji picker: it is on for paragraphs and off for short ones, and <code>emoji_button: true</code> or <code>false</code> turns it on or off. Server emojis arrive in the text as <code>:serverId_name:</code>. Role and channel menus need a community, so they do not work in DMs. Mooted checks everything before sending you a MODAL_SUBMIT. Closing the form sends nothing.</p><h2 id="dropdowns-in-modals-channels-roles-and-people">Dropdowns in modals: channels, roles and people</h2><p>Put type 8 (channels), 6 (roles), 5 (people) or 3 (your own list) in a label. Mooted fills in channels, roles and people itself, with search, and only shows what the member can see. This form sets up a role menu:</p><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;type&quot;</i>: <i class="s">&quot;modal&quot;</i>,
+  <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;rolemenu&quot;</i>,
+  <i class="k">&quot;title&quot;</i>: <i class="s">&quot;Set up role menu&quot;</i>,
+  <i class="k">&quot;components&quot;</i>: [
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">18</i>,
+      <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Post it in&quot;</i>,
+      <i class="k">&quot;component&quot;</i>: {
+        <i class="k">&quot;type&quot;</i>: <i class="n">8</i>,
+        <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;channel&quot;</i>,
+        <i class="k">&quot;placeholder&quot;</i>: <i class="s">&quot;Choose a channel&quot;</i>,
+        <i class="k">&quot;channel_types&quot;</i>: [
+          <i class="s">&quot;text&quot;</i>
+        ]
+      }
+    },
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">18</i>,
+      <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Roles to hand out&quot;</i>,
+      <i class="k">&quot;component&quot;</i>: {
+        <i class="k">&quot;type&quot;</i>: <i class="n">6</i>,
+        <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;roles&quot;</i>,
+        <i class="k">&quot;placeholder&quot;</i>: <i class="s">&quot;Choose roles&quot;</i>,
+        <i class="k">&quot;min_values&quot;</i>: <i class="n">1</i>,
+        <i class="k">&quot;max_values&quot;</i>: <i class="n">5</i>
+      }
+    },
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">18</i>,
+      <i class="k">&quot;label&quot;</i>: <i class="s">&quot;How it works&quot;</i>,
+      <i class="k">&quot;component&quot;</i>: {
+        <i class="k">&quot;type&quot;</i>: <i class="n">3</i>,
+        <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;mode&quot;</i>,
+        <i class="k">&quot;options&quot;</i>: [
+          {
+            <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Exclusive&quot;</i>,
+            <i class="k">&quot;value&quot;</i>: <i class="s">&quot;one&quot;</i>,
+            <i class="k">&quot;description&quot;</i>: <i class="s">&quot;One role at a time&quot;</i>
+          },
+          {
+            <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Any&quot;</i>,
+            <i class="k">&quot;value&quot;</i>: <i class="s">&quot;any&quot;</i>
+          }
+        ]
+      }
+    }
+  ]
+}</code></pre><p>Its answers are lists: <code>{ &quot;channel&quot;: [12], &quot;roles&quot;: [4, 5], &quot;mode&quot;: [&quot;one&quot;] }</code>. Names for the IDs are in <code>resolved</code>.</p><h2 id="text-choices-and-checkboxes-in-modals">Text, choices and checkboxes in modals</h2><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;type&quot;</i>: <i class="s">&quot;modal&quot;</i>,
+  <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;fills:abc123&quot;</i>,
+  <i class="k">&quot;title&quot;</i>: <i class="s">&quot;Open fill requests&quot;</i>,
+  <i class="k">&quot;components&quot;</i>: [
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">10</i>,
+      <i class="k">&quot;content&quot;</i>: <i class="s">&quot;We will post this in the fills channel.&quot;</i>
+    },
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">18</i>,
+      <i class="k">&quot;label&quot;</i>: <i class="s">&quot;How many teams?&quot;</i>,
+      <i class="k">&quot;component&quot;</i>: {
+        <i class="k">&quot;type&quot;</i>: <i class="n">4</i>,
+        <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;count&quot;</i>,
+        <i class="k">&quot;style&quot;</i>: <i class="n">1</i>,
+        <i class="k">&quot;placeholder&quot;</i>: <i class="s">&quot;3&quot;</i>,
+        <i class="k">&quot;max_length&quot;</i>: <i class="n">3</i>
+      }
+    },
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">18</i>,
+      <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Region&quot;</i>,
+      <i class="k">&quot;component&quot;</i>: {
+        <i class="k">&quot;type&quot;</i>: <i class="n">21</i>,
+        <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;region&quot;</i>,
+        <i class="k">&quot;options&quot;</i>: [
+          {
+            <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Europe&quot;</i>,
+            <i class="k">&quot;value&quot;</i>: <i class="s">&quot;eu&quot;</i>,
+            <i class="k">&quot;default&quot;</i>: <i class="w">true</i>
+          },
+          {
+            <i class="k">&quot;label&quot;</i>: <i class="s">&quot;North America&quot;</i>,
+            <i class="k">&quot;value&quot;</i>: <i class="s">&quot;na&quot;</i>
+          }
+        ]
+      }
+    },
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">18</i>,
+      <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Team captain&quot;</i>,
+      <i class="k">&quot;description&quot;</i>: <i class="s">&quot;We send them the details.&quot;</i>,
+      <i class="k">&quot;component&quot;</i>: {
+        <i class="k">&quot;type&quot;</i>: <i class="n">5</i>,
+        <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;captain&quot;</i>,
+        <i class="k">&quot;placeholder&quot;</i>: <i class="s">&quot;Choose someone&quot;</i>
+      }
+    },
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">18</i>,
+      <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Reminders&quot;</i>,
+      <i class="k">&quot;component&quot;</i>: {
+        <i class="k">&quot;type&quot;</i>: <i class="n">23</i>,
+        <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;remind&quot;</i>,
+        <i class="k">&quot;default&quot;</i>: <i class="w">true</i>
+      }
+    }
+  ]
+}</code></pre><p>The submit then arrives like this (shortened):</p><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">{
+  <i class="k">&quot;type&quot;</i>: <i class="s">&quot;MODAL_SUBMIT&quot;</i>,
+  <i class="k">&quot;customId&quot;</i>: <i class="s">&quot;fills:abc123&quot;</i>,
+  <i class="k">&quot;fields&quot;</i>: {
+    <i class="k">&quot;count&quot;</i>: <i class="s">&quot;3&quot;</i>,
+    <i class="k">&quot;region&quot;</i>: <i class="s">&quot;eu&quot;</i>,
+    <i class="k">&quot;captain&quot;</i>: [
+      <i class="n">123</i>
+    ],
+    <i class="k">&quot;remind&quot;</i>: <i class="w">true</i>
+  },
+  <i class="k">&quot;resolved&quot;</i>: {
+    <i class="k">&quot;users&quot;</i>: {
+      <i class="k">&quot;123&quot;</i>: {
+        <i class="k">&quot;id&quot;</i>: <i class="n">123</i>,
+        <i class="k">&quot;username&quot;</i>: <i class="s">&quot;sam#1024&quot;</i>,
+        <i class="k">&quot;displayName&quot;</i>: <i class="s">&quot;Sam&quot;</i>
+      }
+    },
+    <i class="k">&quot;roles&quot;</i>: {},
+    <i class="k">&quot;channels&quot;</i>: {}
+  }
+}</code></pre><h2 id="endpoints" class="gone">Endpoints</h2><article class="endpoint" id="list-commands"><div class="about"><h2>List slash commands</h2><p class="route"><span class="method GET">GET</span><code>/api/v1/applications/@me/commands</code></p><p>Returns the slash commands registered for your application.</p><h3>Parameters</h3><p class="muted">None.</p><h3>What it needs</h3><dl class="facts"><div><dt>Credential</dt><dd>Bot token (<code>Authorization: Bot $TOKEN</code>)</dd></div><div><dt>Rate limit</dt><dd>Counts toward the bot REST budget: 120 requests per minute, or 1200 per minute for verified bots (Mooted staff can raise a bot&#39;s budget). Check the X-RateLimit-* headers and wait Retry-After seconds after a 429.</dd></div></dl><h3>Errors</h3><ul class="errors"><li><b>401</b><span><code>INVALID_TOKEN</code> The Authorization header is missing, malformed, or the token was reset or revoked.</span></li><li><b>403</b><span><code>BOT_SUSPENDED</code> The bot or its owner is suspended.</span></li><li><b>429</b><span>REST budget exceeded. Wait Retry-After seconds.</span></li></ul></div><div class="examples"><h3>Example request</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-bash"><i class="w">curl</i> <i class="s">&quot;https://mooted.app/api/v1/applications/@me/commands&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Authorization: Bot $TOKEN&quot;</i></code></pre><h3>Example response</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">HTTP <i class="n">200</i>
+
+{
+  <i class="k">&quot;commands&quot;</i>: [
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;ping&quot;</i>,
+      <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Check the bot is online&quot;</i>,
+      <i class="k">&quot;options&quot;</i>: [],
+      <i class="k">&quot;permission&quot;</i>: <i class="w">null</i>
+    }
+  ]
+}</code></pre></div></article><article class="endpoint" id="replace-commands"><div class="about"><h2>Replace slash commands</h2><p class="route"><span class="method PUT">PUT</span><code>/api/v1/applications/@me/commands</code></p><p>Replaces your whole command list with the one you send. Commands appear when members type / in channels where the bot can view and send messages, or in accepted DMs when the user has authorised an account-installable bot. Enable Account installation in the developer portal before offering user installs. Send an empty array to remove them all.</p><h3>Parameters</h3><table class="params"><thead><tr><th>Name</th><th>Type</th><th>Where</th><th>Description</th></tr></thead><tbody><tr><td>commands</td><td>Command[]</td><td>body <b>Required</b></td><td>Up to 100 commands. Each needs a unique lowercase name (1–32 letters, numbers, - or _ starting with a letter) and a description of 1–100 characters. Optional: contexts (an array containing 0 for server channels and/or 2 for private DMs; defaults to [0,1,2], with 1 for bot DMs), options (up to 10 typed options or nested subcommands, see Command options on this page) and permission (a permission name such as banMembers: members without it do not see the command and cannot run it; commands with a member permission are unavailable in private DMs). Up to 100 items</td></tr></tbody></table><h3>What it needs</h3><dl class="facts"><div><dt>Credential</dt><dd>Bot token (<code>Authorization: Bot $TOKEN</code>)</dd></div><div><dt>Rate limit</dt><dd>Counts toward the bot REST budget: 120 requests per minute, or 1200 per minute for verified bots (Mooted staff can raise a bot&#39;s budget). Check the X-RateLimit-* headers and wait Retry-After seconds after a 429.</dd></div></dl><h3>Errors</h3><ul class="errors"><li><b>400</b><span>More than 100 commands, a duplicate or invalid name, a missing description, invalid options or an unknown permission (the message says which).</span></li><li><b>401</b><span><code>INVALID_TOKEN</code> The Authorization header is missing, malformed, or the token was reset or revoked.</span></li><li><b>403</b><span><code>BOT_SUSPENDED</code> The bot or its owner is suspended.</span></li><li><b>429</b><span>REST budget exceeded. Wait Retry-After seconds.</span></li></ul></div><div class="examples"><h3>Example request</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-bash"><i class="w">curl</i> <i class="w">-X</i> PUT <i class="s">&quot;https://mooted.app/api/v1/applications/@me/commands&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Authorization: Bot $TOKEN&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Content-Type: application/json&quot;</i> \
+  <i class="w">-d</i> <i class="s">&#39;{&quot;commands&quot;:[{&quot;name&quot;:&quot;ping&quot;,&quot;description&quot;:&quot;Check the bot is online&quot;},{&quot;name&quot;:&quot;warn&quot;,&quot;description&quot;:&quot;Warn a member&quot;,&quot;permission&quot;:&quot;kickMembers&quot;,&quot;options&quot;:[{&quot;name&quot;:&quot;user&quot;,&quot;description&quot;:&quot;Who to warn&quot;,&quot;type&quot;:&quot;user&quot;,&quot;required&quot;:true},{&quot;name&quot;:&quot;reason&quot;,&quot;description&quot;:&quot;Why&quot;,&quot;type&quot;:&quot;string&quot;}]}]}&#39;</i></code></pre><h3>Example response</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">HTTP <i class="n">200</i>
+
+{
+  <i class="k">&quot;commands&quot;</i>: [
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;ping&quot;</i>,
+      <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Check the bot is online&quot;</i>,
+      <i class="k">&quot;options&quot;</i>: [],
+      <i class="k">&quot;permission&quot;</i>: <i class="w">null</i>
+    },
+    {
+      <i class="k">&quot;name&quot;</i>: <i class="s">&quot;warn&quot;</i>,
+      <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Warn a member&quot;</i>,
+      <i class="k">&quot;options&quot;</i>: [
+        {
+          <i class="k">&quot;name&quot;</i>: <i class="s">&quot;user&quot;</i>,
+          <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Who to warn&quot;</i>,
+          <i class="k">&quot;type&quot;</i>: <i class="s">&quot;user&quot;</i>,
+          <i class="k">&quot;required&quot;</i>: <i class="w">true</i>
+        },
+        {
+          <i class="k">&quot;name&quot;</i>: <i class="s">&quot;reason&quot;</i>,
+          <i class="k">&quot;description&quot;</i>: <i class="s">&quot;Why&quot;</i>,
+          <i class="k">&quot;type&quot;</i>: <i class="s">&quot;string&quot;</i>,
+          <i class="k">&quot;required&quot;</i>: <i class="w">false</i>
+        }
+      ],
+      <i class="k">&quot;permission&quot;</i>: <i class="s">&quot;kickMembers&quot;</i>
+    }
+  ]
+}</code></pre></div></article><article class="endpoint" id="respond-interaction"><div class="about"><h2>Respond to an interaction</h2><p class="route"><span class="method POST">POST</span><code>/api/v1/interactions/{interactionId}/response</code></p><p>The first (and only) response to an interaction. type reply posts a message (ephemeral: true shows it only to the member); defer shows “Bot is thinking…” until you edit the response; update edits the message a component is on; defer_update acknowledges without changes; modal opens a form; autocomplete answers an AUTOCOMPLETE interaction with suggestions. Components and modal submits must be answered within 15 seconds, slash commands within 15 minutes. For slash commands, the response shows “Name used /command” above it; for an ephemeral response only the member sees that. Leaving out type means reply.</p><h3>Parameters</h3><table class="params"><thead><tr><th>Name</th><th>Type</th><th>Where</th><th>Description</th></tr></thead><tbody><tr><td>interactionId</td><td>string</td><td>path <b>Required</b></td><td>The id from the INTERACTION_CREATE event.</td></tr><tr><td>type</td><td>string</td><td>body</td><td>How to respond. One of: reply, defer, update, defer_update, modal, autocomplete. Default: reply</td></tr><tr><td>ephemeral</td><td>boolean</td><td>body</td><td>reply and defer only: show the message to the invoking member only. Default: false</td></tr><tr><td>content</td><td>string</td><td>body</td><td>Message text. Markdown and mentions (&lt;@userId&gt;, &lt;@&amp;roleId&gt;) are supported. Up to 4000 characters</td></tr><tr><td>embeds</td><td>Embed[]</td><td>body</td><td>Rich embeds; see Embeds on this page. Up to 10 items</td></tr><tr><td>components</td><td>Component[]</td><td>body</td><td>Up to 5 action rows, each with up to 5 buttons or one menu (options, people, roles or channels); see Components on the Messages page. A message with components still needs content or embeds. Up to 5 items</td></tr><tr><td>allowed_mentions</td><td>object</td><td>body</td><td>Who the message may notify: {&quot;parse&quot;: [&quot;users&quot;, &quot;roles&quot;, &quot;everyone&quot;], &quot;users&quot;: [ids], &quot;roles&quot;: [ids]}. Leave it out for the default rules. {&quot;parse&quot;: []} renders mentions but notifies nobody; with users or roles lists only those are notified.</td></tr><tr><td>custom_id</td><td>string</td><td>body</td><td>modal only: identifies the form in the MODAL_SUBMIT interaction. Up to 100 characters</td></tr><tr><td>title</td><td>string</td><td>body</td><td>modal only: the form title. Up to 45 characters</td></tr><tr><td>choices</td><td>Choice[]</td><td>body</td><td>autocomplete only: up to 25 suggestions as {&quot;name&quot;: &quot;Cup #1&quot;, &quot;value&quot;: &quot;t1&quot;}. The value has the option’s type. Up to 25 items</td></tr></tbody></table><h3>What it needs</h3><dl class="facts"><div><dt>Credential</dt><dd>Bot token (<code>Authorization: Bot $TOKEN</code>)</dd></div><div><dt>Permission</dt><dd>viewChannel + sendMessages</dd></div><div><dt>Rate limit</dt><dd>Not counted toward the REST budget. Each interaction allows 25 calls in total (initial response, edits, deletes and follow-ups); more return 429 INTERACTION_LIMIT.</dd></div></dl><h3>Errors</h3><ul class="errors"><li><b>400</b><span>Unknown type, an invalid message or modal, update/defer_update on an interaction without a message, a modal in response to a modal submit, or autocomplete for anything but an AUTOCOMPLETE interaction.</span></li><li><b>401</b><span><code>INVALID_TOKEN</code> The Authorization header is missing, malformed, or the token was reset or revoked.</span></li><li><b>403</b><span><code>MISSING_PERMISSIONS</code> The bot can no longer post in that channel, or update targets a message the bot did not send.</span></li><li><b>403</b><span><code>CANNOT_DM</code> The bot can no longer message this person.</span></li><li><b>403</b><span><code>BOT_SUSPENDED</code> The bot or its owner is suspended.</span></li><li><b>404</b><span><code>INTERACTION_EXPIRED</code> Unknown interaction, or the time to respond has passed.</span></li><li><b>409</b><span><code>ALREADY_RESPONDED</code> The interaction already has a response.</span></li><li><b>429</b><span><code>INTERACTION_LIMIT</code> More than 25 calls for this interaction.</span></li><li><b>429</b><span>REST budget exceeded. Wait Retry-After seconds.</span></li></ul></div><div class="examples"><h3>Example request</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-bash"><i class="w">curl</i> <i class="w">-X</i> POST <i class="s">&quot;https://mooted.app/api/v1/interactions/INTERACTION_ID/response&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Authorization: Bot $TOKEN&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Content-Type: application/json&quot;</i> \
+  <i class="w">-d</i> <i class="s">&#39;{&quot;type&quot;:&quot;reply&quot;,&quot;ephemeral&quot;:true,&quot;content&quot;:&quot;You are registered!&quot;}&#39;</i></code></pre><h3>Example response</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">HTTP <i class="n">201</i>
+
+{
+  <i class="k">&quot;id&quot;</i>: <i class="n">1000000000001</i>,
+  <i class="k">&quot;channelId&quot;</i>: <i class="n">100</i>,
+  <i class="k">&quot;content&quot;</i>: <i class="s">&quot;You are registered!&quot;</i>,
+  <i class="k">&quot;embeds&quot;</i>: [],
+  <i class="k">&quot;components&quot;</i>: [],
+  <i class="k">&quot;attachments&quot;</i>: [],
+  <i class="k">&quot;pinned&quot;</i>: <i class="w">false</i>,
+  <i class="k">&quot;createdAt&quot;</i>: <i class="s">&quot;2026-11-08 12:00:00&quot;</i>,
+  <i class="k">&quot;updatedAt&quot;</i>: <i class="w">null</i>,
+  <i class="k">&quot;replyToId&quot;</i>: <i class="w">null</i>,
+  <i class="k">&quot;author&quot;</i>: {
+    <i class="k">&quot;id&quot;</i>: <i class="n">321</i>,
+    <i class="k">&quot;publicId&quot;</i>: <i class="s">&quot;104857600321&quot;</i>,
+    <i class="k">&quot;username&quot;</i>: <i class="s">&quot;orbit#0001&quot;</i>,
+    <i class="k">&quot;displayName&quot;</i>: <i class="s">&quot;Orbit&quot;</i>,
+    <i class="k">&quot;avatarUrl&quot;</i>: <i class="s">&quot;https://mooted.app/community-uploads/orbit.png&quot;</i>,
+    <i class="k">&quot;bot&quot;</i>: <i class="n">1</i>
+  },
+  <i class="k">&quot;mentions&quot;</i>: [],
+  <i class="k">&quot;mentionRoleIds&quot;</i>: [],
+  <i class="k">&quot;ephemeral&quot;</i>: <i class="w">true</i>
+}</code></pre><p class="muted">Message object: id, channelId, content, embeds, components (always an array), attachments ([{url}] for an uploaded image; empty without the Message Content intent), pinned, reactions ([{emoji, count, me}]), createdAt, updatedAt, replyToId, author {id, publicId, username, displayName, avatarUrl, bannerUrl, bot}, mentions (the users mentioned in the content, whichever form was used) and mentionRoleIds. reply and defer return 201 with the message (ephemeral: true for ephemeral ones); update returns 200 with the edited message; defer_update, modal and autocomplete return 204. A repeated plain reply after a successful public reply returns 200 {&quot;id&quot;: MESSAGE_ID, &quot;alreadyResponded&quot;: true}.</p></div></article><article class="endpoint" id="edit-interaction-response"><div class="about"><h2>Edit the original response</h2><p class="route"><span class="method PATCH">PATCH</span><code>/api/v1/interactions/{interactionId}/response</code></p><p>Edits the original response for up to 15 minutes: the reply, the “thinking” placeholder from defer (which becomes the real message), or after update/defer_update the component’s message. Fields you leave out keep their value.</p><h3>Parameters</h3><table class="params"><thead><tr><th>Name</th><th>Type</th><th>Where</th><th>Description</th></tr></thead><tbody><tr><td>interactionId</td><td>string</td><td>path <b>Required</b></td><td>The id from the INTERACTION_CREATE event.</td></tr><tr><td>content</td><td>string</td><td>body</td><td>Message text. Markdown and mentions (&lt;@userId&gt;, &lt;@&amp;roleId&gt;) are supported. Up to 4000 characters</td></tr><tr><td>embeds</td><td>Embed[]</td><td>body</td><td>Rich embeds; see Embeds on this page. Up to 10 items</td></tr><tr><td>components</td><td>Component[]</td><td>body</td><td>Up to 5 action rows, each with up to 5 buttons or one menu (options, people, roles or channels); see Components on the Messages page. A message with components still needs content or embeds. Up to 5 items</td></tr><tr><td>allowed_mentions</td><td>object</td><td>body</td><td>Who the message may notify: {&quot;parse&quot;: [&quot;users&quot;, &quot;roles&quot;, &quot;everyone&quot;], &quot;users&quot;: [ids], &quot;roles&quot;: [ids]}. Leave it out for the default rules. {&quot;parse&quot;: []} renders mentions but notifies nobody; with users or roles lists only those are notified.</td></tr></tbody></table><h3>What it needs</h3><dl class="facts"><div><dt>Credential</dt><dd>Bot token (<code>Authorization: Bot $TOKEN</code>)</dd></div><div><dt>Permission</dt><dd>viewChannel + sendMessages</dd></div><div><dt>Rate limit</dt><dd>Not counted toward the REST budget. Each interaction allows 25 calls in total (initial response, edits, deletes and follow-ups); more return 429 INTERACTION_LIMIT.</dd></div></dl><h3>Errors</h3><ul class="errors"><li><b>400</b><span>Empty message or invalid fields.</span></li><li><b>401</b><span><code>INVALID_TOKEN</code> The Authorization header is missing, malformed, or the token was reset or revoked.</span></li><li><b>403</b><span><code>BOT_SUSPENDED</code> The bot or its owner is suspended.</span></li><li><b>404</b><span><code>NOT_RESPONDED</code> No response yet, the response has no message (modal), or the interaction expired.</span></li><li><b>429</b><span><code>INTERACTION_LIMIT</code> Too many calls for this interaction.</span></li><li><b>429</b><span>REST budget exceeded. Wait Retry-After seconds.</span></li></ul></div><div class="examples"><h3>Example request</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-bash"><i class="w">curl</i> <i class="w">-X</i> PATCH <i class="s">&quot;https://mooted.app/api/v1/interactions/INTERACTION_ID/response&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Authorization: Bot $TOKEN&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Content-Type: application/json&quot;</i> \
+  <i class="w">-d</i> <i class="s">&#39;{&quot;content&quot;:&quot;Lobby created: 3 open spots.&quot;}&#39;</i></code></pre><h3>Example response</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">HTTP <i class="n">200</i>
+
+{
+  <i class="k">&quot;id&quot;</i>: <i class="n">205</i>,
+  <i class="k">&quot;channelId&quot;</i>: <i class="n">100</i>,
+  <i class="k">&quot;content&quot;</i>: <i class="s">&quot;Lobby created: 3 open spots.&quot;</i>,
+  <i class="k">&quot;embeds&quot;</i>: [],
+  <i class="k">&quot;components&quot;</i>: [
+    {
+      <i class="k">&quot;type&quot;</i>: <i class="n">1</i>,
+      <i class="k">&quot;components&quot;</i>: [
+        {
+          <i class="k">&quot;type&quot;</i>: <i class="n">2</i>,
+          <i class="k">&quot;style&quot;</i>: <i class="n">1</i>,
+          <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Register&quot;</i>,
+          <i class="k">&quot;custom_id&quot;</i>: <i class="s">&quot;reg:abc123&quot;</i>,
+          <i class="k">&quot;emoji&quot;</i>: {
+            <i class="k">&quot;name&quot;</i>: <i class="s">&quot;✅&quot;</i>
+          }
+        },
+        {
+          <i class="k">&quot;type&quot;</i>: <i class="n">2</i>,
+          <i class="k">&quot;style&quot;</i>: <i class="n">5</i>,
+          <i class="k">&quot;label&quot;</i>: <i class="s">&quot;Open dropmap&quot;</i>,
+          <i class="k">&quot;url&quot;</i>: <i class="s">&quot;https://mooted.dropmark.xyz/42/abc/dropmap&quot;</i>
+        }
+      ]
+    }
+  ],
+  <i class="k">&quot;attachments&quot;</i>: [],
+  <i class="k">&quot;pinned&quot;</i>: <i class="w">false</i>,
+  <i class="k">&quot;createdAt&quot;</i>: <i class="s">&quot;2026-11-08 12:00:00&quot;</i>,
+  <i class="k">&quot;updatedAt&quot;</i>: <i class="w">null</i>,
+  <i class="k">&quot;replyToId&quot;</i>: <i class="w">null</i>,
+  <i class="k">&quot;author&quot;</i>: {
+    <i class="k">&quot;id&quot;</i>: <i class="n">321</i>,
+    <i class="k">&quot;publicId&quot;</i>: <i class="s">&quot;104857600321&quot;</i>,
+    <i class="k">&quot;username&quot;</i>: <i class="s">&quot;orbit#0001&quot;</i>,
+    <i class="k">&quot;displayName&quot;</i>: <i class="s">&quot;Orbit&quot;</i>,
+    <i class="k">&quot;avatarUrl&quot;</i>: <i class="s">&quot;https://mooted.app/community-uploads/orbit.png&quot;</i>,
+    <i class="k">&quot;bot&quot;</i>: <i class="n">1</i>
+  },
+  <i class="k">&quot;mentions&quot;</i>: [],
+  <i class="k">&quot;mentionRoleIds&quot;</i>: []
+}</code></pre><p class="muted">Message object: id, channelId, content, embeds, components (always an array), attachments ([{url}] for an uploaded image; empty without the Message Content intent), pinned, reactions ([{emoji, count, me}]), createdAt, updatedAt, replyToId, author {id, publicId, username, displayName, avatarUrl, bannerUrl, bot}, mentions (the users mentioned in the content, whichever form was used) and mentionRoleIds.</p></div></article><article class="endpoint" id="delete-interaction-response"><div class="about"><h2>Delete the original response</h2><p class="route"><span class="method DELETE">DELETE</span><code>/api/v1/interactions/{interactionId}/response</code></p><p>Deletes the original response. Ephemeral responses disappear from the member’s client.</p><h3>Parameters</h3><table class="params"><thead><tr><th>Name</th><th>Type</th><th>Where</th><th>Description</th></tr></thead><tbody><tr><td>interactionId</td><td>string</td><td>path <b>Required</b></td><td>The id from the INTERACTION_CREATE event.</td></tr></tbody></table><h3>What it needs</h3><dl class="facts"><div><dt>Credential</dt><dd>Bot token (<code>Authorization: Bot $TOKEN</code>)</dd></div><div><dt>Permission</dt><dd>viewChannel + sendMessages</dd></div><div><dt>Rate limit</dt><dd>Not counted toward the REST budget. Each interaction allows 25 calls in total (initial response, edits, deletes and follow-ups); more return 429 INTERACTION_LIMIT.</dd></div></dl><h3>Errors</h3><ul class="errors"><li><b>401</b><span><code>INVALID_TOKEN</code> The Authorization header is missing, malformed, or the token was reset or revoked.</span></li><li><b>403</b><span><code>BOT_SUSPENDED</code> The bot or its owner is suspended.</span></li><li><b>404</b><span><code>NOT_RESPONDED</code> No response yet, the response has no message, or the interaction expired.</span></li><li><b>429</b><span>REST budget exceeded. Wait Retry-After seconds.</span></li></ul></div><div class="examples"><h3>Example request</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-bash"><i class="w">curl</i> <i class="w">-X</i> DELETE <i class="s">&quot;https://mooted.app/api/v1/interactions/INTERACTION_ID/response&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Authorization: Bot $TOKEN&quot;</i></code></pre><h3>Example response</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">HTTP <i class="n">204</i> No Content</code></pre></div></article><article class="endpoint" id="create-followup"><div class="about"><h2>Send a follow-up</h2><p class="route"><span class="method POST">POST</span><code>/api/v1/interactions/{interactionId}/followups</code></p><p>Sends another message in the same channel or DM after the initial response. Up to 5 follow-ups per interaction, for 15 minutes.</p><h3>Parameters</h3><table class="params"><thead><tr><th>Name</th><th>Type</th><th>Where</th><th>Description</th></tr></thead><tbody><tr><td>interactionId</td><td>string</td><td>path <b>Required</b></td><td>The id from the INTERACTION_CREATE event.</td></tr><tr><td>content</td><td>string</td><td>body</td><td>Message text. Markdown and mentions (&lt;@userId&gt;, &lt;@&amp;roleId&gt;) are supported. Up to 4000 characters</td></tr><tr><td>embeds</td><td>Embed[]</td><td>body</td><td>Rich embeds; see Embeds on this page. Up to 10 items</td></tr><tr><td>components</td><td>Component[]</td><td>body</td><td>Up to 5 action rows, each with up to 5 buttons or one menu (options, people, roles or channels); see Components on the Messages page. A message with components still needs content or embeds. Up to 5 items</td></tr><tr><td>allowed_mentions</td><td>object</td><td>body</td><td>Who the message may notify: {&quot;parse&quot;: [&quot;users&quot;, &quot;roles&quot;, &quot;everyone&quot;], &quot;users&quot;: [ids], &quot;roles&quot;: [ids]}. Leave it out for the default rules. {&quot;parse&quot;: []} renders mentions but notifies nobody; with users or roles lists only those are notified.</td></tr><tr><td>ephemeral</td><td>boolean</td><td>body</td><td>Show the follow-up to the invoking member only. Default: false</td></tr></tbody></table><h3>What it needs</h3><dl class="facts"><div><dt>Credential</dt><dd>Bot token (<code>Authorization: Bot $TOKEN</code>)</dd></div><div><dt>Permission</dt><dd>viewChannel + sendMessages</dd></div><div><dt>Rate limit</dt><dd>Not counted toward the REST budget. Each interaction allows 25 calls in total (initial response, edits, deletes and follow-ups); more return 429 INTERACTION_LIMIT.</dd></div></dl><h3>Errors</h3><ul class="errors"><li><b>400</b><span><code>FOLLOWUP_LIMIT</code> Invalid message, or already 5 follow-ups.</span></li><li><b>401</b><span><code>INVALID_TOKEN</code> The Authorization header is missing, malformed, or the token was reset or revoked.</span></li><li><b>403</b><span><code>BOT_SUSPENDED</code> The bot or its owner is suspended.</span></li><li><b>404</b><span><code>NOT_RESPONDED</code> Respond first, or the interaction expired.</span></li><li><b>429</b><span>REST budget exceeded. Wait Retry-After seconds.</span></li></ul></div><div class="examples"><h3>Example request</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-bash"><i class="w">curl</i> <i class="w">-X</i> POST <i class="s">&quot;https://mooted.app/api/v1/interactions/INTERACTION_ID/followups&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Authorization: Bot $TOKEN&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Content-Type: application/json&quot;</i> \
+  <i class="w">-d</i> <i class="s">&#39;{&quot;content&quot;:&quot;3 fill teams found.&quot;,&quot;ephemeral&quot;:true}&#39;</i></code></pre><h3>Example response</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">HTTP <i class="n">201</i>
+
+{
+  <i class="k">&quot;id&quot;</i>: <i class="n">1000000000002</i>,
+  <i class="k">&quot;channelId&quot;</i>: <i class="n">100</i>,
+  <i class="k">&quot;content&quot;</i>: <i class="s">&quot;3 fill teams found.&quot;</i>,
+  <i class="k">&quot;embeds&quot;</i>: [],
+  <i class="k">&quot;components&quot;</i>: [],
+  <i class="k">&quot;attachments&quot;</i>: [],
+  <i class="k">&quot;pinned&quot;</i>: <i class="w">false</i>,
+  <i class="k">&quot;createdAt&quot;</i>: <i class="s">&quot;2026-11-08 12:00:00&quot;</i>,
+  <i class="k">&quot;updatedAt&quot;</i>: <i class="w">null</i>,
+  <i class="k">&quot;replyToId&quot;</i>: <i class="w">null</i>,
+  <i class="k">&quot;author&quot;</i>: {
+    <i class="k">&quot;id&quot;</i>: <i class="n">321</i>,
+    <i class="k">&quot;publicId&quot;</i>: <i class="s">&quot;104857600321&quot;</i>,
+    <i class="k">&quot;username&quot;</i>: <i class="s">&quot;orbit#0001&quot;</i>,
+    <i class="k">&quot;displayName&quot;</i>: <i class="s">&quot;Orbit&quot;</i>,
+    <i class="k">&quot;avatarUrl&quot;</i>: <i class="s">&quot;https://mooted.app/community-uploads/orbit.png&quot;</i>,
+    <i class="k">&quot;bot&quot;</i>: <i class="n">1</i>
+  },
+  <i class="k">&quot;mentions&quot;</i>: [],
+  <i class="k">&quot;mentionRoleIds&quot;</i>: [],
+  <i class="k">&quot;ephemeral&quot;</i>: <i class="w">true</i>
+}</code></pre><p class="muted">Message object: id, channelId, content, embeds, components (always an array), attachments ([{url}] for an uploaded image; empty without the Message Content intent), pinned, reactions ([{emoji, count, me}]), createdAt, updatedAt, replyToId, author {id, publicId, username, displayName, avatarUrl, bannerUrl, bot}, mentions (the users mentioned in the content, whichever form was used) and mentionRoleIds.</p></div></article><article class="endpoint" id="edit-followup"><div class="about"><h2>Edit a follow-up</h2><p class="route"><span class="method PATCH">PATCH</span><code>/api/v1/interactions/{interactionId}/followups/{messageId}</code></p><p>Edits a follow-up, including ephemeral ones, for 15 minutes.</p><h3>Parameters</h3><table class="params"><thead><tr><th>Name</th><th>Type</th><th>Where</th><th>Description</th></tr></thead><tbody><tr><td>interactionId</td><td>string</td><td>path <b>Required</b></td><td>The id from the INTERACTION_CREATE event.</td></tr><tr><td>messageId</td><td>integer</td><td>path <b>Required</b></td><td>Message ID.</td></tr><tr><td>content</td><td>string</td><td>body</td><td>Message text. Markdown and mentions (&lt;@userId&gt;, &lt;@&amp;roleId&gt;) are supported. Up to 4000 characters</td></tr><tr><td>embeds</td><td>Embed[]</td><td>body</td><td>Rich embeds; see Embeds on this page. Up to 10 items</td></tr><tr><td>components</td><td>Component[]</td><td>body</td><td>Up to 5 action rows, each with up to 5 buttons or one menu (options, people, roles or channels); see Components on the Messages page. A message with components still needs content or embeds. Up to 5 items</td></tr><tr><td>allowed_mentions</td><td>object</td><td>body</td><td>Who the message may notify: {&quot;parse&quot;: [&quot;users&quot;, &quot;roles&quot;, &quot;everyone&quot;], &quot;users&quot;: [ids], &quot;roles&quot;: [ids]}. Leave it out for the default rules. {&quot;parse&quot;: []} renders mentions but notifies nobody; with users or roles lists only those are notified.</td></tr></tbody></table><h3>What it needs</h3><dl class="facts"><div><dt>Credential</dt><dd>Bot token (<code>Authorization: Bot $TOKEN</code>)</dd></div><div><dt>Permission</dt><dd>viewChannel + sendMessages</dd></div><div><dt>Rate limit</dt><dd>Not counted toward the REST budget. Each interaction allows 25 calls in total (initial response, edits, deletes and follow-ups); more return 429 INTERACTION_LIMIT.</dd></div></dl><h3>Errors</h3><ul class="errors"><li><b>400</b><span>Invalid message.</span></li><li><b>401</b><span><code>INVALID_TOKEN</code> The Authorization header is missing, malformed, or the token was reset or revoked.</span></li><li><b>403</b><span><code>BOT_SUSPENDED</code> The bot or its owner is suspended.</span></li><li><b>404</b><span>Not a follow-up of this interaction, or the interaction expired.</span></li><li><b>429</b><span>REST budget exceeded. Wait Retry-After seconds.</span></li></ul></div><div class="examples"><h3>Example request</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-bash"><i class="w">curl</i> <i class="w">-X</i> PATCH <i class="s">&quot;https://mooted.app/api/v1/interactions/INTERACTION_ID/followups/200&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Authorization: Bot $TOKEN&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Content-Type: application/json&quot;</i> \
+  <i class="w">-d</i> <i class="s">&#39;{&quot;content&quot;:&quot;4 fill teams found.&quot;}&#39;</i></code></pre><h3>Example response</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">HTTP <i class="n">200</i>
+
+{
+  <i class="k">&quot;id&quot;</i>: <i class="n">1000000000002</i>,
+  <i class="k">&quot;channelId&quot;</i>: <i class="n">100</i>,
+  <i class="k">&quot;content&quot;</i>: <i class="s">&quot;4 fill teams found.&quot;</i>,
+  <i class="k">&quot;embeds&quot;</i>: [],
+  <i class="k">&quot;components&quot;</i>: [],
+  <i class="k">&quot;attachments&quot;</i>: [],
+  <i class="k">&quot;pinned&quot;</i>: <i class="w">false</i>,
+  <i class="k">&quot;createdAt&quot;</i>: <i class="s">&quot;2026-11-08 12:00:00&quot;</i>,
+  <i class="k">&quot;updatedAt&quot;</i>: <i class="w">null</i>,
+  <i class="k">&quot;replyToId&quot;</i>: <i class="w">null</i>,
+  <i class="k">&quot;author&quot;</i>: {
+    <i class="k">&quot;id&quot;</i>: <i class="n">321</i>,
+    <i class="k">&quot;publicId&quot;</i>: <i class="s">&quot;104857600321&quot;</i>,
+    <i class="k">&quot;username&quot;</i>: <i class="s">&quot;orbit#0001&quot;</i>,
+    <i class="k">&quot;displayName&quot;</i>: <i class="s">&quot;Orbit&quot;</i>,
+    <i class="k">&quot;avatarUrl&quot;</i>: <i class="s">&quot;https://mooted.app/community-uploads/orbit.png&quot;</i>,
+    <i class="k">&quot;bot&quot;</i>: <i class="n">1</i>
+  },
+  <i class="k">&quot;mentions&quot;</i>: [],
+  <i class="k">&quot;mentionRoleIds&quot;</i>: [],
+  <i class="k">&quot;ephemeral&quot;</i>: <i class="w">true</i>
+}</code></pre></div></article><article class="endpoint" id="delete-followup"><div class="about"><h2>Delete a follow-up</h2><p class="route"><span class="method DELETE">DELETE</span><code>/api/v1/interactions/{interactionId}/followups/{messageId}</code></p><p>Deletes a follow-up, including ephemeral ones.</p><h3>Parameters</h3><table class="params"><thead><tr><th>Name</th><th>Type</th><th>Where</th><th>Description</th></tr></thead><tbody><tr><td>interactionId</td><td>string</td><td>path <b>Required</b></td><td>The id from the INTERACTION_CREATE event.</td></tr><tr><td>messageId</td><td>integer</td><td>path <b>Required</b></td><td>Message ID.</td></tr></tbody></table><h3>What it needs</h3><dl class="facts"><div><dt>Credential</dt><dd>Bot token (<code>Authorization: Bot $TOKEN</code>)</dd></div><div><dt>Permission</dt><dd>viewChannel + sendMessages</dd></div><div><dt>Rate limit</dt><dd>Not counted toward the REST budget. Each interaction allows 25 calls in total (initial response, edits, deletes and follow-ups); more return 429 INTERACTION_LIMIT.</dd></div></dl><h3>Errors</h3><ul class="errors"><li><b>401</b><span><code>INVALID_TOKEN</code> The Authorization header is missing, malformed, or the token was reset or revoked.</span></li><li><b>403</b><span><code>BOT_SUSPENDED</code> The bot or its owner is suspended.</span></li><li><b>404</b><span>Not a follow-up of this interaction, or the interaction expired.</span></li><li><b>429</b><span>REST budget exceeded. Wait Retry-After seconds.</span></li></ul></div><div class="examples"><h3>Example request</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-bash"><i class="w">curl</i> <i class="w">-X</i> DELETE <i class="s">&quot;https://mooted.app/api/v1/interactions/INTERACTION_ID/followups/200&quot;</i> \
+  <i class="w">-H</i> <i class="s">&quot;Authorization: Bot $TOKEN&quot;</i></code></pre><h3>Example response</h3><pre><button class="copy" type="button" aria-label="Copy code">Copy</button><code class="language-json">HTTP <i class="n">204</i> No Content</code></pre></div></article><nav class="pager" aria-label="Next and previous pages"><a href="/docs/events/"><small>Previous</small>Events &amp; voice</a><a class="next" href="/docs/gateway/"><small>Next</small>Live events</a></nav><footer><a href="/docs/commands.md">View this page as Markdown</a><a href="/docs/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></footer></main><script type="module" src="/docs/docs.js?v=69d7166a"></script></body></html>

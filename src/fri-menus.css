@@ -1,0 +1,75 @@
+/* Friday batch (20 Nov 2026): menus */
+
+/* Task 37: small popup menus (right-click / "…" / composer "+") take the look of the server menu
+   (.community-dropdown-v2 in ui-polish-nov.css): same panel, 600 13px DM Sans, label left with the
+   icon right-aligned, thin dividers, red destructive rows and the same 180ms fade-in. The fade-out
+   is a ghost copy from surface-fades.js. Width is about 2/3 of the server menu (272px -> 184px),
+   growing to 212px for long labels, which wrap after that. Desktop only: on phones these menus
+   are bottom sheets (mobile.css). The server menu itself is not touched here. */
+@media (min-width:1024px),(min-width:768px) and (not (pointer:coarse)){
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu){box-sizing:border-box!important;padding:6px!important;border:1px solid #3a3641!important;border-radius:10px!important;background:#1f1e24!important;box-shadow:0 14px 36px rgba(0,0,0,.5)!important;color:#f1eef5!important;font-family:"DM Sans",sans-serif!important;overflow-x:hidden}
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu){width:max-content!important;min-width:184px!important;max-width:min(212px,calc(100vw - 16px))!important}
+ :root body .dm-view-rich>.dm-composer.notes-composer>.dm-composer-popover{width:max-content!important}
+ :root body .dm-view-rich>.dm-composer.notes-composer>.dm-composer-popover>button>svg{width:18px!important;height:18px!important}
+
+ /* Rows */
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:not(:is(.context-quick-reactions,.quick-reactions) button){display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:32px!important;margin:0!important;padding:7px 10px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#f1eef5!important;font:600 13px/1.25 "DM Sans",sans-serif!important;letter-spacing:0!important;text-align:left!important;text-transform:none!important;white-space:normal!important;overflow-wrap:anywhere;opacity:1;cursor:pointer}
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:not(:is(.context-quick-reactions,.quick-reactions) button):is(:hover,:focus-visible):not(:disabled){background:#2e2c35!important;color:#f1eef5!important;outline:none}
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:disabled{opacity:.45!important;cursor:default!important}
+ /* Label spans fill the row so the icon lands on the right. */
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button>span:not([class]){flex:1 1 auto;min-width:0;overflow:visible;white-space:normal}
+
+ /* Icons: the leading icon moves to the right edge, 18px, like the server menu. */
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button>svg{flex:none!important;width:18px!important;height:18px!important;margin:0!important;color:currentColor!important;stroke-width:2.2}
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button>svg:first-child{order:9;margin-left:auto!important}
+ /* Trailing hints: the "→" after Add reaction goes; submenu chevrons stay small next to the label. */
+ :root body :is(.server-context-menu,.note-message-menu) button>svg.lucide-arrow-right:not(:first-child){display:none!important}
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.forum-thread-menu) button>svg:is(.lucide-chevron-right,.lucide-chevron-down):not(:first-child){width:14px!important;height:14px!important;margin-left:-4px!important;opacity:.6;transition:none}
+ :root body .server-context-menu button[aria-expanded="true"]>svg.lucide-chevron-right:not(:first-child){transform:rotate(90deg)}
+ /* Checkmarks / toggles after the label sit at the right edge too. */
+ :root body .server-context-menu .channel-option-submenu button>svg:last-child{order:9;margin-left:auto!important;width:16px!important;height:16px!important}
+ :root body .server-context-menu button>.channel-list-checkbox{order:10;flex:none;margin-left:auto!important}
+ :root body .server-context-menu button.channel-list-muted-toggle>svg{display:none!important}
+ /* Solid glyphs where the shape reads well filled (as in the server menu). */
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button>svg:is(.lucide-flag,.lucide-bell,.lucide-pin,.lucide-trash,.lucide-trash-2,.lucide-shield,.lucide-shield-check,.lucide-user,.lucide-user-round,.lucide-user-plus,.lucide-user-minus,.lucide-pencil,.lucide-message-circle,.lucide-crown,.lucide-folder,.lucide-settings,.lucide-circle-minus,.lucide-bookmark,.lucide-tag){fill:currentColor}
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button>svg.lucide-settings>circle{fill:#1f1e24}
+ :root body .voice-member-menu button>input{order:10}
+
+ /* Destructive rows */
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:is(.danger,.dm-report-action,.profile-block-button):not(:is(.context-quick-reactions,.quick-reactions) button),
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:is(.danger,.dm-report-action,.profile-block-button):not(:is(.context-quick-reactions,.quick-reactions) button):is(:hover,:focus-visible){color:#f04f5f!important}
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:is(.danger,.dm-report-action,.profile-block-button):not(:is(.context-quick-reactions,.quick-reactions) button):is(:hover,:focus-visible):not(:disabled){background:#f04f5f1a!important}
+ :root body .server-context-menu button.profile-block-button>svg{fill:none!important;stroke:currentColor}
+
+ /* Dividers: <hr>, and the grouped menus (forum, events) get the same line between groups. */
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) hr{display:block!important;height:0!important;margin:4px 6px!important;padding:0!important;border:0!important;border-top:1px solid #34303b!important;background:none!important}
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.note-message-menu)>hr:is(:first-child,:last-child),:root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.note-message-menu)>hr+hr{display:none!important}
+ :root body :is(.forum-card-context,.forum-thread-menu)>section{display:block;margin:0!important;padding:0!important;border:0!important}
+ :root body :is(.forum-card-context,.forum-thread-menu)>section:not(:first-of-type){margin-top:4px!important;padding-top:4px!important;border-top:1px solid #34303b!important}
+ :root body .mooted-event-menu>.mooted-event-menu-group{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+ :root body .mooted-event-menu>.mooted-event-menu-group+.mooted-event-menu-group{margin-top:4px!important;padding-top:4px!important;border-top:1px solid #34303b!important}
+ :root body .mooted-event-menu>.mooted-event-menu-group:first-child>button:first-child::after{display:none!important}
+
+ /* Pieces inside some menus keep their place in the new panel. */
+ :root body .server-context-menu.member-context-menu-expanded>header{padding:6px 10px 8px!important;margin:0 0 4px!important;border-bottom:1px solid #34303b!important}
+ :root body .server-context-menu.member-context-menu-expanded>header b{font:600 13px/1.3 "DM Sans",sans-serif!important}
+ :root body .server-context-menu .channel-extra-options{display:contents}
+ :root body .server-context-menu .channel-option-submenu{margin:2px 0 4px 10px!important;padding-left:6px!important;border-left:1px solid #34303b!important}
+ :root body .voice-member-menu>strong{display:block;padding:6px 10px 8px;margin-bottom:4px;border-bottom:1px solid #34303b;font:600 13px/1.3 "DM Sans",sans-serif}
+
+ /* Same fade-in as the server menu (its keyframes live in server-settings-reference.css). */
+ @media (prefers-reduced-motion:no-preference){
+  :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu):not([data-surface-ghost]){animation:server-settings-fade-in 180ms ease-out!important}
+ }
+ /* The closing copy only runs the script fade-out. */
+ :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu)[data-surface-ghost]{animation:none!important}
+
+ /* Light theme mirrors the server menu's light colours. */
+ :root[data-theme="light"] body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu){background:#fff!important;border-color:#d6d3dc!important;color:#1c1a21!important;box-shadow:0 14px 36px rgba(28,26,33,.18)!important}
+ :root[data-theme="light"] body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:not(:is(.context-quick-reactions,.quick-reactions) button){color:#1c1a21!important}
+ :root[data-theme="light"] body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:not(:is(.context-quick-reactions,.quick-reactions) button):is(:hover,:focus-visible):not(:disabled){background:#efedf3!important;color:#1c1a21!important}
+ :root[data-theme="light"] body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:is(.danger,.dm-report-action,.profile-block-button):not(:is(.context-quick-reactions,.quick-reactions) button){color:#e03445!important}
+ :root[data-theme="light"] body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button:is(.danger,.dm-report-action,.profile-block-button):not(:is(.context-quick-reactions,.quick-reactions) button):is(:hover,:focus-visible):not(:disabled){background:#e034451a!important}
+ :root[data-theme="light"] body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) :is(hr,section:not(:first-of-type),.mooted-event-menu-group+.mooted-event-menu-group){border-top-color:#e4e1e9!important}
+ :root[data-theme="light"] body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu) button>svg.lucide-settings>circle{fill:#fff}
+}

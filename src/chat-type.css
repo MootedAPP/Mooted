@@ -1,0 +1,28 @@
+/* Chat typography, the same in servers, direct messages and personal notes.
+   "Chat font size" in Settings still decides the message size once someone has set it. */
+:root body .mooted-app:not(#_c){--chat-font:ui-sans-serif,-apple-system,"Segoe UI Variable Text",system-ui,"Segoe UI",Helvetica,Arial,sans-serif}
+:root body .mooted-app:not(#_c) :is(.community-messages,.dm-messages,.notes-scroll,.forum-thread),
+:root body .mooted-app:not(#_c) :is(.community-messages,.dm-messages,.notes-scroll,.forum-thread) :is(h1,h2,h3,p,time,header button,.message-markdown,.pin-chat-notice,.pin-chat-notice button,.poll-closed-notice,.poll-card,.community-message-date,.community-message-reply-reference,.community-message-reply-reference *),
+:root body .mooted-app:not(#_c) :is(.community-composer,.dm-composer,.notes-composer) :is(textarea,.community-composer-rich,[contenteditable]){font-family:var(--chat-font)!important}
+:root body .mooted-app:not(#_c) :is(.community-message-content,.dm-message-content,.note-item) .message-markdown{font-weight:400}
+
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:not(#_c):not([data-chat-font-size]) :is(.community-messages .community-message-content,.dm-messages .dm-message-content)>.message-markdown,
+ :root body .mooted-app:not(#_c):not([data-chat-font-size]) .notes-scroll .note-item .message-markdown{margin-block:0!important;font-size:18px!important;line-height:27px!important}
+ :root body .mooted-app:not(#_c):not([data-chat-font-size]) :is(.community-composer,.dm-composer,.notes-composer) :is(textarea,.community-composer-rich,[contenteditable]){font-size:18px!important;line-height:25px!important}
+ :root body .mooted-app:not(#_c):not([data-chat-font-size]) :is(.community-messages,.dm-messages) :is(.pin-chat-notice,.poll-closed-notice){font-size:18px;line-height:22px}
+ :root body .mooted-app:not(#_c) .community-messages .community-message-content>header .community-message-author,
+ :root body .mooted-app:not(#_c) .dm-messages .dm-message-content>header .dm-name-trigger,
+ :root body .mooted-app:not(#_c) .notes-scroll .note-item header>button{font-size:16px!important;font-weight:600!important;line-height:22px!important}
+ :root body .mooted-app:not(#_c) :is(.community-messages,.dm-messages,.notes-scroll) header time{font-size:12px!important;font-weight:400!important}
+ :root body .mooted-app:not(#_c) .community-messages .community-message-date{font-size:12px!important;font-weight:500!important;line-height:18px}
+ :root body .mooted-app:not(#_c) .community-messages .community-message{padding-bottom:3px!important}
+ :root body .mooted-app:not(#_c) .community-messages .community-message.grouped{padding-block:2px 3px!important}
+ /* Channel and chat name at the top: the same size as in the list. */
+ :root body .mooted-app:not(#_c) :is(.community-view>.community-channel-header,.dm-view>header)>b{font-family:var(--chat-font)!important;font-size:16px!important;font-weight:600!important}
+}
+/* The placeholder stays on one line in narrow windows. */
+:root body .mooted-app:not(#_c) .community-composer-rich:before,
+:root body .mooted-app:not(#_c) :is(.community-composer,.dm-composer) textarea::placeholder{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Message box: a shade lighter than the chat behind it (default dark theme; light, midnight and colour themes keep their own). */
+:root:not([data-theme=light],[data-theme=midnight],[data-colour-theme=true]) body .mooted-app:not(#_c) form:is(.community-composer,.dm-composer,.notes-composer){background:#2a2831!important;border-color:#413e4a!important}

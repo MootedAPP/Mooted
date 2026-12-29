@@ -1,0 +1,13 @@
+/* Friday batch (20 Nov 2026): mobile */
+
+/* Task 3: desktop GIF hover-to-play. The first frame is drawn on a canvas laid over the (transparent) GIF. */
+.gif-still-frame{position:absolute;z-index:0;display:block;margin:0!important;padding:0!important;max-width:none!important;max-height:none!important;pointer-events:none;box-sizing:border-box}
+.gif-still-frame[hidden]{display:none!important}
+img[data-gif-still]{transition:none!important}
+
+/* Task 1: Android lag. Backdrop blur is recomputed every frame something scrolls underneath it, which mid-range
+   Android GPUs can't keep up with (the bottom navigation and sheets sit over the scrolling chat). Phones and
+   tablets keep the tinted backgrounds without the blur; desktop is unchanged. `:not(#_)` outranks the themed rules. */
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :is(.mobile-bottom-navigation,.mobile-community-sheet,.mobile-status-sheet,.mobile-message-action-sheet,.mobile-channel-action-sheet,.community-dropdown,.server-context-menu,.community-context-menu,.voice-options-menu,.mooted-select-menu,.forum-sort-menu,.mooted-emoji-picker,.presence-duration-menu,.voice-call-controls,.app-toast,.moot-copy-toast,.dm-person-footer,.dm-failed-actions,.add-account-popup-shade,.badge-viewer-shade,.theme-import-shade,.mooted-event-shade,.image-lightbox,.voice-warning-shade,.quick-switcher-shade,.template-use-shade,.message-rate-limit-shade,.community-events-shade,.community-forward-shade,.pdf-viewer-shade,.profile-block-shade,.timeout-member-shade,.member-mod-shade,.dev-modal-shade,.staff-confirm-overlay):not(#_){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}

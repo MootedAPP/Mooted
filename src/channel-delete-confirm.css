@@ -1,0 +1,13 @@
+.channel-delete-confirm-layer{position:fixed;inset:0;z-index:1100030}
+:root body .channel-delete-confirm-shade{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#000a;box-sizing:border-box}
+:root body .channel-delete-confirm-dialog:not(#_c){box-sizing:border-box;width:min(440px,100%);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:20px 18px 16px!important;border:1px solid var(--ct-border,#ffffff16);border-radius:12px;background:var(--ct-solid,var(--theme-panel,#1c1a20));color:var(--ct-text,var(--theme-text,#f4f2f7));box-shadow:0 18px 55px #0005}
+:root body .channel-delete-confirm-dialog:not(#_c)>header{display:flex;align-items:center;justify-content:space-between;gap:12px;height:auto;min-height:0;margin:0 0 14px!important;padding:0!important;border:0;background:none}
+:root body .channel-delete-confirm-dialog:not(#_c) h2{margin:0;font-size:18px;font-weight:700}
+:root body .channel-delete-confirm-dialog:not(#_c)>header>button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:var(--ct-muted,var(--theme-muted,#b7b3bf));cursor:pointer}
+:root body .channel-delete-confirm-dialog:not(#_c)>p{margin:0!important;padding:0!important;color:var(--ct-text,var(--theme-text,#dcd8e2));font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+:root body .channel-delete-confirm-dialog:not(#_c)>footer{display:flex;justify-content:flex-end;gap:8px;margin:32px 0 0!important;padding:0!important;border:0;background:none}
+:root body .channel-delete-confirm-dialog:not(#_c)>footer>button{flex:none;width:auto;min-height:36px;padding:8px 13px;border:1px solid var(--ct-border,#ffffff17);border-radius:8px;background:var(--ct-hover,#ffffff12);color:inherit;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+:root body .channel-delete-confirm-dialog:not(#_c)>footer>button.danger{background:#d52d3d;border-color:transparent;color:white}
+:root body .channel-delete-confirm-dialog:not(#_c)>footer>button.primary{background:#625bea;border-color:transparent;color:white}
+:root body .channel-delete-confirm-dialog:not(#_c)>footer>button:hover{filter:brightness(1.1)}
+:root body .channel-delete-confirm-dialog:not(#_c) button:focus-visible{outline:2px solid var(--ct-accent,#8a82ff);outline-offset:3px}

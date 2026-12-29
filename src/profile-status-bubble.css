@@ -1,0 +1,31 @@
+.profile-status-bubble{position:absolute;z-index:3;top:100px;left:108px;right:16px;box-sizing:border-box;width:auto;max-width:none;margin:0!important;padding:10px 13px!important;border:1px solid #ffffff06;border-radius:20px;background:var(--profile-theme-bg,var(--theme-panel-alt,#26222f));color:var(--profile-theme-text,#f0edf5);box-shadow:0 2px 5px #0001;font-size:13px;font-weight:400;font-style:normal;line-height:1.4;text-align:left;min-width:0}
+.profile-status-bubble:before,.profile-status-bubble:after{content:'';position:absolute;background:inherit;border-radius:50%;pointer-events:none}.profile-status-bubble:before{width:14px;height:14px;left:10px;top:-9px}.profile-status-bubble:after{width:7px;height:7px;left:-5px;top:-17px}.profile-status-bubble>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+:root .community-member-profile:has(>.profile-status-bubble){padding-top:136px!important}
+:root .community-member-profile>.profile-status-bubble{top:81px;left:96px;right:12px;font-size:12px;padding:9px 12px!important}
+.dm-sidebar-profile>.profile-status-bubble{top:107px;left:106px;right:14px;font-size:12px}
+.dm-profile-card>.profile-status-bubble{top:115px;left:112px;right:14px;font-size:12px}
+.note-author-card:not(.community-member-profile)>.profile-status-bubble{top:108px;left:110px;right:14px;font-size:12px}
+.dm-person-panel>.profile-status-bubble{top:135px;left:112px;right:14px;font-size:12px}.dm-person-panel:has(>.profile-status-bubble)>.dm-person-body{padding-top:12px}
+.full-profile-avatar-wrap>.profile-status-bubble{top:42px;left:calc(100% + 16px);right:auto;width:clamp(150px,36vw,300px);font-size:14px;padding:11px 16px!important}
+@media(max-width:480px){.full-profile-avatar-wrap>.profile-status-bubble{width:calc(100vw - 155px);font-size:12px;left:calc(100% + 10px);padding:9px 12px!important}}
+.profile-status-bubble{background:color-mix(in srgb,var(--profile-theme-text,#eeeaf4) 7%,var(--profile-theme-bg,var(--theme-panel-alt,#211c2b)))!important}
+:root .profile-status-bubble{height:auto!important;min-height:0!important;max-height:68px!important;bottom:auto!important;right:auto!important;width:fit-content!important;max-width:calc(100% - 124px)!important;border-radius:22px!important;box-shadow:none!important}
+:root .community-member-profile>.profile-status-bubble{max-width:calc(100% - 110px)!important}
+:root .full-profile-avatar-wrap>.profile-status-bubble{width:max-content!important;max-width:min(300px,calc(100vw - 180px))!important}
+:root .profile-status-bubble:before{width:11px;height:11px;left:8px;top:-7px}:root .profile-status-bubble:after{width:6px;height:6px;left:-3px;top:-14px}
+:root .full-profile-avatar-wrap>.profile-status-bubble{font-size:12px!important;line-height:1.35!important;padding:7px 11px!important;border-radius:18px!important;max-height:52px!important}
+:root .full-profile-avatar-wrap>.profile-status-bubble .status-custom-emoji{width:1.1em!important;height:1.1em!important;min-width:1.1em!important}
+:root .full-profile-avatar-wrap>.profile-status-bubble:before{width:9px;height:9px;top:-6px;left:9px}
+:root .full-profile-avatar-wrap>.profile-status-bubble:after{width:5px;height:5px;top:-12px;left:0}
+:root .community-member-profile>.profile-status-bubble{top:24px!important}
+:root .note-author-card:not(.community-member-profile)>.profile-status-bubble{top:24px!important}
+:root .dm-sidebar-profile>.profile-status-bubble{top:42px!important}
+:root .dm-profile-card>.profile-status-bubble{top:50px!important}
+:root .dm-person-panel>.profile-status-bubble{top:65px!important}
+:root .full-profile-avatar-wrap>.profile-status-bubble{top:-16px!important}
+:root .profile-status-bubble:before{top:auto!important;bottom:-7px;left:9px}
+:root .profile-status-bubble:after{top:auto!important;bottom:-14px;left:0}
+:root .community-member-profile:has(>.profile-status-bubble){padding-top:112px!important}
+:root .profile-status-bubble{background:#292430!important;background-image:none!important;color:#f1edf5!important}
+/* Profile frame artwork must not obscure custom status text. */
+:root .profile-status-bubble{z-index:31}

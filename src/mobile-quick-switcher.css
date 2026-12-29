@@ -1,0 +1,21 @@
+.quick-switcher-close{display:none}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body>.quick-switcher-shade{position:fixed!important;inset:auto 0 auto!important;top:var(--quick-switcher-top,0px)!important;height:var(--quick-switcher-height,100dvh)!important;width:100%!important;z-index:400000!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;box-sizing:border-box!important;background:#0009;overflow:hidden!important}
+ :root body>.quick-switcher-shade>.quick-switcher-modal{position:relative!important;inset:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;min-height:0!important;width:min(520px,100%)!important;max-width:520px!important;height:auto!important;max-height:calc(var(--quick-switcher-height,100dvh) - 24px)!important;overflow:hidden!important;margin:0!important;padding:14px!important;border-radius:16px!important;box-sizing:border-box!important}
+ :root body .quick-switcher-modal>header{flex:none;min-height:48px!important;padding:8px 10px!important;gap:9px!important}
+ :root body .quick-switcher-modal>header input{min-width:0!important;font-size:16px!important;line-height:1.4!important;padding:4px 0!important}
+ :root body .quick-switcher-modal>header>kbd,:root body .quick-switcher-modal>footer{display:none!important}
+ :root body .quick-switcher-modal>header>.quick-switcher-close{display:grid;place-items:center;flex:none;width:30px;height:30px;padding:5px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+ .quick-switcher-close svg{width:18px;height:18px}
+ :root body .quick-switcher-modal .quick-switcher-hints{flex:none;display:flex;flex-wrap:wrap;gap:8px 12px;padding:10px 2px!important;margin:0!important;font-size:11px!important}
+ :root body .quick-switcher-modal .quick-switcher-results{min-height:0!important;max-height:none!important;flex:0 1 auto;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ :root body .quick-switcher-results button{touch-action:manipulation;min-height:52px!important}
+ :root body .dm-conversation-list>button{touch-action:manipulation}
+ :root body .dm-conversation-list>button>.dm-close,:root body .dm-conversation-list>button:hover>.dm-close{display:none!important;pointer-events:none!important}
+ :root body .dm-conversation-list>button>.dm-unread-badge{visibility:visible!important}
+ :root body.mobile-drawer-open .mooted-app>.dm-panel .dm-conversation-list{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:0 8px 16px!important;box-sizing:border-box}
+ :root body.mobile-drawer-open .mooted-app>.dm-panel .dm-conversation-list>button{flex:0 0 auto;height:52px!important;min-height:52px!important;margin:0!important;padding:8px 10px!important;gap:10px!important;border-radius:8px!important;transform:none!important;align-items:center!important}
+ :root body.mobile-drawer-open .mooted-app>.dm-panel .dm-conversation-list>button:has(small){height:58px!important;min-height:58px!important}
+ :root body.mobile-drawer-open .mooted-app>.dm-panel .dm-conversation-list>button>:is(.dm-avatar,.dm-list-group-avatar,.dm-list-avatar-stack){width:38px!important;height:38px!important;flex:0 0 38px!important}
+ :root body.mobile-drawer-open .mooted-app>.dm-panel .dm-heading{margin:0!important;padding:12px 16px 7px!important;min-height:38px!important;box-sizing:border-box;font-size:11px!important}
+}

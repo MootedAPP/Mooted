@@ -1,0 +1,79 @@
+/* User settings: one flat, quiet column. Rows sit straight on the page, with the label on the left and the control on
+   the right; only a thin line separates sections. Colours come from the theme variables the older layers define. */
+:root body .settings-mooted:not(#_s){--flat-line:var(--ct-border,var(--set-line,var(--theme-border,#35323c)));--flat-muted:var(--ct-muted,var(--set-muted,var(--theme-muted,#aaa4b1)));--flat-off:#5a5663;--flat-on:var(--mooted-settings-action,#625bea)}
+:root[data-theme=light] body .settings-mooted:not(#_s){--flat-off:#a29bad}
+
+/* Rows */
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.setting-select,.setting-action){
+  min-height:0!important;margin:0!important;padding:11px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;gap:24px!important}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.setting-select)>span{flex:1;min-width:0}
+:root body .settings-mooted:not(#_s) .settings-content .setting-select>.mooted-select{flex:none;width:min(280px,50%)!important;margin:0!important}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.setting-select,.setting-action,.privacy-switch-row) b{font-size:14px!important;font-weight:650!important;line-height:20px!important}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.setting-select,.setting-action,.privacy-switch-row,.privacy-visibility) small{font-size:13px!important;line-height:19px!important}
+:root body .settings-mooted:not(#_s) .settings-content .toggle-row{cursor:pointer}
+:root body .settings-mooted:not(#_s) .settings-content .toggle-row:has(input:disabled){cursor:default}
+:root body .settings-mooted:not(#_s) .settings-content .privacy-switches{gap:0;margin:6px 0 20px}
+:root body .settings-mooted:not(#_s) .settings-content .privacy-switch-row{padding:11px 0}
+
+:root body .settings-mooted:not(#_s) .settings-content .toggle-row>i{display:none}
+:root body .settings-mooted:not(#_s) .settings-content .settings-page-section{margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important}
+:root body .settings-mooted:not(#_s) .settings-content .privacy-visibility+:is(.section-copy,p){margin-top:6px!important}
+:root body .settings-mooted:not(#_s) .settings-content :is(.privacy-visibility,p,.section-copy)+.privacy-visibility{margin-top:22px}
+
+/* Switches */
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.privacy-switch-row)>input[type=checkbox]{
+  appearance:none!important;position:relative!important;display:block!important;flex:none!important;box-sizing:border-box!important;margin:0!important;padding:0!important;
+  width:44px!important;min-width:44px!important;max-width:44px!important;height:24px!important;min-height:24px!important;max-height:24px!important;
+  border:0!important;border-radius:999px!important;background:var(--flat-off)!important;box-shadow:none!important;cursor:inherit;transition:background .16s}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.privacy-switch-row)>input[type=checkbox]:checked{background:var(--flat-on)!important}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.privacy-switch-row)>input[type=checkbox]::before{content:none!important}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.privacy-switch-row)>input[type=checkbox]::after{
+  content:''!important;position:absolute!important;inset:2px auto auto 2px!important;width:20px!important;height:20px!important;border-radius:50%!important;transform:none!important;transition:transform .16s;
+  background:#fff!important}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.privacy-switch-row)>input[type=checkbox]:checked::after{
+  transform:translateX(20px)!important}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.privacy-switch-row)>input[type=checkbox]:disabled{opacity:.5}
+:root body .settings-mooted:not(#_s) .settings-content :is(.toggle-row,.privacy-switch-row)>input[type=checkbox]:focus-visible{outline:2px solid #aaa5ff!important;outline-offset:3px}
+
+/* Sections */
+:root body .settings-mooted:not(#_s) .settings-content .settings-page-section>header{margin:0 0 10px!important}
+:root body .settings-mooted:not(#_s) .settings-content .settings-page-section+.settings-page-section{margin-top:26px!important;padding-top:28px!important;border-top:1px solid var(--flat-line)!important}
+:root body .settings-mooted:not(#_s) .settings-content .settings-page-section h3{font-size:14px!important;font-weight:700!important;line-height:20px!important;margin:18px 0 4px!important}
+:root body .settings-mooted:not(#_s) .settings-content .settings-page-section>header+h3{margin-top:0!important}
+:root body .settings-mooted:not(#_s) .settings-content .section-copy{margin:0 0 6px!important;font-size:13px!important;line-height:19px!important;color:var(--flat-muted)!important}
+:root body .settings-mooted:not(#_s) .settings-content .settings-stack{gap:0}
+
+/* Radio lists read the same on every page */
+:root body .settings-mooted:not(#_s) .settings-content .privacy-visibility{border:0;margin:0;padding:0;min-width:0}
+:root body .settings-mooted:not(#_s) .settings-content .privacy-visibility legend{font-size:14px!important;line-height:20px;margin-bottom:4px}
+:root body .settings-mooted:not(#_s) .settings-content .privacy-visibility small{margin-top:2px;color:var(--flat-muted)}
+
+/* Notification sound */
+:root body .settings-mooted:not(#_s) .notification-sound-picker{padding:0;margin:0 0 20px;border:0;background:transparent;gap:12px}
+:root body .settings-mooted:not(#_s) .notification-sound-heading h3{margin:0!important}
+:root body .settings-mooted:not(#_s) .notification-upload-row{padding-top:0;border-top:0}
+:root body .settings-mooted:not(#_s) .notification-sound-actions .mooted-select{width:min(100%,320px)}
+:root body .settings-mooted:not(#_s) .notification-sound-actions>.notification-remove-clip{width:38px;justify-content:center;padding:0}
+
+/* Voice devices */
+:root body .settings-mooted:not(#_s) .settings-content .voice-device-fields>*{display:grid!important;justify-items:start!important;gap:6px!important;padding:0!important;border:0!important;background:transparent!important}
+:root body .settings-mooted:not(#_s) .settings-content .voice-device-fields .mooted-select{width:100%!important;max-width:none!important}
+
+/* Language & time */
+:root body .settings-mooted:not(#_s) .settings-content .language-time-settings{padding:0!important;max-width:none!important}
+:root body .settings-mooted:not(#_s) .settings-content .language-time-settings>p{font-size:13px;color:var(--flat-muted);margin:0 0 10px}
+:root body .settings-mooted:not(#_s) .settings-content .language-time-settings fieldset{margin:0!important;padding:0!important}
+
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+  :root body .settings-mooted:not(#_s)>.settings-content>.community-sidebar-scroll>div>:not(.settings-title,.settings-close,.plus-new-page){max-width:700px!important;padding-top:28px!important}
+  /* The whole menu scrolls as one list, with the links after the last page */
+  :root body .settings-mooted:not(#_s) .settings-sidebar nav section>b{padding:0 10px!important;margin:6px 0 4px!important;font-size:12px!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important}
+  :root body .settings-mooted:not(#_s) .settings-navigation-scroll nav:not(.settings-legal-links){padding-bottom:0!important}
+  :root body .settings-mooted:not(#_s) .settings-sidebar-bottom{padding-bottom:12px!important}
+}
+@media(max-width:480px){
+  :root body .settings-mooted:not(#_s) .settings-content .setting-select{flex-wrap:wrap;gap:8px!important}
+  :root body .settings-mooted:not(#_s) .settings-content .setting-select>span{flex-basis:100%;text-align:left;align-self:stretch}
+  :root body .settings-mooted:not(#_s) .settings-content .setting-select>.mooted-select{width:100%!important}
+}

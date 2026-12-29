@@ -8,8 +8,8 @@ Please do not open a public issue or post details until we have had a chance to 
 
 ## Supported versions
 
-We support the live service at [mooted.app](https://mooted.app). Once the source is published, support covers the current `main` branch and deployments built from it.
+We support the live service at [mooted.app](https://mooted.app). Support also covers the current `main` branch and deployments built from it.
 
 ## Deployment notes
 
-Operators of a self-hosted copy should read `docs/SELF-HOSTING.md`, `deploy/` and `SECURITY-HARDENING.md`. Never commit `.env` files, databases, backups or origin addresses.
+Operators of a self-hosted copy should read `docs/SELF-HOSTING.md` and `deploy/`. Never commit `.env` files, databases, backups or origin addresses.

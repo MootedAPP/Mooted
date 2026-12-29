@@ -1,0 +1,33 @@
+/* Beside names */
+.member-role-icon{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-left:7px;vertical-align:-4px;cursor:default}
+.member-role-icon img{display:block;width:100%!important;height:100%!important;margin:0!important;object-fit:contain;border-radius:3px}
+/* In role lists, where the colour dot would be */
+:root body i.role-mark-icon.role-mark-icon.role-mark-icon{display:inline-grid;place-items:center;flex:none;width:16px;height:16px;min-width:0;margin-block:0;border:0;border-radius:0;background:none;box-shadow:none}
+i.role-mark-icon img{display:block;width:16px!important;height:16px!important;margin:0!important;object-fit:contain;border-radius:3px}
+/* Role settings */
+.role-icon-field{display:flex;flex-direction:column;gap:8px;min-width:0;margin:18px 0 22px}
+.role-icon-field>.role-colour-label{font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;color:var(--text-normal,#eeeaf4)}
+.role-icon-field>small{font-size:13px;line-height:1.5;color:var(--text-muted,#aaa4b5);max-width:65ch}
+.role-icon-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:2px}
+.role-icon-preview{display:grid;place-items:center;flex:none;width:48px;height:48px;margin-right:4px;border-radius:10px;background:#ffffff0d;color:#8d8797}
+.role-icon-preview img{display:block;width:32px!important;height:32px!important;margin:0!important;object-fit:contain;border-radius:4px}
+.role-icon-preview.empty{background:none;border:1.5px dashed #ffffff2e}
+.role-icon-preview svg{width:22px;height:22px}
+:root body .role-icon-row.role-icon-row>button{width:auto;min-width:0;height:36px;min-height:36px;margin:0;padding:0 14px;border:0;border-radius:8px;background:#ffffff14;color:#f1eef6;font-size:14px;font-weight:600;line-height:1;cursor:pointer}
+:root body .role-icon-row.role-icon-row>button:hover:not(:disabled){background:#ffffff22}
+:root body .role-icon-row.role-icon-row>button.role-icon-remove{background:none;color:#ff8d92}
+:root body .role-icon-row.role-icon-row>button.role-icon-remove:hover:not(:disabled){background:#ff5c6418}
+.role-icon-error{margin:0;font-size:13px;color:#ff8d92}
+:root[data-theme=light] .role-icon-preview{background:#0000000a;color:#6b6675}
+:root[data-theme=light] .role-icon-preview.empty{background:none;border-color:#0000003d}
+:root[data-theme=light] body .role-icon-row.role-icon-row>button{background:#00000012;color:#27232e}
+:root[data-theme=light] body .role-icon-row.role-icon-row>button:hover:not(:disabled){background:#0000001f}
+:root[data-theme=light] :is(body .role-icon-row.role-icon-row>button.role-icon-remove,.role-icon-error){background:none;color:#b3262e}
+/* The profile chip fixes its colour dot at 12px; an icon needs a little more room. */
+:root body :is(.community-profile-roles>.profile-role-chip,.full-profile-roles>span) i.role-mark-icon.role-mark-icon{display:inline-grid!important;width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;max-width:16px!important;max-height:16px!important;flex:0 0 16px!important;border-radius:0!important;background:none!important}
+/* The role's name while pointing at its icon */
+.role-icon-tip{position:fixed;left:0;top:0;z-index:1200000;box-sizing:border-box;max-width:260px;padding:7px 12px;border:1px solid var(--mooted-tooltip-border);border-radius:8px;background:var(--mooted-tooltip-bg);color:var(--mooted-tooltip-text);box-shadow:0 6px 18px #00000073;font:650 14px/18px Inter,ui-sans-serif,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;text-align:center;pointer-events:none}
+.role-icon-tip::after{content:"";position:absolute;top:100%;left:var(--role-tip-arrow,50%);margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--mooted-tooltip-bg)}
+.role-icon-tip[data-under]::after{top:auto;bottom:100%;border:6px solid transparent;border-top:0;border-bottom-color:var(--mooted-tooltip-bg)}
+/* Before a role's heading in the member list */
+:root body .member-group-header>i.role-mark-icon.role-mark-icon.role-mark-icon{margin-inline:0 6px;vertical-align:-3px}

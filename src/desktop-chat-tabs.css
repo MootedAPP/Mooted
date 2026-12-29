@@ -1,0 +1,191 @@
+.desktop-chat-tabs{position:relative;z-index:110;display:flex;align-items:stretch;flex:0 0 36px;min-height:36px;max-height:36px;order:-100;background:#19171f;border-bottom:1px solid #302b39;padding:3px 8px 0;gap:4px}
+.desktop-chat-tab-list{display:flex;align-items:stretch;min-width:0;overflow-x:auto;scrollbar-width:none;gap:4px}.desktop-chat-tab-list::-webkit-scrollbar{display:none}
+.desktop-chat-tab{display:flex;align-items:center;flex:none;max-width:220px;min-width:110px;background:#24212b;border-radius:8px 8px 0 0;color:#a9a3b3}.desktop-chat-tab.selected{background:#302b3b;color:#f4f0fa;box-shadow:inset 0 2px #8f7bff}.desktop-chat-tab button{border:0;background:none;color:inherit;cursor:pointer}.desktop-chat-tab-open{display:flex;align-items:center;gap:8px;padding:0 7px 0 10px;min-width:0;height:32px;font-family:inherit;font-size:11px;font-weight:650;line-height:1.2}.desktop-chat-tab-open>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.desktop-chat-tab-open>svg,.desktop-chat-tab-open>img{width:18px;height:18px;flex:none;border-radius:50%;object-fit:cover}.desktop-chat-tab-close{display:grid;place-items:center;width:25px;height:26px;margin:0 3px 0 auto;border-radius:5px}.desktop-chat-tab-close>svg{width:12px;height:12px}.desktop-chat-tab-close:hover{background:#ffffff12;color:white}.desktop-chat-tab-add{display:grid;place-items:center;flex:0 0 30px;height:30px;padding:0;border:0;border-radius:6px;background:none;color:#aaa2b6;cursor:pointer}.desktop-chat-tab-add:hover{background:#332e3d;color:white}.desktop-chat-tab-add svg{width:17px;height:17px}.desktop-chat-tabs-hint{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px;color:#938a9f;padding:0 5px}.desktop-chat-tabs-hint>svg{width:14px;height:14px}
+.desktop-chat-tab-picker{position:absolute;z-index:1000;top:calc(100% + 5px);left:8px;width:min(320px,calc(100% - 16px));padding:12px;border:1px solid #484052;border-radius:10px;background:#24202c;box-shadow:0 12px 35px #0009;color:#f2edf8}.desktop-chat-tab-picker h3{margin:0 0 10px;font-size:13px}.desktop-chat-tab-picker label{display:flex;align-items:center;gap:8px;padding:8px;background:#18151f;border:1px solid #494052;border-radius:6px}.desktop-chat-tab-picker label svg{width:15px;height:15px;color:#aaa}.desktop-chat-tab-picker input{width:100%;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:11px}.desktop-chat-tab-picker>div{max-height:280px;overflow-y:auto;margin-top:7px}.desktop-chat-tab-picker button{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:8px;border:0;border-radius:6px;background:none;color:inherit;text-align:left;font:inherit;font-size:12px;cursor:pointer}.desktop-chat-tab-picker button:hover{background:#37303f}.desktop-chat-tab-picker button>svg,.desktop-chat-tab-picker button>img{width:19px;height:19px;flex:none;object-fit:cover;border-radius:50%}.desktop-chat-tab-picker button>span{flex:1;min-width:0}.desktop-chat-tab-picker small{display:block;color:#a69caf;font-size:10px}.desktop-chat-tab-picker p{font-size:12px;color:#a69caf}.desktop-chat-tab-picker>.desktop-chat-pin-current{color:#c5b5ff;margin-top:7px}.desktop-chat-tabs button:focus-visible{outline:2px solid #b5a0ff;outline-offset:-2px}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){.desktop-chat-tabs{display:none!important}}
+/* Span the full workspace after the server banner/sidebar, including member rails. */
+.mooted-app>.desktop-chat-tabs{position:absolute;top:0;right:0;width:auto;height:36px;max-height:36px;box-sizing:border-box}
+.desktop-chat-tab[data-drop=before]{box-shadow:inset 3px 0 #b2a0ff}.desktop-chat-tab[data-drop=after]{box-shadow:inset -3px 0 #b2a0ff}.desktop-chat-tab[draggable=true]{cursor:grab}.desktop-chat-tab[draggable=true]:active{cursor:grabbing}
+@media(min-width:768px){.mooted-app:has(>.desktop-chat-tabs)>:is(.community-view,.dm-view,.notes-view,.friends-view,.mooted-forum,.discover-view,.plus-reference,.community-members,.activity-panel){margin-top:36px!important;min-height:0}}
+@media(max-width:1023px) and (pointer:coarse){.mooted-app:has(>.desktop-chat-tabs)>:is(.community-view,.dm-view,.notes-view,.friends-view,.mooted-forum,.discover-view,.plus-reference,.community-members,.activity-panel){margin-top:0!important}}
+.desktop-chat-tab{touch-action:none;user-select:none;-webkit-user-select:none}.desktop-chat-tab-open{cursor:grab!important}.desktop-chat-tab-open:active{cursor:grabbing!important}.desktop-chat-tab img{pointer-events:none;-webkit-user-drag:none}
+/* Notes used a full-height panel before the desktop tab strip was added. */
+@media(min-width:768px){.mooted-app:has(>.desktop-chat-tabs)>.notes-view{height:auto!important;align-self:stretch;min-height:0}}
+/* Keep the scrolling member list below both the tabs and shared channel header. */
+@media(min-width:768px){
+ .mooted-app:has(>.desktop-chat-tabs)>.community-members:not(.dm-search-results){margin-top:85px!important;padding-top:9px!important;height:auto!important;min-height:0!important;align-self:stretch}
+}
+
+@media(min-width:768px){.mooted-app:has(>.desktop-chat-tabs)>:is(.discover-view,.plus-reference){height:auto!important;align-self:stretch;min-height:0}}
+
+/* Give desktop channel names and their controls a little more room. */
+.community-channel-list .community-channel-row:is(:hover,:focus-within,.channel-selected:not(_))>.channel-cog{display:grid!important;flex:0 0 26px;width:26px;padding:0;align-self:flex-start}
+.community-channel-list .community-channel-row.channel-selected:not(_){border-radius:6px}
+:root:not([data-theme="light"]) .community-channel-list .community-channel-row:is(:hover,:focus-within){background:#2b2732!important;border-radius:6px}
+:root:not([data-theme="light"]) .community-channel-list .community-channel-row.channel-selected:not(_){background:#39343f!important;border-radius:6px;box-shadow:inset 0 0 0 1px #ffffff07}
+:root:not([data-theme="light"]) .community-channel-list .community-channel-row.channel-selected:not(_)>button{background:transparent!important}
+:root:not([data-theme="light"]) .community-channel-list .community-channel-row:is(:hover,:focus-within) .community-channel-icon{--channel-lock-bg:#2b2732}
+:root:not([data-theme="light"]) .community-channel-list .community-channel-row.channel-selected:not(_) .community-channel-icon{--channel-lock-bg:#39343f}
+.community-channel-list .community-channel-row>.channel-cog svg{width:14px;height:14px}
+@media(min-width:1024px),(min-width:768px) and (pointer:fine){
+ .mooted-app .community-channel-list .community-channel-row{margin:2px 0;transform:none!important;box-sizing:border-box;border:1px solid transparent;background-clip:padding-box}
+ .mooted-app .community-channel-list .community-channel-row>button:first-child{height:34px;min-height:34px;font-size:13px;gap:9px}
+ .mooted-app .community-channel-list .community-channel-row>.channel-cog{height:34px}
+ .mooted-app .community-channel-list .community-channel-row>button:first-child>.community-channel-icon{width:19px;height:21px;flex-basis:19px}
+ .mooted-app .community-channel-list .community-channel-row>button:first-child>.community-channel-icon>svg:first-child{width:19px!important;height:19px!important}
+}
+.desktop-chat-tab-add:disabled{opacity:.35;cursor:default}
+.desktop-chat-tab .desktop-tab-community-initials,.desktop-chat-tab-picker .desktop-tab-community-initials{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;background:#8670b433;color:inherit;font-size:8px;font-weight:800;line-height:1}
+
+/* Shared inbox and help controls sit immediately before the clock. */
+.desktop-chat-utilities{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.mooted-app .desktop-chat-utilities>.notification-inbox-trigger,.mooted-app .desktop-chat-utilities>.desktop-chat-help{display:grid;place-items:center;flex:none;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:#aaa2b6;text-decoration:none;cursor:pointer}
+.desktop-chat-utilities>.notification-inbox-trigger>svg,.desktop-chat-help>svg{width:19px;height:19px}
+.mooted-app .desktop-chat-utilities>.notification-inbox-trigger:hover,.mooted-app .desktop-chat-utilities>.desktop-chat-help:hover{background:#ffffff12;color:#f4f0fa}
+.desktop-chat-help:focus-visible{outline:2px solid #b5a0ff;outline-offset:-2px}
+.mooted-app:has(>.desktop-chat-tabs) .notification-inbox-trigger:not(.desktop-chat-utilities>.notification-inbox-trigger){display:none!important}
+/* Full-width workspace tabs. The grid below starts beneath the entire strip. */
+@media(min-width:1024px),(min-width:768px) and (pointer:fine){
+ .mooted-app:has(>.desktop-chat-tabs){position:relative;padding-top:68px;box-sizing:border-box}
+ .mooted-app>.desktop-chat-tabs{left:0!important;right:0;top:0;height:68px;min-height:68px;max-height:68px;width:100%;padding:8px 12px;gap:10px;align-items:center;background:var(--bg-tertiary,#15131c)}
+ .mooted-app:has(>.desktop-chat-tabs)>:is(.community-view,.dm-view,.notes-view,.friends-view,.mooted-forum,.discover-view,.plus-reference,.community-members,.activity-panel){margin-top:0!important}
+ .mooted-app>.community-view.members-open~.community-members:not(.dm-search-results),
+ .mooted-app:has(>.desktop-chat-tabs)>.community-members:not(.dm-search-results){margin-top:49px!important;padding-top:9px!important;height:auto!important;min-height:0;align-self:stretch}
+ .desktop-chat-tab-list{gap:8px;flex:0 1 auto;align-items:center;min-height:52px}
+ .desktop-chat-tab{height:50px;min-width:155px;max-width:240px;flex:0 0 clamp(155px,15vw,240px);border:1px solid #ffffff0d;border-radius:11px;background:var(--bg-secondary,#211e2a);box-sizing:border-box;transition:border-color .15s,background .15s}
+ .desktop-chat-tab.selected{background:var(--bg-secondary,#282335);border-color:#8f7bff;box-shadow:inset 0 0 0 1px #8f7bff;color:#f4f0fa}
+ .desktop-chat-tab-open{height:48px;flex:1;gap:9px;padding:6px 5px 6px 9px;text-align:left}
+ .desktop-chat-tab-open>svg,.desktop-chat-tab-open>img,.desktop-chat-tab .desktop-tab-community-initials{width:30px;height:30px;border-radius:8px;flex:none}
+ .desktop-chat-tab .desktop-tab-community-initials{font-size:11px}
+ .desktop-chat-tab-open>.desktop-tab-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+ .desktop-tab-copy>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700}
+ .desktop-tab-copy>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:400;opacity:.65}
+ .desktop-chat-tab-close{width:20px;height:24px;flex:none;padding:0;align-self:center;opacity:0}
+ .desktop-chat-tab:hover .desktop-chat-tab-close,.desktop-chat-tab:focus-within .desktop-chat-tab-close{opacity:1}
+ .desktop-chat-tab-add{height:36px;flex-basis:36px;border:1px solid #ffffff22;border-radius:10px}
+ .desktop-chat-utilities{height:48px;gap:5px;padding:0 8px;border:1px solid #ffffff0d;border-radius:11px;background:var(--bg-secondary,#211e2a)}
+ .desktop-chat-tab-picker{top:calc(100% + 4px)}
+}
+@media(min-width:1024px),(min-width:768px) and (pointer:fine){
+ .mooted-app:has(>.desktop-chat-tabs){padding-top:50px}
+ .mooted-app>.desktop-chat-tabs{height:50px;min-height:50px;max-height:50px;padding:5px 9px;gap:7px}
+ .desktop-chat-tab-list{min-height:40px;gap:6px}
+ .desktop-chat-tab{height:38px;min-width:125px;max-width:195px;flex-basis:clamp(125px,13vw,195px);border-radius:8px}
+ .desktop-chat-tab-open{height:36px;padding:4px 4px 4px 7px;gap:7px}
+ .desktop-chat-tab-open>svg,.desktop-chat-tab-open>img,.desktop-chat-tab .desktop-tab-community-initials{width:24px;height:24px;border-radius:6px}
+ .desktop-chat-tab-open>.desktop-tab-copy{gap:2px}
+ .desktop-tab-copy>b{font-size:11px}.desktop-tab-copy>small{font-size:9px}
+ .desktop-chat-tab-add{height:29px;flex-basis:29px;border-radius:8px}
+ .desktop-chat-utilities{height:36px;padding:0 5px;border-radius:8px;gap:3px}
+}
+.desktop-chat-tab-open>.mooted-channel-tile{flex:0 0 24px;width:24px;height:24px;overflow:visible;white-space:normal}
+.desktop-chat-tab-picker button>.mooted-channel-tile{overflow:visible;flex:0 0 24px;width:24px;height:24px}
+/* Clock, inbox and help share the active theme surface. */
+.mooted-app .desktop-chat-utilities{background:var(--ct-raised,var(--theme-panel-alt,#211e2a))!important;border-color:var(--ct-border,var(--theme-border,#ffffff0d))!important;color:var(--ct-text,var(--theme-text,#e6e2ed))}
+.mooted-app .desktop-chat-utilities :is(.desktop-calendar,.desktop-clock){color:inherit}
+.mooted-app .desktop-chat-utilities :is(.notification-inbox-trigger,.desktop-chat-help),.mooted-app .desktop-chat-utilities .desktop-clock>span{color:var(--ct-muted,var(--theme-muted,#a9a3b3))!important}
+.mooted-app .desktop-chat-utilities :is(.desktop-clock,.notification-inbox-trigger,.desktop-chat-help):hover,.mooted-app .desktop-chat-utilities .desktop-clock[aria-expanded=true]{background:var(--ct-hover,var(--theme-hover,#ffffff12))!important;color:var(--ct-text,var(--theme-text,#f4f0fa))!important}
+/* Tab typography is independent of the currently open workspace. */
+:root .mooted-app .desktop-chat-tabs .desktop-chat-tab-open,:root .mooted-app .desktop-chat-tabs .desktop-tab-copy{font-family:'DM Sans',sans-serif!important;font-style:normal!important;letter-spacing:normal!important;text-transform:none!important}
+:root .mooted-app .desktop-chat-tabs .desktop-tab-copy>b{font-family:inherit!important;font-size:11px!important;font-weight:700!important;line-height:1.2!important;font-style:normal!important;letter-spacing:normal!important}
+:root .mooted-app .desktop-chat-tabs .desktop-tab-copy>small{font-family:inherit!important;font-size:9px!important;font-weight:400!important;line-height:1.2!important;font-style:normal!important;letter-spacing:normal!important}
+.desktop-tab-copy>small:has(.tab-presence-online){display:flex;align-items:center;gap:4px}
+.desktop-tab-copy>small>i{width:5px;height:5px;border-radius:50%;flex:0 0 5px;display:inline-block}
+.desktop-tab-copy>small>.tab-presence-online{background:#35c990}.desktop-tab-copy>small>.tab-presence-offline{background:var(--ct-muted,var(--theme-muted,#938b9e));margin-left:3px}
+.mooted-app>.desktop-chat-tabs{min-width:0;max-width:100%}
+.desktop-chat-tabs .desktop-chat-tab-list{flex:0 1 auto;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+.desktop-chat-tabs .desktop-chat-tab{flex-shrink:0}
+.desktop-chat-tabs .desktop-chat-tab-open{overflow:hidden;cursor:pointer!important}
+@media(min-width:768px) and (max-width:1100px){
+ .desktop-chat-tabs .desktop-chat-tab{min-width:112px;flex-basis:140px}
+ .desktop-chat-tabs .desktop-chat-utilities{gap:0;padding-inline:3px}
+ .desktop-chat-tabs .desktop-clock>span{display:none}
+}
+/* Keep the right rail inside the viewport on compact desktop windows. */
+@media(min-width:768px) and (max-width:1200px) and (pointer:fine){
+ :root .mooted-app.community-mode{min-width:0;max-width:100%;grid-template-columns:64px min(var(--chat-sidebar-width,230px), max(170px, var(--chat-sidebar-limit))) minmax(0,1fr) 220px!important}
+ :root .mooted-app.community-mode:not(:has(>.community-members)){grid-template-columns:64px min(var(--chat-sidebar-width,230px), max(170px, var(--chat-sidebar-limit))) minmax(0,1fr)!important}
+ .mooted-app.community-mode>:is(.community-view,.community-members,.dm-panel){min-width:0;max-width:100%;box-sizing:border-box}
+ .mooted-app.community-mode>.community-members{width:auto!important;overflow-x:hidden}
+ .mooted-app.community-mode .community-channel-header{min-width:0;max-width:100%;box-sizing:border-box}
+ /* The member rail starts below this shared toolbar. Do not cap the toolbar
+    at the message column's width and leave the rail's header space empty. */
+ :root .mooted-app.community-mode>.community-view.members-open>.community-channel-header{width:calc(100% + 220px);max-width:none}
+ :root .mooted-app.community-mode .community-channel-header>b{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ :root .mooted-app.community-mode .community-channel-header>button{flex-shrink:0}
+ :root .mooted-app.community-mode .community-channel-header>.community-search-wrap{min-width:128px;flex:0 1 180px}
+ .mooted-app.community-mode .community-search-wrap{min-width:0;flex:0 1 180px}
+}
+.desktop-chat-tabs .desktop-chat-tab-list{width:max-content;max-width:100%;flex:0 1 auto;padding:1px;box-sizing:border-box}
+.desktop-chat-tabs .desktop-chat-tab{width:clamp(125px,13vw,195px);flex:0 0 auto}
+.desktop-chat-tabs .desktop-chat-tab.selected{border:1px solid #8f7bff80;box-shadow:none}
+@media(min-width:768px) and (max-width:1100px){.desktop-chat-tabs .desktop-chat-tab{width:140px;flex-basis:auto}}
+/* The empty-tab hint must not inherit different Home/server typography. */
+:root .mooted-app .desktop-chat-tabs .desktop-chat-tabs-hint{font-family:'DM Sans',sans-serif!important;font-size:11px!important;font-weight:400!important;font-style:normal!important;line-height:1.2!important;letter-spacing:normal!important;text-transform:none!important}
+/* Keep each presence dot with its own count and separate the two groups. */
+.desktop-tab-copy>small:has(.tab-presence-online){display:flex;align-items:center;gap:8px}
+.desktop-tab-copy .tab-presence-count{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none}
+.desktop-tab-copy .tab-presence-count>i{display:block;width:5px;height:5px;border-radius:50%;flex:0 0 5px;margin:0}
+.desktop-tab-copy .tab-presence-count>.tab-presence-online{background:#35c990}
+.desktop-tab-copy .tab-presence-count>.tab-presence-offline{background:var(--ct-muted,var(--theme-muted,#938b9e))}
+/* Desktop app update button (DesktopUpdateButton): muted until something happens; green when an update is ready. */
+.mooted-app .desktop-chat-utilities>.desktop-update-button{font:inherit}
+.mooted-app .desktop-chat-utilities>.desktop-update-button[aria-disabled=true]{cursor:default}
+.mooted-app .desktop-chat-utilities>.desktop-update-button[data-update=checking]>svg{animation:desktop-update-spin 1s linear infinite}
+.mooted-app .desktop-chat-utilities>.desktop-update-button[data-update=downloading]>svg{animation:desktop-update-pulse 1.4s ease-in-out infinite}
+.mooted-app .desktop-chat-utilities>.desktop-update-button:is([data-update=ready],[data-update=latest]){color:#23a55a!important}
+.mooted-app .desktop-chat-utilities>.desktop-update-button[data-update=ready]{background:rgb(35 165 90 / 16%)!important}
+.mooted-app .desktop-chat-utilities>.desktop-update-button[data-update=ready]:hover{background:rgb(35 165 90 / 26%)!important;color:#2dc26b!important}
+.mooted-app .desktop-chat-utilities>.desktop-update-button[data-update=failed]{color:#f0b232!important}
+@keyframes desktop-update-spin{to{transform:rotate(360deg)}}
+@keyframes desktop-update-pulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.mooted-app .desktop-chat-utilities>.desktop-update-button>svg{animation:none!important}}
+/* The window behind the panels matches the tab bar. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:has(>.desktop-chat-tabs){background:var(--ct-layer-rail,var(--bg-tertiary,#121118))!important}
+ :root[data-theme=light] body .mooted-app:has(>.desktop-chat-tabs){background:var(--ct-layer-rail,var(--theme-panel,#faf9fc))!important}
+}
+/* No seams around the curved join beneath enabled tabs. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app:has(>.desktop-chat-tabs)>.dm-panel{border-top:0!important;border-left:0!important;box-shadow:none!important}
+}
+/* Tint only the outer chrome; workspace surfaces keep the original gradient. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app:has(>.desktop-chat-tabs){background:var(--ct-gradient) no-repeat!important}
+ :root[data-colour-theme=true]:has(.mooted-app) body .mooted-app.mooted-app:has(>.desktop-chat-tabs)>:is(.desktop-chat-tabs,.server-rail){background:var(--ct-layer-rail)!important;backdrop-filter:none!important}
+}
+
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+}
+
+/* Start the member rail divider below the channel header, including with tabs. */
+@media(min-width:768px) and (pointer:fine),(min-width:1024px){
+ :root body .mooted-app>.community-view.members-open~.community-members:not(.dm-search-results){margin-top:58px!important;padding-top:14px!important}
+}
+
+
+@media (min-width: 768px) and (pointer: fine), (min-width: 1024px) {
+  :root body .mooted-app > .community-members:not(.dm-search-results) {
+    --member-scroll-thumb: var(--ct-muted, #aaa4b3);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--member-scroll-thumb) 48%, transparent) transparent;
+  }
+  @supports selector(::-webkit-scrollbar) {
+    :root body .mooted-app > .community-members:not(.dm-search-results) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    .mooted-app > .community-members:not(.dm-search-results)::-webkit-scrollbar { width: 8px; }
+    .mooted-app > .community-members:not(.dm-search-results)::-webkit-scrollbar-track { background: transparent; }
+    .mooted-app > .community-members:not(.dm-search-results)::-webkit-scrollbar-thumb {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--member-scroll-thumb) 48%, transparent);
+      background-clip: padding-box;
+    }
+    .mooted-app > .community-members:not(.dm-search-results)::-webkit-scrollbar-thumb:hover {
+      background-color: color-mix(in srgb, var(--member-scroll-thumb) 74%, transparent);
+    }
+    .mooted-app > .community-members:not(.dm-search-results)::-webkit-scrollbar-button { display: none; }
+  }
+}

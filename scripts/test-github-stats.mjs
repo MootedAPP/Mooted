@@ -1,0 +1,40 @@
+// GitHub connection stats: fetched once, kept, refreshed in the background, and never break a profile.
+import assert from 'node:assert/strict';
+import Database from 'better-sqlite3';
+process.env.GITHUB_CONNECTION_CLIENT_ID = 'id';
+process.env.GITHUB_CONNECTION_CLIENT_SECRET = 'secret';
+const { registerGitHubConnections } = await import('../src/github-connections-api.js');
+const db = new Database(':memory:');
+db.exec(`CREATE TABLE users(id INTEGER PRIMARY KEY);INSERT INTO users VALUES(1),(2),(3);
+  CREATE TABLE github_connections(user_id INTEGER NOT NULL,github_id TEXT PRIMARY KEY NOT NULL,login TEXT NOT NULL,visible INTEGER NOT NULL DEFAULT 1);
+  INSERT INTO github_connections VALUES(1,'10','old-name',1),(2,'20','hidden',0),(3,'30','gone',1);`);
+const app = Object.fromEntries(['use', 'get', 'post', 'patch', 'delete'].map(name => [name, () => {}]));
+const setup = () => registerGitHubConnections({ app, db, requireUser() {}, sessionKey: () => 'x', siteOrigin: 'http://localhost' });
+setup();
+const profile = setup(); // starting twice must not add the columns twice
+let calls = [], followers = 3;
+globalThis.fetch = async (url, options) => {
+  calls.push(url);
+  assert.match(options.headers.Authorization, /^Basic /);
+  if (url.endsWith('/30')) return { ok: false, json: async () => ({ message: 'Not Found' }) };
+  return { ok: true, json: async () => ({ id: 10, login: 'new-name', created_at: '2011-01-25T18:44:36Z', public_repos: 8, followers }) };
+};
+assert.equal(profile(1)[0].stats, null);
+await Promise.all([profile.refresh(1), profile.refresh(1)]);
+assert.deepEqual(calls, ['https://api.github.com/user/10'], 'two viewers at once share one request');
+assert.deepEqual(profile(1), [{ login: 'new-name', visible: true, stats: { since: '2011-01-25T18:44:36.000Z', repos: 8, followers: 3 } }]);
+await profile.refresh(1);
+assert.equal(calls.length, 1, 'fresh numbers are not asked for again');
+db.prepare('UPDATE github_connections SET stats_at=1 WHERE github_id=?').run('10');
+followers = 4;
+await profile.refresh(1);
+await new Promise(resolve => setTimeout(resolve, 20));
+assert.equal(calls.length, 2);
+assert.equal(profile(1)[0].stats.followers, 4);
+await profile.refresh(2);
+assert.equal(calls.length, 2, 'hidden connections are not looked up');
+await profile.refresh(3);
+await profile.refresh(3);
+assert.equal(calls.length, 3, 'a failure is not retried straight away');
+assert.deepEqual(profile(3), [{ login: 'gone', visible: true, stats: null }]);
+console.log('GitHub stats checks passed');

@@ -1,0 +1,21 @@
+/* User Settings › Windows settings (desktop-settings.jsx). Toggles reuse .toggle-row from the other settings pages. */
+.desktop-settings .toggle-row.is-disabled{opacity:.5}
+.desktop-settings .toggle-row.is-disabled input{cursor:not-allowed}
+.desktop-settings-loading{color:var(--ct-muted,#a9a3b3)}
+.desktop-settings-game{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--ct-hover,rgb(255 255 255 / 4%))}
+.desktop-settings-game-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,#625bea,#8b5cf6);color:#fff}
+.desktop-settings-game-icon svg{width:22px;height:22px}
+.desktop-settings-game-icon:has(img){background:rgb(0 0 0 / 25%)}
+.desktop-settings-game-icon img{width:32px;height:32px;object-fit:contain}
+.desktop-settings-game>span:nth-child(2){display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.desktop-settings-game small{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ct-muted,#a9a3b3)}
+.desktop-settings-game b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desktop-settings :is(.desktop-settings-game,.desktop-settings-hidden-games,.desktop-settings-restart,.desktop-settings-version) button{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 12px;border:0;border-radius:6px;background:var(--ct-raised,#3a3546);color:var(--ct-text,#f3f0f7);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.desktop-settings :is(.desktop-settings-game,.desktop-settings-hidden-games,.desktop-settings-restart,.desktop-settings-version) button:hover{filter:brightness(1.15)}
+.desktop-settings button svg{width:15px;height:15px}
+.desktop-settings-hidden-games{margin-top:12px}
+.desktop-settings-hidden-games h3{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ct-muted,#a9a3b3)}
+.desktop-settings-hidden-games ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.desktop-settings-hidden-games li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:6px;background:var(--ct-hover,rgb(255 255 255 / 4%))}
+.desktop-settings-restart{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:10px 14px;border-radius:8px;background:rgb(240 178 50 / 14%);color:#f6d48a}
+.desktop-settings .desktop-settings-restart button{background:#f0b232;color:#1d1a10}

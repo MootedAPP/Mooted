@@ -1,0 +1,249 @@
+/* Day 2 batch (21 Nov 2026): pickers */
+/* Tasks 16-17: one popout frame for the emoji and GIF pickers - tab bar, rounded search, dark category
+   rail, large-emoji grid, darker footer, and a tile landing view for GIFs.
+   `:not(#_p)` lifts these rules over the many older !important layers in overrides.css. */
+
+.mooted-emoji-picker:not(#_p){
+  --pk-bg:var(--ct-raised,var(--theme-panel,#26242c));
+  --pk-text:var(--ct-text,var(--theme-text,#f2f0f5));
+  --pk-muted:var(--ct-muted,var(--theme-muted,#aca7b5));
+  --pk-border:var(--ct-border,var(--theme-border,#3a3741));
+  --pk-rail:var(--theme-panel-alt,color-mix(in srgb,var(--pk-bg),#000 32%));
+  --pk-field:var(--theme-panel-alt,color-mix(in srgb,var(--pk-bg),#000 24%));
+  --pk-hover:color-mix(in srgb,var(--pk-text) 8%,transparent);
+  --pk-pill:color-mix(in srgb,var(--pk-text) 13%,transparent);
+  --pk-accent:var(--ct-accent,var(--theme-accent,#625bea));
+  box-sizing:border-box!important;
+  padding:0!important;
+  border:1px solid var(--pk-border)!important;
+  border-radius:10px!important;
+  background:var(--pk-bg)!important;
+  color:var(--pk-text)!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:50px 64px minmax(0,1fr) 46px!important;
+  overflow:hidden!important;
+  font-family:inherit;
+}
+
+/* Outer size: about 590 x 690, shrinking to fit smaller windows. Mobile keeps its bottom sheet. */
+@media (min-width:768px){
+  .mooted-emoji-picker:not(#_p):not(.mobile-app-sheet *):is(.server-composer-emoji,.dm-composer-emoji,.notes-emoji-picker,.server-message-emoji,.dm-message-emoji-picker,.forum-regular-reaction-menu,.portal-message-emoji){
+    width:min(590px,calc(100vw - 32px))!important;
+    max-width:calc(100vw - 32px)!important;
+    height:min(690px,calc(100dvh - 150px))!important;
+    max-height:calc(100dvh - 24px)!important;
+    box-shadow:0 16px 48px rgba(0,0,0,.5)!important;
+  }
+  /* Centred reaction pickers have the whole window to work with. */
+  .mooted-emoji-picker:not(#_p):not(.mobile-app-sheet *):is(.forum-regular-reaction-menu,.portal-message-emoji){height:min(690px,calc(100dvh - 48px))!important}
+  .forum-reaction-picker:has(>.forum-regular-reaction-menu){max-width:calc(100vw - 24px)}
+}
+
+/* Tab bar */
+.mooted-emoji-picker:not(#_p)>header{
+  height:auto!important;min-height:0!important;margin:0!important;
+  padding:12px 16px 4px!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;
+  display:flex!important;align-items:center!important;gap:6px!important;
+}
+.mooted-emoji-picker:not(#_p)>header>button{
+  display:block!important;flex:none!important;
+  width:auto!important;height:30px!important;min-height:0!important;
+  padding:0 10px!important;border:0!important;border-radius:6px!important;
+  background:transparent!important;color:var(--pk-muted)!important;
+  font-size:14px!important;font-weight:700!important;line-height:30px!important;font-family:inherit!important;
+  cursor:pointer;
+}
+.mooted-emoji-picker:not(#_p)>header>button:hover{background:var(--pk-hover)!important;color:var(--pk-text)!important}
+.mooted-emoji-picker:not(#_p)>header>button.active{background:var(--pk-pill)!important;color:var(--pk-text)!important}
+
+/* Search row (shared look for both tabs) */
+.mooted-emoji-picker:not(#_p) .mooted-emoji-search{
+  box-sizing:border-box!important;min-width:0;
+  padding:12px 12px 12px 16px!important;
+  border:0!important;border-bottom:1px solid var(--pk-border)!important;
+  background:transparent!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) 40px!important;align-items:center!important;gap:10px!important;
+}
+.mooted-emoji-picker:not(#_p) :is(.mooted-emoji-search>label,.mooted-gif-search){
+  box-sizing:border-box!important;
+  height:40px!important;min-width:0;margin:0!important;
+  padding:0 12px!important;
+  border:1px solid var(--pk-border)!important;border-radius:8px!important;
+  background:var(--pk-field)!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;gap:9px!important;
+}
+.mooted-emoji-picker:not(#_p) :is(.mooted-emoji-search>label,.mooted-gif-search):focus-within{border-color:color-mix(in srgb,var(--pk-accent) 70%,var(--pk-border))!important}
+.mooted-emoji-picker:not(#_p) :is(.mooted-emoji-search>label,.mooted-gif-search)>svg{width:18px!important;height:18px!important;flex:none;color:var(--pk-muted)!important}
+.mooted-emoji-picker:not(#_p) :is(.mooted-emoji-search,.mooted-gif-search) input{
+  width:100%!important;min-width:0!important;height:100%!important;
+  padding:0!important;border:0!important;outline:0!important;background:transparent!important;
+  color:var(--pk-text)!important;font-size:15px!important;font-weight:500!important;font-family:inherit!important;
+}
+.mooted-emoji-picker:not(#_p) :is(.mooted-emoji-search,.mooted-gif-search) input::placeholder{color:var(--pk-muted)!important;opacity:1}
+.mooted-emoji-picker:not(#_p) .mooted-gif-search>button{flex:none;width:26px!important;height:26px!important;padding:0!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--pk-muted)!important;display:grid!important;place-items:center!important;cursor:pointer}
+.mooted-emoji-picker:not(#_p) .mooted-gif-search>button:hover{background:var(--pk-hover)!important;color:var(--pk-text)!important}
+.mooted-emoji-picker:not(#_p) .mooted-gif-search>button svg{width:16px;height:16px}
+
+/* Preview / skin-tone button beside the search */
+.mooted-emoji-picker:not(#_p) .mooted-skin-tone,.mooted-emoji-picker:not(#_p) .mooted-skin-tone>button{width:40px!important;height:40px!important}
+.mooted-emoji-picker:not(#_p) .mooted-skin-tone>button{padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;display:grid!important;place-items:center!important;font-size:28px!important;line-height:1!important;cursor:pointer}
+.mooted-emoji-picker:not(#_p) .mooted-skin-tone>button:hover,.mooted-emoji-picker:not(#_p) .mooted-skin-tone>button[aria-expanded="true"]{background:var(--pk-hover)!important}
+.mooted-emoji-picker:not(#_p) .mooted-skin-tone>button img{width:30px!important;height:30px!important;margin:0!important;transition:transform .12s ease!important}
+.mooted-emoji-picker:not(#_p) .mooted-skin-tone>button:hover img{transform:scale(1.12)}
+.mooted-emoji-picker:not(#_p) .mooted-skin-tone>div{top:46px!important;border:1px solid var(--pk-border)!important;background:var(--pk-bg)!important}
+.mooted-emoji-picker:not(#_p) .mooted-skin-tone>div>button img{width:26px;height:26px;margin:0}
+
+/* Rail + list */
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser{min-height:0!important;max-height:none!important;display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;overflow:hidden!important;background:transparent!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>nav{
+  box-sizing:border-box;min-height:0;
+  padding:8px 0!important;border:0!important;
+  background:var(--pk-rail)!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;
+  overflow-x:hidden;overflow-y:auto;scrollbar-width:none;
+}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>nav>button{
+  flex:none;width:34px!important;min-width:0!important;height:34px!important;min-height:0!important;
+  padding:0!important;border:0!important;border-radius:6px!important;box-shadow:none!important;
+  background:transparent!important;color:var(--pk-muted)!important;
+  display:grid!important;place-items:center!important;cursor:pointer;
+}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>nav>button:hover{background:var(--pk-hover)!important;color:var(--pk-text)!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>nav>button.active{background:var(--pk-pill)!important;color:var(--pk-text)!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>nav>button>svg{width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;stroke-width:2.1!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>nav>button>:is(img,span){width:26px!important;height:26px!important;border-radius:50%!important;object-fit:cover}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>nav>button>span{background:var(--pk-pill)!important;color:var(--pk-text)!important;display:grid!important;place-items:center!important;font-size:9px!important;font-weight:800!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>nav>button.emoji-rail-community{margin-bottom:2px}
+
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main{
+  box-sizing:border-box;min-width:0;min-height:0;
+  padding:6px 6px 12px 12px!important;
+  background:transparent!important;
+  overflow-x:hidden;overflow-y:auto!important;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--pk-text) 22%,transparent) transparent;
+}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main::-webkit-scrollbar{width:8px}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:8px;background:color-mix(in srgb,var(--pk-text) 22%,transparent) padding-box}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main>section{margin:0!important;scroll-margin-top:0}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main>section+section{margin-top:6px!important}
+
+/* Collapsible section headers: small icon, bold label, chevron */
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3{height:auto!important;margin:0!important;padding:0!important;display:block!important;font:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3>button{
+  width:auto!important;max-width:100%;height:34px!important;
+  padding:0 4px!important;border:0!important;background:transparent!important;
+  color:var(--pk-muted)!important;
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  font-size:14px!important;font-weight:700!important;line-height:1!important;font-family:inherit!important;text-transform:none!important;letter-spacing:0!important;
+  cursor:pointer;
+}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3>button:hover{color:var(--pk-text)!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3>button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3>button>svg{width:14px!important;height:14px!important;flex:none;stroke-width:2.4}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3>button>svg.emoji-section-icon{width:15px!important;height:15px!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3>button>svg.collapsed{transform:rotate(-90deg)}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3 .emoji-section-community{display:grid;place-items:center;width:16px;height:16px;flex:none;font-style:normal}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3 .emoji-section-community>:is(img,span){width:16px;height:16px;border-radius:50%;object-fit:cover}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main h3 .emoji-section-community>span{display:grid;place-items:center;background:var(--pk-pill);color:var(--pk-text);font-size:6px;font-weight:800}
+
+/* Large-emoji grid, about 11 per row at full size */
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main section>div{
+  display:grid!important;grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important;gap:2px!important;
+  margin:0 0 6px!important;padding:0!important;
+}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main section>div>button{
+  width:100%!important;min-width:0!important;height:46px!important;min-height:0!important;aspect-ratio:auto!important;
+  padding:0!important;border:0!important;border-radius:6px!important;
+  background:transparent!important;color:inherit!important;
+  display:grid!important;place-items:center!important;
+  font-size:32px!important;line-height:1!important;cursor:pointer;
+}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main section>div>button:is(:hover,:focus-visible){background:var(--pk-hover)!important}
+.mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main section>div>button>img{display:block!important;width:32px!important;height:32px!important;max-width:none!important;margin:0!important;object-fit:contain}
+
+/* Footer strip: hovered emoji and its name */
+.mooted-emoji-picker:not(#_p)>footer{
+  box-sizing:border-box!important;width:100%!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:0 16px!important;
+  border:0!important;border-top:1px solid var(--pk-border)!important;
+  background:var(--pk-rail)!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+  position:relative!important;z-index:2!important;
+}
+.mooted-emoji-picker:not(#_p)>footer>strong{flex:0 0 28px!important;width:28px!important;height:28px!important;margin:0!important;display:grid!important;place-items:center!important;font-size:24px!important;font-weight:400!important}
+.mooted-emoji-picker:not(#_p)>footer>strong img{width:28px!important;height:28px!important;margin:0!important;object-fit:contain}
+.mooted-emoji-picker:not(#_p)>footer>span{overflow:hidden;color:var(--pk-text)!important;font-size:14px!important;font-weight:700!important;text-overflow:ellipsis;white-space:nowrap}
+
+/* GIF tab: same frame. The browser spans the search, list and footer rows. */
+.mooted-emoji-picker:not(#_p) .mooted-gif-browser{
+  grid-row:2 / 5!important;min-height:0!important;
+  display:grid!important;grid-template-rows:64px auto minmax(0,1fr)!important;
+  background:linear-gradient(var(--pk-border),var(--pk-border)) 0 63px/100% 1px no-repeat!important;
+}
+.mooted-emoji-picker:not(#_p) .mooted-gif-browser.is-landing{grid-template-rows:64px minmax(0,1fr)!important}
+.mooted-emoji-picker:not(#_p) .mooted-gif-browser>.mooted-gif-search{align-self:center;margin:0 12px 1px 16px!important}
+.mooted-emoji-picker:not(#_p) .mooted-gif-heading{
+  min-height:0!important;height:auto!important;margin:0!important;padding:10px 14px 4px 12px!important;border:0!important;background:transparent!important;
+  display:flex!important;align-items:center!important;gap:8px!important;
+}
+.mooted-emoji-picker:not(#_p) .mooted-gif-heading>b{flex:1;min-width:0;overflow:hidden;color:var(--pk-text)!important;font-size:14px!important;font-weight:700!important;text-overflow:ellipsis;white-space:nowrap;text-transform:none!important}
+.mooted-emoji-picker:not(#_p) .mooted-gif-heading>span{flex:none;color:var(--pk-muted)!important;font-size:11px!important;font-weight:600!important}
+.mooted-emoji-picker:not(#_p) .mooted-gif-back{flex:none;width:28px!important;height:28px!important;padding:0!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--pk-muted)!important;display:grid!important;place-items:center!important;cursor:pointer}
+.mooted-emoji-picker:not(#_p) .mooted-gif-back:hover{background:var(--pk-hover)!important;color:var(--pk-text)!important}
+.mooted-emoji-picker:not(#_p) .mooted-gif-back svg{width:18px;height:18px}
+.mooted-emoji-picker:not(#_p) .mooted-gif-scroll{
+  min-height:0!important;padding:12px 6px 12px 12px!important;background:transparent!important;
+  overflow-x:hidden;overflow-y:auto!important;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--pk-text) 22%,transparent) transparent;
+}
+.mooted-emoji-picker:not(#_p) .mooted-gif-browser:not(.is-landing) .mooted-gif-scroll{padding-top:6px!important}
+.mooted-emoji-picker:not(#_p) .mooted-gif-grid{columns:2!important;column-gap:8px!important}
+.mooted-emoji-picker:not(#_p) .mooted-gif-grid>button{margin:0 0 8px!important;border-radius:6px!important}
+
+/* Landing tiles: two columns of ~280 x 130 */
+.mooted-gif-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mooted-gif-tile:not(#_p){
+  position:relative;box-sizing:border-box;
+  width:100%;height:auto;min-height:0;aspect-ratio:280 / 130;
+  padding:0;border:1px solid color-mix(in srgb,var(--pk-text,#fff) 8%,transparent);border-radius:6px;
+  overflow:hidden;isolation:isolate;
+  background:#34313b;color:#fff;
+  display:grid;place-items:center;cursor:pointer;
+  font:inherit;
+}
+.mooted-gif-tile:not(#_p)>img,.mooted-gif-tile:not(#_p)>canvas{position:absolute!important;inset:0!important;z-index:-2;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+/* Darken previews so the label always reads. */
+.mooted-gif-tile.has-preview::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,9,14,.5);transition:background .15s ease!important}
+.mooted-gif-tile.has-preview:hover::after{background:rgba(10,9,14,.34)}
+.mooted-gif-tile:not(#_p)>span{display:flex;align-items:center;gap:7px;padding:0 10px;color:#fff;font-size:16px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);text-transform:none}
+.mooted-gif-tile:not(#_p)>span>svg{width:19px;height:19px;flex:none}
+.mooted-gif-tile:not(#_p):hover{border-color:color-mix(in srgb,var(--pk-text,#fff) 22%,transparent)}
+.mooted-gif-tile:not(#_p):focus-visible{outline:2px solid var(--pk-accent,#625bea);outline-offset:2px}
+.mooted-gif-tile.mooted-gif-tile-favourites:not(#_p){border-color:transparent;background:var(--pk-accent,#625bea)}
+.mooted-gif-tile.mooted-gif-tile-favourites:not(#_p):hover{background:color-mix(in srgb,var(--pk-accent,#625bea),#fff 9%)}
+.mooted-gif-tile.mooted-gif-tile-favourites>span{text-shadow:none}
+/* Solid fallbacks while previews load, or when GIFs can't be fetched at all. */
+.mooted-gif-tile.mooted-gif-tile-trending:not(.has-preview):not(#_p){background:linear-gradient(135deg,#40394f,#2c2834)}
+.mooted-gif-tile.tone-0:not(.has-preview):not(#_p){background:#4a3340}
+.mooted-gif-tile.tone-1:not(.has-preview):not(#_p){background:#4a4330}
+.mooted-gif-tile.tone-2:not(.has-preview):not(#_p){background:#2f3a4d}
+.mooted-gif-tile.tone-3:not(.has-preview):not(#_p){background:#2f4538}
+.mooted-gif-tile.tone-4:not(.has-preview):not(#_p){background:#3d3352}
+
+/* Active composer button for the open picker */
+form .composer-picker-active:not(#_p){background:color-mix(in srgb,currentColor 16%,transparent)!important;color:var(--ct-text,var(--theme-text,#fff))!important;border-radius:7px!important}
+
+/* Mobile: keep the bottom sheet, only tidy the new pieces. */
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+  .mobile-app-sheet .mooted-emoji-picker:not(#_p){border:0!important;border-radius:0!important;box-shadow:none!important}
+  .mooted-emoji-picker:not(#_p)>header{padding:8px 12px 2px!important}
+  .mooted-emoji-picker:not(#_p) .mooted-emoji-search{padding:10px 8px 10px 12px!important}
+  .mooted-emoji-picker:not(#_p) .mooted-gif-browser>.mooted-gif-search{margin:0 12px 1px!important}
+  .mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main section>div{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))!important}
+  .mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main section>div>button{height:42px!important}
+  .mooted-emoji-picker:not(#_p) .mooted-emoji-browser>main section>div>button>img{width:28px!important;height:28px!important}
+  .mooted-emoji-picker:not(#_p) .mooted-gif-tile>span{font-size:14px}
+}

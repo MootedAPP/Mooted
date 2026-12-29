@@ -1,0 +1,64 @@
+/* Mobile batch (22 Nov 2026): community */
+
+/* Events sheet: quiet placeholder while the list loads, so the sheet can open straight away
+   instead of flashing "no upcoming events" and then jumping to the real list. */
+.mooted-events-loading{display:grid;gap:14px;padding-top:4px}
+.mooted-events-loading>span{display:block;height:132px;border-radius:9px;background:var(--ct-raised,var(--theme-panel-alt,#ffffff0a));opacity:.7}
+.mooted-events-loading>span+span{opacity:.4}
+
+/* Create channel on mobile: bottom sheet that matches the server menu sheet (.mobile-community-sheet). */
+.mobile-app-sheet.mobile-app-sheet-create-channel{max-height:min(92%,calc(var(--sheet-visible-height,100dvh) - 24px));border:1px solid #39333f;border-bottom:0;border-radius:24px 24px 0 0;background:#1b1821;box-shadow:0 -10px 40px #0003}
+.mobile-app-sheet-create-channel>.mobile-app-sheet-grip{height:32px}
+.mobile-app-sheet-create-channel>.mobile-app-sheet-grip>span{width:40px;height:4px;background:#77717e;opacity:1}
+.mobile-app-sheet-create-channel .channel-create-dialog{--create-bg:transparent;--create-raised:#27232e;--create-text:#ece7f2;--create-muted:#aaa3b5;--create-border:#ffffff0d;width:100%;max-height:none;overflow:visible;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;animation:none;color:var(--create-text)}
+.mobile-app-sheet-create-channel .channel-create-sheet-identity{display:flex;align-items:center;gap:12px;padding:0 16px 22px;border:0;background:none}
+.channel-create-sheet-icon{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#6757ff;color:#fff;font-size:22px;font-weight:750;overflow:hidden}
+.channel-create-sheet-icon img{width:100%;height:100%;object-fit:cover}
+.channel-create-sheet-identity>div:nth-child(2){flex:1;min-width:0}
+.mobile-app-sheet-create-channel .channel-create-sheet-identity h2{margin:0 0 4px;font-size:16px;line-height:1.3;font-weight:700}
+.channel-create-sheet-identity p{margin:0;color:var(--create-muted);font-size:12px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mobile-app-sheet-create-channel .channel-create-sheet-identity>button{display:grid;place-items:center;flex:none;width:32px;height:32px;margin-left:auto;padding:6px;border:0;border-radius:50%;background:none;color:#a69cae}
+.mobile-app-sheet-create-channel .channel-create-dialog>main{padding:0 16px}
+.mobile-app-sheet-create-channel .channel-create-name{margin-bottom:18px}
+.mobile-app-sheet-create-channel :is(.channel-create-name,.channel-create-url)>span,.mobile-app-sheet-create-channel .channel-create-options>h3{margin:0 0 8px 4px;color:var(--create-muted);font-size:12px;font-weight:650}
+.mobile-app-sheet-create-channel .channel-create-name>div{min-height:52px;box-sizing:border-box;padding:0 12px 0 16px;border:1px solid transparent;border-radius:14px;background:var(--create-raised)}
+.mobile-app-sheet-create-channel .channel-create-name:focus-within>div{border-color:var(--create-accent)}
+.mobile-app-sheet-create-channel .channel-create-name input{font-size:16px}
+.mobile-app-sheet-create-channel .channel-create-name button{min-width:32px;min-height:32px;color:var(--create-muted)}
+.mobile-app-sheet-create-channel .channel-create-layout{display:block}
+.mobile-app-sheet-create-channel .channel-create-types{display:flex;flex-direction:column;gap:0;border-radius:14px;background:var(--create-raised);overflow:hidden}
+.mobile-app-sheet-create-channel .channel-create-types>button{flex-direction:row;justify-content:flex-start;gap:14px;min-height:52px;padding:0 16px;border:0;border-bottom:1px solid #ffffff05;border-radius:0;background:transparent;box-shadow:none;color:var(--create-text);text-align:left}
+.mobile-app-sheet-create-channel .channel-create-types>button:last-child{border-bottom:0}
+.mobile-app-sheet-create-channel .channel-create-types>button>svg{flex:none;width:20px;height:20px}
+.mobile-app-sheet-create-channel .channel-create-types>button>span{flex:1;font-size:14px;font-weight:650;overflow:visible;max-width:none}
+.mobile-app-sheet-create-channel .channel-create-types>button.selected{background:color-mix(in srgb,var(--create-accent) 14%,transparent);color:var(--create-text)}
+.mobile-app-sheet-create-channel .channel-create-types>button.selected>svg{color:var(--create-accent)}
+.mobile-app-sheet-create-channel .channel-create-types>button>.channel-type-check{position:static;width:18px;height:18px;color:var(--create-accent)}
+.mobile-app-sheet-create-channel .channel-create-types>button:active{background:#393142}
+.mobile-app-sheet-create-channel .channel-create-description{min-height:0;margin:12px 4px 0;animation:none}
+.mobile-app-sheet-create-channel .channel-create-description h3{display:none}
+.mobile-app-sheet-create-channel .channel-create-description p{font-size:12px;line-height:1.5}
+.mobile-app-sheet-create-channel .channel-create-url{margin-top:18px}
+.mobile-app-sheet-create-channel .channel-create-url input{min-height:48px;border-radius:14px;padding:0 14px;font-size:16px}
+.mobile-app-sheet-create-channel .channel-create-dialog>footer{position:sticky;bottom:0;display:flex;gap:10px;margin-top:18px;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));border:0;background:#1b1821}
+.mobile-app-sheet-create-channel .channel-create-dialog>footer>button{flex:1;min-height:48px;border-radius:12px;font-size:14px;font-weight:700;background:var(--create-raised)}
+.mobile-app-sheet-create-channel .channel-create-dialog>footer>.channel-create-submit{background:var(--create-accent);color:#fff}
+.mobile-app-sheet-create-channel .channel-create-dialog>footer>button:disabled{opacity:.5}
+
+/* Same theme hooks as the server menu sheet. */
+:root[data-theme="light"] .mobile-app-sheet.mobile-app-sheet-create-channel,:root[data-theme="light"] .mobile-app-sheet-create-channel .channel-create-dialog>footer{background:var(--theme-panel);border-color:var(--theme-border)}
+:root[data-theme="light"] .mobile-app-sheet-create-channel .channel-create-dialog{--create-raised:var(--theme-panel-alt);--create-text:var(--theme-text);--create-muted:var(--theme-muted);--create-border:var(--theme-border)}
+:root[data-theme="light"] .mobile-app-sheet-create-channel>.mobile-app-sheet-grip>span{background:#c6bdd2}
+:root[data-colour-theme=true] .mobile-app-sheet.mobile-app-sheet-create-channel,:root[data-colour-theme=true] .mobile-app-sheet-create-channel .channel-create-dialog>footer{background:var(--ct-solid);border-color:var(--ct-border)}
+:root[data-colour-theme=true] .mobile-app-sheet-create-channel .channel-create-dialog{--create-raised:var(--ct-raised);--create-text:var(--ct-text);--create-muted:var(--ct-muted);--create-border:var(--ct-border)}
+
+/* QA pass: the create-channel sheet shows the community icon like the server menu sheet does:
+   a rounded square, with no colour fill behind icons that have a transparent background. */
+.mobile-app-sheet-create-channel .channel-create-sheet-icon{border-radius:14px}
+.mobile-app-sheet-create-channel .channel-create-sheet-icon:has(>img){background:transparent}
+.mobile-app-sheet-create-channel .channel-create-sheet-icon>img{border-radius:inherit}
+
+/* QA pass: menus portalled to <body> from inside mobile sheets (z-index 1100000) must open above them. */
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse){
+ .mooted-event-menu{z-index:1100030!important}
+}

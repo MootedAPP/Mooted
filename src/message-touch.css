@@ -1,0 +1,14 @@
+/* Phones: messages react to touch only when tapped, held or swiped (message-touch.js). */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body :is(.community-message,.dm-message):not(#_t){touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+ :root body :is(.community-message,.dm-message):not(#_t) :is(input,textarea,[contenteditable=true]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+ /* A finger leaves "hover" behind on the last message it touched. */
+ :root body :is(.community-message,.dm-message):not(#_t,.mentioned,.reply-target-active,.reply-target-flash,.chat-local-message):hover{background:transparent!important}
+ :root body :is(.community-message,.dm-message):not(#_t,.mentioned,.reply-target-active):has(>.message-tap-more){background:color-mix(in srgb,var(--ct-text,var(--theme-text,#f4f4f6)) 6%,transparent)!important}
+ :root body .message-tap-more:not(#_t){position:absolute!important;inset:4px 8px auto auto!important;z-index:6;display:grid!important;place-items:center;width:36px!important;height:32px!important;margin:0!important;padding:0!important;border:0!important;border-radius:16px!important;background:var(--ct-raised,var(--theme-panel-alt,#34313c))!important;color:var(--ct-text,var(--theme-text,#f4f4f6))!important;box-shadow:0 2px 8px #0004!important}
+ .message-tap-more::after{content:"";position:absolute;inset:-6px}
+ .message-tap-more>svg{width:20px!important;height:20px!important}
+ .message-reply-hint{position:fixed;right:12px;z-index:90;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ct-raised,var(--theme-panel-alt,#34313c));color:var(--ct-muted,var(--theme-muted,#b1acbb));opacity:0;pointer-events:none}
+ .message-reply-hint[data-ready]{background:var(--ct-accent,#6158f0);color:#fff}
+ .message-reply-hint>svg{width:19px;height:19px}
+}

@@ -1,0 +1,7 @@
+.composer-emoji-suggestions{position:fixed;z-index:240000;box-sizing:border-box;padding:6px;border:1px solid var(--ct-border,#ffffff24);border-radius:10px;background:var(--theme-panel,#24222c);color:var(--ct-text,#eeeaf4);box-shadow:0 12px 35px #0006;max-height:min(360px,45dvh);overflow-y:auto;scrollbar-width:thin}
+.composer-emoji-suggestions>header{padding:7px 9px;font-size:12px;color:var(--ct-muted,#b4adbf)}
+.composer-emoji-suggestions>button{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:5px 9px;border:0;border-radius:5px;background:transparent;color:inherit;text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.composer-emoji-suggestions>button:hover,.composer-emoji-suggestions>button.active{background:var(--ct-hover,#ffffff13)}
+.composer-emoji-suggestions .composer-suggestion-icon{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;font-size:23px}
+.composer-suggestion-icon img{width:24px;height:24px;object-fit:contain}
+.composer-emoji-suggestions small{margin-left:auto;color:var(--ct-muted,#b4adbf);font-size:11px;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -1,0 +1,18 @@
+/* Bug batch 2 (22 Nov 2026): misc */
+
+/* Task 6: reactions are clickable, so they get the hand cursor. */
+:is(.community-message-reactions,.dm-reactions,.note-reactions,.forum-reactions,.message-reactions) :is(button,[role=button]),
+:is(.community-message-reactions,.dm-reactions,.note-reactions) .reaction,
+.community-add-reaction,.reaction-button,button.reaction{cursor:pointer!important}
+:is(.community-message-reactions,.dm-reactions,.note-reactions) :is(button,.reaction) *{cursor:inherit!important}
+
+/* Task 7: the typing dots (channel rows and the composer's "is typing") bounce like a typing indicator.
+   quiet-motion.css switches CSS animations off app-wide, so these selectors are scoped to win; html.reduce-motion keeps them still. */
+@keyframes b2TypingDot{0%,60%,100%{opacity:.42;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+html:not(.reduce-motion) .has-mooted-app :is(.channel-typing-dots,.community-typing-dots)>i,
+html:not(.reduce-motion) body.has-mooted-app :is(.channel-typing-dots,.community-typing-dots)>i{animation:b2TypingDot 1.15s ease-in-out infinite!important;opacity:.42}
+html:not(.reduce-motion) .has-mooted-app :is(.channel-typing-dots,.community-typing-dots)>i:nth-child(2),
+html:not(.reduce-motion) body.has-mooted-app :is(.channel-typing-dots,.community-typing-dots)>i:nth-child(2){animation-delay:.16s!important}
+html:not(.reduce-motion) .has-mooted-app :is(.channel-typing-dots,.community-typing-dots)>i:nth-child(3),
+html:not(.reduce-motion) body.has-mooted-app :is(.channel-typing-dots,.community-typing-dots)>i:nth-child(3){animation-delay:.32s!important}
+.channel-typing-dots>i{width:5px!important;height:5px!important}

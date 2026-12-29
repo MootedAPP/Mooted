@@ -1,0 +1,74 @@
+/* Sign-in, register, reset password and email check pages: the home page's blue, shapes and waves behind a dark card. */
+.auth-page{--auth-card:#13111d;--auth-field:#1c1a29;--auth-line:#343046;--auth-muted:#a5a0b6;box-sizing:border-box;position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:104px 24px 92px;overflow:hidden;background:#3931a6;color:#f6f4ff;font-family:'DM Sans','Segoe UI',sans-serif}
+.auth-page *{box-sizing:border-box}
+.auth-backdrop{position:absolute;z-index:-1;inset:0;overflow:hidden;background:radial-gradient(circle at 1px 1px,#ffffff17 1px,transparent 1.5px) 0 0/34px 34px,linear-gradient(165deg,#4a41c4,#3931a6 48%,#2c2587)}
+.auth-backdrop .lp-hero-decor{z-index:auto;inset:0}
+.auth-waves{position:absolute;inset:auto 0 0;width:100%;height:clamp(120px,24vh,240px)}
+.auth-waves path:first-child{fill:#1d1760}
+.auth-waves path:last-child{fill:#080714}
+.auth-brand{position:absolute;z-index:2;left:40px;top:32px;display:flex;margin-left:-10px}
+.auth-corner{position:absolute;z-index:2;right:40px;bottom:28px;display:flex;gap:22px}
+.auth-corner a{color:#c9c4de;font-size:13px;font-weight:600}
+.auth-corner a:hover{color:#fff;text-decoration:underline}
+
+.auth-card{position:relative;width:min(100%,440px);padding:36px;border:1px solid #ffffff17;border-radius:18px;background:var(--auth-card);box-shadow:0 30px 80px #07051f8c}
+.auth-logo{display:none}
+.auth-card h1{margin:0 0 6px;font:700 28px/1.2 Manrope,'DM Sans',sans-serif;letter-spacing:-.03em;color:#fff}
+.auth-card>p{margin:0 0 26px;color:var(--auth-muted);font-size:15px;line-height:1.5}
+.auth-card form{display:flex;flex-direction:column;gap:18px}
+.auth-fields{display:flex;flex-direction:column;gap:18px}
+.auth-fields[hidden]{display:none}
+.auth-field{display:block}
+.auth-field>span,.auth-card .birth-date>legend{display:block;margin:0 0 8px;color:#dcd8e8;font-size:13px;font-weight:650;letter-spacing:0;text-transform:none}
+.auth-field>span b{color:#ff808b}
+.auth-page:not(.register-page) .auth-field>span b{display:none}
+.auth-field>div{display:flex;align-items:center;gap:11px;height:48px;padding:0 14px;border:1px solid var(--auth-line);border-radius:10px;background:var(--auth-field);color:#8f8aa3;transition:border-color .15s,box-shadow .15s}
+.auth-field>div:hover{border-color:#4a4560}
+.auth-field>div:focus-within{border-color:#8178ff;box-shadow:0 0 0 3px #7168f540}
+.auth-field>div>svg{flex:none}
+.auth-field input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:#f6f4ff;font:500 15px 'DM Sans',sans-serif;color-scheme:dark}
+.auth-field input::placeholder{color:#777289}
+.auth-field input:-webkit-autofill{-webkit-text-fill-color:#f6f4ff;transition:background-color 99999s}
+.auth-field button{display:grid;place-items:center;width:32px;height:32px;margin-right:-6px;padding:0;border:0;border-radius:7px;background:none;color:#9f9ab2;cursor:pointer}
+.auth-field button:hover{background:#ffffff12;color:#fff}
+.auth-field button svg{width:18px}
+.auth-card .birth-date-fields :is(select,.mooted-select){height:48px;border-color:var(--auth-line);border-radius:10px;background:var(--auth-field);font-size:15px}
+.auth-password{position:relative}
+.auth-password .forgot{position:absolute;right:0;top:0;color:#a9a3ff;font-size:13px;font-weight:600}
+.auth-password .forgot:hover,.auth-switch a:hover{text-decoration:underline}
+.auth-submit,.auth-passkey{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:48px;padding:0 18px;border:0;border-radius:10px;font:700 15px 'DM Sans',sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.auth-submit{background:#625bea;color:#fff}
+.auth-submit:hover{background:#7168f5}
+.auth-passkey{border:1px solid #45405c;background:#ffffff08;color:#f6f4ff}
+.auth-passkey:hover{border-color:#5e5879;background:#ffffff12}
+.auth-passkey:disabled{opacity:.65;cursor:wait}
+.auth-back{align-self:center;margin-top:-4px;padding:6px 10px;border:0;background:none;color:var(--auth-muted);font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.auth-back:hover{color:#fff}
+.auth-card :is(.auth-submit,.auth-passkey,.auth-back,.auth-field button):focus-visible{outline:2px solid #b5acff;outline-offset:3px}
+.auth-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:#85809a;font-size:13px}
+.auth-or:before,.auth-or:after{content:"";flex:1;height:1px;background:#ffffff17}
+.auth-switch{margin-top:22px;color:var(--auth-muted);font-size:14px}
+.auth-card>p.auth-switch{margin:22px 0 0}
+.auth-switch a{color:#a9a3ff;font-weight:700}
+.auth-check{display:flex;align-items:flex-start;gap:10px;color:var(--auth-muted);font-size:13px;line-height:1.5}
+.auth-check input{flex:none;width:17px;height:17px;margin:1px 0 0;accent-color:#6e67ef}
+.auth-check a{color:#a9a3ff}
+.auth-message{display:flex;align-items:flex-start;gap:9px;margin:0;padding:11px 13px;border:1px solid #5ddd9a40;border-radius:10px;background:#5ddd9a12;color:#8fe4b7;font-size:14px;line-height:1.45}
+.auth-message svg{flex:none;width:17px;height:17px;margin-top:2px}
+
+@media(prefers-reduced-motion:no-preference){
+  .auth-card{animation:auth-rise .35s ease-out both}
+}
+@keyframes auth-rise{from{opacity:0;transform:translateY(12px)}}
+
+/* Phones: the blue becomes a header and the card a full-height sheet below it. */
+@media(max-width:640px){
+  .auth-page{display:block;padding:calc(112px + env(safe-area-inset-top)) 0 0}
+  .auth-waves{display:none}
+  .auth-backdrop .lp-hero-decor{inset:0 0 auto;height:150px}
+  .auth-brand{left:50%;top:calc(38px + env(safe-area-inset-top));margin:0;transform:translateX(-50%)}
+  .auth-card{width:100%;min-height:calc(100dvh - 112px - env(safe-area-inset-top));padding:30px 22px calc(76px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;box-shadow:0 -12px 40px #07051f59}
+  .auth-card h1{font-size:26px}
+  .auth-field input,.auth-card .birth-date-fields :is(select,.mooted-select){font-size:16px}
+  .auth-corner{right:auto;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%)}
+}

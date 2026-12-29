@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {createServer} from 'vite';
+import {formatTimestamp,parseTimeText,parseTimestampToken,timestampDate,timestampToken} from '../src/message-timestamp.js';
+assert.equal(formatTimestamp(1000,'R','en',1060000),'1 minute ago');
+assert.equal(formatTimestamp(1120,'R','en',1000000),'in 2 minutes');
+assert.equal(formatTimestamp('999999999999999','R'),'Invalid date');
+assert.equal(timestampDate(-1).getTime(),-1000);
+for(const style of ['t','T','d','D','f','F'])assert.ok(formatTimestamp(1625937668,style,'en-GB').length>0);
+// Reproduce the example image in its US Eastern time zone.
+const previousZone=process.env.TZ;process.env.TZ='America/New_York';
+const expected={d:'07/10/2021',f:'July 10, 2021 at 1:21 PM',t:'1:21 PM',D:'July 10, 2021',F:'Saturday, July 10, 2021 at 1:21 PM',T:'1:21:08 PM'};
+for(const [style,result] of Object.entries(expected))assert.equal(formatTimestamp(1625937668,style,'en-US'),result,style);
+assert.equal(formatTimestamp(1625937668,'R','en-US',1625937668000+41*60000),'41 minutes ago');
+assert.match(formatTimestamp('999999999999','R','en-US',1625937668000),/^in [\d,]+ years$/);
+assert.match(formatTimestamp('-999999999999','R','en-US',1625937668000),/^[\d,]+ years ago$/);
+if(previousZone===undefined)delete process.env.TZ;else process.env.TZ=previousZone;
+assert.equal(formatTimestamp(1625937668,'s','en-GB').length+3,formatTimestamp(1625937668,'S','en-GB').length,'S is s with seconds');
+for(const [text,time] of [['8:32',[8,32,0]],['0832',[8,32,0]],['08:32:12',[8,32,12]],['8.32 pm',[20,32,0]],['12am',[0,0,0]],['12:05 PM',[12,5,0]],['25:00',null],['8:61',null],['13pm',null],['soon',null],['',null]])assert.deepEqual(parseTimeText(text),time,text);
+assert.deepEqual(parseTimestampToken(timestampToken(-5,'R')),{seconds:-5,style:'R'});assert.equal(parseTimestampToken('<t:5>').style,'f');assert.equal(parseTimestampToken('<t:5:x>'),null);
+const server=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
+try{const {default:Markdown}=await server.ssrLoadModule('/src/message-markdown.jsx');
+ const render=text=>renderToStaticMarkup(React.createElement(Markdown,{text}));
+ const all=render(['t','T','d','D','f','F','R','s','S'].map(style=>`<t:1625937668:${style}>`).join(' '));assert.equal((all.match(/class="message-timestamp"/g)||[]).length,9);
+ assert.ok(render('<t:1625937668>').includes('class="message-timestamp"'));
+ assert.ok(!render('`<t:1625937668:R>`').includes('class="message-timestamp"'));
+ assert.ok(!render('```\n<t:1625937668:R>\n```').includes('class="message-timestamp"'));
+ assert.ok(render('<t:999999999999999:R>').includes('Invalid date'));
+ assert.match(render('<t:999999999999:R>'),/in [\d,]+ years/);
+ assert.match(render('<t:-999999999999:R>'),/[\d,]+ years ago/);
+ assert.ok(!render('<t:1625937668:x>').includes('class="message-timestamp"'));
+ console.log('All timestamp styles, relative values, invalid dates and code rendering pass.');
+}finally{await server.close()}

@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import Database from 'better-sqlite3';
+const db=new Database(':memory:');
+db.exec(`CREATE TABLE community_channels(id INTEGER PRIMARY KEY,community_id INTEGER);INSERT INTO community_channels VALUES(1,10),(2,20);
+CREATE TABLE community_user_preferences(community_id INTEGER,user_id INTEGER,settings_json TEXT,nickname TEXT,bio TEXT,PRIMARY KEY(community_id,user_id));
+INSERT INTO community_user_preferences VALUES(10,1,'{"notificationSounds":false}','Nickname','Bio');`);
+const source=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');let handler;
+vm.runInNewContext(source.slice(source.indexOf("app.patch('/api/channels/:id/preferences'"),source.indexOf("app.post('/api/communities/:id/categories'")),{app:{patch:(_path,_auth,fn)=>handler=fn},db,requireUser(){},can:(c,u)=>c===10&&u===1,notifyUsers(){},Date});
+function call(body,user=1,id=1){const res={code:200,status(code){this.code=code;return this},json(data){this.data=data;return this}};handler({user:{id:user},params:{id},body},res);return res}
+assert.equal(call({favourite:true},2).code,404);
+assert.equal(call({favourite:true},1,2).code,404);
+assert.equal(call({notificationLevel:'bad'}).code,400);
+assert.equal(call({pinned:'true'}).code,400);
+assert.equal(call({muteUntil:-1}).code,400);
+assert.equal(call({muteUntil:Date.now()+400*86400000}).code,400);
+assert.equal(call({favourite:true,pinned:true,notificationLevel:'mentions',muteUntil:1}).code,200);
+let row=db.prepare('SELECT * FROM community_user_preferences WHERE user_id=1').get(),prefs=JSON.parse(row.settings_json);
+assert.equal(row.nickname,'Nickname');assert.equal(row.bio,'Bio');assert.equal(prefs.notificationSounds,false);
+assert.deepEqual(prefs.channelOptions['1'],{favourite:true,pinned:true,notificationLevel:'mentions',muteUntil:1});
+call({muteUntil:0,pinned:false});prefs=JSON.parse(db.prepare('SELECT settings_json FROM community_user_preferences WHERE user_id=1').get().settings_json);
+assert.equal(prefs.channelOptions['1'].favourite,true);assert.equal(prefs.channelOptions['1'].pinned,false);assert.equal(prefs.channelOptions['1'].muteUntil,0);
+assert.equal(db.prepare(`SELECT json_extract(?,'$.channelOptions."'||CAST(? AS INTEGER)||'".notificationLevel') AS level`).get(JSON.stringify(prefs),1).level,'mentions');
+db.close();console.log('Channel options: membership isolation, preference validation, persistence, mute/unmute and existing profile preservation passed.');

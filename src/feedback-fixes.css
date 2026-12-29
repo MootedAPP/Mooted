@@ -1,0 +1,36 @@
+/* Text fields should always advertise text selection, including their padding. */
+:root input:not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=hidden]),
+:root textarea,:root [contenteditable=true],:root [contenteditable=true] *{cursor:text!important}
+:root input:disabled,:root textarea:disabled{cursor:not-allowed!important}
+.moot-user-card .moot-action-group{display:flex;flex-direction:column;gap:4px;padding:8px 6px!important}
+.moot-user-card .moot-action-group>button{border-radius:6px!important;margin:0!important}
+.moot-user-card .moot-edit-profile{margin-top:6px!important;margin-bottom:8px!important}
+.moot-status-menu{padding-block:7px!important}
+.community-loading-spinner{display:inline-block;width:13px;height:13px;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;margin-right:7px;animation:community-loading-turn .8s linear infinite}
+@keyframes community-loading-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.community-loading-spinner{animation-duration:2s}}
+.voice-channel-view .voice-call-controls{flex:none;margin-top:8px!important;margin-bottom:12px!important}
+.voice-call-controls [data-tooltip]::before,.voice-call-controls [data-tooltip]::after{font-size:12px!important;line-height:1.5!important;z-index:200}
+.desktop-chat-tab-picker{box-sizing:border-box}
+
+.friend-request-row{cursor:pointer}.friend-request-row:focus-visible{outline:2px solid var(--ct-accent,#9f8aee);outline-offset:-2px;border-radius:8px}
+/* Keep message previews and menu targets readable at laptop sizes. */
+:root body .delete-message-preview>:is(.dm-avatar,.delete-message-avatar,.user-avatar){position:relative!important;inset:auto!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important;border-radius:50%!important;overflow:hidden!important}
+:root body .delete-message-preview>:is(.dm-avatar,.delete-message-avatar,.user-avatar)>img{display:block!important;position:static!important;width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;object-fit:cover!important;margin:0!important}
+:root body :is(.mooted-message-menu,.dm-message-menu,.message-context-menu)>button{min-height:36px;font-size:13px}
+.community-message-reply-reference .message-mention{display:inline!important;padding:0 2px;font-size:inherit;line-height:inherit}
+.friend-row[role=button]{cursor:pointer}
+.friend-row[role=button]:focus-visible{outline:2px solid var(--ct-accent,#8278ff);outline-offset:-2px}
+:root body:has(.mooted-app) :is(.note-author-avatar,.moot-user-avatar,.dm-profile-card>.dm-avatar,.dm-member-profile-card>.dm-avatar)>img{border:0!important;outline:0!important;box-shadow:none!important}
+:root body .hover-delete-message:disabled{opacity:.55;cursor:wait;transform:none!important}
+/* Reserve the same typing slot whether it is empty or occupied. */
+:root body :is(.dm-view-rich,.community-composer-area)>.community-composer-status{display:flex!important;box-sizing:border-box!important;height:24px!important;min-height:24px!important;max-height:24px!important;flex:0 0 24px!important;margin-top:0!important;margin-bottom:0!important;padding-block:0!important;transition:none!important}
+@media(min-width:768px) and (hover:hover){
+ :root body .mooted-app .community-sidebar-banner-art{transform:none!important;translate:none!important;scale:none!important;filter:none!important;animation:none!important;transition:none!important}
+}
+
+/* The publish bar is the same small size under every kind of message. */
+:root body .announcement-publish-prompt:not(#_x){width:max-content!important;max-width:100%!important;height:40px!important;min-height:40px!important}
+:root body .announcement-publish-prompt:not(#_x)>b{flex:0 1 auto!important;overflow:hidden!important;color:#e9e6ed;font-size:11px!important;font-weight:750!important;line-height:1.4!important;text-overflow:ellipsis}
+:root body .announcement-publish-prompt:not(#_x)>.publish{flex:none!important;font-size:10px!important;line-height:1!important}
+:root body .announcement-publish-prompt:not(#_x)>.dismiss{flex:none!important}

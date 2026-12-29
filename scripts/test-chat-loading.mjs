@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {boundedCache,requestPool,acknowledgedMessage} from '../src/chat-loading.js';
+const cache=boundedCache(2);cache.set(1,{name:'A'});cache.set(2,{name:'B'});assert.equal(cache.get('1').name,'A');cache.set(3,{});assert.equal(cache.get(1),undefined);cache.delete(2);assert.equal(cache.get(2),undefined);
+let calls=0,finish;
+const load=requestPool(()=>{calls++;return new Promise(resolve=>finish=resolve)});
+const first=load('/messages/1'),duplicate=load('/messages/1');assert.equal(first,duplicate);assert.equal(calls,1);
+finish(new Response(JSON.stringify({messages:[{id:1}]})));assert.deepEqual((await first).data,{messages:[{id:1}]});
+const next=load('/messages/1');assert.equal(calls,2,'A later refresh must revalidate, not reuse stale response data');finish(new Response('{}'));await next;
+const failing=requestPool(async()=>{throw Error('offline')});await assert.rejects(failing('/test'));await assert.rejects(failing('/test'));
+const message=acknowledgedMessage({id:3,createdAt:'2026-11-02 01:00:00',imageUrl:'gif'},'reply',{id:1,displayName:'Alice'}, {id:2,userId:4,content:'hello',displayName:'Bob'},false);
+assert.equal(message.id,3);assert.equal(message.replyUserId,4);assert.equal(message.replyToId,2);assert.equal(message.replyPing,false);assert.deepEqual(message.reactions,[]);
+console.log('Bounded workspace caches, concurrent request deduplication, revalidation, failure recovery and acknowledged replies passed.');
+const resolvers=[],refresh=requestPool(()=>new Promise(resolve=>resolvers.push(resolve)));
+const stale=refresh('/messages/2'),fresh=refresh('/messages/2',{fresh:true});assert.notEqual(stale,fresh,'A notification during an older in-flight fetch must request fresh history');
+resolvers[1](new Response('{"revision":2}'));assert.equal((await fresh).data.revision,2);resolvers[0](new Response('{"revision":1}'));assert.equal((await stale).data.revision,1);

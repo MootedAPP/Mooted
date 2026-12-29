@@ -1,0 +1,2 @@
+/* One solid icon family: same optical size and inherited theme/selected colour. */
+:root body .settings-mooted .settings-sidebar nav button>.settings-nav-icon{display:block;width:23px;height:23px;flex:0 0 23px;overflow:visible;color:inherit}

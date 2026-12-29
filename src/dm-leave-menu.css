@@ -1,0 +1,24 @@
+:root body .dm-leave-shade{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#000b;animation:dm-leave-fade-in 160ms ease-out both!important}
+:root body .dm-leave-shade.is-closing{animation:dm-leave-fade-out 160ms ease-in both!important;pointer-events:none}
+:root body .dm-leave-shade .dm-leave-modal{box-sizing:border-box;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:24px 20px 20px;border:1px solid var(--theme-border,#35333d);border-radius:11px;background:var(--theme-panel,#1c1b22);color:var(--theme-text,#f2f1f5);box-shadow:0 20px 70px #0007;animation:none!important;outline:none}
+:root body .dm-leave-modal>header{min-height:32px;gap:16px;margin-bottom:28px}
+:root body .dm-leave-modal>header h2{font-size:23px;font-weight:750;white-space:normal}
+:root body .dm-leave-modal>header button{width:32px;height:32px;flex-shrink:0}
+:root body .dm-leave-modal>header svg{width:25px;height:25px}
+:root body .dm-leave-modal>p{font-size:17px;line-height:1.5;color:var(--theme-muted,#c1bec9);margin:0 0 26px}
+:root body .dm-leave-option{display:flex;align-items:center;gap:22px}
+:root body .dm-leave-option>span{flex:1;min-width:0}
+:root body .dm-leave-option b{display:block;font-size:17px;font-weight:700;margin-bottom:6px}
+:root body .dm-leave-option small{display:block;font-size:16px;line-height:1.5;color:var(--theme-muted,#c1bec9)}
+:root body .dm-leave-toggle{width:54px;height:30px;flex:0 0 54px;padding:3px;border:0;border-radius:20px;background:#737a88}
+:root body .dm-leave-toggle>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#737a88;box-shadow:0 1px 4px #0005}
+:root body .dm-leave-toggle svg{width:15px;height:15px}
+:root body .dm-leave-toggle[aria-checked=true]{background:var(--theme-accent,#625bea)}
+:root body .dm-leave-toggle[aria-checked=true]>span{margin-left:24px;color:var(--theme-accent,#625bea)}
+:root body .dm-leave-modal>footer{display:flex;justify-content:flex-end;gap:10px;margin-top:44px}
+:root body .dm-leave-modal>footer button{height:44px;padding:0 17px;font-size:16px;font-weight:700;border-radius:10px;background:var(--theme-input,#292730)}
+:root body .dm-leave-modal>footer button:last-child{background:#ce3035;border-color:#dc3a40}
+:root body .dm-leave-modal>footer button:hover{filter:brightness(.9)}
+@keyframes dm-leave-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes dm-leave-fade-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){:root body .dm-leave-shade,:root body .dm-leave-shade.is-closing{animation-duration:1ms!important}}

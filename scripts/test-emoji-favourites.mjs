@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {normaliseEmojiFavourites,toggleEmojiFavourite} from '../src/emoji-favourites.js';
+const smile={kind:'unicode',key:'unicode:😀',token:'😀',name:'grinning'},thumb={kind:'unicode',key:'unicode:👍🏽',token:'👍🏽',name:'thumbsup'},custom={kind:'custom',key:'custom:42',token:':7_wave:',name:'wave'};
+let saved=[];for(const emoji of [smile,thumb,custom])saved=toggleEmojiFavourite(saved,emoji);
+assert.deepEqual(saved,[smile,thumb,custom]);
+assert.deepEqual(normaliseEmojiFavourites(JSON.parse(JSON.stringify(saved))),saved,'Favourites survive storage round trips, including skin tones and custom emojis');
+assert.deepEqual(toggleEmojiFavourite(saved,thumb),[smile,custom],'Right-clicking again removes only that favourite');
+assert.deepEqual(normaliseEmojiFavourites([null,{},smile,smile,{kind:'script',key:'bad',token:'x',name:'x'}]),[smile]);
+assert.deepEqual(normaliseEmojiFavourites({}),[]);
+console.log('Emoji favourite add/remove, ordering, persistence, skin tones, custom emojis and invalid storage checks passed.');

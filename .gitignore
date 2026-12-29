@@ -1,0 +1,32 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+
+.developer-test-fixtures/
+developer-test-fixtures/
+
+# Origin TLS credentials stay on the production host.
+certs/
+*.pem
+*.key
+
+# Test artefacts, backups and audit scratch files must never be committed.
+.live-test-*
+TEST-ACCOUNTS*
+.audit-*
+backups/
+*.bak
+*.sql
+*.db.enc
+*.backup
+mooted-backup-*

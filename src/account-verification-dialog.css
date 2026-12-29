@@ -1,0 +1,9 @@
+.account-verification-dialog fieldset{padding-bottom:12px}
+.account-verification-dialog .account-verification-field{display:grid;gap:7px;margin:14px 0}
+.account-verification-dialog .account-verification-field input{box-sizing:border-box;width:100%;height:42px;border:1px solid var(--ct-border,var(--theme-border,#484451));border-radius:8px;padding:0 12px;background:var(--ct-raised,var(--theme-panel-alt,#2b2834));color:inherit;font:inherit}
+.account-verification-dialog footer{margin-top:18px;flex-wrap:wrap}
+.account-verification-dialog .account-verification-error{color:#ff8f9f}
+.deletion-owned-servers{list-style:none;margin:20px 0;padding:0;display:grid;gap:10px;max-height:240px;overflow-y:auto}
+.deletion-owned-servers li{display:flex;align-items:center;gap:15px;padding:14px;border:1px solid var(--ct-border,var(--theme-border,#37343e));border-radius:9px}
+.deletion-server-icon{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;overflow:hidden;border-radius:50%;background:var(--ct-raised,var(--theme-panel-alt,#292730));font-weight:700}
+.deletion-server-icon img{width:100%;height:100%;object-fit:cover}
