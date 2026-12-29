@@ -1,0 +1,55 @@
+# Builds the Linux packages, installs and opens them, and keeps them as a download on the run's page.
+name: Linux app
+on:
+  push:
+    branches: [main]
+    paths: ['Mooted-Linux/**', '.github/workflows/linux.yml']
+  pull_request:
+    paths: ['Mooted-Linux/**', '.github/workflows/linux.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: Mooted-Linux
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Mooted-Linux/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Install the .deb
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ./dist/Mooted-Linux-*.deb xvfb dbus-x11 desktop-file-utils
+          desktop-file-validate /usr/share/applications/mooted.desktop
+          grep -q 'x-scheme-handler/mooted' /usr/share/applications/mooted.desktop
+      - name: Open both packages
+        run: |
+          mkdir -p screenshots
+          chmod +x dist/*.AppImage
+          dbus-run-session -- xvfb-run -a -s '-screen 0 1280x800x24' node scripts/smoke.mjs /usr/bin/mooted screenshots/deb.png
+          dbus-run-session -- xvfb-run -a -s '-screen 0 1280x800x24' node scripts/smoke.mjs "$(realpath dist/*.AppImage)" screenshots/appimage.png
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: Mooted-Linux/screenshots
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Mooted-Linux
+          path: |
+            Mooted-Linux/dist/*.AppImage
+            Mooted-Linux/dist/*.deb
+            Mooted-Linux/dist/latest-linux.yml
+          if-no-files-found: error
+          compression-level: 0

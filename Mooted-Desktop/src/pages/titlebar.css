@@ -1,0 +1,37 @@
+/* The window's own page: only the top TITLEBAR_HEIGHT (22px) is visible above the Mooted view.
+   --bar is the colour sampled from the top of the page; .light switches to dark symbols on light themes. */
+:root { --bar: #111017; --symbol: #b9b3c7; --hover: rgb(255 255 255 / 10%); color-scheme: dark; }
+:root.light { --symbol: #3b3646; --hover: rgb(0 0 0 / 9%); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bar); }
+.bar {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  -webkit-app-region: drag; /* drag to move, double-click to maximise, right-click for the window menu */
+  user-select: none;
+}
+.wordmark { height: 10px; width: auto; opacity: .62; pointer-events: none; }
+.light .wordmark { filter: invert(1); opacity: .7; }
+.controls { display: flex; height: 100%; margin-left: auto; -webkit-app-region: no-drag; }
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--symbol);
+  cursor: default;
+  outline: none;
+}
+.controls svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1; shape-rendering: crispEdges; }
+.controls .close svg { shape-rendering: geometricPrecision; }
+.controls button:hover { background: var(--hover); color: #fff; }
+.light .controls button:hover { color: #111; }
+.controls .close:hover { background: #da373c; color: #fff; }
+.controls .close:active { background: #a12829; }
+.blurred .controls button:not(:hover) { opacity: .55; }
+#maximize .restore, .maximized #maximize .max { display: none; }
+.maximized #maximize .restore { display: block; }

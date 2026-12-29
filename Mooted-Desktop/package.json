@@ -1,0 +1,107 @@
+{
+  "name": "mooted-desktop",
+  "productName": "Mooted",
+  "version": "1.0.7",
+  "description": "Mooted for Windows",
+  "author": "Mooted",
+  "homepage": "https://mooted.app",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "pack": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12",
+    "uiohook-napi": "1.5.5"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.mooted.desktop",
+    "productName": "Mooted",
+    "copyright": "Copyright © 2026 Mooted",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!node_modules/uiohook-napi/prebuilds/{darwin,linux,win32-arm64}*/**",
+      "!node_modules/uiohook-napi/{src,libuiohook}/**"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/prebuilds/win32-x64/**"
+    ],
+    "npmRebuild": false,
+    "protocols": [
+      {
+        "name": "Mooted link",
+        "schemes": [
+          "mooted"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msiWrapped",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "Mooted",
+      "artifactName": "Mooted-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mooted",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://mooted.app/desktop/",
+        "channel": "latest"
+      }
+    ],
+    "msiWrapped": {
+      "impersonate": true,
+      "warningsAsErrors": false
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MootedAPP/Mooted.git",
+    "directory": "Mooted-Desktop"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "semver": "^7.8.6",
+      "tar": "^8.2.3"
+    },
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  }
+}

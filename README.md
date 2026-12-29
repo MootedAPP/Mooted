@@ -63,7 +63,7 @@ Install Node.js 22.12 or later, then run the following commands.
 
 ```sh
 git clone https://github.com/MootedAPP/Mooted.git
-cd Mooted
+cd Mooted/Mooted
 npm ci
 npm run dev
 ```
@@ -76,9 +76,17 @@ To enable staff tools, look up your account’s public ID using the email you re
 node scripts/admin-account-id.mjs you@example.com
 ```
 
-Copy the `MOOTED_PURPLE=...` line the command prints into `.env` in the project root, then restart the server.
+Copy the `MOOTED_PURPLE=...` line the command prints into `.env` in the `Mooted` folder, then restart the server.
 
 ## How it fits together
+
+| Folder | What it is |
+| --- | --- |
+| [`Mooted`](Mooted) | The web client and server |
+| [`Mooted-Desktop`](Mooted-Desktop) | The Windows app |
+| [`Mooted-Linux`](Mooted-Linux) | The Linux app |
+
+The desktop apps open the website in their own window and add things like the tray, notifications and push-to-talk. Inside `Mooted`:
 
 | Path | What it is |
 | --- | --- |
@@ -90,15 +98,13 @@ Copy the `MOOTED_PURPLE=...` line the command prints into `.env` in the project 
 | `deploy/` | Production templates and operations notes |
 | `public/docs/` | Generated API documentation; edit `scripts/public-api-docs.mjs` instead |
 
-The desktop apps have their own repositories: [Windows](https://github.com/MootedAPP/Mooted-Desktop) and [Linux](https://github.com/MootedAPP/Mooted-Linux).
-
 Voice and video go peer to peer over WebRTC, or through a TURN relay if you configure one. Everything else runs in one Node.js process with one SQLite file.
 
 ## Host your own
 
 Run a single instance on a Linux server with persistent storage for SQLite and uploads. You’ll need Node.js 22.12 or later (24 recommended), a domain with HTTPS, FFmpeg and a Resend account for sign-up codes.
 
-Follow [the self-hosting guide](docs/SELF-HOSTING.md). Before inviting people, set `PUBLIC_ORIGIN` to your own HTTPS address, update the branding, terms, privacy policy and contact details, and point the source code links in `content/footer.json` and `src/landing-header.jsx` to your repository.
+Follow [the self-hosting guide](Mooted/docs/SELF-HOSTING.md). Before inviting people, set `PUBLIC_ORIGIN` to your own HTTPS address, update the branding, terms, privacy policy and contact details, and point the source code links in `Mooted/content/footer.json` and `Mooted/src/landing-header.jsx` to your repository.
 
 ## Contribute
 

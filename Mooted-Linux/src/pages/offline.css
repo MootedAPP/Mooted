@@ -1,0 +1,5 @@
+body{display:grid;place-items:center}
+main{text-align:center;max-width:440px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px}
+main img{margin-bottom:10px;border-radius:50%}
+.actions{margin-top:14px}
+.countdown{font-size:12px;min-height:18px}

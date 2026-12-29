@@ -8,6 +8,8 @@ Follow [Run it locally](README.md#run-it-locally). Vite reloads client changes, 
 
 ## Make a change
 
+Paths and commands here are for the web client and server, in the `Mooted` folder. The desktop apps have their own readmes.
+
 - Keep each pull request to one subject, and match the style of the file you are editing.
 - Files in `public/docs/` and `src/generated/` are generated. Change their sources in `scripts/` or `content/`, then run `npm run build`.
 - Check permissions on the server. Hiding a button in the client is not access control.

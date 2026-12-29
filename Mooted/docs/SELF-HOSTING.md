@@ -12,7 +12,7 @@ Mooted is one Node.js process with one SQLite file. Run a single copy of it: two
 
 ## Set it up
 
-1. Put the code in `/opt/mooted` and run `npm ci`, then `npm run build`.
+1. Copy the `Mooted` folder of this repository to `/opt/mooted`. In it, run `npm ci`, then `npm run build`.
 2. Copy `.env.example` to `/etc/mooted.env` and make it readable only by the service. Every setting is explained in it. At least set `PUBLIC_ORIGIN`, `MOOTED_DATA_DIR`, `TRUST_PROXY`, `RESEND_API_KEY` and `RESEND_FROM`.
 3. Create a `mooted` user and the data folder, then install [deploy/mooted.service](../deploy/mooted.service).
 4. Put a reverse proxy with HTTPS in front. [deploy/Caddyfile](../deploy/Caddyfile) is a starting point: change `chat.example.com` to your domain.
@@ -49,4 +49,4 @@ Nobody is staff until you say so. Usernames, badges and the database never give 
 
 ## Updating
 
-Make a backup, get the new code, run `npm ci` and `npm run build`, then restart. The database updates itself when the server starts.
+Make a backup, copy the new `Mooted` folder over the old one, run `npm ci` and `npm run build`, then restart. The database updates itself when the server starts.

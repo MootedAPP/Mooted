@@ -19,8 +19,8 @@ try{
   const lock=JSON.parse(fs.readFileSync(path.join(root,'package-lock.json'),'utf8'));
   assert.deepEqual(lock.packages[''].dependencies,pkg.dependencies,'package.json and the lockfile root agree');
   for(const name of Object.keys(pkg.dependencies)){const version=lock.packages['node_modules/'+name]?.version;assert.ok(version,name+' is locked');}
-  for(const file of ['SECURITY.md','.nvmrc','.github/dependabot.yml','deploy/FFMPEG.md','deploy/BACKUPS.md'])assert.ok(fs.existsSync(path.join(root,file)),file+' exists');
-  assert.match(fs.readFileSync(path.join(root,'SECURITY.md'),'utf8'),/contact@mooted\.app/);
+  for(const file of ['../SECURITY.md','.nvmrc','../.github/dependabot.yml','deploy/FFMPEG.md','deploy/BACKUPS.md'])assert.ok(fs.existsSync(path.join(root,file)),file+' exists');
+  assert.match(fs.readFileSync(path.join(root,'../SECURITY.md'),'utf8'),/contact@mooted\.app/);
   const ignore=fs.readFileSync(path.join(root,'.gitignore'),'utf8');
   for(const entry of ['.live-test-*','TEST-ACCOUNTS*','.audit-*','backups/','*.bak','*.sql'])assert.ok(ignore.split(/\r?\n/).includes(entry),'.gitignore has '+entry);
   const unit=fs.readFileSync(path.join(root,'deploy/mooted.service'),'utf8');

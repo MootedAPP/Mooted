@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Mooted</title>
+  <link rel="stylesheet" href="titlebar.css">
+</head>
+<body>
+  <header class="bar">
+    <img class="wordmark" src="../assets/wordmark.png" alt="Mooted" draggable="false">
+    <nav class="controls" aria-label="Window">
+      <button id="minimize" tabindex="-1" aria-label="Minimise" title="Minimise">
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10"/></svg>
+      </button>
+      <button id="maximize" tabindex="-1" aria-label="Maximise" title="Maximise">
+        <svg class="max" viewBox="0 0 10 10" aria-hidden="true"><rect x=".5" y=".5" width="9" height="9"/></svg>
+        <svg class="restore" viewBox="0 0 10 10" aria-hidden="true"><rect x=".5" y="2.5" width="7" height="7"/><path d="M2.5 2.5V.5h7v7h-2"/></svg>
+      </button>
+      <button id="close" class="close" tabindex="-1" aria-label="Close" title="Close">
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg>
+      </button>
+    </nav>
+  </header>
+  <script src="titlebar.js"></script>
+</body>
+</html>
