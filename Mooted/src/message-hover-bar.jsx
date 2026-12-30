@@ -6,6 +6,7 @@ import {Link2,MailOpen,Pin,Snowflake} from 'lucide-react';
 import {Twemoji} from './twemoji.jsx';
 import {useQuickEmojis} from './emoji-picker-rail.jsx';
 import {useMobileAppSheet} from './mobile-app-sheet.jsx';
+import {registerMessageActions} from './message-navigation.js';
 import {useMessageTapped,useSwipeReply} from './message-touch.js';
 import './message-hover-bar.css';
 import './message-touch.css';
@@ -31,6 +32,8 @@ const MoreIcon=()=><Solid><circle cx="5.4" cy="12" r="1.65"/><circle cx="12" cy=
 // Phones never build this bar: it would be about four fifths of every message. A tapped message gets the three dots
 // instead; holding opens the options and swiping left replies (message-touch.js).
 export function MessageHoverBar(props){
+ const latest=React.useRef(props);latest.current=props;
+ React.useEffect(()=>registerMessageActions(props.messageKey,()=>latest.current),[props.messageKey]);
  return useMobileAppSheet()?<TouchActions messageKey={props.messageKey} onReply={props.onReply} onMore={props.onMore}/>:<HoverBar {...props}/>;
 }
 function TouchActions({messageKey,onReply,onMore}){

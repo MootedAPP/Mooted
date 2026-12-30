@@ -65,10 +65,10 @@ function GifLanding({ onOpen }) {
   const previews = useTilePreviews();
   return (
     <div className="mooted-gif-tiles">
-      <GifTile className="mooted-gif-tile-favourites" label="Favourites" icon={<Star fill="currentColor" />} onClick={() => onOpen('favourites')} />
-      <GifTile className="mooted-gif-tile-trending" preview={previews['']} label="Trending GIFs" icon={<TrendingUp />} onClick={() => onOpen('trending')} />
+      <GifTile className="mooted-gif-tile-favourites" label="Favourites" icon={<Star fill="currentColor" />} onClick={(event) => onOpen('favourites', event)} />
+      <GifTile className="mooted-gif-tile-trending" preview={previews['']} label="Trending GIFs" icon={<TrendingUp />} onClick={(event) => onOpen('trending', event)} />
       {GIF_CATEGORIES.map((term, index) => (
-        <GifTile key={term} className={`mooted-gif-tile-category tone-${index % 5}`} preview={previews[term]} label={term} onClick={() => onOpen(term)} />
+        <GifTile key={term} className={`mooted-gif-tile-category tone-${index % 5}`} preview={previews[term]} label={term} onClick={(event) => onOpen(term, event)} />
       ))}
     </div>
   );
@@ -126,7 +126,14 @@ export function GifBrowser({ onPick }) {
     loadGifFavourites({force:true}).then(setFavourites);
     return unsubscribe;
   }, []);
+  // Opening a tile with the keyboard removes the tile, so the keyboard goes on to the first GIF in it.
+  const enterList = React.useRef(false);
   React.useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; }, [view, debounced]);
+  React.useEffect(() => {
+    if (!enterList.current || view === null || loading) return;
+    const first = scrollRef.current?.querySelector('.mooted-gif-grid:not(.mooted-gif-loading)>button');
+    if (first) { enterList.current = false; first.focus({ preventScroll: true }); }
+  }, [view, loading, gifs, favourites]);
   const toggleFavourite = async (gif) => {
     const active = favourites.some((item) => item.id === gif.id);
     setFavourites((current) => (active ? current.filter((item) => item.id !== gif.id) : [gif, ...current]));
@@ -170,7 +177,7 @@ export function GifBrowser({ onPick }) {
       )}
       <div className="mooted-gif-scroll" ref={scrollRef}>
         {landing ? (
-          <GifLanding onOpen={setView} />
+          <GifLanding onOpen={(next, event) => { if (event?.detail === 0) { enterList.current = true; scrollRef.current?.closest('.mooted-gif-browser').querySelector('input')?.focus(); } setView(next); }} />
         ) : loading && !favouritesOnly ? (
           <div className="mooted-gif-grid mooted-gif-loading">
             {Array.from({ length: 10 }, (_, index) => <i key={index} />)}

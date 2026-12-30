@@ -6,6 +6,12 @@ export function registerFriends({
  db,app,normalize,videoRetention,userBadges,isConnected,friendIds,notifyUsers,notifyFriendChange,notifyDm,profileFor,notifyFriendProfiles,
  isDeletedProfile,requireUser,mediaReferenceColumns,profileBannerSql,removeUnreferencedMedia,trackDiscardedUpload,notifyCommunity
 }){
+ const pairRequests=db.prepare('DELETE FROM friend_requests WHERE (sender_id=? AND receiver_id=?) OR (sender_id=? AND receiver_id=?)')
+ const makeFriends=db.transaction((a,b)=>{pairRequests.run(a,b,b,a);db.prepare('INSERT OR IGNORE INTO friendships (user_one_id,user_two_id) VALUES (?,?)').run(Math.min(a,b),Math.max(a,b))})
+ // Two people who both asked are friends. Tidies any pair left waiting on each other, and requests between people who already are.
+ for(const pair of db.prepare('SELECT a.sender_id AS one,a.receiver_id AS two FROM friend_requests a JOIN friend_requests b ON b.sender_id=a.receiver_id AND b.receiver_id=a.sender_id WHERE a.sender_id<a.receiver_id').all())makeFriends(pair.one,pair.two)
+ db.exec('DELETE FROM friend_requests WHERE EXISTS(SELECT 1 FROM friendships f WHERE f.user_one_id=MIN(sender_id,receiver_id) AND f.user_two_id=MAX(sender_id,receiver_id))')
+
  app.get('/api/friends',requireUser,(req,res)=>{
    const id=req.user.id
    const friends=db.prepare(`
@@ -30,7 +36,7 @@ export function registerFriends({
    if(db.prepare('SELECT 1 FROM friendships WHERE user_one_id=? AND user_two_id=?').get(one,two))return res.status(409).json({error:'You are already friends.'})
    const reverse=db.prepare('SELECT id FROM friend_requests WHERE sender_id=? AND receiver_id=?').get(target.id,req.user.id)
    if(reverse){
-     db.transaction(()=>{db.prepare('DELETE FROM friend_requests WHERE id=?').run(reverse.id);db.prepare('INSERT INTO friendships (user_one_id,user_two_id) VALUES (?,?)').run(one,two)})()
+     makeFriends(req.user.id,target.id)
      notifyFriendChange(req.user.id,target.id);notifyFriendProfiles(req.user.id,target.id);return res.status(201).json({accepted:true,userId:target.id})
    }
    const requestPrivacy=JSON.parse(target.settings_json||'{}').friendRequests||'everyone'
@@ -39,7 +45,8 @@ export function registerFriends({
      const allowsCommunity=requestPrivacy==='community members'||requestPrivacy==='friends of friends and community members'
      const senderFriends=new Set(allowsMutuals?friendIds(req.user.id):[]);
      const mutual=allowsMutuals&&friendIds(target.id).some(id=>senderFriends.has(id))
-     const shared=allowsCommunity&&db.prepare('SELECT 1 FROM community_members mine JOIN community_members theirs ON theirs.community_id=mine.community_id WHERE mine.user_id=? AND theirs.user_id=? LIMIT 1').get(req.user.id,target.id)
+     // Everyone joins the home server with their account, so sharing only that one says nothing about knowing each other.
+     const shared=allowsCommunity&&db.prepare('SELECT 1 FROM community_members mine JOIN community_members theirs ON theirs.community_id=mine.community_id WHERE mine.user_id=? AND theirs.user_id=? AND mine.community_id NOT IN (SELECT community_id FROM home_server) LIMIT 1').get(req.user.id,target.id)
      if(!mutual&&!shared)return res.status(403).json({error:'This person is not accepting friend requests from you.'})
    }
    try{const result=db.prepare('INSERT INTO friend_requests (sender_id,receiver_id) VALUES (?,?)').run(req.user.id,target.id);notifyFriendChange(req.user.id,target.id);res.status(201).json({request:{id:Number(result.lastInsertRowid),userId:target.id,username:target.username,displayName:target.display_name}})}
@@ -50,8 +57,7 @@ export function registerFriends({
    const request=db.prepare('SELECT * FROM friend_requests WHERE id=? AND receiver_id=?').get(Number(req.params.id),req.user.id)
    if(!request||isDeletedProfile(request.sender_id))return res.status(404).json({error:'Friend request not found.'})
    if(db.prepare('SELECT 1 FROM users WHERE id IN (?,?) AND is_bot=1').get(request.sender_id,request.receiver_id))return res.status(400).json({error:'Bots cannot be added as friends.'})
-   const one=Math.min(request.sender_id,request.receiver_id),two=Math.max(request.sender_id,request.receiver_id)
-   db.transaction(()=>{db.prepare('DELETE FROM friend_requests WHERE id=?').run(request.id);db.prepare('INSERT OR IGNORE INTO friendships (user_one_id,user_two_id) VALUES (?,?)').run(one,two)})()
+   makeFriends(request.sender_id,request.receiver_id)
    notifyFriendChange(request.sender_id,request.receiver_id)
    notifyFriendProfiles(request.sender_id,request.receiver_id)
    res.status(204).end()

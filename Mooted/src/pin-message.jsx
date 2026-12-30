@@ -62,7 +62,7 @@ export function PinMessageDialog({message,onClose,onConfirm,unpin=false,deleteNo
      </div>}
      {unpin&&<p className="pin-confirm-shortcut">Hold <kbd>Shift</kbd> while choosing Unpin to skip this confirmation.</p>}
      {error&&<p role="alert">{error}</p>}
-     <footer><button type="button" autoFocus onClick={close} disabled={busy||Boolean(closing)}>Cancel</button><button type="button" className={unpin||deleteNotice?'pin-notice-delete-confirm':undefined} disabled={busy||Boolean(closing)} onClick={()=>{
+     <footer><button type="button" autoFocus={deleteNotice} onClick={close} disabled={busy||Boolean(closing)}>Cancel</button><button type="button" autoFocus={!deleteNotice} className={unpin||deleteNotice?'pin-notice-delete-confirm':undefined} disabled={busy||Boolean(closing)} onClick={()=>{
        setBusy(true);
        setError('');
        setClosing('confirm');

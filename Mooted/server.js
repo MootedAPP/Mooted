@@ -346,7 +346,7 @@ const settingRules={
   colourTheme:validColourTheme,
   customColourThemes:value=>Array.isArray(value)&&value.length<=20&&value.every(theme=>theme!==null&&validColourTheme(theme)),
   // Shortcut bindings: action id (or "<id>Previous") to a key combination such as "Mod+Shift+K"; "" means disabled.
-  shortcuts:value=>{if(!value||typeof value!=='object'||Array.isArray(value))return false;const entries=Object.entries(value);return entries.length<=64&&entries.every(([key,combo])=>/^[A-Za-z][A-Za-z0-9]{0,39}$/.test(key)&&typeof combo==='string'&&combo.length<=64&&!/[\x00-\x1f\x7f]/.test(combo))},
+  shortcuts:value=>{if(!value||typeof value!=='object'||Array.isArray(value))return false;const entries=Object.entries(value);return entries.length<=80&&entries.every(([key,combo])=>/^[A-Za-z][A-Za-z0-9]{0,39}$/.test(key)&&typeof combo==='string'&&combo.length<=64&&!/[\x00-\x1f\x7f]/.test(combo))},
   friendRequests:settingChoice('everyone','friends of friends','community members','friends of friends and community members','nobody'),
   groupInvites:settingChoice('friends','nobody'),
   allowedCallers:settingChoice('everyone','friends','nobody'),

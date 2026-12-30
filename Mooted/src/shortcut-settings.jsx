@@ -1,7 +1,7 @@
 import React from 'react';
 import {createPortal} from 'react-dom';
 import {MoreVertical,Search} from 'lucide-react';
-import {SHORTCUTS,shortcutCombo} from './shortcuts.js';
+import {SHORTCUTS,allowedCombo,shortcutCombo,shortcutsClash} from './shortcuts.js';
 
 const APPLE=typeof navigator!=='undefined'&&/Mac|iPhone|iPad|iPod/.test(navigator.platform||'');
 const KEY_LABELS={Mod:APPLE?'⌘':'Ctrl',Alt:APPLE?'⌥':'Alt',Shift:APPLE?'⇧':'Shift',ArrowUp:'▲',ArrowDown:'▼',ArrowLeft:'◀',ArrowRight:'▶',Backspace:'⌫',Delete:'Del',Escape:'Esc',Enter:'Enter',Backquote:'`',Space:'Space',' ':'Space'};
@@ -25,13 +25,13 @@ export function ShortcutSettings({bindings={},onSave}){
  async function toggle(item){
   if(bindings[item.id]===''){
    const combo=bindings[item.id+'Previous']||previousBindings[item.id]||item.binding;
-   const duplicate=SHORTCUTS.find(other=>other.id!==item.id&&current(other)===combo);
+   const duplicate=SHORTCUTS.find(other=>shortcutsClash(other.id,item.id)&&current(other)===combo);
    if(duplicate){setError('That combination is now used by '+duplicate.label+'. Set a new combination to enable this shortcut.');return}
    const next={...bindings,[item.id]:combo};delete next[item.id+'Previous'];await save(next);
   }else{const combo=current(item);setPreviousBindings(previous=>({...previous,[item.id]:combo}));await save({...bindings,[item.id]:'',[item.id+'Previous']:combo})}
  }
  async function save(next){setBusy(true);setError('');try{await onSave({shortcuts:next});setRecording(null)}catch(reason){setError(reason.message||'Could not save shortcuts.')}finally{setBusy(false)}}
- function record(event,id){event.preventDefault();event.stopPropagation();if(event.key==='Escape'){setRecording(null);return}const combo=shortcutCombo(event);if(!combo)return;if(!event.ctrlKey&&!event.metaKey&&!event.altKey){setError('Include Ctrl, Command, or Alt to avoid interfering with typing.');return}if(['Mod+W','Mod+T','Mod+N','Mod+R','Mod+L','Alt+F4'].includes(combo)){setError('That shortcut is reserved by your browser or operating system.');return}const duplicate=SHORTCUTS.find(item=>item.id!==id&&current(item)===combo);if(duplicate){setError('Already used by '+duplicate.label+'. Choose another combination.');return}save({...bindings,[id]:combo})}
+ function record(event,id){event.preventDefault();event.stopPropagation();if(event.key==='Escape'){setRecording(null);return}const combo=shortcutCombo(event);if(!combo)return;if(!allowedCombo(id,combo)){setError(id==='moveIntoMessages'?'Use Tab, F2, or Ctrl, Command or Alt with a key.':['editLast','editNext'].includes(id)?'Use Ctrl, Command or Alt with a key, or an arrow key, Page Up, Page Down or F2.':'Include Ctrl, Command, or Alt to avoid interfering with typing.');return}if(['Mod+W','Mod+T','Mod+N','Mod+R','Mod+L','Alt+F4'].includes(combo)){setError('That shortcut is reserved by your browser or operating system.');return}const duplicate=SHORTCUTS.find(item=>shortcutsClash(item.id,id)&&current(item)===combo);if(duplicate){setError('Already used by '+duplicate.label+'. Choose another combination.');return}save({...bindings,[id]:combo})}
  function startRecording(id){setMenu(null);setError('');setRecording(id);requestAnimationFrame(()=>rootRef.current?.querySelector(`[data-keybind="${id}"]`)?.focus());setTimeout(()=>rootRef.current?.querySelector(`[data-keybind="${id}"]`)?.focus(),0)}
  function reset(item){setMenu(null);const next={...bindings};delete next[item.id];delete next[item.id+'Previous'];save(next)}
 
@@ -57,6 +57,7 @@ export function ShortcutSettings({bindings={},onSave}){
   {error&&<p className="username-error" role="alert">{error}</p>}
   {groups.map(([group,items])=><section className="keybind-group" key={group}>
    <h2>{group}</h2>
+   {group==='Selected message'&&<p className="keybind-intro">Press the first key to go to the message box, then move up into the messages. The rest work on the message you have selected.</p>}
    <div className="keybind-card">{items.map(item=>{const combo=current(item),isRecording=recording===item.id;return <div className={`keybind-row${isRecording?' recording':''}`} key={item.id}>
     <span className="keybind-label">{item.label}</span>
     <button type="button" data-keybind={item.id} disabled={busy} className={`keybind-keys${isRecording?' recording':''}`} aria-label={'Change shortcut for '+item.label} title="Click to change" onClick={()=>{setRecording(item.id);setError('')}} onBlur={()=>{if(isRecording)setRecording(null)}} onKeyDown={event=>{if(isRecording)record(event,item.id)}}>{isRecording?<span className="keybind-recording">Press keys…</span>:<KeyChips combo={combo}/>}</button>

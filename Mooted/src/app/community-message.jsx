@@ -214,7 +214,7 @@ function CommunityMessageContent({
     mayDelete = own || canManageChatMessages(permissions),
     mayPin = canManageChatMessages(permissions),
     mayReact = permissions?.addReactions !== false;
-  useEditableMessage({scope:'community:'+apiBase,message,enabled:own&&!localOnly&&!message.pending&&!message.failed&&!message.system&&!deleting,save:async value=>{await saveMessageEdit(`${apiBase}/${message.id}`,value);await reload?.()},start:()=>{setContent(message.content);setMenu(null);setEditing(true);requestAnimationFrame(()=>document.getElementById(`${idPrefix}-${message.id}`)?.scrollIntoView?.({block:'nearest'}))}});
+  const moveEdit=useEditableMessage({scope:'community:'+apiBase,message,enabled:own&&!localOnly&&!message.pending&&!message.failed&&!message.system&&!deleting,save:async value=>{await saveMessageEdit(`${apiBase}/${message.id}`,value);await reload?.()},start:()=>{setContent(message.content);setMenu(null);setEditing(true);requestAnimationFrame(()=>document.getElementById(`${idPrefix}-${message.id}`)?.scrollIntoView?.({block:'nearest'}))}});
   const mentioned =
     String(message.content || "").includes(`<@${user.publicId}>`) ||
     String(message.content || "").includes(`<@${user.id}>`) ||
@@ -237,6 +237,7 @@ function CommunityMessageContent({
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, [menu, emojiOpen, reactionMenu]);
+  React.useEffect(()=>{if(!deleteOpen)return;const escape=event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();setDeleteOpen(false)}};window.addEventListener('keydown',escape,true);return()=>window.removeEventListener('keydown',escape,true)},[deleteOpen]);
   React.useEffect(() => {
     if (!imageMenu) return;
     const close = (event) => {
@@ -451,7 +452,7 @@ function CommunityMessageContent({
           </header>
         )}
         {editing ? (
-          <MessageEditor className="community-message-edit" emojis={customEmojis} members={members} channels={channels} roles={roles} massMentions={Boolean(permissions?.mentionEveryone)} maxLength={messageLimitFor(user)} value={content} original={message.content||""} onChange={setContent} onCancel={()=>{setContent(message.content||"");setEditing(false)}} onSave={async value=>{await saveMessageEdit(`${apiBase}/${message.id}`,value);await reload();setEditing(false)}}/>
+          <MessageEditor onMove={moveEdit} className="community-message-edit" emojis={customEmojis} members={members} channels={channels} roles={roles} massMentions={Boolean(permissions?.mentionEveryone)} maxLength={messageLimitFor(user)} value={content} original={message.content||""} onChange={setContent} onCancel={()=>{setContent(message.content||"");setEditing(false)}} onSave={async value=>{await saveMessageEdit(`${apiBase}/${message.id}`,value);await reload();setEditing(false)}}/>
         ) : (
           <>
             {message.system?.type === "thinking" && !message.content && <ThinkingIndicator name={message.displayName} />}
@@ -596,7 +597,7 @@ function CommunityMessageContent({
           </span>
         )}
       </div>
-      {!localOnly&&<MessageHoverBar className="community-message-actions" messageKey={`${idPrefix}-${message.id}`} own={own} open={Boolean(menu||emojiOpen)} pinned={Boolean(message.pinned)} deleting={deleting} customEmojis={customEmojis}
+      {!localOnly&&<MessageHoverBar copyText={message.content||message.imageUrl} className="community-message-actions" messageKey={`${idPrefix}-${message.id}`} own={own} open={Boolean(menu||emojiOpen)} pinned={Boolean(message.pinned)} deleting={deleting} customEmojis={customEmojis}
         onReact={mayReact?react:undefined}
         onPickReaction={mayReact?()=>{setReactionMenu(false);setEmojiOpen(value=>!value)}:undefined}
         onReply={onReply?()=>onReply(message):undefined}

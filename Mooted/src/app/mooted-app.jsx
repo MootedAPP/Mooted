@@ -51,7 +51,8 @@ import {setGifAutoplay} from '../gif-hover.jsx';
 import {markAppScope} from '../app-scope.js';
 import {MobileNavigation} from '../mobile-navigation.jsx';
 import {ProfileBadges} from '../profile-badge.jsx';
-import {shortcutAction, shortcutHint} from '../shortcuts.js';
+import {currentComposer, moveIntoMessages} from '../message-navigation.js';
+import {shortcutAction, shortcutHint, setShortcutBindings} from '../shortcuts.js';
 import {RoleContextMenu} from '../role-context-menu.jsx';
 import {useAppBadge} from '../app-badge.js';
 import {resolveCommunityProfile} from '../community-profile.js';
@@ -873,15 +874,33 @@ export function MootedApp() {
   React.useEffect(()=>{const redeemed=event=>{if(event.detail?.id)setUser(current=>current&&String(current.id)===String(event.detail.id)?{...current,...event.detail}:current)};window.addEventListener('mooted-gift-redeemed',redeemed);return()=>window.removeEventListener('mooted-gift-redeemed',redeemed)},[]);
   React.useEffect(()=>{const open=async event=>{const target=event.detail;if(!target?.communityId)return;const response=await fetch('/api/communities/'+target.communityId);if(!response.ok)return;const detail=await response.json(),channel=detail.channels?.find(c=>String(c.id)===String(target.id));if(!channel)return;setCommunityDetail(detail);setSelectedCommunity(target.communityId);setTab('community');setSelectedChannel(channel.id);if(channel.kind==='voice')setVoiceCall({channel,community:detail.community,open:()=>{setSelectedCommunity(target.communityId);setSelectedChannel(channel.id)}})};window.addEventListener('mooted-open-cross-server-channel',open);return()=>window.removeEventListener('mooted-open-cross-server-channel',open)},[]);
   React.useEffect(()=>{const open=event=>{const channel=communityDetail?.channels?.find(item=>String(item.id)===String(event.detail)||String(item.publicId)===String(event.detail));if(channel){if(channel.kind==='voice'){const community=communityDetail.community;setVoiceCall(current=>String(current?.channel?.id)===String(channel.id)?current:{channel,community,open:()=>{setSelectedCommunity(community.id);setSelectedChannel(channel.id)}})}setSelectedChannel(channel.id)}};window.addEventListener('mooted-open-channel',open);return()=>window.removeEventListener('mooted-open-channel',open)},[communityDetail]);
+  // The last DM and server that were open, for the shortcut that goes back and forth between them.
+  const swapPlaces=React.useRef(null),lastPlaces=React.useRef({});
+  if(lastPlaces.current.user!==user?.id)lastPlaces.current={user:user?.id};
   const unreadNavigation=React.useRef(createNavigationCache());
   React.useEffect(()=>{unreadNavigation.current.invalidate()},[communities,dmConversations,communityDetail]);
   React.useEffect(()=>{unreadNavigation.current=createNavigationCache();const warm=setTimeout(()=>unreadNavigation.current.read().catch(()=>{}),500);const invalidate=()=>unreadNavigation.current.invalidate();window.addEventListener('mooted-live-update',invalidate);window.addEventListener('mooted-inbox-refresh',invalidate);return()=>{clearTimeout(warm);window.removeEventListener('mooted-live-update',invalidate);window.removeEventListener('mooted-inbox-refresh',invalidate)}},[user?.id]);
+  React.useEffect(()=>{setShortcutBindings(user?.settings?.shortcuts)},[user?.settings?.shortcuts]);
   React.useEffect(()=>{
     const shortcut=event=>{
       if(settingsOpen||event.target?.closest?.('[role="dialog"],.username-modal-backdrop,.settings-popout-layer'))return;
       const navigation=unreadNavigationKey(event);if(navigation){event.preventDefault();const accountId=user?.id;void unreadNavigation.current.read().then(items=>{if(accountId!==activeAccount.current)return;const current=selectedCommunity?{kind:'channel',id:selectedChannel}:{kind:'dm',id:selectedDm};const target=nextUnreadTarget(items,current,navigation.direction,navigation.mentions);if(!target)return;if(target.kind==='dm'){setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(target.id);setTab('dm')}else{if(String(selectedCommunity)!==String(target.communityId))selectCommunity(target.communityId);setSelectedChannel(target.id)}window.dispatchEvent(new Event('mooted-mobile-open-chat'))}).catch(error=>window.dispatchEvent(new CustomEvent('mooted-toast',{detail:{title:error.message,tone:'warning'}})));return}
-      const action=shortcutAction(event,user?.settings?.shortcuts||{});if(!action||quickSwitcherOpen&&action!=='switcher')return;
+      const action=shortcutAction(event,user?.settings?.shortcuts||{});if(!action||['editLast','editNext'].includes(action)||quickSwitcherOpen&&action!=='switcher')return;// The message box and the edit box handle these.
+      if(action.startsWith('quickReply')){
+        // Another text box, such as search or an edit, keeps the keys for itself.
+        if(event.target?.closest?.('input,textarea,select,[contenteditable="true"]')&&!event.target.closest('.community-composer'))return;
+        event.preventDefault();window.dispatchEvent(new CustomEvent('mooted-quick-reply',{detail:action==='quickReplyUp'?-1:1}));return;
+      }
+      if(action==='moveIntoMessages'){if(moveIntoMessages(event))event.preventDefault();return}
       event.preventDefault();
+      if(['stickers','gifs','emojis'].includes(action)){
+        const form=currentComposer(),button=form?.querySelector(`button[aria-label="${{stickers:'Stickers',gifs:'GIFs',emojis:'Emoji'}[action]}"]`);
+        if(!button||button.disabled)return;
+        const closing=button.getAttribute('aria-pressed')==='true';button.click();
+        if(closing)form.querySelector('.community-composer-rich')?.focus({preventScroll:true});
+        return;
+      }
+      if(action==='swapPlaces'||action==='swapPlacesToo'){swapPlaces.current?.();return}
       if(action==='switcher'){setQuickSwitcherOpen(value=>!value);return}
       if(['mute','deafen','camera','screen'].includes(action)){window.dispatchEvent(new Event('mooted-voice-'+action));return}
       if(action==='disconnect'){setVoiceCall(null);return}
@@ -1508,6 +1527,19 @@ export function MootedApp() {
     }
     setFavouritesView(false);setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);
     setSelectedDm(entry.kind==='dm'?entry.dmId:null);setTab(entry.kind==='dm'?'dm':entry.page);
+  };
+  if(tabEntry?.kind==='community')lastPlaces.current.server=tabEntry.communityId;
+  if(tabEntry?.kind==='dm'&&!notesOpen)lastPlaces.current.dm=tabEntry.dmId;
+  swapPlaces.current=()=>{
+    if(selectedCommunity){
+      const conversations=dmConversations.filter(item=>!item.notes),dm=conversations.find(item=>String(item.id)===String(lastPlaces.current.dm))||conversations[0];
+      if(!dm){window.dispatchEvent(new CustomEvent('mooted-toast',{detail:{title:'You have no direct messages yet'}}));return}
+      openTabEntry({kind:'dm',dmId:dm.id});
+    }else{
+      const community=communities.find(item=>String(item.id)===String(lastPlaces.current.server))||communities[0];if(!community)return;
+      selectCommunity(community.id);
+    }
+    window.dispatchEvent(new Event('mooted-mobile-open-chat'));
   };
   const communityRailButton = (community) => (
     <button

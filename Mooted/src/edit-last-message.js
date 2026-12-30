@@ -1,7 +1,8 @@
 import React from 'react';
+import {shortcutBinding,shortcutCombo} from './shortcuts.js';
 
 // Messages the current user can edit register themselves here while they are on screen, so a composer can
-// start editing the newest one when the user presses Arrow Up in an empty message box.
+// start editing the newest one when the user presses the edit shortcut (Arrow Up in an empty message box, unless they changed it).
 const registry=new Map();
 const time=value=>{const parsed=Date.parse(String(value||'').replace(' ','T')+(/[zZ]|[+-]\d\d:?\d\d$/.test(String(value||''))?'':'Z'));return Number.isNaN(parsed)?0:parsed};
 // Newest by timestamp; same-second ties go to the higher id within one scope, otherwise to the later-rendered message.
@@ -19,10 +20,27 @@ export function useEditableMessage({scope,message,enabled,start,save}){
     registry.set(key,entry);
     return()=>{if(registry.get(key)===entry)registry.delete(key)};
   },[scope,id,createdAt,enabled]);
+  return React.useCallback(step=>moveEdit(scope,id,step),[scope,id]);
 }
 
+// From the message being edited to your older (-1) or newer (1) one: 'moved', 'end' past the newest, or '' when there is none.
+export function moveEdit(scope,id,step){
+  const chat=value=>value.split(':')[0],list=[...registry.values()].filter(entry=>chat(entry.scope)===chat(scope)).sort((a,b)=>newer(a,b)?1:-1);
+  const index=list.findIndex(entry=>entry.scope===scope&&String(entry.id)===String(id)),target=index<0?null:list[index+step];
+  if(!target)return step>0?'end':'';
+  target.start();
+  return 'moved';
+}
+
+const pressed=event=>(event.nativeEvent||event).isComposing||event.getModifierState?.('AltGraph')?'':shortcutCombo(event);
+export const usesModifier=combo=>/^(Mod|Alt)\+/.test(combo);
+// Which way an edit shortcut goes: -1 older, 1 newer, 0 when it is some other key.
+export const editStep=event=>{const combo=pressed(event);return !combo?0:combo===shortcutBinding('editLast')?-1:combo===shortcutBinding('editNext')?1:0};
+
 export function wantsEditLastMessage(event,value){
-  return event.key==='ArrowUp'&&!event.shiftKey&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!(event.nativeEvent||event).isComposing&&!String(value??'').trim();
+  const combo=pressed(event);
+  // A key without Ctrl or Alt also moves the cursor, so it only edits from an empty box.
+  return Boolean(combo)&&combo===shortcutBinding('editLast')&&(usesModifier(combo)||!String(value??'').trim());
 }
 
 const latest=scope=>{const scopes=new Set([].concat(scope));let best=null;for(const entry of registry.values())if(scopes.has(entry.scope)&&(!best||newer(entry,best)))best=entry;return best};

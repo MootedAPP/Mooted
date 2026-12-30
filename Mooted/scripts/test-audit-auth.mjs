@@ -362,7 +362,7 @@ section('PATCH /api/settings validates every key; accent colours are served as h
     const rejected = [
       {accentColor: beacon, accentColorMode: 'manual'}, {accentColor: 'red'}, {accentColor: '#12345'}, {accentColor: ['#123456']},
       {language: {nested: ['any', 'json']}}, {language: 'x'.repeat(41)}, {language: ''}, {shortcuts: {x: 'y'.repeat(20000)}}, {shortcuts: {search: 5}}, {shortcuts: ['Mod+K']},
-      JSON.parse('{"shortcuts":{"__proto__":"Mod+K"}}'), {shortcuts: Object.fromEntries(Array.from({length: 65}, (_, n) => ['action' + n, 'Mod+K']))},
+      JSON.parse('{"shortcuts":{"__proto__":"Mod+K"}}'), {shortcuts: Object.fromEntries(Array.from({length: 81}, (_, n) => ['action' + n, 'Mod+K']))},
       {compactMode: 'yes'}, {notifyDMs: 1}, {telemetry: null}, {friendRequests: 'everybody'}, {directMessages: {}}, {timeFormat: '25'}, {inputMode: 'always'},
       {pushToTalkKey: 'Key A'}, {pushToTalkKey: 'x'.repeat(33)}, {inputDevice: 'x'.repeat(129)}, {outputDevice: {id: 1}}, {cameraQuality: '<b>'}, {screenShareQuality: 1080},
       {screenShareFrameRate: 30}, {screenShareFrameRate: '1000'}, {accentColorMode: 'sometimes'}, {aboutMe: {html: '<img>'}}, {profileTimeZone: {}}, {profileTheme: {enabled: true, primary: beacon, secondary: '#000000'}},

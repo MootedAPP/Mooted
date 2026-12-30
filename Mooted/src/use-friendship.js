@@ -2,7 +2,7 @@ import React from 'react';
 
 const toast=detail=>window.dispatchEvent(new CustomEvent('mooted-toast',{detail}));
 
-// Where you stand with someone (loading, none, sending, pending, cancelling, friends or self) and the actions for it.
+// Where you stand with someone (loading, none, sending, pending, incoming, cancelling, friends or self) and the actions for it.
 // Shared by the full profile and the profile sidebar in direct messages.
 export function useFriendship(member){
   const [friendState,setFriendState]=React.useState('loading'),[friendRequest,setFriendRequest]=React.useState(null),[since,setSince]=React.useState(null);
@@ -17,7 +17,8 @@ export function useFriendship(member){
         const same=item=>String(item.userId??item.id)===String(member.id),outgoing=data.outgoing?.find(same),incoming=data.incoming?.find(same);
         const friend=data.friends?.find(same);setSince(friend?.friendsSince||null);
         if(friend){setFriendState('friends');setFriendRequest(null)}
-        else if(outgoing||incoming){setFriendState('pending');setFriendRequest({...outgoing||incoming,direction:outgoing?'outgoing':'incoming'})}
+        else if(incoming){setFriendState('incoming');setFriendRequest({...incoming,direction:'incoming'})}
+        else if(outgoing){setFriendState('pending');setFriendRequest({...outgoing,direction:'outgoing'})}
         else{setFriendState('none');setFriendRequest(null)}
       }).catch(()=>{});
     };
@@ -25,7 +26,8 @@ export function useFriendship(member){
     return()=>{active=false;window.removeEventListener('mooted-friends-updated',refresh)};
   },[member?.id,member?.self,member?.bot]);
   const addFriend=async()=>{
-    if(member.bot||friendState!=='none')return;
+    // They already asked: asking back makes you friends.
+    if(member.bot||!['none','incoming'].includes(friendState))return;
     setFriendState('sending');
     const response=await fetch('/api/friends/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:member.username})}),data=await response.json().catch(()=>({}));
     if(response.ok){
@@ -40,7 +42,7 @@ export function useFriendship(member){
     if(friendState!=='pending'||!friendRequest?.id)return;
     setFriendState('cancelling');
     const response=await fetch(`/api/friends/requests/${friendRequest.id}`,{method:'DELETE'});
-    if(response.ok){setFriendState('none');setFriendRequest(null);toast({title:friendRequest.direction==='incoming'?'Friend request declined':'Friend request cancelled',tone:'success'})}
+    if(response.ok){setFriendState('none');setFriendRequest(null);toast({title:'Friend request cancelled',tone:'success'})}
     else{setFriendState('pending');toast({title:'Could not cancel friend request',message:'Try again later.',tone:'warning'})}
   };
   const removeFriend=async()=>{

@@ -5,31 +5,12 @@ import {MobileAppSheet} from '../mobile-app-sheet.jsx';
 import {EmojiFavouriteMenu} from '../emoji-favourite-menu.jsx';
 import {useEmojiFavourites} from '../emoji-favourites.js';
 import {Twemoji} from '../twemoji.jsx';
+import {currentComposer} from '../message-navigation.js';
+import {navigatePicker} from '../picker-navigation.js';
 import {StickerBrowser} from '../sticker-ui.jsx';
 import {GifBrowser} from '../gif-browser.jsx';
 import {EmojiSectionIcon, randomPreviewHand, rememberPickedEmoji, useFrequentEmojis} from '../emoji-picker-rail.jsx';
 import {savedEmojiSkinTone, mootedEmojiSections, applyEmojiSkinTone, emojiSkinTones} from './emoji.js';
-
-// Arrow keys move between emojis in the picker grid; Down from the search box enters the grid and Up from the top row returns to it.
-function navigateEmojiGrid(event,grid){
-  if(!grid||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey)return;
-  const buttons=[...grid.querySelectorAll("section > div > button")].filter(button=>button.offsetParent);
-  if(!buttons.length)return;
-  const focus=button=>{event.preventDefault();button.focus({preventScroll:true});button.scrollIntoView({block:"nearest"});button.dispatchEvent(new MouseEvent("mouseover",{bubbles:true}))};
-  const search=event.currentTarget.querySelector(".mooted-emoji-search input");
-  if(event.target===search){if(event.key==="ArrowDown")focus(buttons[0]);return}
-  const index=buttons.indexOf(event.target);
-  if(index<0)return;
-  if(event.key==="ArrowLeft"){if(index>0)focus(buttons[index-1]);else event.preventDefault();return}
-  if(event.key==="ArrowRight"){if(index<buttons.length-1)focus(buttons[index+1]);else event.preventDefault();return}
-  const rect=event.target.getBoundingClientRect(),center=rect.left+rect.width/2,down=event.key==="ArrowDown";
-  const rows=buttons.map(button=>({button,rect:button.getBoundingClientRect()})).filter(item=>down?item.rect.top>=rect.bottom-2:item.rect.bottom<=rect.top+2);
-  if(!rows.length){event.preventDefault();if(!down)search?.focus();return}
-  const rowTop=down?Math.min(...rows.map(item=>item.rect.top)):Math.max(...rows.map(item=>item.rect.top));
-  const row=rows.filter(item=>Math.abs(item.rect.top-rowTop)<4);
-  const target=row.reduce((best,item)=>Math.abs(item.rect.left+item.rect.width/2-center)<Math.abs(best.rect.left+best.rect.width/2-center)?item:best);
-  focus(target.button);
-}
 
 export function ServerEmojiPicker({
   groups = [],
@@ -68,7 +49,7 @@ export function ServerEmojiPicker({
   const [emojiMenu,setEmojiMenu]=React.useState(null);
   // Escape closes the small menus first, then the picker, and nothing behind it.
   const escapePicker=React.useRef(null);escapePicker.current=emojiMenu||!skinMenu&&!onClose?null:()=>skinMenu?setSkinMenu(false):onClose();
-  React.useEffect(()=>{const escape=event=>{if(event.key!=='Escape'||event.isComposing||event.defaultPrevented||!escapePicker.current)return;event.preventDefault();event.stopPropagation();escapePicker.current()};window.addEventListener('keydown',escape,true);return()=>window.removeEventListener('keydown',escape,true)},[]);
+  React.useEffect(()=>{const escape=event=>{if(event.key!=='Escape'||event.isComposing||event.defaultPrevented||!escapePicker.current)return;event.preventDefault();event.stopPropagation();escapePicker.current();requestAnimationFrame(()=>{if(document.activeElement===document.body)currentComposer()?.querySelector('.community-composer-rich')?.focus({preventScroll:true})})};window.addEventListener('keydown',escape,true);return()=>window.removeEventListener('keydown',escape,true)},[]);
   const openEmojiMenu=(event,item)=>{event.preventDefault();event.stopPropagation();setEmojiMenu({item,x:event.clientX,y:event.clientY})};
   const closeEmojiMenu=()=>{setEmojiMenu(null);requestAnimationFrame(()=>scrollRef.current?.closest('.mooted-emoji-picker')?.querySelector('input')?.focus({preventScroll:true}))};
   const customEmojis=groups.flatMap(group=>group.emojis.map(emoji=>({...emoji,communityId:emoji.communityId??group.communityId})));
@@ -164,7 +145,7 @@ export function ServerEmojiPicker({
     <MobileAppSheet title={stickers?"Emojis, GIFs and stickers":"Emojis and GIFs"} kind="emoji" onClose={onClose}><div
       className={`mooted-emoji-picker ${className}`}
       data-picker-tab={tab}
-      onKeyDown={event=>{if(tab==="emoji")navigateEmojiGrid(event,scrollRef.current)}}
+      onKeyDown={event=>navigatePicker(event,tab)}
       onMouseDown={(event) => {
         if (skinMenu && !event.target.closest(".mooted-skin-tone"))
           setSkinMenu(false);

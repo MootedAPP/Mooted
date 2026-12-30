@@ -9,6 +9,7 @@ import {appendAttachment, attachmentItems, AttachmentDrafts, useAttachmentCleanu
 import {windowInFront} from '../window-in-front.js';
 import {useServerSearch, ServerSearchBox, ServerSearchResults} from '../server-search.jsx';
 import {setPendingJump, takePendingJump, flashMessage} from '../message-jump.js';
+import {useQuickReply} from '../quick-reply.js';
 import {prepareOutgoing} from '../chat-prefs.js';
 import {useMobileAppSheet} from '../mobile-app-sheet.jsx';
 import {useChannelDraft, useDraft, useDraftReply} from '../channel-draft.js';
@@ -1103,6 +1104,7 @@ export function CommunityView({
     }
     flashMessage('message-'+id);
   },[reload]);
+  useQuickReply({messages,replyingTo,elementId:message=>'message-'+message.id,skip:message=>blockedUsers.has(String(message.userId)),ready:()=>Boolean(composerRef.current),onClear:()=>setReplyingTo(null),onReply:message=>{setReplyingTo(message);setReplyPing(String(message.userId)!==String(user.id));composerRef.current?.focus({preventScroll:true})}});
   const jumpToResult=message=>{
     if(message.kind==='dm'){
       setPendingJump({kind:'dm',placeId:message.conversationId,messageId:message.id});

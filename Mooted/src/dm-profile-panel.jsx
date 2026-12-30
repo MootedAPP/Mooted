@@ -40,10 +40,10 @@ export const ProfilePanelIcon=()=><svg viewBox="0 0 24 24" aria-hidden="true"><p
 function FriendButton({member,friendship}){
   const {friendState,friendRequest,addFriend,cancelFriendRequest}=friendship;
   if(['loading','self'].includes(friendState))return null;
-  const label=friendState==='friends'?'You are friends':friendState==='pending'?(friendRequest?.direction==='incoming'?'Decline friend request':'Cancel friend request'):'Add friend';
-  const usable=friendState==='none'||friendState==='pending'&&friendRequest?.id;
+  const label=friendState==='friends'?'You are friends':friendState==='pending'?'Cancel friend request':friendState==='incoming'?'Accept friend request':'Add friend';
+  const usable=['none','incoming'].includes(friendState)||friendState==='pending'&&friendRequest?.id;
   return <button type="button" title={label} aria-label={label} disabled={!usable} onClick={friendState==='pending'?cancelFriendRequest:addFriend}>
-    {friendState==='friends'?<UserCheck/>:friendState==='none'?<UserPlus/>:<Clock3/>}
+    {friendState==='friends'?<UserCheck/>:['none','incoming'].includes(friendState)?<UserPlus/>:<Clock3/>}
   </button>;
 }
 

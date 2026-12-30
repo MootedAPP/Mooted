@@ -779,9 +779,9 @@ export function FullSettingsModal({
               <h3>Friend requests</h3>
               <p className="section-copy">Choose who can send you a friend request.</p>
               <div className="privacy-switches" role="group" aria-label="Who can send you a friend request">
-                <PrivacySwitch title="Everyone" description="Anyone who finds you can send a request. Turn this off to pick groups below." checked={requestsFromEveryone} onChange={value => updateSetting({friendRequests: value ? "everyone" : "friends of friends and community members"})}/>
+                <PrivacySwitch title="Everyone" description="Anyone who finds you can send a request. Turn this off to choose below, or leave it all off for nobody." checked={requestsFromEveryone} onChange={value => updateSetting({friendRequests: value ? "everyone" : "nobody"})}/>
                 <PrivacySwitch title="Friends of friends" description="People who share at least one friend with you." checked={requestsFromEveryone || requestsFromMutuals} disabled={requestsFromEveryone} onChange={value => setFriendRequestGroups(value, requestsFromCommunity)}/>
-                <PrivacySwitch title="Community members" description="People who share a community with you." checked={requestsFromEveryone || requestsFromCommunity} disabled={requestsFromEveryone} onChange={value => setFriendRequestGroups(requestsFromMutuals, value)}/>
+                <PrivacySwitch title="Community members" description="People who share a community with you, other than Mooted’s own." checked={requestsFromEveryone || requestsFromCommunity} disabled={requestsFromEveryone} onChange={value => setFriendRequestGroups(requestsFromMutuals, value)}/>
               </div>
               <h3>Direct messages</h3>
               <p className="section-copy">Friends can always message you.</p>
