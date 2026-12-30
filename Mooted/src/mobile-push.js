@@ -30,7 +30,7 @@ export function vapidKeysFromEnvironment(environment){
 const PUSH_OPTIONS={TTL:24*60*60,urgency:'high',timeout:5000};
 const TEST_DELAY_MS=5000,TEST_EVERY_MS=15000;
 
-export function installMobilePush({app,db,requireUser,sessionHash,can,blocked,moderationFor,viewingChat=()=>false,appVisible=()=>false,sessionVisible=null,sessionViewingChat=null,environment=process.env}){
+export function installMobilePush({app,db,requireUser,sessionHash,can,blocked,moderationFor,viewingChat=()=>false,appVisible=()=>false,environment=process.env}){
   db.exec(`
     CREATE TABLE IF NOT EXISTS mobile_push_keys (id INTEGER PRIMARY KEY CHECK(id=1), public_key TEXT NOT NULL, private_key TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS mobile_push_subscriptions (endpoint TEXT PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE, keys_json TEXT NOT NULL);
@@ -164,12 +164,13 @@ export function installMobilePush({app,db,requireUser,sessionHash,can,blocked,mo
             const deliveries=[];
             for(const [id,content] of [...target.ids.map(id=>[id,target]),...(target.requests?.ids||[]).map(id=>[id,target.requests])]){
               if(id===target.sender||blocked(target.sender,id)||['banned','suspended'].includes(moderationFor(id)?.status))continue;
-              const subscriptions=db.prepare(`SELECT p.*,u.settings_json,u.disabled,u.status,s.token_hash AS token_hash FROM mobile_push_subscriptions p
+              // Don't buzz the phone for a chat the user currently has open and visible.
+              if(target.chat&&viewingChat(id,target.chat))continue;
+              // No phone notifications while the person has Mooted open and visible on any device.
+              if(appVisible(id))continue;
+              const subscriptions=db.prepare(`SELECT p.*,u.settings_json,u.disabled,u.status FROM mobile_push_subscriptions p
                 JOIN sessions s ON s.id=p.session_id JOIN users u ON u.id=s.user_id WHERE s.user_id=? AND s.expires_at>?`).all(id,new Date().toISOString());
               for(const subscription of subscriptions){
-                // Mute only the device that is active: a phone still gets its alert while Mooted is open on a computer.
-                if(target.chat&&(sessionViewingChat?sessionViewingChat(subscription.token_hash,target.chat):viewingChat(id,target.chat)))continue;
-                if(sessionVisible?sessionVisible(subscription.token_hash):appVisible(id))continue;
                 const settings=JSON.parse(subscription.settings_json||'{}');
                 if(subscription.disabled||subscription.status==='dnd'||settings.quietHours||settings[target.setting]===false)continue;
                 deliveries.push(send(subscription,content));

@@ -396,6 +396,7 @@ export function MootedApp() {
       if(event.data?.type!=='mooted-open-push'||typeof event.data.url!=='string')return;
       let url;try{url=new URL(event.data.url,location.origin)}catch{return}
       if(url.origin!==location.origin)return;
+      event.ports[0]?.postMessage(true); // tells sw.js that the app is handling it
       pushRoute.current=new URLSearchParams(url.search);
       if(url.pathname==='/channels/@me'){
         if(pushRoute.current.has('pushFriends')){pushRoute.current.delete('pushFriends');setSettingsOpen(false);setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(null);setTab('pending');window.dispatchEvent(new Event('mooted-mobile-open-chat'));return}

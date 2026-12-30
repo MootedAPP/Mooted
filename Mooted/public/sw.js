@@ -32,19 +32,23 @@ self.addEventListener('push',event=>{
     data:{url:data.url},
   }));
 });
+// Asks a page to open a chat. Only a running Mooted app answers; the docs, the website and a page still loading do not.
+const askToOpen=(client,url)=>new Promise(resolve=>{
+  const channel=new MessageChannel(),timer=setTimeout(()=>resolve(false),1000);
+  channel.port1.onmessage=()=>{clearTimeout(timer);resolve(true)};
+  client.postMessage({type:'mooted-open-push',url:url.pathname+url.search},[channel.port2]);
+});
 self.addEventListener('notificationclick',event=>{
   event.notification.close();
   event.waitUntil((async()=>{
     const url=new URL(event.notification.data?.url||'/channels/@me',self.location.origin);
     if(url.origin!==self.location.origin||!url.pathname.startsWith('/channels/'))return;
     const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-    const client=clients.find(item=>new URL(item.url).origin===url.origin);
-    if(client){
-      // Let the open app switch to the conversation without reloading everything.
-      client.postMessage({type:'mooted-open-push',url:url.pathname+url.search});
-      await client.focus();
-    }
-    else await self.clients.openWindow(url.href);
+    const pages=clients.filter(item=>new URL(item.url).origin===url.origin),client=pages.find(item=>new URL(item.url).pathname.startsWith('/channels/'))||pages[0];
+    if(!client)return self.clients.openWindow(url.href);
+    // Let the open app switch to the conversation without reloading everything. If nothing answers, load it there.
+    await client.focus().catch(()=>{});
+    if(!await askToOpen(client,url))await client.navigate(url.href).catch(()=>self.clients.openWindow(url.href));
   })());
 });
 // The push service can rotate an endpoint. Re-subscribe and hand the new subscription to the server so alerts keep arriving.

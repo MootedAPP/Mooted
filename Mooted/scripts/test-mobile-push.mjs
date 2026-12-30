@@ -1,8 +1,10 @@
 // Web push privacy checks: message-request recipients get no message text, endpoints cannot be moved
 // between accounts, and the VAPID key pair can come from the environment instead of the database. No network traffic:
-// webPush.sendNotification is replaced by a recorder.
+// webPush.sendNotification is replaced by a recorder. Also checks what a tapped notification opens.
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import vm from 'node:vm';
 import Database from 'better-sqlite3';
 import {installMobilePush,vapidKeysFromEnvironment,webPush} from '../src/mobile-push.js';
 
@@ -14,8 +16,8 @@ CREATE TABLE direct_conversations(id INTEGER PRIMARY KEY,is_group INTEGER DEFAUL
 CREATE TABLE direct_conversation_members(conversation_id INTEGER,user_id INTEGER,muted INTEGER DEFAULT 0,request_state TEXT DEFAULT 'accepted');
 CREATE TABLE direct_messages(id INTEGER PRIMARY KEY,conversation_id INTEGER,user_id INTEGER,content TEXT,image_url TEXT);
 CREATE TABLE community_messages(id INTEGER PRIMARY KEY,content TEXT,reply_ping INTEGER DEFAULT 0);`;
-const install=(db,environment={})=>{const routes={};const app={get:(path,_auth,handler)=>routes['GET '+path]=handler,put:(path,_auth,handler)=>routes['PUT '+path]=handler,patch:(path,_auth,handler)=>routes['PATCH '+path]=handler,post:(path,_auth,handler)=>routes['POST '+path]=handler,delete:(path,_auth,handler)=>routes['DELETE '+path]=handler};
- installMobilePush({app,db,requireUser(){},sessionHash:req=>req.hash,can:()=>true,blocked:()=>false,moderationFor:()=>null,environment});return routes};
+const install=(db,environment={},watching={})=>{const routes={};const app={get:(path,_auth,handler)=>routes['GET '+path]=handler,put:(path,_auth,handler)=>routes['PUT '+path]=handler,patch:(path,_auth,handler)=>routes['PATCH '+path]=handler,post:(path,_auth,handler)=>routes['POST '+path]=handler,delete:(path,_auth,handler)=>routes['DELETE '+path]=handler};
+ installMobilePush({app,db,requireUser(){},sessionHash:req=>req.hash,can:()=>true,blocked:()=>false,moderationFor:()=>null,environment,...watching});return routes};
 const call=(handler,req)=>{const res={code:200,status(code){this.code=code;return this},json(data){this.data=data;return this},end(){return this}};handler(req,res);return res};
 const subscription=n=>({endpoint:`https://web.push.apple.com/device-${n}`,keys:{p256dh:crypto.createECDH('prime256v1').generateKeys().toString('base64url'),auth:crypto.randomBytes(16).toString('base64url')}});
 
@@ -87,4 +89,32 @@ console.log('VAPID keys can be supplied through MOOTED_VAPID_PUBLIC_KEY / MOOTED
   assert.equal(call(routes['PUT /api/mobile-push'],{hash:'h1',user:{id:1},body:shared}).code,204,'The same browser can move its subscription to another account');
   assert.equal(owner(),1);
 }
+// Someone using Mooted on any device gets no phone notifications, and gets them again once they stop.
+{
+  const quiet=new Database(':memory:');quiet.exec(schema);let using=true,reading=false;
+  quiet.exec(`INSERT INTO users(id,public_id,username,display_name) VALUES(1,'1001','sender','Sender'),(2,'1002','friend','Friend');
+INSERT INTO sessions VALUES(1,'h1',1,'${future}'),(2,'phone',2,'${future}'),(3,'computer',2,'${future}');
+INSERT INTO direct_conversations(id) VALUES(20);INSERT INTO direct_conversation_members(conversation_id,user_id) VALUES(20,1),(20,2);`);
+  const phone=subscription('quiet'),mine=()=>sent.filter(item=>item.endpoint===phone.endpoint);
+  assert.equal(call(install(quiet,{},{appVisible:id=>id===2&&using,viewingChat:(id,chat)=>id===2&&reading&&chat==='dm:20'})['PUT /api/mobile-push'],{hash:'phone',user:{id:2},body:phone}).code,204);
+  const say=async text=>{quiet.prepare('INSERT INTO direct_messages(conversation_id,user_id,content) VALUES(20,1,?)').run(text);for(let waited=0;waited<5000&&quiet.prepare('SELECT 1 FROM mobile_push_events').get();waited+=50)await new Promise(resolve=>setTimeout(resolve,50))};
+  await say('while using Mooted on a computer');assert.equal(mine().length,0,'The phone stays quiet while Mooted is open on a computer');
+  using=false;reading=true;await say('while reading this chat');assert.equal(mine().length,0);
+  reading=false;await say('after closing Mooted');assert.equal(mine().length,1);assert.match(mine()[0].body,/after closing Mooted/);
+}
+// Tapping a notification always gets to the chat, whichever Mooted page is open.
+{
+  const listeners={},opened=[];let pages=[];
+  const self={location:{origin:'https://mooted.test'},addEventListener:(type,run)=>listeners[type]=run,clients:{matchAll:async()=>pages,openWindow:async url=>{opened.push(url)}}};
+  vm.runInNewContext(fs.readFileSync(new URL('../public/sw.js',import.meta.url),'utf8'),{self,location:self.location,URL,MessageChannel,setTimeout,clearTimeout,Promise});
+  const page=(path,{app=false,stuck=false}={})=>({url:'https://mooted.test'+path,asked:[],went:[],focused:0,async focus(){this.focused++},async navigate(url){if(stuck)throw Error('not allowed');this.went.push(url)},postMessage(message,[port]){this.asked.push(message.url);if(app)port.postMessage(true);port.close()}});
+  const tap=async(open,url='/channels/@me?pushDm=5')=>{pages=open;opened.length=0;let work;listeners.notificationclick({notification:{close(){},data:{url}},waitUntil:promise=>work=promise});await work};
+  const chat='https://mooted.test/channels/@me?pushDm=5',docs=page('/docs/'),app=page('/channels/@me',{app:true}),stuck=page('/docs/',{stuck:true}),elsewhere={...page('/channels/@me',{app:true}),url:'https://other.test/channels/@me'};
+  await tap([docs,app]);assert.deepEqual([app.asked,app.went,app.focused,docs.asked],[['/channels/@me?pushDm=5'],[],1,[]],'The open app is used before any other page');
+  await tap([docs]);assert.deepEqual([docs.went,docs.focused,opened],[[chat],1,[]],'A page that is not the app goes to the chat');
+  await tap([stuck]);assert.deepEqual(opened,[chat],'A page that cannot be moved leaves the chat to a new window');
+  await tap([elsewhere]);assert.deepEqual([elsewhere.asked,opened],[[],[chat]]);
+  await tap([],'https://other.test/channels/@me');assert.deepEqual(opened,[],'Other sites are never opened');
+}
+console.log('Phones stay quiet during use elsewhere, and a tapped notification always opens its chat.');
 process.exit(0);
