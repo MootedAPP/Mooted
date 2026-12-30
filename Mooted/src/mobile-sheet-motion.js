@@ -22,6 +22,7 @@ const NATIVE = [
   ['.mobile-profile-backdrop', '.mobile-profile-sheet'],
   ['.mobile-channel-action-backdrop', '.mobile-channel-action-sheet'],
   ['.mobile-message-action-backdrop', '.mobile-message-action-sheet'],
+  ['.voice-recorder-shade', '.voice-recorder'],
   ['.moderator-actions-shade', '.moderator-actions-page'],
   ['.full-profile-shade', '.full-profile-modal'],
 ];

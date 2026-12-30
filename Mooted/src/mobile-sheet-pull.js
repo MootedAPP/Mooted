@@ -17,12 +17,13 @@ const PANELS = [
   '.mobile-community-sheet',
   '.mobile-channel-action-sheet',
   '.mobile-message-action-sheet',
+  '.voice-recorder',
   '.moderator-actions-page',
   '.full-profile-modal',
   '[data-m3-sheet-panel]',
   '.mooted-app>.community-members',
 ].join(',');
-const IGNORE = 'input,textarea,select,[contenteditable=""],[contenteditable="true"],[role="slider"],[data-no-swipe],[data-m3-grip],.mobile-profile-grip,.mobile-app-sheet-grip,.mobile-community-sheet-grip,.mobile-channel-action-grip,.mobile-message-action-grip,.mobile-member-grip';
+const IGNORE = 'input,textarea,select,[contenteditable=""],[contenteditable="true"],[role="slider"],[data-no-swipe],[data-m3-grip],.mobile-profile-grip,.mobile-status-grip,.mobile-app-sheet-grip,.mobile-community-sheet-grip,.mobile-channel-action-grip,.mobile-message-action-grip,.voice-recorder-grip,.mobile-member-grip';
 const GHOSTS = '[data-m3-ghost],[data-phone-popup-ghost],[data-surface-ghost]';
 // These sheets slide themselves out from their current position when their backdrop is pressed.
 const SELF_ANIMATED = '.mobile-profile-backdrop,.moderator-actions-shade,.mobile-community-sheet-shade';
@@ -167,9 +168,7 @@ function closePanel(panel, distance, prior) {
   // Native sheets and converted dialogs: close them the normal way. mobile-sheet-motion.js copies the sheet
   // and slides the copy out from the position left by the finger.
   handOver(panel, distance);
-  if (shade.matches('.mobile-status-shade')) {
-    shade.click();
-  } else if (shade.matches('.mobile-app-sheet-backdrop,.mobile-channel-action-backdrop,.mobile-message-action-backdrop,.full-profile-shade')) {
+  if (shade.matches('.mobile-status-shade,.mobile-app-sheet-backdrop,.mobile-channel-action-backdrop,.mobile-message-action-backdrop,.voice-recorder-shade,.full-profile-shade')) {
     pressMouse(shade);
   } else {
     // Converted dialogs: the same attempts mobile-sheet-motion.js uses (backdrop press, pointerdown, Escape).

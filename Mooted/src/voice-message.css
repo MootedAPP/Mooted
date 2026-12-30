@@ -24,6 +24,7 @@
 .chat-image-attachment:has(>.voice-message),.chat-image-attachment:has(.voice-message){max-width:100%}
 
 /* Recorder */
+.voice-recorder-grip{display:none}
 .voice-recorder-shade{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:16px;background:rgb(0 0 0 / 72%)}
 .voice-recorder{box-sizing:border-box;display:flex;flex-direction:column;gap:14px;width:min(440px,100%);padding:20px;border:1px solid var(--ct-border,var(--theme-border,#3a3641));border-radius:14px;background:var(--ct-panel,var(--theme-panel,#1f1e24));color:var(--ct-text,var(--theme-text,#f1eef5));font:500 13px/1.4 "DM Sans",sans-serif;box-shadow:0 20px 60px rgb(0 0 0 / 50%);outline:none}
 .voice-recorder>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -56,7 +57,9 @@
 :root[data-theme=light] .composer-voice-keys kbd{background:#0000001a}
 @media(max-width:767px),(max-width:1023px) and (pointer:coarse){
  .composer-voice-keys{display:none}
- .voice-recorder-shade{place-items:end center;padding:0}
- .voice-recorder{width:100%;border-radius:18px 18px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+ .voice-recorder-shade{place-items:end center;padding:0;background:#0009}
+ .voice-recorder{width:100%;max-width:none;max-height:min(86dvh,calc(var(--mobile-height,100dvh) - 20px));box-sizing:border-box;gap:12px;padding:0 20px calc(20px + env(safe-area-inset-bottom,0px));border:0;border-radius:24px 24px 0 0;background:var(--ct-solid,var(--theme-panel,#1b1821));box-shadow:0 -22px 50px #00000070;overflow-y:auto;overscroll-behavior:contain}
+ .voice-recorder-grip{display:grid;place-items:center;flex:none;height:32px;margin:0 -20px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+ .voice-recorder-grip>span{display:block;width:40px;height:4px;border-radius:4px;background:#817a88}
  .voice-recorder-actions button{flex:1;min-height:44px}
 }

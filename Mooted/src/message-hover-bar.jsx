@@ -7,7 +7,7 @@ import {Twemoji} from './twemoji.jsx';
 import {useQuickEmojis} from './emoji-picker-rail.jsx';
 import {useMobileAppSheet} from './mobile-app-sheet.jsx';
 import {registerMessageActions} from './message-navigation.js';
-import {useMessageTapped,useSwipeReply} from './message-touch.js';
+import {useSwipeReply} from './message-touch.js';
 import './message-hover-bar.css';
 import './message-touch.css';
 
@@ -29,16 +29,16 @@ const ForwardIcon=()=><Solid><g transform="matrix(-1 0 0 1 24 0)"><BentArrow/></
 export const TrashIcon=()=><Solid><path d="M9.6 2.5h4.8a2 2 0 0 1 2 2v.6h3.4a.85.85 0 0 1 0 1.7h-.7v12.7a2 2 0 0 1-2 2H6.9a2 2 0 0 1-2-2V6.8h-.7a.85.85 0 0 1 0-1.7h3.4v-.6a2 2 0 0 1 2-2Zm-.3 2.6h5.4v-.5a.4.4 0 0 0-.4-.4H9.7a.4.4 0 0 0-.4.4v.5Zm.4 4.6a.8.8 0 0 0-.8.8v6a.8.8 0 0 0 1.6 0v-6a.8.8 0 0 0-.8-.8Zm4.6 0a.8.8 0 0 0-.8.8v6a.8.8 0 0 0 1.6 0v-6a.8.8 0 0 0-.8-.8Z"/></Solid>;
 const MoreIcon=()=><Solid><circle cx="5.4" cy="12" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="18.6" cy="12" r="1.65"/></Solid>;
 
-// Phones never build this bar: it would be about four fifths of every message. A tapped message gets the three dots
-// instead; holding opens the options and swiping left replies (message-touch.js).
+// Phones never build this bar: it would be about four fifths of every message. Holding opens the options and
+// swiping left replies (message-touch.js); a plain tap does nothing.
 export function MessageHoverBar(props){
  const latest=React.useRef(props);latest.current=props;
  React.useEffect(()=>registerMessageActions(props.messageKey,()=>latest.current),[props.messageKey]);
- return useMobileAppSheet()?<TouchActions messageKey={props.messageKey} onReply={props.onReply} onMore={props.onMore}/>:<HoverBar {...props}/>;
+ return useMobileAppSheet()?<TouchActions messageKey={props.messageKey} onReply={props.onReply}/>:<HoverBar {...props}/>;
 }
-function TouchActions({messageKey,onReply,onMore}){
+function TouchActions({messageKey,onReply}){
  useSwipeReply(messageKey,onReply);
- return useMessageTapped(messageKey)&&onMore?<button type="button" className="message-tap-more" aria-label="Message options" onClick={onMore}><MoreIcon/></button>:null;
+ return null;
 }
 function HoverBar({as:Tag='div',className='',own=false,open=false,pinned=false,deleting=false,customEmojis=[],onReact,onPickReaction,onReply,onEdit,onForward,onMore,onCopyId,onCopyLink,onMarkUnread,onPin,onDelete}){
  const quick=useQuickEmojis(customEmojis);

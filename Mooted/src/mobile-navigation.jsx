@@ -11,6 +11,7 @@ import {createMobileHistory,browserSwipe} from './mobile-history.js';
 import {createDrawerMotion,fadeInView} from './mobile-drawer-motion.js';
 import MessageMarkdown from "./message-markdown.jsx";
 import {MobileCustomStatus} from './mobile-custom-status.jsx';
+import {useSheetDrag} from './use-sheet-drag.js';
 import {StatusText} from './status-text.jsx';
 import {ownMobileBadgeClass} from './mobile-presence.js';
 import {dmPreview,shortAge} from './dm-preview.js';
@@ -47,6 +48,19 @@ function MobileYouBar({user,decorationParts,unread,page,onOpenYou,onOpenHome,onO
    </button>
   </span>
  </nav>;
+}
+
+function MobileStatusSheet({user,onUser,onClose,statusBusy,statusError,onUpdate}){
+ const drag=useSheetDrag('.mobile-status-sheet',onClose,{expandable:true});
+ return createPortal(<div className="mobile-status-shade" onMouseDown={event=>{event.stopPropagation();if(event.target===event.currentTarget)onClose()}}>
+  <section className="mobile-status-sheet" role="dialog" aria-modal="true" aria-label="Change status" onMouseDown={event=>event.stopPropagation()}>
+   <div className="mobile-status-grip" aria-label="Drag down to close" {...drag}><span/></div>
+   <header><b>Set your status</b><button type="button" onClick={onClose}>Close</button></header>
+   <MobileCustomStatus user={user} onUser={onUser} onDone={onClose}/>
+   {[['online','Online'],['idle','Idle'],['dnd','Do not disturb'],['invisible','Offline']].map(([status,label])=><button type="button" disabled={statusBusy} key={status} aria-pressed={(user.status||'online')===status} onClick={()=>onUpdate(status)}><i className={'presence-'+status+ownMobileBadgeClass(status)}/>{label}{user.status===status&&<Check/>}</button>)}
+   {statusError&&<p role="alert">{statusError}</p>}
+  </section>
+ </div>,document.body);
 }
 
 export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,selection,onUser,user,renderBadges,decorationParts,communities=[],conversations=[],onCommunity,onConversation,isChat,fullscreen}){
@@ -171,7 +185,7 @@ export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,
    </div>}
    {!shownNotifications.length&&<div className="mobile-notifications-empty"><span className="mobile-notifications-empty-icon"><Bell aria-hidden="true"/></span><h2>{notifications.length?'Nothing here yet':'You’re all caught up'}</h2><p>{notificationFilter==='dm'?'Your unread direct messages will appear here.':notificationFilter==='mention'?'You’ll see community mentions here.':'New messages and mentions will appear here.'}</p></div>}
   </section>}
-  {statusOpen&&createPortal(<div className="mobile-status-shade" onClick={event=>{if(event.target===event.currentTarget)setStatusOpen(false)}}><section className="mobile-status-sheet" role="dialog" aria-modal="true" aria-label="Change status"><header><b>Set your status</b><button onClick={()=>setStatusOpen(false)}>Close</button></header><MobileCustomStatus user={user} onUser={onUser} onDone={()=>setStatusOpen(false)}/>{[['online','Online'],['idle','Idle'],['dnd','Do not disturb'],['invisible','Offline']].map(([status,label])=><button disabled={statusBusy} key={status} aria-pressed={(user.status||'online')===status} onClick={()=>updateStatus(status)}><i className={'presence-'+status+ownMobileBadgeClass(status)}/>{label}{user.status===status&&<Check/>}</button>)}{statusError&&<p role="alert">{statusError}</p>}</section></div>,document.body)}
+  {statusOpen&&<MobileStatusSheet user={user} onUser={onUser} onClose={()=>setStatusOpen(false)} statusBusy={statusBusy} statusError={statusError} onUpdate={updateStatus}/>}
   {createPortal(<MobileYouBar user={user} decorationParts={decorationParts} unread={notifications.length} page={page} onOpenYou={openYou} onOpenHome={()=>{if(page==='home'&&drawer)toTop();setPage('home');setDrawer(true)}} onOpenFriends={()=>{if(page==='friends'){toTop();return}setPage('friends');setDrawer(false);onFriends('online')}} onOpenNotifications={()=>{if(page==='notifications')toTop();setPage('notifications');setDrawer(false)}}/>,document.body)}
  </>;
 }

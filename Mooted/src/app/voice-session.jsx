@@ -152,6 +152,9 @@ export function VoiceSession({
     try{await voiceActivity.start(game);setActivityPicker(false);call.open?.();if(mobile)window.dispatchEvent(new Event('mooted-mobile-open-chat'))}catch(error){window.dispatchEvent(new CustomEvent('mooted-toast',{detail:{title:'Could not start activity',message:error.message,tone:'warning'}}))}
   };
   const closeMobileVoice=React.useCallback(()=>setMobileVoiceOpen(false),[]);
+  const launcherSwipe=React.useRef(null);
+  const launcherDown=event=>{if(event.pointerType==='touch')launcherSwipe.current={id:event.pointerId,x:event.clientX,y:event.clientY}};
+  const launcherUp=event=>{const start=launcherSwipe.current;launcherSwipe.current=null;if(!start||start.id!==event.pointerId)return;const dx=event.clientX-start.x,dy=event.clientY-start.y;if(dy<=-28&&Math.abs(dx)<=Math.abs(dy)*1.2)setMobileVoiceOpen(true)};
   React.useEffect(()=>{setMobileVoiceOpen(false)},[call.channel.id,mobile]);
   const [callSettings,setCallSettings]=React.useState({...user.settings,inputVolume:user.settings.inputVolume??100,outputVolume:user.settings.outputVolume??100});
   React.useEffect(()=>{const open=()=>onOpenSettings();window.addEventListener('mooted-open-voice-settings',open);return()=>window.removeEventListener('mooted-open-voice-settings',open)},[onOpenSettings]);
@@ -894,7 +897,7 @@ export function VoiceSession({
     <>
       {activityPicker&&createPortal(<ActivityPicker onPick={pickActivity} onClose={()=>setActivityPicker(false)} recentIds={recentActivities()}/>,document.body)}
       {mobile ? <>
-        {createPortal(<button type="button" className="mobile-voice-launcher" aria-label={`Open voice controls for ${call.channel.name}`} aria-haspopup="dialog" aria-expanded={mobileVoiceOpen} onClick={()=>setMobileVoiceOpen(true)}>
+        {createPortal(<button type="button" className="mobile-voice-launcher" aria-label={`Open voice controls for ${call.channel.name}`} aria-haspopup="dialog" aria-expanded={mobileVoiceOpen} onClick={()=>setMobileVoiceOpen(true)} onPointerDown={launcherDown} onPointerUp={launcherUp} onPointerCancel={()=>{launcherSwipe.current=null}}>
           <UserAvatar user={user} className="mobile-voice-launcher-avatar"/>
           <span className="mobile-voice-launcher-status" data-status={status==='Disconnected'?'offline':muted||serverVoice.serverMuted?'muted':'active'} aria-hidden="true">{status==='Disconnected'?<PhoneOff/>:muted||serverVoice.serverMuted?<MicOff/>:<Volume2/>}</span>
           <span className="mobile-voice-launcher-copy"><b>{call.channel.name}</b><small data-state={status==='In voice chat'?'live':status==='Disconnected'?'lost':'wait'}>{status==='In voice chat'?'Voice connected':status==='Disconnected'?'Disconnected':'Connecting…'}{call.community?.name?` · ${call.community.name}`:''}</small></span>
