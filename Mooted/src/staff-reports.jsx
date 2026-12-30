@@ -4,6 +4,7 @@ import {Search,Check,X,RotateCcw,UserRoundCheck,UserRound,ArrowRight,MessageSqua
 import {safeHex} from './safe-colour.js';
 import {StatusText} from './status-text.jsx';
 import {REPORT_PRIORITIES} from './report-reasons.js';
+import {moderationReasons} from './staff-reasons.js';
 import {api,toast,useStaff,StaffConfirm,Time,plural,moderationNames,Empty,Standing,Filters} from './staff-shared.jsx';
 
 const nouns={message:'message',profile:'account',server:'server',other:'problem'},statusNames={open:'Open',resolved:'Action taken',dismissed:'No rules broken'};
@@ -59,7 +60,7 @@ function ReportCase({item,staff,busy,picked,others,onOthers,onPick,onMark,onAssi
  const [note,setNote]=React.useState(null),[all,setAll]=React.useState(false),[tell,setTell]=React.useState(true);
  const restricted=Object.values(lead.restrictions||{}).some(Boolean),standing=['banned','suspended'].includes(lead.accountStatus)?lead.accountStatus:restricted?'restricted':'active',withCopy=reports.find(report=>report.context?.length>1)||reports.find(report=>report.context?.length)||lead,state=lead.messageState;
  const ends=isOpen?` This also closes the report${tell?' and tells whoever sent it':''}.`:'',after=isOpen?()=>close(item.ids,'resolved',tell):undefined;
- const act=(name,text,extra)=>onAction({title:`${moderationNames[name]}: ${lead.targetName}`,text:text+ends,url:`/api/staff/users/${lead.targetId}/moderation`,method:'POST',askReason:true,reason:lead.reason,button:moderationNames[name],done:isOpen?'Done. The report is closed.':'Account standing changed.',after,body:({reason,hours})=>({action:name,reason,...(name==='suspend'?{hours}:{}),...(name==='restrictMessaging'?{durationSeconds:hours?hours*3600:null}:{})}),...extra});
+ const act=(name,text,extra)=>onAction({title:`${moderationNames[name]}: ${lead.targetName}`,text:text+ends,url:`/api/staff/users/${lead.targetId}/moderation`,method:'POST',askReason:true,reasons:moderationReasons(name),reason:lead.reason,button:moderationNames[name],done:isOpen?'Done. The report is closed.':'Account standing changed.',after,body:({reason,hours})=>({action:name,reason,...(name==='suspend'?{hours}:{}),...(name==='restrictMessaging'?{durationSeconds:hours?hours*3600:null}:{})}),...extra});
  const listed=all?reports:reports.slice(0,3);
  return <article className="staff-report" data-priority={isOpen?item.priority:undefined} aria-label={`${lead.reason}, reported by ${item.people}`}>
   <header><input type="checkbox" aria-label={`Choose report ${first.id}`} checked={picked} onChange={event=>onPick(event.target.checked)}/><div><h3>{lead.reason}</h3><p>{item.people>1?`${item.people} people reported this ${nouns[lead.reportType]}`:`Reported ${nouns[lead.reportType]}`}, first <Time value={first.createdAt}/></p></div>{isOpen&&item.priority!=='normal'&&<span className={`staff-pill ${item.priority==='urgent'?'standing-banned':'standing-restricted'}`}>{item.priority==='urgent'?'Urgent':'High'}</span>}{!isOpen&&<span className={`staff-pill${lead.status==='resolved'?' standing-active':''}`}>{statusNames[lead.status]}</span>}</header>

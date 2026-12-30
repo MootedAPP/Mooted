@@ -4,6 +4,7 @@ import {createPortal} from 'react-dom';
 import {CheckCircle,CircleAlert,X} from 'lucide-react';
 import {localDate} from './local-date.js';
 import {bugStatus} from './bugs-shared.js';
+import {staffReasons} from './staff-reasons.js';
 
 export async function api(url,method='GET',body){
  const response=await fetch(url,{method,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined}),data=response.status===204?{}:await response.json().catch(()=>({}));
@@ -89,7 +90,6 @@ export function StaffDialog({title,onClose,busy=false,className='',role='dialog'
  return createPortal(<div className="staff-theme staff-shade" onMouseDown={event=>event.target===event.currentTarget&&!busy&&onClose()} onKeyDown={keys}><section ref={box} className={`staff-dialog ${className}`} role={role} aria-modal="true" aria-labelledby={title?id:undefined} aria-label={title?undefined:'Search'}>{title&&<h2 id={id}>{title}</h2>}{children}</section></div>,document.body);
 }
 
-const reasons=['Spam or unwanted messages','Harassment or bullying','Hate speech','Unsafe or illegal content','Impersonation','Scam or phishing','Trying to get around a ban'];
 // Ask before anything that changes an account. Choose fields per action: reason, length, or typing the username.
 export function StaffConfirm({action,onClose,onDone}){
  const [reason,setReason]=React.useState(action.reason||''),[hours,setHours]=React.useState(24),[length,setLength]=React.useState(action.length==='suspend'?'24':''),[typed,setTyped]=React.useState(''),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
@@ -103,7 +103,7 @@ export function StaffConfirm({action,onClose,onDone}){
   {action.length&&<label>How long<MootedSelect value={length} onChange={event=>setLength(event.target.value)}>{lengths.map(([value,label])=><option key={value} value={value}>{label}</option>)}</MootedSelect></label>}
   {length==='custom'&&<label>Hours<input type="number" min="1" max="8760" required value={hours} onChange={event=>setHours(event.target.value)}/></label>}
   {action.askReason&&<><label>Reason {action.askReason==='optional'&&<small>optional</small>}<textarea rows={3} maxLength={500} required={action.askReason!=='optional'} value={reason} placeholder="Explain why" onChange={event=>setReason(event.target.value)}/></label>
-   <div className="staff-chips" aria-label="Common reasons">{reasons.map(text=><button type="button" key={text} aria-pressed={reason===text} onClick={()=>setReason(text)}>{text}</button>)}</div></>}
+   {staffReasons[action.reasons]&&<div className="staff-chips" aria-label="Common reasons">{staffReasons[action.reasons].map(text=><button type="button" key={text} aria-pressed={reason===text} onClick={()=>setReason(text)}>{text}</button>)}</div>}</>}
   {action.typeName&&<label>Type <b>{action.typeName}</b> to confirm<input autoComplete="off" value={typed} onChange={event=>setTyped(event.target.value)}/></label>}
   {error&&<p className="staff-error" role="alert">{error}</p>}
   <footer><button type="button" disabled={busy} onClick={onClose}>Cancel</button><button className={action.danger?'danger':'primary'} disabled={busy||Boolean(action.typeName)&&typed!==action.typeName||Boolean(action.askReason)&&action.askReason!=='optional'&&!reason.trim()}>{busy?'Working…':action.button||'Confirm'}</button></footer>
