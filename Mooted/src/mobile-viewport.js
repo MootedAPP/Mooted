@@ -7,7 +7,7 @@ export function mobileViewportGeometry({height,innerHeight,layoutHeight=0,offset
 
 export function installMobileViewport(win,doc){
  const viewport=win.visualViewport,root=doc.documentElement;
- const standalone=!!win.navigator?.standalone||!!win.matchMedia?.('(display-mode: standalone)').matches;let frame=0,baseline=0,width=win.innerWidth,keyboard=false,shownHeight='',shownTop='',shownFull='';
+ const standalone=!!win.navigator?.standalone||!!win.matchMedia?.('(display-mode: standalone)').matches;let frame=0,baseline=0,width=win.innerWidth,keyboard=false,shownKeyboard=null,shownHeight='',shownTop='',shownFull='';
  const write=(name,value,last)=>{if(value===last)return last;root.style.setProperty(name,value);return value};
  const update=()=>{
   frame=0;
@@ -24,18 +24,20 @@ export function installMobileViewport(win,doc){
   shownHeight=write('--mobile-height',standalone&&!keyboard?'100dvh':geometry.height+'px',shownHeight);
   shownTop=write('--mobile-top',keyboard?geometry.top+'px':'0px',shownTop);
   shownFull=write('--mobile-full-height',geometry.baseline+'px',shownFull);
-  doc.body.classList.toggle('mobile-keyboard-open',keyboard);
+  if(shownKeyboard!==keyboard){shownKeyboard=keyboard;doc.body.classList.toggle('mobile-keyboard-open',keyboard)}
   // Safari can retain document scrolling after focusing an input, even though the app itself is fixed. Only the chat's
   // inner scroller should move.
   if(!standalone&&!focused&&!keyboard&&(win.scrollY||win.scrollX))win.scrollTo(0,0);
  };
  const schedule=()=>{if(!frame)frame=win.requestAnimationFrame(update)};
- const recover=()=>{if(frame){win.cancelAnimationFrame(frame);frame=0}update()};
- viewport?.addEventListener('resize',schedule);viewport?.addEventListener('scroll',schedule);
- win.addEventListener('resize',schedule);win.addEventListener('orientationchange',recover);win.addEventListener('scroll',schedule);win.addEventListener('pageshow',recover);
+ // A keyboard resize is already at the end of the frame: update at once so the chat bar keeps up with it.
+ const direct=()=>{if(frame){win.cancelAnimationFrame(frame);frame=0}update()};
+ const recover=direct;
+ viewport?.addEventListener('resize',direct);viewport?.addEventListener('scroll',direct);
+ win.addEventListener('resize',direct);win.addEventListener('orientationchange',recover);win.addEventListener('scroll',schedule);win.addEventListener('pageshow',recover);
  doc.addEventListener('visibilitychange',recover);
  // Focus can start or end the keyboard; let the frame loop batch the class change instead of blocking the focus event.
  doc.addEventListener('focusin',schedule);doc.addEventListener('focusout',schedule);
  update();
- return()=>{win.cancelAnimationFrame(frame);viewport?.removeEventListener('resize',schedule);viewport?.removeEventListener('scroll',schedule);win.removeEventListener('resize',schedule);win.removeEventListener('orientationchange',recover);win.removeEventListener('scroll',schedule);win.removeEventListener('pageshow',recover);doc.removeEventListener('visibilitychange',recover);doc.removeEventListener('focusin',schedule);doc.removeEventListener('focusout',schedule);root.style.removeProperty('--mobile-height');root.style.removeProperty('--mobile-top');root.style.removeProperty('--mobile-full-height');doc.body.classList.remove('mobile-keyboard-open')};
+ return()=>{win.cancelAnimationFrame(frame);viewport?.removeEventListener('resize',direct);viewport?.removeEventListener('scroll',direct);win.removeEventListener('resize',direct);win.removeEventListener('orientationchange',recover);win.removeEventListener('scroll',schedule);win.removeEventListener('pageshow',recover);doc.removeEventListener('visibilitychange',recover);doc.removeEventListener('focusin',schedule);doc.removeEventListener('focusout',schedule);root.style.removeProperty('--mobile-height');root.style.removeProperty('--mobile-top');root.style.removeProperty('--mobile-full-height');doc.body.classList.remove('mobile-keyboard-open')};
 }

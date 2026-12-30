@@ -4,8 +4,11 @@ import React from 'react';
 import {createPortal} from 'react-dom';
 import {prefersReducedMotion} from './motion-preference.js';
 import {shouldDismissSheet} from './use-sheet-drag.js';
+import {mountPickerHandoff,holdDockForKeyboard,handOffClosedDock,composerEditing} from './mobile-picker-handoff.js';
 
 const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+const easeOut=t=>1-Math.pow(1-t,3);
+const easeIn=t=>t*t;
 const offsetOf=panel=>{
  const inline=panel.style.getPropertyValue('translate');
  const value=inline&&inline!=='none'?parseFloat(inline.split(' ')[1]):NaN;
@@ -47,13 +50,30 @@ function MobilePickerDock({title,onClose,children}){
   const active=document.activeElement;
   if(active?.matches?.('input,textarea,[contenteditable=true]')&&active.closest?.('.community-composer,.dm-composer,.notes-composer'))active.blur();
   const root=document.documentElement;
+  mountPickerHandoff();
   panel.setAttribute('data-m3-open','');
-  let frame=0,closed=false,appliedHeight='',drag=null,touchGesture=null,animating=false,motion=0;
-  const applyHeight=(height,writeRoot)=>{
+  let frame=0,motionFrame=0,closed=false,appliedHeight='',appliedRoot='',drag=null,touchGesture=null,animating=false,motion=0;
+  const writeRoot=(visible)=>{
+   const value=Math.round(Math.max(0,visible))+'px';
+   if(appliedRoot===value)return;
+   appliedRoot=value;
+   if(root.style.getPropertyValue('--mobile-picker-height')!==value)root.style.setProperty('--mobile-picker-height',value);
+  };
+  const applyHeight=(height,writeRootFlag)=>{
    const value=Math.round(height)+'px';
    if(appliedHeight!==value||panel.style.height!==value)panel.style.height=value;
    appliedHeight=value;
-   if(writeRoot&&root.style.getPropertyValue('--mobile-picker-height')!==value)root.style.setProperty('--mobile-picker-height',value);
+   if(writeRootFlag)writeRoot(height);
+  };
+  // Height and slide move together. The chat shell follows the visible top edge of the dock.
+  const writeGeometry=(height,translate)=>{
+   const h=Math.max(0,Math.round(height)),t=Math.max(0,Math.round(translate));
+   const value=h+'px';
+   if(appliedHeight!==value||panel.style.height!==value)panel.style.height=value;
+   appliedHeight=value;
+   if(t>0)panel.style.setProperty('translate',`0 ${t}px`,'important');
+   else if(panel.style.getPropertyValue('translate'))panel.style.removeProperty('translate');
+   writeRoot(h-t);
   };
   const paint=()=>{
    frame=0;
@@ -72,11 +92,19 @@ function MobilePickerDock({title,onClose,children}){
    if(!expanded&&Math.abs(panel.getBoundingClientRect().height-collapsedMax)>1)applyHeight(collapsedMax,false);
    const scroller=scrollerOf(panel);
    const overflowing=Boolean(scroller&&scroller.scrollHeight>scroller.clientHeight+1);
+   // Stickers load over the network. Do not shrink to the one-line loading note and bounce back up.
+   const loading=Boolean(picker.querySelector('.mooted-sticker-note[role="status"],.mooted-gif-loading'));
    let collapsed=collapsedMax,expandable=overflowing;
    if(!overflowing){
-    const natural=Math.max(150,naturalHeight(panel,picker,scroller));
-    if(natural<collapsedMax){collapsed=Math.round(natural)}
-    else{expandable=true}
+    if(loading){
+     collapsed=clamp(Math.round(panel.getBoundingClientRect().height),150,collapsedMax);
+     expandable=false;
+    }else{
+     const natural=Math.max(150,naturalHeight(panel,picker,scroller));
+     // A tiny gap (1-2px) can flip between "fits" and "scrolls" every frame; keep the normal small size for it.
+     if(natural<collapsedMax-2){collapsed=Math.round(natural)}
+     else{expandable=natural>collapsedMax+1}
+    }
    }
    collapsed=clamp(collapsed,150,collapsedMax);
    stateRef.current.collapsed=collapsed;
@@ -85,8 +113,12 @@ function MobilePickerDock({title,onClose,children}){
    if(expanded&&!expandable){
     // The new content fits the small dock (for example an empty Stickers tab): shrink back down.
     panel.dataset.expanded='false';
+    panel.style.removeProperty('translate');
     applyHeight(collapsed,true);
-   }else if(!expanded)applyHeight(collapsed,true);
+   }else if(!expanded){
+    panel.style.removeProperty('translate');
+    applyHeight(collapsed,true);
+   }
   };
   const schedule=()=>{if(!frame)frame=window.requestAnimationFrame(paint)};
 
@@ -98,40 +130,59 @@ function MobilePickerDock({title,onClose,children}){
 
   // Swipe the grip or the picker up to cover the screen, down to shrink back, and further down to close.
   const grip=panel.querySelector('.mobile-picker-dock-grip');
-  const stop=()=>{motion++;for(const animation of panel.getAnimations?.()||[])animation.cancel()};
+  const cancelMotion=()=>{if(motionFrame){window.cancelAnimationFrame(motionFrame);motionFrame=0}};
+  const stop=()=>{motion++;cancelMotion();animating=false;for(const animation of panel.getAnimations?.()||[])animation.cancel()};
+  // A short frame-by-frame motion keeps the dock height, its slide, and the chat bar in step.
+  const tween=(from,to,duration,ease,finish)=>{
+   const token=++motion;
+   animating=true;
+   cancelMotion();
+   const start=performance.now();
+   const step=now=>{
+    motionFrame=0;
+    if(closed||!panel.isConnected||token!==motion)return;
+    const raw=duration<=0?1:Math.min(1,(now-start)/duration);
+    const eased=ease(raw);
+    writeGeometry(from.height+(to.height-from.height)*eased,from.translate+(to.translate-from.translate)*eased);
+    if(raw<1){motionFrame=window.requestAnimationFrame(step);return}
+    animating=false;
+    finish(token);
+   };
+   motionFrame=window.requestAnimationFrame(step);
+  };
   const settle=(target,expandedFlag)=>{
    const fromHeight=panel.getBoundingClientRect().height,fromTranslate=offsetOf(panel);
    panel.dataset.expanded=String(expandedFlag);
-   const token=++motion;
-   animating=true;
    const finish=()=>{
-    if(closed||!panel.isConnected||token!==motion)return;
+    if(closed||!panel.isConnected)return;
     animating=false;
-    panel.style.height=Math.round(target)+'px';
-    appliedHeight=Math.round(target)+'px';
-    panel.style.removeProperty('translate');
+    writeGeometry(target,0);
     schedule();
    };
-   if(prefersReducedMotion()){finish();return}
-   let animation;try{animation=panel.animate([{height:fromHeight+'px',translate:`0 ${fromTranslate}px`},{height:target+'px',translate:'0 0px'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}catch{finish();return}
-   let done=false;const end=()=>{if(done)return;done=true;finish()};
-   animation.finished.then(end,end);setTimeout(end,280);
+   if(prefersReducedMotion()){
+    motion++;
+    cancelMotion();
+    writeGeometry(target,0);
+    finish();
+    return;
+   }
+   tween({height:fromHeight,translate:fromTranslate},{height:target,translate:0},220,easeOut,finish);
   };
   const slideAway=()=>{
    const fromHeight=panel.getBoundingClientRect().height,fromTranslate=offsetOf(panel);
-   const token=++motion;
-   animating=true;
-   const finish=()=>{if(closed||token!==motion)return;closed=true;closeRef.current?.()};
-   if(prefersReducedMotion()){finish();return}
-   panel.style.height=Math.round(fromHeight)+'px';
+   const finish=()=>{if(closed)return;animating=false;closed=true;closeRef.current?.()};
    const to=Math.max(window.innerHeight-panel.getBoundingClientRect().top+24,fromHeight+40);
-   let animation;try{animation=panel.animate([{height:fromHeight+'px',translate:`0 ${fromTranslate}px`},{height:fromHeight+'px',translate:`0 ${to}px`}],{duration:200,easing:'cubic-bezier(.32,0,.67,0)',fill:'forwards'})}catch{finish();return}
-   let done=false;const end=()=>{if(done)return;done=true;finish()};
-   Promise.race([animation.finished.catch(()=>{}),new Promise(resolve=>setTimeout(resolve,240))]).then(end);
+   if(prefersReducedMotion()){
+    motion++;
+    cancelMotion();
+    writeGeometry(fromHeight,to);
+    finish();
+    return;
+   }
+   tween({height:fromHeight,translate:fromTranslate},{height:fromHeight,translate:to},200,easeIn,finish);
   };
   const begin=point=>{
    stop();
-   animating=false;
    drag={id:point.id,y:point.y,time:point.time??performance.now(),height:panel.getBoundingClientRect().height,expanded:panel.dataset.expanded==='true',expandable:stateRef.current.expandable};
    panel.dataset.dragging='true';
   };
@@ -148,8 +199,7 @@ function MobilePickerDock({title,onClose,children}){
      else{height=Math.min(drag.height,collapsed);translate=dy}
     }
    }else if(dy>0)translate=dy;
-   panel.style.height=Math.round(height)+'px';
-   panel.style.setProperty('translate',`0 ${Math.max(0,Math.round(translate))}px`,'important');
+   writeGeometry(height,translate);
   };
   const endDrag=clientY=>{
    const current=drag;if(!current)return;
@@ -283,15 +333,22 @@ function MobilePickerDock({title,onClose,children}){
   }
 
   return()=>{
-   closed=true;window.cancelAnimationFrame(frame);
+   closed=true;window.cancelAnimationFrame(frame);cancelMotion();
    resizeObserver?.disconnect();mutationObserver.disconnect();
    grip?.removeEventListener('pointerdown',down);grip?.removeEventListener('pointermove',move);grip?.removeEventListener('pointerup',up);grip?.removeEventListener('pointercancel',cancelDrag);
    panel.removeEventListener('touchstart',panelTouchStart);panel.removeEventListener('touchmove',panelTouchMove);panel.removeEventListener('touchend',panelTouchEnd);panel.removeEventListener('touchcancel',panelTouchCancel);
    document.removeEventListener('focusin',focusIn,true);
    window.removeEventListener('resize',schedule);
    window.visualViewport?.removeEventListener('resize',schedule);
-   document.body.classList.remove('mobile-picker-open');
-   root.style.removeProperty('--mobile-picker-height');
+   const raw=parseFloat(root.style.getPropertyValue('--mobile-picker-height'));
+   const visible=Number.isFinite(raw)?raw:(stateRef.current.collapsed||0);
+   if(composerEditing(document.activeElement)){
+    const floor=stateRef.current.collapsed?Math.min(visible,stateRef.current.collapsed):visible;
+    holdDockForKeyboard(floor);
+   }else{
+    // Keep the bar in place for one frame; picking an emoji focuses the composer on that frame.
+    handOffClosedDock(visible);
+   }
   };
  },[]);
 
