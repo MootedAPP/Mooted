@@ -1,3 +1,4 @@
+import {clientSource} from './source.mjs';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
@@ -5,7 +6,7 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {transformSync} from 'rolldown/utils';
 import {Gift,X,Crown,Check,Clock,ShieldCheck,Link2Off} from 'lucide-react';
-const main=await fs.readFile('src/main.jsx','utf8');
+const main=clientSource();
 const start=main.indexOf('if (message.type === "profile-updated")');
 const statement=main.slice(start,main.indexOf('if (message.type === "forum-reply"',start)).match(/setFullProfile\(([^\n]+)\);/)[0];
 for(const message of [{},{userId:1,badges:['plus']},{user:{id:1}}]){

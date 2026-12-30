@@ -1,5 +1,5 @@
 // The big profile on a computer: the person on the left, tabs and cards on the right.
-// Phones and small windows keep the single column in main.jsx (FullProfileModal).
+// Phones and small windows keep the single column in app/full-profile.jsx (FullProfileModal).
 import React from 'react';
 import {Sparkles} from 'lucide-react';
 import {ProfileWidgets} from './profile-widgets.jsx';

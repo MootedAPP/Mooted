@@ -40,7 +40,7 @@ function installAnimateGuard() {
   Element.prototype.animate = guarded;
 }
 
-/** Called from main.jsx whenever the signed-in user's settings change (null when signed out). */
+/** Called from app/mooted-app.jsx whenever the signed-in user's settings change (null when signed out). */
 export function setAccessibilityModes(settings) {
   forced = settings?.reducedMotion === true;
   followSystem = settings?.followSystemMotion !== false;

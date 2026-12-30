@@ -1,3 +1,4 @@
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import Database from 'better-sqlite3';
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ const app={get:(path,_auth,fn)=>routes.set('GET '+path,fn),post:(path,_auth,fn)=
 const attachmentDir=fs.mkdtempSync(path.join(os.tmpdir(),'mooted-request-preview-'));
 const service=registerMessageRequests({app,db,attachmentDir,requireUser(){},notifyDm(){},notifyUsers(){}});
 assert.equal(db.prepare('SELECT request_state FROM direct_conversation_members LIMIT 1').get().request_state,'accepted','Migration preserves existing DMs');
-const source=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');
+const source=serverSource();
 vm.runInNewContext(source.slice(source.indexOf("app.post('/api/dms',"),source.indexOf("app.post('/api/dms/:id/avatar'")),{app,db,usersBlocked,requireUser(){},friendIds:()=>[3],isDeletedProfile:()=>false,isWebhookAccount:()=>false,officialAccount:{is:()=>false},defaultSettings:{directMessages:'everyone'},notifyDm(){}});
 function call(method,path,userId,params={},body={},query={}){const res={code:200,status(code){this.code=code;return this},json(data){this.data=data;return this},end(){return this}};routes.get(method+' '+path)({user:{id:userId},params,body,query},res);return res}
 // Start fresh so creation does not reuse the migration fixture.

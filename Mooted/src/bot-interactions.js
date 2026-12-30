@@ -84,7 +84,7 @@ export function registerBotInteractions({app,db,requireUser,grant,can,api,notify
   if(kind==='ephemeral'){const row=ephemeralRow(id);if(row&&row.author_id===bot.user_id)deleteEphemeral(row);return true}
   if(kind==='dm'){const row=api.dm.row(id);if(!row||row.user_id!==bot.user_id||row.conversation_id!==ctx.conversationId){res.status(404).json({error:'Message not found.'});return false}api.dm.remove(row);return true}
   const row=api.messageRow(id);if(!row||!wrote(bot,row)||row.channel_id!==ctx.channel?.id){res.status(404).json({error:'Message not found.'});return false}
-  db.prepare('DELETE FROM community_messages WHERE id=?').run(row.id);api.broadcast(ctx.channel);return true;
+  db.prepare('DELETE FROM community_messages WHERE id=?').run(row.id);api.broadcast(ctx.channel,[row.id]);return true;
  };
  // The message that "original response" edits refer to.
  const originalTarget=row=>['reply','defer'].includes(row.response_type)?{kind:row.response_kind,id:row.response_message_id}:['update','defer_update'].includes(row.response_type)&&row.source_message_id?{kind:row.source_kind,id:row.source_message_id}:null;

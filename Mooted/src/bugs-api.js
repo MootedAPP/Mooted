@@ -5,6 +5,7 @@
 // history and the board's public log.
 import {createApiLimiter} from './api-protection.js';
 import {hasStaffAccess} from './admin-access.js';
+import {installBugIssues} from './bugs-github.js';
 import {BUG_LIMITS,BUG_PLATFORMS,BUG_PRIORITIES,BUG_SORTS,BUG_STATUSES,BUG_TAGS,OPEN_BUG_STATUSES,CLOSED_BUG_STATUSES,bugPath,bugStatus} from './bugs-shared.js';
 
 const now=()=>new Date().toISOString();
@@ -17,7 +18,7 @@ const pageOf=value=>Math.min(10000,Math.max(1,Math.trunc(Number(value))||1));
 const platformIds=BUG_PLATFORMS.map(([id])=>id),priorityIds=BUG_PRIORITIES.map(([id])=>id);
 const sections=['steps','expected','actual'];
 
-export function registerBugs({app,db,currentUser,requireUser,requireStaff,denyRestricted,notifyUsers,files,onStatus=()=>{}}){
+export function registerBugs({app,db,currentUser,requireUser,requireStaff,denyRestricted,notifyUsers,files,onStatus=()=>{},origin,production}){
  db.exec(`CREATE TABLE IF NOT EXISTS bug_reports(
    id INTEGER PRIMARY KEY AUTOINCREMENT,
    author_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
@@ -131,15 +132,19 @@ export function registerBugs({app,db,currentUser,requireUser,requireStaff,denyRe
   CREATE TRIGGER IF NOT EXISTS bug_comments_hidden AFTER UPDATE OF removed_by ON bug_comments WHEN (OLD.removed_by='')<>(NEW.removed_by='') BEGIN UPDATE bug_reports SET comment_count=comment_count+CASE WHEN NEW.removed_by='' THEN 1 ELSE -1 END WHERE id=NEW.bug_id; END;
   CREATE TRIGGER IF NOT EXISTS bug_comments_deleted AFTER DELETE ON bug_comments WHEN OLD.removed_by='' BEGIN UPDATE bug_reports SET comment_count=comment_count-1 WHERE id=OLD.bug_id; END;`);
 
+ const issues=installBugIssues({db,origin,production,onIssue:(id,status,reason)=>changeStatus(bugById.get(id),status,GITHUB,reason)});
  const bugById=db.prepare('SELECT * FROM bug_reports WHERE id=?');
  const commentById=db.prepare('SELECT * FROM bug_comments WHERE id=?');
  const isStaff=user=>Boolean(user&&hasStaffAccess(user));
+ // A change made on GitHub has no account behind it. It counts as staff: only people with access to the repository can make it.
+ const GITHUB={source:'GitHub'};
+ if(!db.prepare('PRAGMA table_info(bug_events)').all().some(column=>column.name==='source'))db.exec("ALTER TABLE bug_events ADD COLUMN source TEXT NOT NULL DEFAULT ''");
  const labels=(bugId,kind)=>db.prepare('SELECT value FROM bug_labels WHERE bug_id=? AND kind=? ORDER BY value').all(bugId,kind).map(row=>row.value);
  const setLabels=(bugId,kind,values)=>{
   db.prepare('DELETE FROM bug_labels WHERE bug_id=? AND kind=?').run(bugId,kind);
   const insert=db.prepare('INSERT INTO bug_labels(bug_id,kind,value) VALUES(?,?,?)');for(const value of values)insert.run(bugId,kind,value);
  };
- const record=(bugId,actor,action,before='',after='',reason='')=>db.prepare('INSERT INTO bug_events(bug_id,actor_id,by_staff,action,before_value,after_value,reason,created_at) VALUES(?,?,?,?,?,?,?,?)').run(bugId,actor?.id??null,Number(isStaff(actor)),action,String(before),String(after),reason,now());
+ const record=(bugId,actor,action,before='',after='',reason='')=>db.prepare('INSERT INTO bug_events(bug_id,actor_id,by_staff,action,before_value,after_value,reason,created_at,source) VALUES(?,?,?,?,?,?,?,?,?)').run(bugId,actor?.id??null,Number(actor===GITHUB||isStaff(actor)),action,String(before),String(after),reason,now(),actor?.source||'');
  const follow=(bugId,userId)=>db.prepare('INSERT OR IGNORE INTO bug_follows(bug_id,user_id) VALUES(?,?)').run(bugId,userId);
  const tellFollowers=(bug,actorId,message)=>{
   const people=db.prepare('SELECT user_id AS id FROM bug_follows WHERE bug_id=? AND user_id<>?').all(bug.id,actorId??0).map(row=>row.id);
@@ -170,6 +175,7 @@ export function registerBugs({app,db,currentUser,requireUser,requireStaff,denyRe
    removed:bug.removed_at?{at:bug.removed_at,reason:bug.removed_reason}:null,
    canonical:mayRead(canonical,null)?{id:canonical.id,title:canonical.title,status:canonical.status}:null,
    duplicates:db.prepare("SELECT id,title,status FROM bug_reports WHERE duplicate_of=? AND removed_at='' ORDER BY id LIMIT 50").all(bug.id),
+   issue:issues?.issue(bug.id)||null,
    following:Boolean(viewer&&db.prepare('SELECT 1 FROM bug_follows WHERE bug_id=? AND user_id=?').get(bug.id,viewer.id)),
    mine,canEdit:mine&&!bug.locked&&!bug.removed_at,canModerate:isStaff(viewer),canConfirm:mine&&bug.status==='awaiting'&&!bug.locked};
  };
@@ -274,7 +280,7 @@ export function registerBugs({app,db,currentUser,requireUser,requireStaff,denyRe
   res.json({bugs:rows.map(bug=>({id:bug.id,title:bug.title,status:bug.status,votes:bug.vote_count}))});
  });
 
- const eventView=event=>({id:event.id,bugId:event.bug_id,title:event.title,action:event.action,before:event.before_value,after:event.after_value,reason:event.reason,staff:Boolean(event.by_staff),actor:person(event.actor_id).displayName,createdAt:event.created_at});
+ const eventView=event=>({id:event.id,bugId:event.bug_id,title:event.title,action:event.action,before:event.before_value,after:event.after_value,reason:event.reason,staff:Boolean(event.by_staff)&&!event.source,actor:event.source||person(event.actor_id).displayName,createdAt:event.created_at});
  app.get('/api/bugs/log',(req,res)=>{
   const page=pageOf(req.query.page),size=50;
   const rows=db.prepare("SELECT e.*,b.title FROM bug_events e JOIN bug_reports b ON b.id=e.bug_id WHERE e.by_staff=1 AND e.action<>'created' AND b.removed_at='' ORDER BY e.id DESC LIMIT ? OFFSET ?").all(size+1,(page-1)*size);

@@ -1,0 +1,33 @@
+# Builds the website and runs all tests in Mooted/ for every pull request, and again on main.
+name: Tests
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['Mooted-Linux/**', 'Mooted-Desktop/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+# A new push to a pull request stops the run of the push before it.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Mooted
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Mooted/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test

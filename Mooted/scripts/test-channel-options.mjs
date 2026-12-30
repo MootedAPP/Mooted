@@ -1,3 +1,4 @@
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -6,7 +7,7 @@ const db=new Database(':memory:');
 db.exec(`CREATE TABLE community_channels(id INTEGER PRIMARY KEY,community_id INTEGER);INSERT INTO community_channels VALUES(1,10),(2,20);
 CREATE TABLE community_user_preferences(community_id INTEGER,user_id INTEGER,settings_json TEXT,nickname TEXT,bio TEXT,PRIMARY KEY(community_id,user_id));
 INSERT INTO community_user_preferences VALUES(10,1,'{"notificationSounds":false}','Nickname','Bio');`);
-const source=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');let handler;
+const source=serverSource();let handler;
 vm.runInNewContext(source.slice(source.indexOf("app.patch('/api/channels/:id/preferences'"),source.indexOf("app.post('/api/communities/:id/categories'")),{app:{patch:(_path,_auth,fn)=>handler=fn},db,requireUser(){},can:(c,u)=>c===10&&u===1,notifyUsers(){},Date});
 function call(body,user=1,id=1){const res={code:200,status(code){this.code=code;return this},json(data){this.data=data;return this}};handler({user:{id:user},params:{id},body},res);return res}
 assert.equal(call({favourite:true},2).code,404);

@@ -1,3 +1,4 @@
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import vm from 'node:vm'
@@ -20,7 +21,7 @@ for(const public_id of admins)assert.equal(ownsBackups({public_id}),false,'Nobod
 configureBackupOwner(admins[2]);assert.equal(ownsBackups({public_id:admins[2]}),true);assert.equal(ownsBackups({public_id:admins[0]}),false)
 configureStaffAccounts(listed);assert.equal(ownsBackups({public_id:'900000000003'}),false)
 
-const source=await fs.readFile(new URL('../server.js',import.meta.url),'utf8')
+const source=serverSource()
 const guardSource=source.split('\n').find(line=>line.startsWith('const requireStaff='))
 const requireStaff=vm.runInNewContext(guardSource+'\nrequireStaff',{hasStaffAccess})
 for(const username of ['morgan','Morgan','MORGAN','casey','Casey','morgant',' morgan','morgan ']){

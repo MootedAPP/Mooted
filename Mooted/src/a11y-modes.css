@@ -1,4 +1,4 @@
-/* Settings › Accessibility modes (see motion-preference.js). Imported last in main.jsx.
+/* Settings › Accessibility modes (see motion-preference.js). Imported last in stylesheets.js.
  *
  * html.reduce-motion  — "Reduce motion", or the system preference while "Follow system motion
  *                       preference" is on. Script animations check prefersReducedMotion(); this file

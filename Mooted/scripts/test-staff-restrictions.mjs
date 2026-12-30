@@ -1,3 +1,4 @@
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -8,6 +9,7 @@ const db=new Database(':memory:');
 db.exec(`CREATE TABLE users(id INTEGER PRIMARY KEY,public_id TEXT,username TEXT,badges_json TEXT,is_bot INTEGER DEFAULT 0,deleted_at TEXT,bot_verified INTEGER DEFAULT 0);
 CREATE TABLE user_moderation(user_id INTEGER PRIMARY KEY,status TEXT,restrictions_json TEXT,restriction_expiries_json TEXT DEFAULT '{}',reason TEXT,expires_at TEXT,moderator_id INTEGER,updated_at TEXT,banned_at TEXT);
 CREATE TABLE sessions(user_id INTEGER);
+CREATE TABLE user_badge_overrides(user_id INTEGER,badge TEXT,enabled INTEGER);
 CREATE TABLE account_violations(user_id INTEGER,action TEXT,reason TEXT,expires_at TEXT,cleared_at TEXT);
 CREATE TABLE developer_applications(id TEXT PRIMARY KEY,owner_id INTEGER,description TEXT,deleted_at TEXT);
 CREATE TABLE developer_bots(application_id TEXT,user_id INTEGER);
@@ -15,7 +17,7 @@ INSERT INTO users(id,public_id,is_bot) VALUES(1,'1000000001',0),(2,'1000000002',
 INSERT INTO developer_applications VALUES('app-123',2,'Test bot',NULL);
 INSERT INTO developer_bots VALUES('app-123',3);`);
 const routes=[];const app={post:(...args)=>routes.push(args),get:()=>{},patch:()=>{},put:()=>{}};
-const source=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');
+const source=serverSource();
 const start=source.indexOf("app.post('/api/staff/users/:id/moderation'");
 const stop=source.indexOf('\n})',start)+3;
 const guard=()=>{};const notifications=[];

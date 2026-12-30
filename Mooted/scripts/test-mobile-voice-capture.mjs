@@ -1,7 +1,8 @@
+import {clientSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
-const source=await fs.readFile('src/main.jsx','utf8');
+const source=clientSource();
 const start=source.indexOf('  const videoRequests=React.useRef');
 const end=source.indexOf('  const stopVideoTrack',start);
 function setup(){

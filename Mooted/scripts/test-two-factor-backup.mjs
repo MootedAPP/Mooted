@@ -1,4 +1,5 @@
 // Live checks for 2FA backup codes (single use at login, hashed at rest, regeneration) and the passkey 2FA gate.
+import {freePort} from './start-test-server.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -9,7 +10,7 @@ import Database from 'better-sqlite3';
 import bcrypt from 'bcryptjs';
 
 const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'mooted-2fa-'));
-const port = 46000 + Math.floor(Math.random() * 9000), origin = `http://127.0.0.1:${port}`;
+const port = await freePort(), origin = `http://127.0.0.1:${port}`;
 const server = spawn(process.execPath, ['server.js'], {env: {...process.env, NODE_ENV: 'test', PORT: String(port), MOOTED_DATA_DIR: directory, MOOTED_ADMIN_IDS: ''}, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
 let diagnostics = '';
 server.stderr.on('data', data => diagnostics += data);

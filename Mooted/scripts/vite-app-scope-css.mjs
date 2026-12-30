@@ -1,5 +1,5 @@
 // Performance: rewrite `:root:has(.mooted-app)`, `html:has(.mooted-app)`, `body:has(.mooted-app)` and
-// `#root:has(.mooted-app)` to `.has-mooted-app` class selectors on those same elements. main.jsx toggles
+// `#root:has(.mooted-app)` to `.has-mooted-app` class selectors on those same elements. src/app/mooted-app.jsx toggles
 // the class on <html>, <body> and #root while the app shell (<main class="mooted-app">) is mounted, so the rules match exactly as before,
 // with identical specificity (`:has(.x)` and `.x` both count as one class).
 //

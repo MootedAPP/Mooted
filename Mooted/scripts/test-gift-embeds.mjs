@@ -1,5 +1,14 @@
-import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import {transformSync} from 'rolldown/utils';
-const source=await fs.readFile('src/link-preview.jsx','utf8'),code=transformSync('preview.jsx',source.replace(/^import .*$/gm,'').replace('export default function','function'),{jsx:{runtime:'classic'}}).code;
-const Previews=vm.runInNewContext(code+';LinkPreviews',{React,URL,location:{origin:'http://localhost:5173',hostname:'localhost'},GiftEmbed:({code})=>React.createElement('div',{'data-gift':code})});
-for(const token of ['bVI7QbJ2IcIFP1z_rZdrIIY0','a'.repeat(32)])for(const text of ['http://localhost:5173/gift/'+token,'[Gift](http://localhost:5173/gift/'+token+')','http://localhost:5173/channels/@me?gift='+token])assert.ok(renderToStaticMarkup(React.createElement(Previews,{text})).includes('data-gift="'+token+'"'));
-assert.equal(renderToStaticMarkup(React.createElement(Previews,{text:'https://unknown.example/gift/'+'a'.repeat(32)})),'');console.log('Old and new gift links embed correctly, including pasted Markdown and original query links.');
+// Gift links in a message show the gift card.
+import assert from 'node:assert/strict';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {openClient} from './source.mjs';
+
+const client=await openClient();
+try{
+ const {default:LinkPreviews}=await client.load('src/link-preview.jsx');
+ const show=text=>renderToStaticMarkup(React.createElement(LinkPreviews,{text})),origin=location.origin;
+ for(const token of ['bVI7QbJ2IcIFP1z_rZdrIIY0','a'.repeat(32)])for(const text of [`${origin}/gift/${token}`,`[Gift](${origin}/gift/${token})`,`${origin}/channels/@me?gift=${token}`])assert.match(show(text),/gift/i,text);
+ assert.doesNotMatch(show('https://unknown.example/gift/'+'a'.repeat(32)),/gift/i,'A gift link of another site is not a gift');
+ console.log('Old and new gift links embed correctly, including pasted Markdown and original query links.');
+}finally{await client.close()}

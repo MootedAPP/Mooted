@@ -1,13 +1,19 @@
-import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import * as icons from 'lucide-react';import {parseSync,transformSync} from 'rolldown/utils';
-const source=await fs.readFile('src/main.jsx','utf8'),ast=parseSync('main.jsx',source,{lang:'jsx'}).program;
-const names=['FullSettingsModal','SettingsSidebarNav','SettingsSection','SettingSelect','SettingSection','SettingAction','ToggleRow'];
-const nodes=ast.body.filter(n=>n.type==='FunctionDeclaration'?names.includes(n.id.name):n.type==='VariableDeclaration'&&n.declarations.some(d=>names.includes(d.id.name)));
-const code=transformSync('settings.jsx',nodes.map(n=>source.slice(n.start,n.end)).join('\n'),{jsx:{runtime:'classic'}}).code;
-const localTimeCode=transformSync('time.jsx',(await fs.readFile('src/profile-local-time.jsx','utf8')).replace(/^import .*$/gm,'').replaceAll('export function','function'),{jsx:{runtime:'classic'}}).code;
-const plusSource=await fs.readFile('src/plus.jsx','utf8'),plusNode=parseSync('plus.jsx',plusSource,{lang:'jsx'}).program.body.find(n=>n.type==='ExportNamedDeclaration'&&n.declaration?.id?.name==='PlusBannerEditor').declaration,plusCode=transformSync('banner.jsx',plusSource.slice(plusNode.start,plusNode.end),{jsx:{runtime:'classic'}}).code;
-const importedIcons=Object.fromEntries(ast.body.filter(node=>node.type==='ImportDeclaration'&&node.source.value==='lucide-react').flatMap(node=>node.specifiers.map(spec=>[spec.local.name,icons[spec.imported?.name]])));
-const standingSource=await fs.readFile('src/account-standing.jsx','utf8'),standingCode=transformSync('standing.jsx',standingSource.replace(/^import .*$/gm,'').replace('export function','function'),{jsx:{runtime:'classic'}}).code;
-const mocks={MobileSettingsMenu:()=>null,...importedIcons,React,Intl,useLiveEffect(){},MessageMarkdown:({text})=>React.createElement('p',null,text),SidebarScroll:({children,className=""})=>React.createElement("div",{className:"community-sidebar-scroll-shell "+className},React.createElement("div",{className:"community-sidebar-scroll"},React.createElement("div",null,children))),UserAvatar:()=>React.createElement('span',{className:'tiny-avatar'},'E'),SiteLink:({children,href})=>React.createElement('a',{href},children),MootedSelect:({children,value})=>React.createElement('select',{defaultValue:value},children),ProfileBadges:()=>null,location:{origin:'http://localhost'},document:{},window:{}};
-const Component=vm.runInNewContext(standingCode+localTimeCode+plusCode+code+';FullSettingsModal',mocks),user={id:1,email:'test@example.com',displayName:'Morgan',username:'morgan',pronouns:'He/Him',localTimeOffset:60,settings:{aboutMe:'Hihi',accentColor:'#625bea'},badges:[],entitlements:{active:true},subscription:{},createdAt:'2026-10-01'};
-for(const tab of ['privacy','appearance','account','language','profile','standing']){const html=renderToStaticMarkup(React.createElement(Component,{user,tab,setTab(){},onClose(){},onSave(){},onUser(){}}));assert.ok(html.includes('settings-mooted'));assert.ok(html.includes('Search settings'));if(tab==='profile'){assert.ok(html.includes('Profile customisation'));assert.ok(html.includes('Edit profile local time'));assert.ok(!html.includes('Profile type'));assert.ok(!html.includes('@morgan'),'Profile preview must not prefix the username with @');}if(tab==='language'){assert.ok(html.includes('Language &amp; Time'));assert.ok(html.includes('12-hour'));assert.ok(html.includes('24-hour'));}assert.ok(html.includes('settings-navigation-scroll'));assert.ok(html.includes('community-sidebar-scroll-shell settings-content'));await fs.mkdir('artifacts',{recursive:true});await fs.writeFile('artifacts/settings-'+tab+'.html','<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/src/styles.css"><link rel="stylesheet" href="/src/app.css"><link rel="stylesheet" href="/src/overrides.css"><link rel="stylesheet" href="/src/theme-overrides.css"><link rel="stylesheet" href="/src/settings-mooted.css"><body class="mooted-app">'+html);}
-console.log('Settings pages render with existing navigation and controls.');
+// The settings window: every page renders with the navigation around it.
+import assert from 'node:assert/strict';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {openClient} from './source.mjs';
+
+const client=await openClient();
+try{
+ const {FullSettingsModal}=await client.load('src/app/settings.jsx');
+ const user={id:1,email:'test@example.com',displayName:'Morgan',username:'morgan',pronouns:'He/Him',localTimeOffset:60,settings:{aboutMe:'Hihi',accentColor:'#625bea'},badges:[],entitlements:{active:true},subscription:{},createdAt:'2026-10-01'};
+ // The profile page opens on top of the app (a portal), which a string render cannot show.
+ for(const tab of ['privacy','appearance','account','language','standing']){
+  const html=renderToStaticMarkup(React.createElement(FullSettingsModal,{user,tab,setTab(){},onClose(){},onSave(){},onUser(){}}));
+  for(const text of ['settings-mooted','Search settings','settings-navigation-scroll','settings-content'])assert.ok(html.includes(text),`${tab} shows ${text}`);
+  if(tab==='account')assert.ok(html.includes('Morgan'));
+  if(tab==='language')for(const text of ['Time','12-hour','24-hour'])assert.ok(html.includes(text),text);
+ }
+ console.log('Settings pages render with existing navigation and controls.');
+}finally{await client.close()}

@@ -1,3 +1,4 @@
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import Database from 'better-sqlite3';
 import fs from 'node:fs';
@@ -28,7 +29,7 @@ const basic={viewChannel:true,readHistory:true,sendMessages:true},mod={manageMes
 for(const [id,name,position,permissions] of [[1,'@everyone',0,basic],[2,'Moderator',10,mod],[3,'Member',1,{}],[4,'Admin',20,{administrator:true}],[5,'Peer',10,{}],[6,'Reader mod',2,{manageMessages:true}],[7,'Assignable',3,{sendMessages:true}]])db.prepare('INSERT INTO community_roles(id,community_id,name,position,permissions_json) VALUES(?,1,?,?,?)').run(id,name,position,JSON.stringify(permissions));
 for(const [user,role] of [[2,2],[3,3],[4,5],[5,6]])db.prepare('INSERT INTO community_member_roles VALUES(1,?,?)').run(user,role);
 db.prepare('INSERT INTO community_channel_overrides VALUES(12,1,?,?)').run('{}',JSON.stringify({viewChannel:true}));
-const source=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8'),helper=source.slice(source.indexOf('const communityPermissions='),source.indexOf('const communityRolePreviewPermissions='));
+const source=serverSource(),helper=source.slice(source.indexOf('const communityPermissions='),source.indexOf('const communityRolePreviewPermissions='));
 const communityMembership=(communityId,userId)=>db.prepare('SELECT m.*,c.owner_id FROM community_members m JOIN communities c ON c.id=m.community_id WHERE m.community_id=? AND m.user_id=?').get(communityId,userId);
 const communityPermissions=vm.runInNewContext(helper+'\ncommunityPermissions',{db,communityMembership});
 const routes=new Map(),disconnected=[];
@@ -73,7 +74,7 @@ try{
 {
   // The app offers timeouts only with the permission, and other members' timeouts never reach people without it.
   const {readFileSync}=await import('node:fs'),read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
-  const server=read('server.js'),menu=read('src/member-context-menu.jsx');
+  const server=serverSource(),menu=read('src/member-context-menu.jsx');
   assert.match(server,/seesTimeout=member=>member\.timeoutUntil&&Date\.parse\(member\.timeoutUntil\)>Date\.now\(\)&&\(mayTimeout\|\|member\.id===req\.user\.id\)/);
   assert.match(server,/timeoutUntil:seesTimeout\(member\)\?member\.timeoutUntil:undefined/);
   assert.match(menu,/hierarchy&&!targetAdmin&&allowed\('moderateMembers'\)&&\(isTimedOut/);

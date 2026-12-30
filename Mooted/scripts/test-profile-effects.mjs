@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {DECORATIONS, DECORATION_KINDS, DECORATION_SETS, EMPTY_DECORATIONS, decorationsError, normaliseDecorations} from '../src/decorations.js';
 import {PAINTED, paint} from '../src/decoration-scenes.js';
 
-assert.deepEqual(Object.keys(EMPTY_DECORATIONS).sort(), [...DECORATION_KINDS].sort());
+assert.deepEqual(Object.keys(EMPTY_DECORATIONS).sort(), [...DECORATION_KINDS, 'name'].sort(), 'Every kind has an empty value, and so has the name style');
 for (const kind of DECORATION_KINDS) assert.equal(new Set(DECORATIONS[kind].map(item => item.id)).size, DECORATIONS[kind].length, `${kind} ids are unique`);
 for (const id of PAINTED) for (const kind of ['effect', 'frame', 'avatar', 'nameplate']) assert.ok(DECORATIONS[kind].some(item => item.id === id), `${id} has a ${kind}`);
 for (const set of DECORATION_SETS) for (const kind of DECORATION_KINDS) if (set[kind]) assert.ok(DECORATIONS[kind].some(item => item.id === set[kind]), `${set.id} uses a real ${kind}`);

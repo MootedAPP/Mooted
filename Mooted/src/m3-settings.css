@@ -46,7 +46,7 @@
  .mobile-app-sheet-settings .mobile-settings-signout{justify-content:flex-start;gap:16px;min-height:58px;margin-top:24px;padding:0 16px;border:0!important;border-radius:16px;background:var(--ms-card)!important;font-size:17px;font-weight:400}
  .mobile-app-sheet-settings .mobile-settings-signout svg{width:22px;height:22px}
 
- /* Sub-pages sit on top of the list and slide up over it (main.jsx animates .settings-content). */
+ /* Sub-pages sit on top of the list and slide up over it (app/settings.jsx animates .settings-content). */
  .mobile-app-sheet-settings .settings-mooted.mobile-settings-page:not(.mobile-settings-animating)>.mobile-settings-index{visibility:hidden}
  :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page>.settings-content{position:absolute!important;inset:0!important;z-index:2;display:block!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--ms-bg)!important;box-shadow:0 -8px 24px #0000002e;will-change:transform}
  .mobile-app-sheet-settings .settings-mooted.mobile-settings-page>.settings-content>.community-sidebar-scroll{padding:0!important;box-sizing:border-box}

@@ -1,3 +1,4 @@
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -5,17 +6,18 @@ import Database from 'better-sqlite3';
 import {validRequestOrigin} from '../src/production-security.js';
 import {clientKey} from '../src/api-protection.js';
 import {MOOTED_PERMISSIONS} from '../src/bot-permissions.js';
+import {botOwnRole,BOT_OWN_ROLE_ERROR} from '../src/bot-own-role.js';
 
-const source=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');
+const source=serverSource();
 // Reuse an isolated fixture, never the application's real database.
 const fixture=fs.readFileSync(new URL('./test-member-mod-view.mjs',import.meta.url),'utf8');
 const db=vm.runInNewContext(fixture.slice(fixture.indexOf('const db='),fixture.indexOf('const source='))+'\ndb',{Database});
-db.exec('ALTER TABLE community_roles ADD COLUMN mentionable INTEGER DEFAULT 0; ALTER TABLE community_roles ADD COLUMN hoisted INTEGER DEFAULT 0');
+db.exec('ALTER TABLE community_roles ADD COLUMN mentionable INTEGER DEFAULT 0; ALTER TABLE community_roles ADD COLUMN hoisted INTEGER DEFAULT 0; ALTER TABLE community_roles ADD COLUMN icon TEXT DEFAULT \'\'');
 db.exec('CREATE TABLE community_user_preferences(community_id INTEGER,user_id INTEGER,nickname TEXT)');
 const routes=new Map();
 const app=Object.fromEntries(['get','post','patch','delete'].map(method=>[method,(path,...handlers)=>routes.set(method+' '+path,handlers.at(-1))]));
 const communityMembership=(c,u)=>db.prepare('SELECT m.*,c.owner_id FROM community_members m JOIN communities c ON c.id=m.community_id WHERE m.community_id=? AND m.user_id=?').get(c,u);
-const context={db,app,communityMembership,MOOTED_PERMISSIONS,requireUser(){},normalize:value=>String(value||'').trim(),validRoleColour:()=>true,denyPermission:res=>res.status(403).json({error:'Denied'}),auditCommunity(){},notifyCommunity(){}};
+const context={notifyUsers(){},removeCommunityMember(){},seen:null,trackLastSeen(){},registerPrune(){},denyModeration2fa:()=>false,disconnectCommunityVoice(){},activeCommunityTimeout:()=>'',validRoleEmoji:()=>true,purgeDiscardedUploads(){},botOwnRole,BOT_OWN_ROLE_ERROR,db,app,communityMembership,MOOTED_PERMISSIONS,requireUser(){},normalize:value=>String(value||'').trim(),validRoleColour:()=>true,denyPermission:res=>res.status(403).json({error:'Denied'}),auditCommunity(){},notifyCommunity(){}};
 const permissions=source.slice(source.indexOf('const communityPermissions='),source.indexOf('const communityRolePreviewPermissions='));
 const helpers=source.slice(source.indexOf('const can='),source.indexOf('const mayChangePermissions='));
 const lastHelper=source.slice(source.indexOf('const mayChangePermissions='),source.indexOf('\n',source.indexOf('const mayChangePermissions=')));

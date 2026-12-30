@@ -1,8 +1,12 @@
 // Shows the painted decorations of decoration-scenes.js. One shared clock moves whatever is on screen;
 // things in lists stay still until their row is hovered, and reduced motion keeps everything still.
 import React from 'react';
-import {AVATAR_BOX, paint} from './decoration-scenes.js';
+import {AVATAR_BOX} from './decoration-size.js';
 import {prefersReducedMotion} from './motion-preference.js';
+
+// The drawing code is large, so it downloads when the first decoration is shown.
+let paint = null, loading = null;
+const loadPaint = () => loading ||= import('./decoration-scenes.js').then(module => { paint = module.paint; }, () => { loading = null; });
 
 const STILL = 8.2, MAX_PIXELS = 900000;
 // Frames per second and sharpness, best first. Drawing drops a step while the computer can't keep up.
@@ -31,7 +35,10 @@ export const run = draw => {
 
 export function Painting({kind, id, live, className, corner}) {
   const ref = React.useRef(null);
+  const [ready, setReady] = React.useState(Boolean(paint));
+  React.useEffect(() => { if (ready) return; let shown = true; loadPaint().then(() => { if (shown && paint) setReady(true); }); return () => { shown = false; }; }, [ready]);
   React.useLayoutEffect(() => {
+    if (!ready) return;
     const canvas = ref.current;
     canvas.corner = corner; // how round the card inside a frame is
     const full = Boolean(canvas.closest('.fpb')), rest = full ? .78 : .5, settle = full ? 2.4 : 3.5;
@@ -59,6 +66,6 @@ export function Painting({kind, id, live, className, corner}) {
     const row = live ? null : canvas.closest(ROW), enter = () => { hovered = true; update(); }, leave = () => { hovered = false; update(); };
     row?.addEventListener('pointerenter', enter); row?.addEventListener('pointerleave', leave);
     return () => { stop?.(); sizes.disconnect(); view.disconnect(); mode.disconnect(); row?.removeEventListener('pointerenter', enter); row?.removeEventListener('pointerleave', leave); };
-  }, [kind, id, live, corner]);
+  }, [kind, id, live, corner, ready]);
   return <canvas ref={ref} className={className} aria-hidden="true" style={kind === 'avatar' ? {'--paint-out': `${-(AVATAR_BOX - 1) * 50}%`, '--paint-size': `${AVATAR_BOX * 100}%`} : undefined}/>;
 }

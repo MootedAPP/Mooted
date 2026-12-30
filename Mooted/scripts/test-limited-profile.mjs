@@ -1,4 +1,5 @@
 // Limited profiles: strangers get no About me, connections or local time from any route or live update; friends still do.
+import {freePort} from './start-test-server.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -7,7 +8,7 @@ import {spawn} from 'node:child_process';
 import Database from 'better-sqlite3';
 import WebSocket from 'ws';
 
-const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mooted-limited-')), port = 4300 + Math.floor(Math.random() * 400), origin = `http://127.0.0.1:${port}`;
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mooted-limited-')), port = await freePort(), origin = `http://127.0.0.1:${port}`;
 const server = spawn(process.execPath, ['server.js'], {env: {...process.env, PORT: String(port), MOOTED_HOST: '127.0.0.1', MOOTED_DATA_DIR: dataDir, NODE_ENV: '', RESEND_API_KEY: '', KLIPY_API_KEY: '', PUBLIC_ORIGIN: '', MOOTED_ADMIN_IDS: ''}, stdio: 'ignore'});
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 let db;

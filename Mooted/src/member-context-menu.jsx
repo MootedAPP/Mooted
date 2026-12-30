@@ -7,7 +7,7 @@ import './member-context-menu.css';
 import {developerMode} from './developer-mode.js';
 import {isTimedOut,sendTimeout} from './timeout-member.jsx';
 
-export function MemberContextMenu({context,detail,user,onClose,onProfile,onMention,onSearch}){
+export function MemberContextMenu({context,detail,user,onClose,onProfile,onMention}){
   const {member}=context,self=String(member.id)===String(user.id),menu=React.useRef(null),[box,setBox]=React.useState({left:context.left,top:context.top}),[friends,setFriends]=React.useState(null),[busy,setBusy]=React.useState(false),[error,setError]=React.useState(''),[confirm,setConfirm]=React.useState(false);
   const perms=detail.permissions||{},owner=detail.community.owner,actor=detail.members.find(item=>String(item.id)===String(user.id)),roles=detail.roles||[];
   const rank=person=>Math.max(0,...roles.filter(role=>role.name!=='@everyone'&&person?.roleIds?.includes(role.id)).map(role=>Number(role.position)||0));

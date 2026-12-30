@@ -1,4 +1,5 @@
 // Regression checks for the client-side audit fixes.
+import {clientFiles,clientSource} from './source.mjs';
 import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import {transformSync} from 'rolldown/utils';
 const load=async(file,names,context={})=>{const source=await fs.readFile(file,'utf8'),code=transformSync(file,source.replace(/^import .*$/gm,'').replace(/^export (default )?/gm,''),{jsx:{runtime:'classic'}}).code;return vm.runInNewContext(code+';({'+names.join(',')+'})',{React,URL,console,setTimeout,clearTimeout,...context})};
 
@@ -20,7 +21,7 @@ const load=async(file,names,context={})=>{const source=await fs.readFile(file,'u
  assert.deepEqual(opened,[7],'an invite accepted on the card is opened');
  const html=renderToStaticMarkup(React.createElement(page.InviteAccept,{code:'abc123',preview:{community:{name:'Test'}},onJoined(){},Link:props=>React.createElement('a',props)}));
  assert.match(html,/<button[^>]*>Join community<\/button>/);
- const main=await fs.readFile('src/main.jsx','utf8'),finish=main.match(/const finish=\(\)=>\{if\(invite\)[^\n]*/)?.[0]||'';
+ const main=clientSource(),finish=main.match(/const finish=\(\)=>\{if\(invite\)[^\n]*/)?.[0]||'';
  assert.match(finish,/if\(invite\)\{[^}]*setInviteSignedIn\(true\)[^}]*return\}/,'AuthPage shows the invite card instead of entering the app for a signed-in visitor');
  assert.doesNotMatch(finish,/rememberPendingInvite/,'AuthPage does not queue an automatic join');
 }
@@ -52,7 +53,7 @@ console.log('Client audit fixes: full Content Security Policy, framable upload P
  assert.match(await read('src/developer-account-menu.jsx'),/await deviceChats\.clear\(user\.id\);const response=await fetch\('\/api\/logout'/);
  assert.match(await read('src/restricted-account.jsx'),/await deviceChats\.clear\(user\.id\);await fetch\('\/api\/logout'/);
  assert.match(await read('src/account-switcher.jsx'),/if\(remove\)await deviceChats\.clear\(account\.id\)/);
- const main=await read('src/main.jsx');assert.match(main,/if \(r\.status === 401\) await deviceChats\.clearAll\(\);/);
+ const main=clientSource();assert.match(main,/if \(r\.status === 401\) await deviceChats\.clearAll\(\);/);
  assert.equal((main.match(/fetch\(["']\/api\/logout["']/g)||[]).length,(main.match(/await deviceChats\.clear\(user\.id\);\s*(?:const response\s*=\s*)?await fetch\(["']\/api\/logout["']/g)||[]).length,'every app sign-out clears the cache first');
  assert.match(await read('src/device-chat-cache.js'),/void deviceChats\.purgeExpired\(\)/);
 }
@@ -60,10 +61,10 @@ console.log('Client audit fixes: chat cache cleared on every sign-out path and p
 
 // link channels go through the external-link warning and never get window.opener.
 {
- const main=await fs.readFile('src/main.jsx','utf8'),guard=await fs.readFile('src/external-link-guard.jsx','utf8');
- assert.doesNotMatch(main,/window\.open\(channel\.linkUrl/);assert.equal((main.match(/openExternalLink\(channel\.linkUrl\)/g)||[]).length,2);
+ const main=clientSource(),guard=await fs.readFile('src/external-link-guard.jsx','utf8');
+ assert.doesNotMatch(main,/window\.open\(channel\.linkUrl/);assert.equal((main.match(/openExternalLink\(channel\.linkUrl\)/g)||[]).length,1);
  assert.match(guard,/addEventListener\('mooted-open-external-link'/);
- for(const file of ['src/main.jsx','src/external-link-guard.jsx','src/dm.jsx','src/link-preview.jsx'])for(const call of (await fs.readFile(file,'utf8')).match(/window\.open\([^;]*?\)/g)||[])assert.match(call,/noopener/,file+': '+call);
+ for(const file of [...clientFiles,'src/external-link-guard.jsx','src/dm.jsx','src/link-preview.jsx'])for(const call of (await fs.readFile(file,'utf8')).match(/window\.open\([^;]*?\)/g)||[])assert.match(call,/noopener/,file+': '+call);
 }
 console.log('Client audit fixes: link channels use the external-link warning with noopener.');
 
@@ -90,7 +91,7 @@ console.log('Client audit fixes: off-site pictures go through Mooted and off-sit
  const {safeHex}=await import('../src/safe-colour.js');
  assert.equal(safeHex('#A1b2C3','#000000'),'#A1b2C3');
  for(const value of ['url("https://tracker.example/x.gif") center/cover','#fff','red','#12345g',' #123456','#123456;background:url(x)',null,undefined,{}])assert.equal(safeHex(value,'#625bea'),'#625bea',String(value));
- for(const file of ['src/main.jsx','src/dm.jsx','src/mobile-navigation.jsx','src/dm-profile-panel.jsx','src/webhook-profile.jsx','src/staff-reports.jsx']){
+ for(const file of [...clientFiles,'src/dm.jsx','src/mobile-navigation.jsx','src/dm-profile-panel.jsx','src/webhook-profile.jsx','src/staff-reports.jsx']){
   const source=await fs.readFile(file,'utf8');
   assert.doesNotMatch(source.replace(/safeHex\([^)]*\)/g,''),/accentColor\s*\|\|\s*["']#/,file+' uses accentColor in a style without safeHex');
  }

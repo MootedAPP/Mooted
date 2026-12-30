@@ -1,4 +1,5 @@
 // Live checks for passkeys with a software authenticator: adding, signing in, renaming, removing, and what must be refused.
+import {freePort} from './start-test-server.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -10,7 +11,7 @@ import bcrypt from 'bcryptjs';
 import {verifyNewPasskey} from '../src/passkeys.js';
 
 const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'mooted-passkeys-'));
-const port = 46000 + Math.floor(Math.random() * 9000), origin = `http://localhost:${port}`;
+const port = await freePort(), origin = `http://localhost:${port}`;
 const server = spawn(process.execPath, ['server.js'], {env: {...process.env, NODE_ENV: 'test', PORT: String(port), MOOTED_DATA_DIR: directory, MOOTED_ADMIN_IDS: ''}, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
 let diagnostics = '';
 server.stderr.on('data', data => diagnostics += data);

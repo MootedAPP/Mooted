@@ -90,8 +90,11 @@ The desktop apps open the website in their own window and add things like the tr
 
 | Path | What it is |
 | --- | --- |
-| `server.js` | Express server: HTTP API, WebSocket gateway and SQLite database |
-| `src/` | React client, plus server modules (`*-api.js` and similar) that `server.js` imports |
+| `server.js` | Starts the Express server: settings, shared helpers, the WebSocket gateway and the order of the routes |
+| `src/server/` | The routes by subject (`roles.js`, `friends.js`, `channel-messages.js`, …) and the database tables (`schema.js`) |
+| `src/main.jsx` | Starts the React client |
+| `src/app/` | The main parts of the client: the app itself, the server view, settings, sign-in and the website. `router.jsx` picks the page |
+| `src/` | Smaller client parts, plus server modules (`*-api.js` and similar) that `server.js` imports. New client files that are not needed at once go through `lazy-parts.jsx`; new stylesheets go in `stylesheets.js` |
 | `content/` | Text of the public pages, as Markdown and JSON (see `content/README.md`) |
 | `scripts/` | Build scripts and tests |
 | `status/` | Service status checks and page |

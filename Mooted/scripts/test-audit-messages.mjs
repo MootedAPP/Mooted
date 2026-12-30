@@ -1,6 +1,7 @@
 // Regression checks for the messages part of the security audit.
 // Starts a real server from this checkout on a free loopback port with a throwaway data folder, talks to it over HTTP
 // with ordinary signed-in sessions, and removes everything again. Exits non-zero on the first failed check.
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -56,7 +57,7 @@ const dmWith=async(a,b)=>{const response=await a.req('POST','/api/dms',{userId:b
 // channelViewerIds must give exactly the per-member can(…,'viewChannel',…) answer. Both are taken from server.js and
 // run on randomised in-memory fixtures with roles, Administrator, role overrides, member overrides and odd stored JSON.
 {
-  const source=fs.readFileSync(path.join(root,'server.js'),'utf8'),slice=(from,to)=>{const start=source.indexOf(from),end=source.indexOf(to,start);assert.ok(start>=0&&end>start,'slice '+from);return source.slice(start,end)};
+  const source=serverSource(),slice=(from,to)=>{const start=source.indexOf(from),end=source.indexOf(to,start);assert.ok(start>=0&&end>start,'slice '+from);return source.slice(start,end)};
   const fixture=new Database(':memory:');
   fixture.exec(`CREATE TABLE communities(id INTEGER PRIMARY KEY,owner_id INTEGER);CREATE TABLE community_members(community_id INTEGER,user_id INTEGER,timeout_until TEXT,PRIMARY KEY(community_id,user_id));
     CREATE TABLE community_roles(id INTEGER PRIMARY KEY,community_id INTEGER,name TEXT,permissions_json TEXT);CREATE TABLE community_member_roles(community_id INTEGER,user_id INTEGER,role_id INTEGER,PRIMARY KEY(community_id,user_id,role_id));

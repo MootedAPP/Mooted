@@ -26,7 +26,9 @@ node scripts/test-role-icons-themes.mjs
 npm test
 ```
 
-Many tests start their own server with a temporary database, so they do not touch your local data. Some older tests are out of date and fail on `main`. `npm test` ignores those by name (see `scripts/run-tests.mjs`) and fails on any other. Repairing one is a good first contribution.
+Many tests start their own server with a temporary database, so they do not touch your local data. GitHub runs the build and all tests on every pull request.
+
+A test that checks a piece of code, rather than a running server, can get it from `scripts/source.mjs`. That way it keeps working when the code moves to another file.
 
 ## Sign your commits off
 

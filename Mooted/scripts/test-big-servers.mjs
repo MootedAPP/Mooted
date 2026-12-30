@@ -1,5 +1,6 @@
 // A server with thousands of members must stay quick: people going on and offline may not re-download anything,
 // and the member list may only draw what is on screen.
+import {clientSource,serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {patchPresence,presenceBatch,knowsAnyone} from '../src/live-presence.js';
@@ -26,13 +27,13 @@ assert.deepEqual(visibleRows({offset:0,view:800,rowHeight:45,total:0}),[0,0]);
 // The first 50 to begin with, then the next 50 on the way down.
 assert.deepEqual(window(0),[0,50]);assert.deepEqual(window(30*45),[0,100]);assert.deepEqual(window(65*45),[50,100]);
 
-const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+const main=clientSource();
 const handler=main.slice(main.indexOf('if (message.type === "presence-updated") {'),main.indexOf('if (message.type === "profile-updated") {'));
 assert.match(handler,/presence\.add\(message\)/);assert.doesNotMatch(handler,/loadCommunity\(|loadCommunities\(|loadDms\(|loadFriends\(/);
 assert.match(main,/<MemberRows /);assert.match(main,/<GrowingGroups /);
 // Offline members are left out from 250 members, and a save cannot bring them back.
 assert.equal(OFFLINE_MEMBERS_LIMIT,250);
-const server=readFileSync(new URL('../server.js',import.meta.url),'utf8');
+const server=serverSource();
 assert.match(server,/if\(locked\)visible\.hideOfflineMembers=true/);
 assert.match(server,/sent\('hideOfflineMembers'\)&&!offlineMembersLocked\(community\.id\)/);
 assert.deepEqual([1100,15000,130000,999,null].map(formatNumber),['1,100','15,000','130,000','999','0']);

@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const root=path.resolve(import.meta.dirname,'..');
 export async function readRoutes(){
- const files=['server.js',...(await fs.readdir(path.join(root,'src'))).filter(name=>name.endsWith('.js')).map(name=>'src/'+name)],routes=new Map(),bodyKeys=new Set(),queryKeys=new Set();
+ const files=['server.js',...(await fs.readdir(path.join(root,'src'))).filter(name=>name.endsWith('.js')).map(name=>'src/'+name),...(await fs.readdir(path.join(root,'src/server'))).map(name=>'src/server/'+name)],routes=new Map(),bodyKeys=new Set(),queryKeys=new Set();
  for(const file of files){
   const text=await fs.readFile(path.join(root,file),'utf8');
   for(const {1:method,2:list,index} of text.matchAll(/\bapp\.(get|post|put|patch|delete)\(\s*(\[[^\]]+\]|(?:base\s*(?:\+\s*)?)?(?:'[^']*'|`[^`]*`)|base\b)/g)){

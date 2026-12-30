@@ -53,7 +53,7 @@ export function registerBotModeration(app,{db,grant,can,communityPermissions,api
   const reason=reasonOf(res,req.body.reason);if(reason===null)return;
   const found=db.prepare('SELECT id FROM community_messages WHERE channel_id=? AND id IN (SELECT value FROM json_each(?))').all(channel.id,JSON.stringify(ids.map(Number))).map(row=>row.id);
   if(found.length)db.transaction(()=>{const remove=db.prepare('DELETE FROM community_messages WHERE id=?');for(const messageId of found)remove.run(messageId)})();
-  if(found.length){auditCommunity(channel.community_id,req.bot.user_id,'MESSAGE_BULK_DELETE',String(channel.id),JSON.stringify({count:found.length,reason,source:'Bot API'}));api.broadcast(channel)}
+  if(found.length){auditCommunity(channel.community_id,req.bot.user_id,'MESSAGE_BULK_DELETE',String(channel.id),JSON.stringify({count:found.length,reason,source:'Bot API'}));api.broadcast(channel,found)}
   res.json({deleted:found});
  });
 

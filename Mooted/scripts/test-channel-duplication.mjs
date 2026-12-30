@@ -1,3 +1,4 @@
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -11,7 +12,7 @@ INSERT INTO community_channels VALUES(1,'original',10,'help','forum',2,4,'Ask fo
 INSERT INTO community_channel_overrides VALUES(1,8,'{"viewChannel":true}','{"sendMessages":true}');
 INSERT INTO community_forum_settings VALUES(1,'Be kind','["Help","Solved"]',1,'gallery',168,'👍',60,30);
 INSERT INTO community_messages VALUES(1,1,'Private history');`);
-const source=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');
+const source=serverSource();
 let handler,notified=0,audited=0,serial=0;
 vm.runInNewContext(source.slice(source.indexOf("app.post('/api/channels/:id/duplicate'"),source.indexOf('const forumChannel=')),{app:{post:(_path,_auth,fn)=>handler=fn},db,requireUser(){},normalize:value=>String(value||'').trim(),can:(c,u,p,ch)=>c===10&&(u===1||u===2&&p==='viewChannel'||u===3&&Boolean(ch)),denyPermission:res=>res.status(403).json({error:'Denied'}),uniquePublicId:()=>`copy-${++serial}`,auditCommunity:()=>audited++,notifyCommunity:()=>notified++});
 function call(user,id=1,body={}){const res={code:200,status(code){this.code=code;return this},json(data){this.data=data;return this}};handler({user:{id:user},params:{id},body},res);return res}

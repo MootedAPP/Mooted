@@ -1,8 +1,7 @@
-import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import {transformSync} from 'rolldown/utils';import {pageData,legalPages} from '../src/page-content/index.js';
-const raw=await fs.readFile('src/public-sections.jsx','utf8');
-const iconNames=raw.match(/import \{([^}]+)\} from 'lucide-react'/)[1].split(',').map(name=>name.trim()).filter(Boolean);
-const source=raw.replace(/^import .*;$/gm,'').replace('export function PublicSection','function PublicSection');const code=transformSync('public-test.jsx',source,{jsx:{runtime:'classic'}}).code;const icon=()=>React.createElement('svg');
-const scope={React,localStorage:{getItem(){return null}},...Object.fromEntries(iconNames.map(name=>[name,icon]))};const Component=vm.runInNewContext(code+';PublicSection',scope);const Link=({href,children,...props})=>React.createElement('a',{href,...props},children);
+import assert from 'node:assert/strict';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import {openClient} from './source.mjs';import {pageData,legalPages} from '../src/page-content/index.js';
+const client=await openClient(),{PublicSection:Component}=await client.load('src/public-sections.jsx');await client.close();
+const icon=()=>React.createElement('svg');
+const Link=({href,children,...props})=>React.createElement('a',{href,...props},children);
 const entries=[...Object.entries(pageData),...Object.entries(legalPages).map(([key,value])=>['/'+key,value])];
 const render=(path,data)=>renderToStaticMarkup(React.createElement(Component,{path,data,Link,Logo:icon,Footer:()=>null,legal:path==='/terms'||path==='/privacy'}));
 for(const [path,data]of entries){

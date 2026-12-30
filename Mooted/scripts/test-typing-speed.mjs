@@ -16,7 +16,7 @@ assert.equal(channelDraftStore('kept').read(),'unsent');assert.equal(channelDraf
 channelDraftStore('kept').open();
 
 // The chat views hold the text in a store, and only DraftScope follows it.
-for(const file of ['main.jsx','dm.jsx']){
+for(const file of ['app/community-view.jsx','dm.jsx']){
  assert.match(read(file),/<DraftScope store=\{draftStore\}/,file);
  assert.doesNotMatch(read(file),/useMentionCaret\(|\[draft, ?setDraft\] ?= ?useChannelDraft|useDraft\(draftStore\)/,file);
 }

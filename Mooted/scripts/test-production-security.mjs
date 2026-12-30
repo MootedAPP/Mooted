@@ -1,3 +1,4 @@
+import {freePort} from './start-test-server.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -17,7 +18,7 @@ assert.equal(validRequestOrigin('http://mooted.app','mooted.app',true,'https://m
 assert.throws(()=>voiceConfiguration({MOOTED_TURN_URLS:'turn:relay.example'},1),/SECRET/);
 const relay=voiceConfiguration({MOOTED_TURN_URLS:'turn:relay.example:3478,turns:relay.example:5349?transport=tcp',MOOTED_TURN_SECRET:'x'.repeat(32)},7,0);assert.equal(relay.iceServers[1].username,'3600:7');assert.equal(relay.iceServers[1].credential.length,28);
 const directory=await fs.mkdtemp(path.join(os.tmpdir(),'mooted-release-'));
-const port=45000+Math.floor(Math.random()*10000),origin='https://mooted.app';
+const port=await freePort(),origin='https://mooted.app';
 const mailLog=path.join(directory,'mail.jsonl'),mock=path.join(directory,'mock-resend.mjs');
 await fs.writeFile(mock,`import fs from 'node:fs';const interval=globalThis.setInterval;globalThis.setInterval=(fn,delay,...args)=>interval(fn,fn.name==='sweepAccountDeletions'&&delay===60000?100:delay,...args);const original=globalThis.fetch;globalThis.fetch=async(url,options)=>{if(String(url)==='https://api.resend.com/emails'){fs.appendFileSync(${JSON.stringify(mailLog)},options.body+'\\n');return new Response(JSON.stringify({id:'test-email'}),{status:200,headers:{'Content-Type':'application/json'}})}return original(url,options)};`);
 const server=spawn(process.execPath,['--import',pathToFileURL(mock).href,'server.js'],{env:{...process.env,NODE_ENV:'production',PORT:String(port),MOOTED_HOST:'0.0.0.0',MOOTED_DATA_DIR:directory,PUBLIC_ORIGIN:origin,MOOTED_ADMIN_IDS:'',RESEND_API_KEY:'test-only-key'},stdio:['ignore','pipe','pipe']});
@@ -167,23 +168,23 @@ try{
  for(let i=0;i<21;i++){const response=await request('/api/login',{method:'POST',headers:{Origin:origin},body:{email:`missing${i}@example.test`,password:'no'}});assert.equal(response.status,i<20?401:429)}
  const backupPath=path.join(directory,'release-backup.db');
  const backup=spawnSync(process.execPath,['scripts/backup-database.mjs',backupPath],{env:{...process.env,MOOTED_DATA_DIR:directory},encoding:'utf8'});assert.equal(backup.status,0,backup.stderr);
- const restored=new Database(backupPath,{readonly:true});assert.equal(restored.prepare('SELECT COUNT(*) AS count FROM users').get().count,2);restored.close();
- const admin=spawnSync(process.execPath,['scripts/admin-account-id.mjs','releasealice@example.test'],{env:{...process.env,MOOTED_DATA_DIR:directory},encoding:'utf8'});assert.equal(admin.status,0,admin.stderr);assert.match(admin.stdout,new RegExp('MOOTED_PURPLE='+alice.user.publicId));
+ const restored=new Database(backupPath,{readonly:true});assert.equal(restored.prepare("SELECT COUNT(*) AS count FROM users WHERE email LIKE '%@example.test'").get().count,2);restored.close();
+ const admin=spawnSync(process.execPath,['scripts/admin-account-id.mjs','releasealice@example.test'],{env:{...process.env,MOOTED_DATA_DIR:directory},encoding:'utf8'});assert.equal(admin.status,0,admin.stderr);assert.match(admin.stdout,new RegExp('MOOTED_PURPLE='+(900000000000+alice.user.id)+'\\b'));
  db.prepare("UPDATE users SET username='morgan' WHERE id=?").run(alice.user.id);
  const morganProfile=await (await request('/api/me',{cookie:alice.cookie})).json();assert.ok(morganProfile.user.badges.includes('staff'),'Morgan has the staff badge as well as staff access');
  const deletePath=`/api/staff/users/${bob.user.id}/account`;
  const deleteOptions={method:'DELETE',cookie:alice.cookie,headers:{Origin:origin},body:{confirmUsername:'releasebob',reason:'Deletion regression test'}};
  assert.equal((await request(deletePath,{...deleteOptions,cookie:bob.cookie})).status,403,'Staff cannot delete themselves');
  assert.equal((await request(deletePath,deleteOptions)).status,403,'Staff accounts are protected');
- assert.equal((await request(`/api/staff/users/${bob.user.id}/badges`,{method:'PATCH',cookie:alice.cookie,headers:{Origin:origin},body:{badges:['bug-hunter-green']}})).status,403,'Only administrators change staff grants');
+ assert.equal((await request(`/api/staff/users/${bob.user.id}/badges`,{method:'PATCH',cookie:alice.cookie,headers:{Origin:origin},body:{badges:['bug-hunter-green']}})).status,200,'Staff may give a bug hunter badge');
+ assert.equal((await request(deletePath,deleteOptions)).status,403,'Profile badges do not change who is staff');
  assert.equal((await request(`/api/staff/users/${bob.user.id}/password`,{method:'POST',cookie:alice.cookie,headers:{Origin:origin},body:{newPassword:'Staff-reset-password-1'}})).status,403,'Staff cannot reset another staff account password');
  {const token=(await import('node:crypto')).randomBytes(32).toString('base64url');db.prepare('INSERT INTO sessions(user_id,token_hash,expires_at) VALUES(?,?,?)').run(bob.user.id,(await import('node:crypto')).createHash('sha256').update(token).digest('hex'),new Date(Date.now()+864e5).toISOString());bob.cookie='mooted_session='+token}
- db.prepare("UPDATE users SET badges_json='[]' WHERE id=?").run(bob.user.id);
+ db.prepare("UPDATE users SET badges_json='[]',public_id=? WHERE id=?").run(bob.user.publicId,bob.user.id);
+ assert.equal((await request(`/api/staff/users/${bob.user.id}/badges`,{method:'PATCH',cookie:alice.cookie,headers:{Origin:origin},body:{badges:['staff']}})).status,403,'Only administrators give the staff badge');
  assert.equal((await request(deletePath,{...deleteOptions,cookie:bob.cookie})).status,403,'Ordinary users cannot delete through staff routes');
  const invalidDelete=await request(deletePath,{...deleteOptions,body:{confirmUsername:'wrong',reason:'Test'}});assert.equal(invalidDelete.status,400,await invalidDelete.text());
- db.prepare('UPDATE communities SET owner_id=? WHERE id=?').run(bob.user.id,rosterCommunity);
- assert.equal((await request(deletePath,deleteOptions)).status,409,'Owned servers must be transferred');
- db.prepare('UPDATE communities SET owner_id=? WHERE owner_id=?').run(alice.user.id,bob.user.id);
+ const ownedServer=Number(db.prepare('INSERT INTO communities(public_id,owner_id,name,invite_code) VALUES(?,?,?,?)').run('98765000000003',bob.user.id,'Owned by Bob','owned-by-bob').lastInsertRowid);
  const moderationPath=`/api/staff/users/${bob.user.id}/moderation`;
  const ban=await request(moderationPath,{method:'POST',cookie:alice.cookie,headers:{Origin:origin},body:{action:'ban',reason:'Ban cutoff regression'}});
  assert.equal(ban.status,200,await ban.text());
@@ -248,11 +249,10 @@ try{
  const deletedConversation=(await (await request('/api/dms',{cookie:alice.cookie})).json()).conversations.find(c=>c.id===friendDm);
  assert.ok(deletedConversation.members.some(member=>member.deleted&&member.id!==bob.user.id));
  const history=await (await request(`/api/dms/${friendDm}/messages`,{cookie:alice.cookie})).json();
- assert.equal(history.messages.find(message=>message.id===sentDmData.id)?.displayName,'Deleted User','Deletion preserves and anonymizes past messages');
- assert.equal(db.prepare('SELECT client_message_id FROM direct_messages WHERE id=?').get(sentDmData.id).client_message_id,'');
- assert.deepEqual(db.prepare('SELECT content,forwarded_author,forwarded_user_id FROM direct_messages WHERE id=?').get(forwardedCopy),{
-  content:'See @Deleted User',forwarded_author:'Deleted User',forwarded_user_id:null
- });
+ assert.ok(!history.messages.some(message=>message.id===sentDmData.id),'Deletion by staff removes the messages of the account');
+ assert.equal(db.prepare('SELECT id FROM direct_messages WHERE id=?').get(forwardedCopy),undefined,'Forwarded copies of them go too');
+ assert.equal(db.prepare('SELECT id FROM communities WHERE id=?').get(ownedServer),undefined,'Servers the account owned are removed');
+ assert.ok(db.prepare('SELECT id FROM communities WHERE id=?').get(rosterCommunity),'Servers it was only a member of stay');
  assert.equal(db.prepare("SELECT id FROM community_audit_log WHERE action='MEMBER_KICK' AND target=?").get(String(bob.user.id)),undefined);
  assert.equal((await request(`/api/dms/${friendDm}/messages`,{...contactOptions,body:{content:'Must be blocked'}})).status,403);
  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE user_id=?').get(bob.user.id).n,0);
@@ -363,5 +363,7 @@ try{
  console.log('SQLite backup/restore and administrator setup helpers passed.');
  console.log('Production integration passed: fresh database, secure cookies/headers, CSRF, staff access, privilege escalation, private notes, safe errors, WebSocket origins and login throttling.');
 }finally{
- db?.close();server.kill('SIGTERM');await new Promise(resolve=>server.exitCode!==null?resolve():server.once('exit',resolve));await fs.rm(directory,{recursive:true,force:true});
+ db?.close();server.kill('SIGTERM');await new Promise(resolve=>server.exitCode!==null||server.signalCode!==null?resolve():server.once('exit',resolve));
+ // Windows can hold a file for a moment longer. A failed cleanup must not hide why the test failed.
+ await fs.rm(directory,{recursive:true,force:true,maxRetries:10,retryDelay:200}).catch(error=>console.warn('Could not remove the test folder:',error.message));
 }

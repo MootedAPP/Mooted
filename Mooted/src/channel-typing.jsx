@@ -1,5 +1,5 @@
 // Channel list typing activity: "• •" dots plus overlapping avatars of whoever is typing in a channel.
-// main.jsx re-broadcasts the socket's community-typing events as `mooted-community-typing`.
+// app/mooted-app.jsx re-broadcasts the socket's community-typing events as `mooted-community-typing`.
 import React from 'react';
 
 const EXPIRY = 6500;

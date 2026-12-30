@@ -1,8 +1,9 @@
+import {serverSource} from './source.mjs';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import Database from 'better-sqlite3';
-const source=await fs.readFile('server.js','utf8');
+const source=serverSource();
 const start=source.indexOf('const discordTemplateCode='),end=source.indexOf("app.get('/api/communities',",start);
 const db=new Database(':memory:');
 db.exec(`CREATE TABLE communities(id INTEGER PRIMARY KEY,public_id TEXT,owner_id INTEGER,name TEXT,icon_url TEXT,invite_code TEXT,description TEXT);

@@ -1,6 +1,7 @@
 import React from 'react';
 import {LogOut,Users,ArrowLeft} from 'lucide-react';
-import {AccountSwitcher,notifyAccountChange} from './account-switcher.jsx';
+import {AccountSwitcher} from './account-switcher.jsx';
+import {notifyAccountChange} from './account-changes.js';
 import {deviceChats} from './device-chat-cache.js';
 
 export function DeveloperAccountMenu({user}){

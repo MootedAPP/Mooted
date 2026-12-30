@@ -93,7 +93,7 @@ export function registerBotLookups({app,db,grant,communityPermissions,api,notify
   notifyDm(conversationId);if(!thinking)emitMessageSound('dm',id);return id;
  };
  const updateDm=(row,message)=>{db.prepare('UPDATE direct_messages SET content=?,embeds_json=?,components_json=?,allowed_mentions_json=?,thinking=0,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(message.content,JSON.stringify(message.embeds),JSON.stringify(message.components),message.allowed?api.storedMentions(message,{conversationId:row.conversation_id}):row.allowed_mentions_json,row.id);notifyDm(row.conversation_id)};
- const removeDm=row=>{db.prepare('DELETE FROM direct_messages WHERE id=?').run(row.id);notifyDm(row.conversation_id)};
+ const removeDm=row=>{db.prepare('DELETE FROM direct_messages WHERE id=?').run(row.id);notifyDm(row.conversation_id,[row.id])};
  api.dm={row:dmRow,json:dmJson,reachable,insert:insertDm,update:updateDm,remove:removeDm};
 
  app.post('/api/v1/users/:userId/messages',(req,res)=>{try{

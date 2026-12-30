@@ -2,7 +2,7 @@ import React from 'react';
 
 // Shared client state for the activities (Mooted Chess / WordGuess) running in a voice channel.
 // A channel can run several at once. The server pushes per-viewer state as `voice-activity` socket
-// messages ({channelId, activities, activity}); main.jsx re-dispatches them as the
+// messages ({channelId, activities, activity}); app/mooted-app.jsx re-dispatches them as the
 // `mooted-voice-activity` window event. Each activity has its own members: you join and leave each
 // one separately, and the voice stage shows the one you have focused, or the call itself ('call').
 const FOCUS_EVENT = 'mooted-voice-activity-focus';

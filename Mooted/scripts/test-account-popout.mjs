@@ -1,4 +1,17 @@
-import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import * as icons from 'lucide-react';import {parseSync,transformSync} from 'rolldown/utils';
-const source=await fs.readFile('src/main.jsx','utf8'),node=parseSync('main.jsx',source,{lang:'jsx'}).program.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='BottomAccountPanel'),code=transformSync('account.jsx',source.slice(node.start,node.end),{jsx:{runtime:'classic'}}).code;let state=0;const react={...React,useState:value=>React.useState(++state===1?true:value)};const Component=vm.runInNewContext(code+';BottomAccountPanel',{...icons,React:react,UserAvatar:({className=''})=>React.createElement('span',{className:'app-avatar '+className},'E',React.createElement('i')),MessageMarkdown:({text})=>React.createElement('div',{className:'message-markdown'},text),ProfileBadges:()=>null,ProfileLocalTime:()=>null,ServerTag:()=>null,profileThemeStyle:()=>({})});
-const html=renderToStaticMarkup(React.createElement(Component,{user:{id:1,publicId:'1234',username:'morgan',displayName:'Morgan',pronouns:'He/Him',status:'online',settings:{aboutMe:'Hihi',accentColor:'#625bea'}},openSettings(){}}));assert.ok(html.includes('moot-pronouns'));assert.ok(html.includes('Switch accounts'));assert.ok(html.includes('Copy user ID'));assert.ok(html.includes('Edit profile'));assert.ok(!html.includes('ABOUT ME'));
-const sheets=['styles','app','refinements','community-modal','overrides','profile-badges','profile-badge-tooltip','settings-mooted'].map(name=>`<link rel="stylesheet" href="/src/${name}.css">`).join('');await fs.mkdir('artifacts',{recursive:true});await fs.writeFile('artifacts/account-popout.html','<!doctype html><meta charset="utf-8">'+sheets+'<style>body{background:#1e1d24}.account-strip{position:absolute!important;left:8px!important;bottom:8px!important;width:370px!important;box-sizing:border-box}</style>'+html);console.log('Account popout renders identity, pronouns and functional action controls.');
+// Your own card, opened from the bar at the bottom left.
+import assert from 'node:assert/strict';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {openClient,renderWith} from './source.mjs';
+
+const client=await openClient();
+try{
+ const {BottomAccountPanel}=await client.load('src/app/account-panel.jsx');
+ const user={id:1,publicId:'1234',username:'morgan',displayName:'Morgan',pronouns:'He/Him',status:'online',settings:{aboutMe:'Hihi',accentColor:'#625bea'},badges:[],entitlements:{}};
+ const render=()=>renderToStaticMarkup(React.createElement(BottomAccountPanel,{user,openSettings(){},onUser(){}}));
+ const closed=render(),open=renderWith(React,render,'BottomAccountPanel',{open:true});
+ assert.ok(closed.includes('Morgan')&&!closed.includes('Edit profile'),'The card starts closed');
+ for(const text of ['moot-pronouns','He/Him','Switch accounts','Copy user ID','Edit profile','Hihi'])assert.ok(open.includes(text),text);
+ assert.ok(!open.includes('ABOUT ME'));
+ console.log('Account popout renders identity, pronouns and functional action controls.');
+}finally{await client.close()}

@@ -8,9 +8,10 @@ import { parseAst } from "rolldown/parseAst";
 
 const root = decodeURIComponent(new URL("..", import.meta.url).pathname).replace(/^\/(\w:)/, "$1");
 const src = join(root, "src");
-const serverOnly = new Set(
-  [...readFileSync(join(root, "server.js"), "utf8").matchAll(/from ['"]\.\/src\/([^'"]+)['"]/g)].map((m) => m[1]),
-);
+const serverOnly = new Set([
+  ...[...readFileSync(join(root, "server.js"), "utf8").matchAll(/from ['"]\.\/src\/([^'"]+)['"]/g)].map((m) => m[1]),
+  ...readdirSync(join(src, "server")).flatMap((f) => [...readFileSync(join(src, "server", f), "utf8").matchAll(/from ['"]\.\.\/([^'"]+)['"]/g)].map((m) => m[1])),
+]);
 // Marketing pages / docs are not part of the app UI.
 // Server-only bot API modules (imported through bot-api.js): their text is for bot developers, not the app UI.
 // Support and bug board pages are website pages too.
@@ -20,6 +21,7 @@ const skip = /^(bug-parts|bugs-|support-|case-|bot-events|bot-moderation|bot-com
 const extraFiles = ["activities/ActivityViews.jsx", "decorations.js"];
 const files = [
   ...readdirSync(src).filter((f) => /\.(jsx|js)$/.test(f) && !serverOnly.has(f) && !skip.test(f)),
+  ...readdirSync(join(src, "app")).filter((f) => !/^(website|staff-panels)\./.test(f)).map((f) => "app/" + f),
   ...extraFiles,
 ];
 

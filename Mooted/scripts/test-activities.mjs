@@ -1,5 +1,6 @@
 // Verifies the Mooted activity engines (chess + wordguess) in src/activities/games.js.
 // Run: node scripts/test-activities.mjs
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import { GAMES, gameList, chessStateFromFen, scoreGuess, __setNow, TIME_CONTROLS, premoveTargets } from '../src/activities/games.js';
 import { ANSWERS, VALID } from '../src/activities/word-list.js';
@@ -738,7 +739,7 @@ test('game history: saved once for both players, with progress, favourites and p
 });
 
 test('server.js wires the multi-activity store and keeps the legacy fields', () => {
-  const src = readFileSync(new URL('../server.js', import.meta.url), 'utf8');
+  const src = serverSource();
   assert.match(src, /createVoiceActivityStore\(\{games:ACTIVITY_GAMES,/);
   for (const route of ["'/api/channels/:id/activity'", "'/api/channels/:id/activity/action'", "'/api/channels/:id/activity/join'", "'/api/channels/:id/activity/leave'"]) assert.ok(src.includes(route), route);
   assert.match(src, /activity:channel\.kind==='voice'\?activitySummary\(channel\.id\):null,activities:channel\.kind==='voice'\?voiceActivities\.summaries\(channel\.id\):\[\]/);

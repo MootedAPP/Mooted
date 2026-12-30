@@ -1,10 +1,11 @@
+import {serverSource} from './source.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import Database from 'better-sqlite3';
 const db=new Database(':memory:');
 db.exec(`CREATE TABLE users(id INTEGER,username TEXT);CREATE TABLE communities(id INTEGER,owner_id INTEGER);CREATE TABLE community_members(community_id INTEGER,user_id INTEGER);CREATE TABLE community_roles(id INTEGER,community_id INTEGER,name TEXT,permissions_json TEXT);CREATE TABLE community_member_roles(community_id INTEGER,user_id INTEGER,role_id INTEGER);CREATE TABLE community_channel_overrides(channel_id INTEGER,role_id INTEGER,allow_json TEXT,deny_json TEXT);CREATE TABLE community_channel_member_overrides(channel_id INTEGER,user_id INTEGER,allow_json TEXT,deny_json TEXT);CREATE TABLE community_category_overrides(category_id INTEGER,role_id INTEGER,allow_json TEXT,deny_json TEXT);CREATE TABLE community_category_member_overrides(category_id INTEGER,user_id INTEGER,allow_json TEXT,deny_json TEXT);INSERT INTO users VALUES(1,'owner'),(2,'member');INSERT INTO communities VALUES(1,1);INSERT INTO community_members VALUES(1,1),(1,2);INSERT INTO community_roles VALUES(10,1,'@everyone','{"viewChannel":true,"sendMessages":true,"attachFiles":true,"addReactions":true}'),(3,1,'Member','{}'),(4,1,'Other','{}');INSERT INTO community_member_roles VALUES(1,2,3),(1,2,4);`);
-const source=fs.readFileSync('server.js','utf8');
+const source=serverSource();
 const functions=source.slice(source.indexOf('const communityMembership='),source.indexOf('const communityRolePreviewPermissions='));
 const permissions=vm.runInNewContext(functions+';communityPermissions',{db,isMootedAdmin:()=>false});
 const override=(role,allow={},deny={})=>db.prepare('INSERT INTO community_channel_overrides VALUES(7,?,?,?)').run(role,JSON.stringify(allow),JSON.stringify(deny));

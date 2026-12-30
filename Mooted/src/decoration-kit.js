@@ -258,8 +258,7 @@ export function featherWing(g, s, side, t) { g.save(); g.scale(side * s, s); g.r
 export function tendril(g, x, y, a, length, wide, t) { g.save(); g.translate(x, y); g.rotate(a); const spot = p => [length * p, sin(p * 4.2 + t * 1.3) * length * .28 * p, (wide * (1 - p * .88)) * .7]; for (let k = 0; k <= 30; k++) { const [px, py, q] = spot(k / 30); g.fillStyle = '#a55bff'; g.beginPath(); g.arc(px, py, q + wide * .17, 0, TAU); g.fill(); } for (let k = 0; k <= 30; k++) { const [px, py, q] = spot(k / 30); g.fillStyle = '#1c0630'; g.beginPath(); g.arc(px, py, q, 0, TAU); g.fill(); g.fillStyle = '#4b1a7a'; g.beginPath(); g.arc(px, py - q * .35, q * .5, 0, TAU); g.fill(); } for (let k = 1; k < 13; k++) { const [px, py, q] = spot(k / 14); g.fillStyle = '#e2b3ff'; g.beginPath(); g.arc(px, py + q * .5, q * .36, 0, TAU); g.fill(); g.fillStyle = '#6b21a8'; g.beginPath(); g.arc(px, py + q * .5, q * .17, 0, TAU); g.fill(); } g.restore(); }
 
 // How far a frame reaches past the card, in its own units (one unit is 1px on a 300px wide card).
-export const FRAME_REACH = {top: 62, side: 38, bottom: 42};
-export const frameUnit = width => clamp(width / 300, .3, 1.4);
+export {FRAME_REACH, frameUnit} from './decoration-size.js';
 
 // Set while one picture is painted: how wide a glow may be, and whether a frame is tucked inside its card.
 export const setLimits = (reach = Infinity, inside = false) => { widest = reach; tucked = inside; };

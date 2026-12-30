@@ -93,7 +93,7 @@ export function registerWebhookMessages(app,{db,can,api,webhooks,enforceAutomod,
  const blocked=(res,webhook,userId,message,name='')=>enforceAutomod(res,{communityId:webhook.community_id,userId,channelId:webhook.channel_id,content:[name,api.moderatedText(message),...actionText(message.actions)].filter(Boolean).join('\n')});
  const messageJson=(webhook,row)=>({...api.messageJson(row,{communityId:webhook.community_id}),components:joinActions(readComponents(row.components_json),readActions(row)),communityId:webhook.community_id,webhookId:webhook.id});
  const messageFor=(req,res,webhook)=>{const row=webhook.user_id&&api.messageRow(req.params.messageId);if(!row||row.user_id!==webhook.user_id){res.status(404).json({error:'This webhook has not sent that message, or it was deleted.'});return null}return row};
- const broadcast=(webhook,channelId)=>api.broadcast({id:channelId,community_id:webhook.community_id});
+ const broadcast=(webhook,channelId,deletedIds)=>api.broadcast({id:channelId,community_id:webhook.community_id},deletedIds);
 
  // Who a webhook posts as and where, for the token holder (used by the /webhooks sender page preview).
  app.get('/api/webhooks/:token',(req,res)=>{
@@ -127,7 +127,7 @@ export function registerWebhookMessages(app,{db,can,api,webhooks,enforceAutomod,
  });
  app.delete('/api/webhooks/:token/messages/:messageId',(req,res)=>{
   const webhook=find(req,res);if(!webhook)return;const row=messageFor(req,res,webhook);if(!row||limited(res,webhook))return;
-  db.prepare('DELETE FROM community_messages WHERE id=?').run(row.id);broadcast(webhook,row.channel_id);res.status(204).end();
+  db.prepare('DELETE FROM community_messages WHERE id=?').run(row.id);broadcast(webhook,row.channel_id,[row.id]);res.status(204).end();
  });
 
  // The button a member pressed, when it has a message of ours behind it.

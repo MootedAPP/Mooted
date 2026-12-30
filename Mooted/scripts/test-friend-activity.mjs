@@ -1,5 +1,6 @@
+import {serverSource} from './source.mjs';
 import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';
-const source=await fs.readFile(new URL('../server.js',import.meta.url),'utf8'),start=source.indexOf("app.get('/api/friends/activity'"),end=source.indexOf('\n})',start)+3;
+const source=serverSource(),start=source.indexOf("app.get('/api/friends/activity'"),end=source.indexOf('\n})',start)+3;
 let route,shared=true,visible=true,friend=true,blocked=false;const profile={id:2,display_name:'Friend',username:'friend',status:'online',settings_json:'{}'};
 vm.runInNewContext(source.slice(start,end),{app:{get:(path,auth,handler)=>{route=handler}},requireUser(){},friendIds:()=>friend?[2]:[],voicePeers:new Map([['peer',{userId:2,communityId:10,channelId:20}]]),communityMembership:()=>shared,can:()=>visible,db:{prepare:sql=>({get:()=>sql.includes('FROM users')?profile:sql.includes('user_blocks')?(blocked?{}:undefined):sql.includes('community_channels')?{id:20,name:'General'}:{id:10,name:'Community'}})}});
 const read=()=>{let result;route({user:{id:1}},{json:data=>{result=data}});return result.activities};

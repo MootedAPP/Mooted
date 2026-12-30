@@ -1,3 +1,4 @@
+import {freePort} from './start-test-server.mjs';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -7,7 +8,7 @@ import {spawn} from 'node:child_process';
 import Database from 'better-sqlite3';
 process.env.MOOTED_PURPLE='98765000123456';
 const directory=await fs.mkdtemp(path.join(os.tmpdir(),'mooted-webhook-embeds-'));
-const port=45000+Math.floor(Math.random()*10000);
+const port=await freePort();
 const server=spawn(process.execPath,['server.js'],{env:{...process.env,NODE_ENV:'production',PORT:String(port),MOOTED_HOST:'127.0.0.1',MOOTED_DATA_DIR:directory,PUBLIC_ORIGIN:'https://mooted.app',MOOTED_ADMIN_IDS:'98765000123456'},stdio:['ignore','pipe','pipe']});
 let diagnostics='',db;
 server.stderr.on('data',data=>diagnostics+=data);

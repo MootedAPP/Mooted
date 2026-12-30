@@ -1,5 +1,7 @@
+import {freePort} from './start-test-server.mjs';
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
+import os from 'node:os'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawn} from 'node:child_process'
@@ -7,16 +9,12 @@ import {once} from 'node:events'
 import WebSocket from 'ws'
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const fixture=await fs.mkdtemp(path.join(root,'.live-test-'))
-const port=40000+Math.floor(Math.random()*10000)
+const fixture=await fs.mkdtemp(path.join(os.tmpdir(),'mooted-live-'))
+const port=await freePort()
 let server
 const sockets=[]
 try{
-  for(const file of ['server.js','package.json','src/admin-access.js','scripts/live-invalidation.js']){
-    await fs.mkdir(path.dirname(path.join(fixture,file)),{recursive:true})
-    await fs.copyFile(path.join(root,file),path.join(fixture,file))
-  }
-  server=spawn(process.execPath,['server.js'],{cwd:fixture,env:{...process.env,PORT:String(port)},windowsHide:true,stdio:['ignore','pipe','pipe']})
+  server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,NODE_ENV:'test',PORT:String(port),MOOTED_HOST:'127.0.0.1',MOOTED_DATA_DIR:fixture,MOOTED_PURPLE:'900000000001',MOOTED_ADMIN_IDS:'900000000001',RESEND_API_KEY:''},windowsHide:true,stdio:['ignore','pipe','pipe']})
   await new Promise((resolve,reject)=>{
     const timeout=setTimeout(()=>reject(new Error('Test server did not start')),10000)
     server.once('exit',code=>{clearTimeout(timeout);reject(new Error(`Server exited: ${code}`))})
@@ -38,6 +36,10 @@ try{
   const timeDisabled=await api('/me',{cookie,method:'PATCH',body:{profileTimeEnabled:false}});assert.equal((await timeDisabled.json()).user.localTimeOffset,null);
 
   const staffCookie=await account('Morgan')
+  const Database=(await import('better-sqlite3')).default
+  // Staff are named by public ID in MOOTED_PURPLE, so this account takes the ID the server was started with.
+  const staffDb=new Database(path.join(fixture,'mooted.db'))
+  try{staffDb.prepare("UPDATE users SET public_id='900000000001' WHERE username='morgan' COLLATE NOCASE").run()}finally{staffDb.close()}
   const plusUser=(await (await api('/me',{cookie})).json()).user
   const grantUrl=`/staff/users/${plusUser.id}/subscription`
   assert.equal((await api(grantUrl,{cookie,method:'PATCH',body:{active:true}})).status,403)
@@ -71,8 +73,7 @@ try{
   assert.equal((await (await api('/me',{cookie})).json()).user.settings.aboutMe.length,150)
   assert.equal((await api(grantUrl,{cookie:staffCookie,method:'PATCH',body:{active:true}})).status,200)
   assert.ok((await (await api('/me',{cookie})).json()).user.bannerUrl)
-  const Database=(await import('better-sqlite3')).default
-  const testDb=new Database(path.join(fixture,'data','mooted.db'))
+  const testDb=new Database(path.join(fixture,'mooted.db'))
   try{testDb.prepare("UPDATE user_subscriptions SET ends_at='2000-01-01T00:00:00.000Z' WHERE user_id=?").run(plusUser.id)}finally{testDb.close()}
   const expired=(await (await api('/me',{cookie})).json()).user
   assert.equal(expired.entitlements.active,false)
@@ -112,7 +113,7 @@ try{
   assert.equal((await api('/gifts/'+revoked.code)).status,404);assert.equal((await api('/gifts/redeem',{cookie,method:'POST',body:{code:revoked.code}})).status,409);
   assert.equal((await api('/gifts/'+replacement.code)).status,200);assert.equal((await api('/staff/gifts/'+revoked.id+'/regenerate',{cookie:staffCookie,method:'POST'})).status,409);
   assert.equal((await (await api('/staff/gifts',{cookie:staffCookie})).json()).gifts.length,1);
-  assert.equal((await api('/staff/users/'+plusUser.id+'/badges',{cookie:staffCookie,method:'PATCH',body:{badges:['staff']}})).status,200);assert.equal((await api('/staff/gifts',{cookie,method:'POST',body:{period:'year'}})).status,201);await api('/staff/users/'+plusUser.id+'/badges',{cookie:staffCookie,method:'PATCH',body:{badges:[]}});
+  assert.equal((await api('/staff/users/'+plusUser.id+'/badges',{cookie:staffCookie,method:'PATCH',body:{badges:['staff']}})).status,200);assert.equal((await api('/staff/gifts',{cookie,method:'POST',body:{period:'year'}})).status,403,'The staff badge is only a picture and gives no access');await api('/staff/users/'+plusUser.id+'/badges',{cookie:staffCookie,method:'PATCH',body:{badges:[]}});
   await new Promise(resolve=>setTimeout(resolve,350));
   console.log('Staff month/year gifts, single-use redemption, membership extension, revocation and permission isolation passed.');
 
@@ -124,22 +125,26 @@ try{
     return messages
   }
   const first=await connect(cookie),second=await connect(cookie),other=await connect(otherCookie)
-  const response=await api('/notes',{cookie,method:'POST',body:{content:'Live test note'}})
+  const response=await api('/notes',{cookie,method:'POST'})
   assert.equal(response.status,201)
+  const notes=`/dms/${(await response.json()).id}/messages`
+  assert.equal((await api(notes,{cookie,method:'POST',body:{content:'Live test note'}})).status,201)
   await new Promise(resolve=>setTimeout(resolve,350))
   for(const messages of [first,second])assert.ok(messages.some(message=>message.type==='state-updated'))
   assert.equal(other.some(message=>message.type==='state-updated'),false,'Private notes must not invalidate unrelated accounts')
-  assert.equal((await api('/notes',{cookie})).status,200)
+  assert.equal((await api(notes,{cookie})).status,200)
+  assert.equal((await api(notes,{cookie:otherCookie})).status,404,'Nobody else can read the notes')
   const before=first.filter(message=>message.type==='state-updated').length
-  assert.equal((await api('/notes',{cookie,method:'POST',body:{content:''}})).status,400)
+  assert.equal((await api(notes,{cookie,method:'POST',body:{content:''}})).status,400)
   await new Promise(resolve=>setTimeout(resolve,250))
   assert.equal(first.filter(message=>message.type==='state-updated').length,before)
   const createdCommunity=await api('/communities',{cookie,method:'POST',body:{name:'Report Test Community'}})
   assert.equal(createdCommunity.status,201)
   const communityId=(await createdCommunity.json()).community.id
   const otherUser=(await (await api('/me',{cookie:otherCookie})).json()).user
-  const dmDb=new Database(path.join(fixture,'data','mooted.db'))
-  try{dmDb.prepare("INSERT INTO community_members(community_id,user_id,role) VALUES(?,?,'member')").run(communityId,otherUser.id);const everyone=dmDb.prepare("SELECT id FROM community_roles WHERE community_id=? AND name='@everyone'").get(communityId);dmDb.prepare('INSERT INTO community_member_roles(community_id,user_id,role_id) VALUES(?,?,?)').run(communityId,otherUser.id,everyone.id)}finally{dmDb.close()}
+  const dmDb=new Database(path.join(fixture,'mooted.db'))
+  // Friends, so the direct message is delivered straight away instead of waiting as a request.
+  try{dmDb.prepare('INSERT INTO friendships(user_one_id,user_two_id) VALUES(?,?)').run(...[plusUser.id,otherUser.id].sort((a,b)=>a-b));dmDb.prepare("INSERT INTO community_members(community_id,user_id,role) VALUES(?,?,'member')").run(communityId,otherUser.id);const everyone=dmDb.prepare("SELECT id FROM community_roles WHERE community_id=? AND name='@everyone'").get(communityId);dmDb.prepare('INSERT INTO community_member_roles(community_id,user_id,role_id) VALUES(?,?,?)').run(communityId,otherUser.id,everyone.id)}finally{dmDb.close()}
   const dmResponse=await api('/dms',{cookie,method:'POST',body:{userId:otherUser.id}})
   assert.equal(dmResponse.status,201)
   const dmId=(await dmResponse.json()).id
@@ -263,5 +268,5 @@ try{
 }finally{
   for(const socket of sockets)socket.terminate()
   if(server&&server.exitCode===null){const exited=once(server,'exit');server.kill();await exited}
-  await fs.rm(fixture,{recursive:true,force:true})
+  await fs.rm(fixture,{recursive:true,force:true,maxRetries:10,retryDelay:200}).catch(error=>console.warn('Could not remove the test folder:',error.message))
 }

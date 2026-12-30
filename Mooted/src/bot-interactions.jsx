@@ -1,6 +1,6 @@
 // Bot interactions in the web and mobile clients: buttons and select menus on bot messages, modals opened by
 // bots, ephemeral ("Only you can see this") messages and the "<Bot> is thinking…" placeholder.
-// Live events arrive from the websocket in main.jsx as `mooted-interaction-event` window events.
+// Live events arrive from the websocket in app/mooted-app.jsx as `mooted-interaction-event` window events.
 import React from 'react';
 import {Check,ExternalLink,Eye,Slash,X} from 'lucide-react';
 import MessageMarkdown from './message-markdown.jsx';

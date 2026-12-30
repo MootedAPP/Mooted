@@ -1,4 +1,5 @@
+import {serverSource} from './source.mjs';
 import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';
-const source=await fs.readFile('server.js','utf8'),start=source.indexOf('const profileLocalTimeFor='),end=source.indexOf('\n',start),code=source.slice(start,end);
+const source=serverSource(),start=source.indexOf('const profileLocalTimeFor='),end=source.indexOf('\n',start),code=source.slice(start,end);
 function offset(zone,now){class FixedDate extends Date{constructor(...args){super(...(args.length?args:[now]))}}const resolve=vm.runInNewContext(code+';profileLocalTimeFor',{Intl,Date:FixedDate});return resolve({settings_json:JSON.stringify({profileTimeZone:zone,profileTimeEnabled:true})})}
 assert.equal(offset('Europe/London','2026-01-01T12:00:00Z'),0);assert.equal(offset('Europe/London','2026-07-01T12:00:00Z'),60);assert.equal(offset('Asia/Kolkata','2026-07-01T12:00:00Z'),330);assert.equal(offset('America/New_York','2026-01-01T12:00:00Z'),-300);assert.equal(offset('','2026-01-01T12:00:00Z'),null);assert.equal(offset('invalid','2026-01-01T12:00:00Z'),null);console.log('Profile UTC offsets follow daylight saving, fractional offsets and hidden local time.');

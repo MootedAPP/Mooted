@@ -1,6 +1,6 @@
 // Rich presence ("Playing X"), reported by the Windows desktop app (server: src/rich-presence-api.js).
 // One shared store: loaded from /api/activities on first use and after every reconnect, then kept current by
-// "activity-updated" socket messages (main.jsx forwards them as the mooted-activity-updated window event).
+// "activity-updated" socket messages (app/mooted-app.jsx forwards them as the mooted-activity-updated window event).
 import React from 'react';
 import {Gamepad2} from 'lucide-react';
 import {LIVE_UPDATE_EVENT} from './live-updates.js';

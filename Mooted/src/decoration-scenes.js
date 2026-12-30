@@ -8,7 +8,8 @@
 import {NEW_SCENES} from './decoration-scenes-new.js';
 import {glow, sparkle, stars, butterfly, ring, planet, jelly, petal, blossom, bough, fire, embers, fireWing, phoenix, curtains, ridge, pines, snow, heart, galaxy, meteor, smoke, eye, outside, behind, behindBox, rim, along, ball, crescent, weed, coral, bubble, shard, featherWing, tendril, PI, sin, cos, min, max, abs, floor, pow, sqrt, TAU, rnd, mix, ease, loop, fade, rgba, light, at, twinkle, paths, polar, back, round, atan2, FRAME_REACH, frameUnit, setLimits, setDensity} from './decoration-kit.js';
 import {MORE_SCENES} from './decoration-scenes-more.js';
-export {FRAME_REACH, frameUnit} from './decoration-kit.js';
+import {AVATAR_BOX} from './decoration-size.js';
+export {FRAME_REACH, frameUnit, AVATAR_BOX} from './decoration-size.js';
 
 // ---- The themes --------------------------------------------------------------------------------
 export const SCENES = {
@@ -230,4 +231,3 @@ export function paint(kind, id, canvas, width, height, t, scale) {
   }
   g.restore();
 }
-export const AVATAR_BOX = 1.5; // how much wider than the avatar its decoration is

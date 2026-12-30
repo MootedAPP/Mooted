@@ -1,4 +1,5 @@
 // Text the browser has translated must not crash the app when React removes it or places something beside it.
+import {clientSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -14,5 +15,5 @@ assert.throws(()=>box.removeChild(text));
 install(Node);install(Node);
 assert.equal(box.removeChild(text),text);box.insertBefore(next,text);assert.deepEqual(box.childNodes,[swapped,next]);
 const first=new Node();box.insertBefore(first,swapped);assert.equal(box.childNodes[0],first);box.removeChild(first);assert.equal(box.childNodes.length,2);
-assert.match(readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8'),/installTranslationGuard\(\);\r?\nappRoot\.render\(<AppBoundary>/);
+assert.match(clientSource(),/installTranslationGuard\(\);\r?\nappRoot\.render\(<AppBoundary>/);
 console.log('Crash guard checks passed');

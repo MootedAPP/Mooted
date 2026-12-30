@@ -1,10 +1,11 @@
+import {serverSource} from './source.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
 // AutoMod keywords are written by community managers and run against every message on the server's only thread.
 // They must match in linear time (no regular expression built from the keyword) and keep the documented meaning of *.
-const source=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');
+const source=serverSource();
 const matcher=source.slice(source.indexOf('const automodLineBreak='),source.indexOf('const hydrateAutomodRule='));
 assert.ok(matcher.includes('const automodMatch='),'AutoMod matcher found in server.js');
 assert.ok(!/new RegExp\([^)]*(value|keyword|pattern|escaped)/.test(matcher.replace(/const automodLineBreak=[^\n]*/,'')),'Keywords are never compiled to a regular expression');

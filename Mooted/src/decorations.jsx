@@ -13,7 +13,7 @@ import {createPortal} from 'react-dom';
 import {Check, Shuffle, Eraser, Eye, X, Ban} from 'lucide-react';
 import {DECORATIONS, DECORATION_KINDS, DECORATION_SETS, findDecoration, normaliseDecorations} from './decorations.js';
 import {Painting, run} from './decoration-canvas.jsx';
-import {FRAME_REACH, frameUnit} from './decoration-scenes.js';
+import {FRAME_REACH, frameUnit} from './decoration-size.js';
 import {NameStylePicker, NameText} from './name-style.jsx';
 import './decorations.css';
 import './decoration-canvas.css';

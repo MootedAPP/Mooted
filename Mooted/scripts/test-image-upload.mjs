@@ -1,3 +1,4 @@
+import {serverSource} from './source.mjs';
 import {optimiseUploadedFile} from '../src/media-optimisation.js';
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
@@ -8,8 +9,8 @@ import vm from 'node:vm'
 import sharp from 'sharp'
 
 // Exercise the server's helper without starting the app or touching its database.
-const source=await fs.promises.readFile(new URL('../server.js',import.meta.url),'utf8')
-const helper=source.slice(source.indexOf('const compressCommunityImage='),source.indexOf('\nconst beginRegistration='))
+const source=serverSource()
+const helper=source.slice(source.indexOf('const compressCommunityImage='),source.indexOf('\nconst usernameReservations='))
 const communityUploadDir=await fs.promises.mkdtemp(path.join(os.tmpdir(),'mooted-image-upload-'))
 const compress=vm.runInNewContext(`${helper}\ncompressCommunityImage`,{optimiseUploadedFile,crypto,fs,path,sharp,communityUploadDir})
 try{
