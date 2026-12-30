@@ -17,7 +17,7 @@ import {useMutualServers} from './mutual-servers.jsx';
 import {useMutualFriends} from './mutual-friends.jsx';
 import {useFriendship} from './use-friendship.js';
 import {ProfileBio} from './profile-bio.jsx';
-import {profileThemeStyle} from './colour-themes.js';
+import {profileThemeStyle,profileThemeClass} from './colour-themes.js';
 import {HoverBackground} from './animated-media.jsx';
 import './dm-profile-panel.css';
 
@@ -87,7 +87,7 @@ function Mutuals({member,openProfile}){
 export function DmProfilePanel({member,Avatar}){
   const friendship=useFriendship(member);
   const openProfile=initialTab=>window.dispatchEvent(new CustomEvent('mooted-open-full-profile',{detail:{member,initialTab}}));
-  return <aside className={'dm-person-panel'+frameClass(member)} aria-label={`${member.displayName}'s profile`} style={{'--profile-accent':safeHex(member.accentColor||member.settings?.accentColor,'#625bea'),...profileThemeStyle(member.settings?.profileTheme)}}>
+  return <aside className={'dm-person-panel'+frameClass(member)+profileThemeClass(member.settings?.profileTheme)} aria-label={`${member.displayName}'s profile`} style={{'--profile-accent':safeHex(member.accentColor||member.settings?.accentColor,'#625bea'),...profileThemeStyle(member.settings?.profileTheme)}}>
     <ProfileEffect id={member.decorations?.effect}/><ProfileFrame id={member.decorations?.frame}/>
     <div className="dm-person-scroll">
       <HoverBackground className="dm-person-banner" src={member.bannerUrl} playAnimation style={url=>url?{backgroundImage:`url(${JSON.stringify(url)})`}:undefined}/>

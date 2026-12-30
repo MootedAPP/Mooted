@@ -1,3 +1,6 @@
+// The tallest iPhone status bar, with room to spare.
+const STATUS_BAR=70;
+
 export function mobileViewportGeometry({height,innerHeight,layoutHeight=0,offsetTop=0,baseline=0,focused=false,wasKeyboardOpen=false,scale=1}){
  if(Math.abs(scale-1)>.01)return null;
  const visible=Math.max(1,height||innerHeight),full=Math.max(baseline,innerHeight||0,layoutHeight||0,visible);
@@ -26,7 +29,10 @@ export function installMobileViewport(win,doc){
   // the standalone window correctly while no keyboard is open. While typing, the shell fits the visible area and its
   // top edge follows the visual viewport, so the channel or DM header never scrolls away behind the status bar.
   shownHeight=write('--mobile-height',standalone&&!keyboard?'100dvh':geometry.height+'px',shownHeight);
-  shownTop=write('--mobile-top',keyboard?geometry.top+'px':'0px',shownTop);
+  // The installed iPhone app can keep reporting a shift as tall as the status bar after the page has moved back.
+  // Following it would push the message box behind the keyboard, and the shell already fits without moving.
+  const top=standalone&&geometry.top<=STATUS_BAR?0:geometry.top;
+  shownTop=write('--mobile-top',keyboard?top+'px':'0px',shownTop);
   shownFull=write('--mobile-full-height',geometry.baseline+'px',shownFull);
   if(shownKeyboard!==keyboard){shownKeyboard=keyboard;doc.body.classList.toggle('mobile-keyboard-open',keyboard)}
   // Safari can retain document scrolling after focusing an input, even though the app itself is fixed. Only the chat's

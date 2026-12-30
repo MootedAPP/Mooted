@@ -1,6 +1,6 @@
 import './mobile-notifications.css';
 import {safeHex} from './safe-colour.js';
-import {profileThemeStyle} from './colour-themes.js';
+import {Nameplate,nameplateClass} from './decorations.jsx';
 import {localDate} from './local-date.js';
 import {createPortal,flushSync} from 'react-dom';
 import {installMobileViewport} from './mobile-viewport.js';
@@ -23,12 +23,13 @@ import {Settings,ArrowLeft,Check,MessageCircle,AtSign,Bell,ChevronDown} from 'lu
 
 const STATUS_LABELS={online:'Online',idle:'Idle',dnd:'Do not disturb',invisible:'Offline'};
 
-// The Discord-style "you bar": the phone's main navigation. It replaces the old bottom tab bar.
-// Avatar, name, presence and custom status on a soft banner strip, with Home, Friends and Notifications on the right.
+// The "you bar": the phone's main navigation. It replaces the old bottom tab bar.
+// Avatar, name, presence and custom status on the person's nameplate (or their accent colour), with Home, Friends and Notifications on the right.
 function MobileYouBar({user,decorationParts,unread,page,onOpenYou,onOpenHome,onOpenFriends,onOpenNotifications}){
  const status=user.status||'online',label=STATUS_LABELS[status]||'Online';
- const banner=user.bannerUrl?`linear-gradient(90deg,rgba(13,11,18,.9),rgba(13,11,18,.34)),url("${user.bannerUrl}")`:'none';
- return <nav className="mobile-you-bar" aria-label="Main navigation" style={{'--yp-accent':safeHex(user.settings?.accentColor,'#6757ff'),'--yp-banner':banner}}>
+ const plate=nameplateClass(user);
+ return <nav className={'mobile-you-bar'+(plate?' has-account-nameplate':'')} aria-label="Main navigation" style={{'--yp-accent':safeHex(user.settings?.accentColor,'#6757ff')}}>
+  {plate&&<span className="account-nameplate has-mdec-np" aria-hidden="true"><Nameplate id={user.decorations?.nameplate}/></span>}
   <button type="button" className="mobile-you-bar-identity" aria-current={page==='you'?'page':undefined} onClick={onOpenYou} aria-label={`Open your profile, ${user.displayName}`}>
    <span className={'mobile-you-bar-avatar'+(decorationParts?.avatarDecorationClass(user)||'')}>
     {user.avatarUrl?<img src={user.avatarUrl} alt=""/>:user.displayName?.slice(0,1)}
@@ -70,6 +71,8 @@ export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,
  const [notificationFilter,setNotificationFilter]=React.useState('all');
  const [drawer,setDrawer]=React.useState(true),[mobile,setMobile]=React.useState(false);
  const youReturn=React.useRef(null);
+ // What shows behind the profile sheet: the screen it was opened from.
+ const shownPage=page==='you'?youReturn.current?.page||'home':page;
  const openChat=React.useCallback(()=>{setPage('home');setDrawer(false)},[]);
  React.useEffect(()=>{const query=matchMedia('(max-width: 767px), (max-width: 1023px) and (pointer: coarse)'),update=()=>setMobile(query.matches);update();query.addEventListener('change',update);return()=>query.removeEventListener('change',update)},[]);
  // The You profile slides up as a sheet over whatever was open; closing it returns to that screen.
@@ -83,7 +86,7 @@ export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,
  React.useLayoutEffect(()=>{document.body.classList.toggle('mobile-drawer-open',mobile&&drawer);return()=>{document.body.classList.remove('mobile-drawer-open')}},[mobile,drawer]);
  // Chat mode is set before the slide effect runs below: a swipe preview adds the same class early (mobile-drawer-motion.js),
  // and the effect must toggle it off first on the way back so the motion can keep it on while the view slides away.
- React.useLayoutEffect(()=>{document.body.classList.toggle('mobile-chat-mode',mobile&&!drawer&&(fullscreen??isChat)&&page!=='notifications'&&page!=='you');document.body.classList.toggle('mobile-profile-page',mobile&&page==='notifications');return()=>{document.body.classList.remove('mobile-chat-mode','mobile-profile-page')}},[mobile,drawer,page,isChat,fullscreen]);
+ React.useLayoutEffect(()=>{document.body.classList.toggle('mobile-chat-mode',mobile&&!drawer&&(fullscreen??isChat)&&shownPage!=='notifications'&&page!=='you');document.body.classList.toggle('mobile-profile-page',mobile&&shownPage==='notifications');return()=>{document.body.classList.remove('mobile-chat-mode','mobile-profile-page')}},[mobile,drawer,page,isChat,fullscreen]);
  // Animate view changes that were not made by a swipe: bottom-nav tabs fade in, opening a channel/DM slides it over the drawer, going back slides it away.
  React.useLayoutEffect(()=>{
   const previous=shown.current;shown.current={page,drawer};
@@ -169,10 +172,10 @@ export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,
      <button className="mobile-edit-profile" onClick={()=>onSettings('profile',true)}>Edit profile</button>
     </>}>
     <article><h2>About me</h2><MessageMarkdown text={user.settings?.aboutMe||'No bio yet.'}/></article>
-    <article><h2>Member since</h2><p>{localDate(user.createdAt).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</p></article>
+    <article><h2>Member since</h2><p>{localDate(user.createdAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</p></article>
    </MobileProfilePage>
   </MobileProfileSheet>}
-  {page==='notifications'&&<section className="mobile-notifications-page">
+  {shownPage==='notifications'&&<section className="mobile-notifications-page">
    <header className="mobile-inbox-header"><h1>Notifications</h1></header>
    <nav className="mobile-inbox-filters" aria-label="Notification filters">{[['all','All'],['dm','Messages'],['mention','Mentions']].map(([key,label])=><button key={key} aria-pressed={notificationFilter===key} onClick={()=>setNotificationFilter(key)}>{label}<em>{notifications.filter(item=>key==='all'||item.kind===key).length}</em></button>)}</nav>
    {shownNotifications.length>0&&<div className="mobile-inbox-list">

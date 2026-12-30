@@ -41,7 +41,7 @@ function currentOffset(menu){
   for(const animation of menu.getAnimations?.()||[]){
    const frames=animation.effect?.getKeyframes?.(),progress=animation.effect?.getComputedTiming?.()?.progress;
    if(!frames?.length||progress==null)continue;
-   const read=frame=>{const value=parseFloat(String(frame.translate||'0 0').split(' ')[1]);return Number.isFinite(value)?value:null};
+   const read=frame=>{const part=String(frame.translate||'0 0').split(' ')[1],value=parseFloat(part);return Number.isFinite(value)?(part.endsWith('%')?value/100*menu.offsetHeight:value):null};
    const first=read(frames[0]),last=read(frames[frames.length-1]);
    if(first==null||last==null)continue;
    offset=first+(last-first)*progress;break;
@@ -73,7 +73,8 @@ function show(menu){
  menu.before(shade);menu.setAttribute('data-phone-popup','');open.set(menu,shade);
  if(prefersReducedMotion())return;
  shade.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
- menu.animate([{translate:`0 ${Math.max(menu.offsetHeight,80)}px`},{translate:'0 0'}],OPEN);
+ // A percentage, so the page does not have to be measured before the menu can move.
+ menu.animate([{translate:'0 100%'},{translate:'0 0'}],OPEN);
 }
 function hide(menu,parent){
  const shade=open.get(menu);open.delete(menu);if(!shade)return;

@@ -9,7 +9,7 @@
 @media (min-width:1024px),(min-width:768px) and (not (pointer:coarse)){
  :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu,.voice-member-menu,.community-dropdown.community-dropdown-v2){box-sizing:border-box!important;padding:6px!important;border:1px solid #3a3641!important;border-radius:10px!important;background:#1f1e24!important;box-shadow:0 14px 36px rgba(0,0,0,.5)!important;color:#f1eef5!important;font-family:"DM Sans",sans-serif!important;overflow-x:hidden}
  :root body :is(.server-context-menu:not(.mobile-channel-action-sheet),.image-context-menu,.emoji-favourite-menu,.forum-card-context,.forum-thread-menu,.mooted-event-menu,.note-message-menu,.server-composer-menu,.notes-plus-menu){width:max-content!important;min-width:184px!important;max-width:min(212px,calc(100vw - 16px))!important}
- :root body .community-dropdown.community-dropdown-v2{width:max-content!important;min-width:184px!important;max-width:min(212px,calc(100vw - 16px))!important}
+ :root body .community-dropdown.community-dropdown-v2{width:272px!important;max-width:calc(100vw - 16px)!important}
  :root body .dm-view-rich>.dm-composer.notes-composer>.dm-composer-popover{width:max-content!important}
  :root body .dm-view-rich>.dm-composer.notes-composer>.dm-composer-popover>button>svg{width:18px!important;height:18px!important}
 

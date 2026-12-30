@@ -21,7 +21,7 @@ import {RecentGames} from '../recent-games.jsx';
 import {developerMode} from '../developer-mode.js';
 import {ServerTag} from '../server-tags.jsx';
 import {BotTag} from '../bot-verification.jsx';
-import {profileThemeStyle} from '../colour-themes.js';
+import {profileThemeStyle,profileThemeClass} from '../colour-themes.js';
 import {ProfileWidgets, useProfileWidgets} from '../profile-widgets.jsx';
 import {ProfileBlog} from '../profile-blog.jsx';
 import {normaliseProfileTabs} from '../profile-tabs.js';
@@ -126,7 +126,7 @@ export function FullProfileModal({profile,onClose,onCommunityChanged}){
         {tab==='overview'?<>
           <article><h2>About me</h2>{member.settings?.aboutMe?.trim()?<MessageMarkdown text={String(member.settings.aboutMe).trim()}/>:<p>No bio yet.</p>}</article>
           <ActivityCard userId={member.id} visible={canShowStatus(member)}/>
-          <article><h2>Member since</h2><p>{member.createdAt?localDate(member.createdAt).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'Unknown'}</p>{community&&<p className="mobile-profile-meta-line">Joined {community.name} {date(member.joinedAt)}</p>}{friendsSince&&<p className="mobile-profile-meta-line">Friends since {date(friendsSince)}</p>}</article>
+          <article><h2>Member since</h2><p>{member.createdAt?localDate(member.createdAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'Unknown'}</p>{community&&<p className="mobile-profile-meta-line">Joined {community.name} {date(member.joinedAt)}</p>}{friendsSince&&<p className="mobile-profile-meta-line">Friends since {date(friendsSince)}</p>}</article>
           {rolesSection}
           {(member.githubConnection?.length||member.websiteConnection?.length||member.twitchConnection)?<article className="mobile-profile-connections">{connections}</article>:null}
           <ProfileWidgets member={member} state={profileWidgets}/>
@@ -136,7 +136,7 @@ export function FullProfileModal({profile,onClose,onCommunityChanged}){
       {moreOpen&&createPortal(mobileMore,document.body)}
     </>;
   }
-  if(wide&&member.botVerified!==2)return <ProfileSurface onClose={onClose}><section className={"full-profile-modal fpb"+frameClass(member)} aria-label={`${member.displayName}'s profile`} style={{'--profile-accent':accent,...profileThemeStyle(member.settings?.profileTheme)}}><ProfileEffect id={member.decorations?.effect}/><ProfileFrame id={member.decorations?.frame}/>
+  if(wide&&member.botVerified!==2)return <ProfileSurface onClose={onClose}><section className={"full-profile-modal fpb"+frameClass(member)+profileThemeClass(member.settings?.profileTheme)} aria-label={`${member.displayName}'s profile`} style={{'--profile-accent':accent,...profileThemeStyle(member.settings?.profileTheme)}}><ProfileEffect id={member.decorations?.effect}/><ProfileFrame id={member.decorations?.frame}/>
     <button className="full-profile-close" aria-label="Close profile" onClick={onClose}><X/></button>
     <div className="fpb-side">{banner}
       <div className="full-profile-head">{avatar}</div>
@@ -150,7 +150,7 @@ export function FullProfileModal({profile,onClose,onCommunityChanged}){
       <div className="fpb-panel" key={tab}>{tab==='overview'?<ProfileBoard member={member} showActivity={canShowStatus(member)} activity={<ActivityCard userId={member.id} visible={canShowStatus(member)}/>} widgets={profileWidgets}/>:mutualTab}</div>
     </div>
   </section></ProfileSurface>
-  return <ProfileSurface onClose={onClose}><section className={"full-profile-modal"+(member.botVerified===2?" official-full-profile":"")+frameClass(member)} style={{'--profile-accent':accent,...profileThemeStyle(member.settings?.profileTheme)}}><ProfileEffect id={member.decorations?.effect}/><ProfileFrame id={member.decorations?.frame}/>
+  return <ProfileSurface onClose={onClose}><section className={"full-profile-modal"+(member.botVerified===2?" official-full-profile":"")+frameClass(member)+profileThemeClass(member.settings?.profileTheme)} style={{'--profile-accent':accent,...profileThemeStyle(member.settings?.profileTheme)}}><ProfileEffect id={member.decorations?.effect}/><ProfileFrame id={member.decorations?.frame}/>
     <button className="full-profile-close" aria-label="Close profile" onClick={onClose}><X/></button>{banner}
     <div className="full-profile-head">{avatar}{actions}</div>
     <ProfileLimitedNotice member={member}/>

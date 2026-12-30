@@ -1,6 +1,6 @@
 import {MootedSelect} from './mooted-select.jsx';
 import {PROFILE_DECORATIONS_ENABLED,NAMEPLATES_ENABLED} from './features.js';
-import {profileThemeStyle} from './colour-themes.js';
+import {profileThemeStyle,profileThemeClass} from './colour-themes.js';
 import {safeHex} from './safe-colour.js';
 import {ProfileBadges} from './profile-badge.jsx';
 import MessageMarkdown from './message-markdown.jsx';
@@ -374,7 +374,7 @@ export function DecorationPicker({kind, user, value, onApply, onClose}) {
           </React.Fragment>)}
         </div>
         <div className="deco-picker-preview">
-          <div className={`deco-picker-card${look.frame ? ' has-mdec-frame' : ''}${look.effect ? ' has-mdec-effect' : ''}`} style={{'--profile-accent':safeHex(user.settings?.accentColor,'#625bea'),...profileThemeStyle(user.settings?.profileTheme)}}>
+          <div className={`deco-picker-card${look.frame ? ' has-mdec-frame' : ''}${look.effect ? ' has-mdec-effect' : ''}${profileThemeClass(user.settings?.profileTheme)}`} style={{'--profile-accent':safeHex(user.settings?.accentColor,'#625bea'),...profileThemeStyle(user.settings?.profileTheme)}}>
             <span className="deco-stage-banner" style={{background:user.bannerUrl?`url(${JSON.stringify(user.bannerUrl)}) center/cover`:'var(--profile-accent)'}}/>
             <span className="deco-picker-card-avatar"><StudioAvatar user={user} id={look.avatar} size={72}/></span>
             <b className="deco-preview-name"><NameText user={user} name={name} look={current.name}/><ProfileBadges user={user}/></b><small>{user.username}{user.pronouns?` · ${user.pronouns}`:''}</small>

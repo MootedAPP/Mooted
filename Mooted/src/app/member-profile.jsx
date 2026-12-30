@@ -16,7 +16,7 @@ import {ActivityCard} from '../rich-presence.jsx';
 import {MutualServers} from '../mutual-servers.jsx';
 import {ServerTag} from '../server-tags.jsx';
 import {BotTag} from '../bot-verification.jsx';
-import {profileThemeStyle} from '../colour-themes.js';
+import {profileThemeStyle,profileThemeClass} from '../colour-themes.js';
 import {HoverBackground} from '../animated-media.jsx';
 import {MobileProfileSheet} from '../mobile-profile-sheet.jsx';
 import {ProfileBadges} from '../profile-badge.jsx';
@@ -69,7 +69,7 @@ export function CommunityMemberProfile({
   if(member.webhook)return <WebhookCard member={member} position={position} onClose={close} Avatar={UserAvatar} onOpen={()=>window.dispatchEvent(new CustomEvent('mooted-open-full-profile',{detail:{member,community,roles:[]}}))}/>;
   return (
     <MobileProfileSheet onClose={close}><div
-      className={"note-author-card community-member-profile"+frameClass(member)}
+      className={"note-author-card community-member-profile"+frameClass(member)+profileThemeClass(member.settings?.profileTheme)}
       style={{
         "--profile-accent": accent,...profileThemeStyle(member.settings?.profileTheme),
         "--profile-left": `${position.left}px`,

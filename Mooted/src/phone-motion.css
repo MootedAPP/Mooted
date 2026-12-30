@@ -56,10 +56,10 @@
  :root body:not(#_p):not(#_m) :is(.server-composer-menu,.dm-composer-popover)[data-phone-popup]:not(#_n) button:not(:disabled){color:var(--ct-text,var(--theme-text,#f2eef7))!important}
 
  /* Light mode: readable channel names, a light selected row, the logo, and no white box inside rounded fields. */
- :root[data-theme=light]:not([data-colour-theme=true]) body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button:first-child:not(#_o),
- :root[data-theme=light]:not([data-colour-theme=true]) body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button:first-child:not(#_o) :is(.channel-row-name,.community-channel-icon,.community-channel-icon *){color:#4d4959!important}
+ :root[data-theme=light]:not([data-colour-theme=true]) body.has-mooted-app.has-mooted-app:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button:first-child:not(#_o),
+ :root[data-theme=light]:not([data-colour-theme=true]) body.has-mooted-app.has-mooted-app:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button:first-child:not(#_o) :is(.channel-row-name,.community-channel-icon,.community-channel-icon *){color:#4d4959!important}
  :root[data-theme=light]:not([data-colour-theme=true]) body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button.active:first-child:not(#_o){background:#e2e1ec!important}
- :root[data-theme=light]:not([data-colour-theme=true]) body.mobile-drawer-open.mobile-drawer-open:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button.active:first-child:not(#_o) :is(.channel-row-name,.community-channel-icon,.community-channel-icon *){color:#1d1a26!important}
+ :root[data-theme=light]:not([data-colour-theme=true]) body.has-mooted-app.has-mooted-app:not(#_p):not(#_m):not(#_n) .community-channel-list .community-channel-row>button.active:first-child:not(#_o) :is(.channel-row-name,.community-channel-icon,.community-channel-icon *){color:#1d1a26!important}
  :root[data-theme=light]:not([data-colour-theme=true]) body:not(#_p):not(#_m):not(#_n) .server-rail>.server-button.home:not(.active)>.mark:not(#_o){background:#5247e6!important}
  :root[data-theme=light]:not([data-colour-theme=true]) body:not(#_p):not(#_m):not(#_n) :is(.dm-message-date,.community-message-date):not(#_o){background:none!important}
  :root[data-theme=light]:not([data-colour-theme=true]) body:not(#_p):not(#_m):not(#_n) :is(.friends-view .friends-search input,.friends-search input,.community-composer [contenteditable=true],.community-composer textarea):not(#_o){background:transparent!important;box-shadow:none!important}

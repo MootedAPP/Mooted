@@ -115,7 +115,8 @@ export function ServerSearchBox({search,members,channels=noChannels,userId,Avata
  React.useEffect(()=>{if(!open)return;const dismiss=event=>{if(!wrap.current?.contains(event.target))setOpen(false)};document.addEventListener('mousedown',dismiss);return()=>document.removeEventListener('mousedown',dismiss)},[open,setOpen]);
  React.useEffect(()=>{if(active>=0)document.getElementById(`${list}-${active}`)?.scrollIntoView({block:'nearest'})},[active,list]);
  const follow=()=>{if(chips.current&&input.current)chips.current.scrollLeft=input.current.scrollLeft};
- React.useLayoutEffect(follow,[query]);
+ // Reading the scroll position measures the whole page, so an empty box (every chat that opens) skips it.
+ React.useLayoutEffect(()=>{if(query)follow()},[query]);
  const choose=item=>{
   if(item.insert){
    setQuery(item.insert);setOpen(true);

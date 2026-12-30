@@ -77,18 +77,18 @@
 :root:root body .fpb>.full-profile-close:not(#_p){top:12px;right:12px;width:32px;height:32px;border-color:transparent!important;border-radius:11px!important;background:color-mix(in srgb,currentColor 8%,transparent)!important;color:inherit!important}
 :root:root body .fpb .full-profile-identity>span:not(#_p){color:var(--fpb-soft)}
 /* Without a profile theme: one soft surface with a thin edge. */
-:root:root:root body .full-profile-shade>.full-profile-modal.fpb:not([style*="--profile-theme-bg"]):not(#_p){--fpb-bg:var(--ct-raised,var(--theme-panel-alt,#29282f));--profile-avatar-ring:color-mix(in srgb,currentColor 3%,var(--fpb-bg));border-color:var(--fpb-line)!important;background:var(--fpb-bg)!important}
+:root:root:root body .full-profile-shade>.full-profile-modal.fpb:not(.profile-themed):not(#_p){--fpb-bg:var(--ct-raised,var(--theme-panel-alt,#29282f));--profile-avatar-ring:color-mix(in srgb,currentColor 3%,var(--fpb-bg));border-color:var(--fpb-line)!important;background:var(--fpb-bg)!important}
 /* Connections: plain rows, not boxes. */
 :root:root body .fpb .profile-connection-links:not(#_p){flex-direction:column;align-items:flex-start;gap:12px;margin-top:8px}
 :root:root body .fpb .github-connection-link:not(#_p){display:flex;align-items:center;gap:10px;padding:0;border:0;background:none!important;color:inherit;font-size:14px}
 :root:root body .fpb .github-connection-link.has-stats:not(#_p){align-items:flex-start}
 :root:root body .fpb .github-connection-link:not(.has-stats):not(#_p)>svg:first-child{box-sizing:border-box;width:32px;height:32px;padding:6px;border-radius:11px;background:#fff;color:#1b1a20}
 /* Status bubble and role tags sit softly on the lighter surface. */
-:root:root:root body .fpb:not([style*="--profile-theme-bg"]) .full-profile-avatar-wrap>.profile-status-bubble:not(#_p){border-color:transparent;background:color-mix(in srgb,currentColor 11%,var(--fpb-bg))!important;color:inherit!important}
+:root:root:root body .fpb:not(.profile-themed) .full-profile-avatar-wrap>.profile-status-bubble:not(#_p){border-color:transparent;background:color-mix(in srgb,currentColor 11%,var(--fpb-bg))!important;color:inherit!important}
 @media(max-width:991px){:root:root:root body .fpb .full-profile-avatar-wrap>.profile-status-bubble:not(#_p){max-width:140px!important}}
 :root:root body .fpb .fpb-roles :is(.full-profile-roles>span,.profile-role-chip):not(#_p){border-color:transparent!important;border-radius:10px!important;background:var(--fpb-card)!important;color:inherit!important}
 /* Light theme: the add friend icon was white on light grey. */
 :root:root:root[data-theme="light"] body .fpb .full-profile-actions>.full-profile-add-friend:not(.friends):not(#_p):not(#_q){color:var(--theme-text,#252230)!important}
 :root:root:root[data-theme="light"] body .fpb .full-profile-actions>.full-profile-add-friend:not(.friends):not(#_p):not(#_q)>svg{color:inherit!important;stroke:currentColor!important}
 /* On a themed profile the picture's ring matches the colour behind it. */
-:root:root:root body .full-profile-shade>.full-profile-modal.fpb[style*="--profile-theme-top"]:not(#_p){--profile-avatar-ring:var(--profile-theme-top)}
+:root:root:root body .full-profile-shade>.full-profile-modal.fpb.profile-themed:not(#_p){--profile-avatar-ring:var(--profile-theme-top)}

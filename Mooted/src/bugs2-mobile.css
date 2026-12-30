@@ -30,13 +30,13 @@
 :root[data-colour-theme=true] .mooted-app>.mobile-you-page .mobile-you-avatar>i{border-color:var(--ct-sidebar)!important}
 
 /* A profile theme colours your own page the same way it colours your profile, and wins over the app's theme. */
-:root:root body .mooted-app.mooted-app>.mobile-you-page[style*="--profile-theme-bg"]:not(#_p){background:var(--profile-theme-bg)!important;color:#fff!important}
-:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-identity>:is(article,.mobile-you-settings){border:0!important;background:var(--profile-theme-panel)!important;color:#fff!important}
-:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-identity :is(h1,article h2,article p,article span,.mobile-you-custom-status){color:#fff!important}
-:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-identity>:is(p:not(.mobile-you-custom-status),.mobile-you-status){background:none!important;color:var(--profile-theme-muted)!important}
-:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-avatar:not(#_q),
-:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-you-avatar>i:not(#_q){border-color:var(--profile-theme-top)!important}
-:root:root body .mobile-you-page[style*="--profile-theme-bg"]:not(#_p) .mobile-edit-profile{background:color-mix(in srgb,var(--profile-accent) 62%,#000)!important;color:#fff!important}
-:root[data-colour-theme=true] body .mobile-you-page:not([style*="--profile-theme-bg"]):not(#_p) .mobile-edit-profile{background:color-mix(in srgb,var(--ct-accent) 78%,#000)!important;color:#fff!important}
+:root:root body .mooted-app.mooted-app>.mobile-you-page.profile-themed:not(#_p){background:var(--profile-theme-bg)!important;color:#fff!important}
+:root:root body .mobile-you-page.profile-themed:not(#_p) .mobile-you-identity>:is(article,.mobile-you-settings){border:0!important;background:var(--profile-theme-panel)!important;color:#fff!important}
+:root:root body .mobile-you-page.profile-themed:not(#_p) .mobile-you-identity :is(h1,article h2,article p,article span,.mobile-you-custom-status){color:#fff!important}
+:root:root body .mobile-you-page.profile-themed:not(#_p) .mobile-you-identity>:is(p:not(.mobile-you-custom-status),.mobile-you-status){background:none!important;color:var(--profile-theme-muted)!important}
+:root:root body .mobile-you-page.profile-themed:not(#_p) .mobile-you-avatar:not(#_q),
+:root:root body .mobile-you-page.profile-themed:not(#_p) .mobile-you-avatar>i:not(#_q){border-color:var(--profile-theme-top)!important}
+:root:root body .mobile-you-page.profile-themed:not(#_p) .mobile-edit-profile{background:color-mix(in srgb,var(--profile-accent) 62%,#000)!important;color:#fff!important}
+:root[data-colour-theme=true] body .mobile-you-page:not(.profile-themed):not(#_p) .mobile-edit-profile{background:color-mix(in srgb,var(--ct-accent) 78%,#000)!important;color:#fff!important}
 /* Wide frames reach over the page's edges: keep the text and buttons on top of them. */
 :root body .mobile-you-page.has-mdec-frame>.mobile-you-identity{z-index:61}

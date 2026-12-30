@@ -12,7 +12,7 @@
 .has-mdec-np :is(b,strong,small,span){text-shadow:0 1px 2px #000a}
 /* A gradient name is see-through text, so a text shadow is painted over its colours. This one goes behind. */
 :is(.has-mdec-np,.has-account-nameplate) [style*="background-clip"]{text-shadow:none!important;filter:drop-shadow(0 1px 1px #000a)}
-:is(.has-mdec-np,.has-account-nameplate) [style*="background-clip"] *{text-shadow:none!important}
+:is(.has-mdec-np,.has-account-nameplate) [style*="background-clip"] :is(b,strong,small,span){text-shadow:none!important}
 .has-mdec-frame{border-color:transparent!important;isolation:isolate}
 .mdec-pf{position:absolute;left:0;top:0;width:100%;height:100%;z-index:30;pointer-events:none;border-radius:inherit;overflow:hidden}
 .mdec-np::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff24,inset 0 -10px 16px -12px #000c;pointer-events:none}

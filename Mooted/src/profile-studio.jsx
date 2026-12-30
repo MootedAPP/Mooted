@@ -22,7 +22,7 @@ import {ServerTagPicker} from './server-tags.jsx';
 import {canShowStatus} from './status-value.js';
 import {localDate} from './local-date.js';
 import {normaliseProfileTabs} from './profile-tabs.js';
-import {profileThemeStyle} from './colour-themes.js';
+import {profileThemeStyle,profileThemeClass} from './colour-themes.js';
 import {prefersReducedMotion} from './motion-preference.js';
 import {useProfileWidgets} from './profile-widgets.jsx';
 import {useMobileAppSheet} from './mobile-app-sheet.jsx';
@@ -137,9 +137,9 @@ export function ProfileStudio({windowed = false, onClose, saveBar, user, draft, 
       {file(avatarInput, 'icon')}{file(bannerInput, 'banner')}
     </aside>
     <div className="ps-main">
-    <div className={windowed ? `ps-sheet${frameClass(shown)}` : 'ps-loose'} style={windowed ? themed : undefined}>
+    <div className={windowed ? `ps-sheet${frameClass(shown)}${profileThemeClass(theme)}` : 'ps-loose'} style={windowed ? themed : undefined}>
     {windowed && art}
-    <section className={`ps-card${windowed ? '' : frameClass(shown)}`} aria-label="Your profile" style={themed}>
+    <section className={`ps-card${windowed ? '' : frameClass(shown)}${profileThemeClass(theme)}`} aria-label="Your profile" style={themed}>
       {!windowed && art}
       <div className="ps-banner" style={banner ? {background: `url(${JSON.stringify(banner)}) center/cover`} : undefined}/>
       <div className="ps-face">

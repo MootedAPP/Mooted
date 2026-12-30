@@ -71,7 +71,7 @@
  /* Server: name on the banner, menu on the right */
  :root body.mobile-drawer-open:not(#_p) .server-channel-scroll .community-identity.has-banner{height:auto!important;min-height:0!important}
  :root body.mobile-drawer-open:not(#_p) .community-identity.has-banner>.community-sidebar-banner-art{height:160px!important}
- :root body.mobile-drawer-open:not(#_p) :is(.community-sidebar-scroll-shell,.community-sidebar-scroll,.community-identity,.community-identity>*){border-radius:0!important}
+ :root body.has-mooted-app:not(#_p) :is(.community-sidebar-scroll-shell,.community-sidebar-scroll,.community-identity,.community-identity>*){border-radius:0!important}
  :root body.mobile-drawer-open:not(#_p) .community-identity.has-banner>.community-name{position:absolute!important;inset:0 0 auto!important;z-index:3;height:72px!important;min-height:0!important;box-sizing:border-box;padding:0 12px 16px 16px!important;display:flex!important;align-items:center;background:linear-gradient(#000a,#0000)!important;color:#fff!important}
  :root body.mobile-drawer-open:not(#_p) .community-identity>.community-name>span{flex:0 1 auto;font-size:16px!important;font-weight:600!important;line-height:22px!important}
  :root body.mobile-drawer-open:not(#_p) .community-identity.has-banner>.community-name>span{color:#fff!important;text-shadow:0 1px 3px #000a}

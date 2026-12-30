@@ -3,7 +3,7 @@
 .nm{--nm-a:color-mix(in oklab,var(--nm-one) 86%,#fff);--nm-b:color-mix(in oklab,var(--nm-two) 86%,#fff);--nm-edge:#fff;display:inline;font-style:normal;text-shadow:none}
 /* A shadow handed down by the row is drawn over painted letters and dulls them, so nameplates put it behind instead. */
 :is(.has-mdec-np,.has-account-nameplate,.dm-list-has-np) .nm:not(.nm-ember,.nm-glow){filter:drop-shadow(0 1px 1px #000a)}
-:root[data-theme="light"] .nm:not(:is(.has-mdec-np,.has-account-nameplate,[style*="--profile-theme-bg"]) *),.nm-preview.is-light .nm{--nm-a:color-mix(in oklab,var(--nm-one) 62%,#17112a);--nm-b:color-mix(in oklab,var(--nm-two) 62%,#17112a);--nm-edge:#241b33}
+:root[data-theme="light"] .nm:not(:is(.has-mdec-np,.has-account-nameplate,.profile-themed) *),.nm-preview.is-light .nm{--nm-a:color-mix(in oklab,var(--nm-one) 62%,#17112a);--nm-b:color-mix(in oklab,var(--nm-two) 62%,#17112a);--nm-edge:#241b33}
 .nm-preview.is-dark .nm.nm{--nm-a:color-mix(in oklab,var(--nm-one) 86%,#fff);--nm-b:color-mix(in oklab,var(--nm-two) 86%,#fff);--nm-edge:#fff}
 /* The app sets its own font on everything, so these need to be stronger than that rule. */
 :root:root body :is(.nm.nm-font,.nm nm-l.nm-font){font-family:var(--nm-font),"DM Sans",sans-serif!important;font-weight:var(--nm-weight)!important;font-size:var(--nm-size);letter-spacing:var(--nm-space);line-height:1}
@@ -25,20 +25,20 @@ nm-e{-webkit-text-fill-color:initial;-webkit-text-stroke:0;text-shadow:none}
 .nm-rainbow{background-size:200% 100%}
 .nm-split{background-image:linear-gradient(180deg,var(--nm-a) 52%,var(--nm-b) 52%)}
 .nm-rainbow{background-image:linear-gradient(90deg,#ff7a8a,#ffb14d,#e9d44a,#6fdc7d,#57c3f5,#a58bff,#f584d6,#a58bff,#57c3f5,#6fdc7d,#e9d44a,#ffb14d,#ff7a8a)}
-:root[data-theme="light"] .nm-rainbow:not(:is(.has-mdec-np,.has-account-nameplate,[style*="--profile-theme-bg"]) *),.nm-preview.is-light .nm-rainbow{background-image:linear-gradient(90deg,#c92f45,#b86400,#8d7a00,#18833a,#1072a8,#6a48d8,#b5328f,#6a48d8,#1072a8,#18833a,#8d7a00,#b86400,#c92f45)}
+:root[data-theme="light"] .nm-rainbow:not(:is(.has-mdec-np,.has-account-nameplate,.profile-themed) *),.nm-preview.is-light .nm-rainbow{background-image:linear-gradient(90deg,#c92f45,#b86400,#8d7a00,#18833a,#1072a8,#6a48d8,#b5328f,#6a48d8,#1072a8,#18833a,#8d7a00,#b86400,#c92f45)}
 .nm-preview.is-dark .nm-rainbow.nm-rainbow.nm-rainbow{background-image:linear-gradient(90deg,#ff7a8a,#ffb14d,#e9d44a,#6fdc7d,#57c3f5,#a58bff,#f584d6,#a58bff,#57c3f5,#6fdc7d,#e9d44a,#ffb14d,#ff7a8a)}
 .nm-jelly{background-image:linear-gradient(180deg,color-mix(in oklab,var(--nm-a) 40%,#fff) 8%,var(--nm-a) 48%,color-mix(in oklab,var(--nm-a) 72%,#1a1030) 96%)}
-:root[data-theme="light"] .nm-jelly:not(:is(.has-mdec-np,.has-account-nameplate,[style*="--profile-theme-bg"]) *),.nm-preview.is-light .nm-jelly{background-image:linear-gradient(180deg,color-mix(in oklab,var(--nm-a) 74%,#fff) 8%,var(--nm-a) 55%,color-mix(in oklab,var(--nm-a) 72%,#1a1030) 96%)}
+:root[data-theme="light"] .nm-jelly:not(:is(.has-mdec-np,.has-account-nameplate,.profile-themed) *),.nm-preview.is-light .nm-jelly{background-image:linear-gradient(180deg,color-mix(in oklab,var(--nm-a) 74%,#fff) 8%,var(--nm-a) 55%,color-mix(in oklab,var(--nm-a) 72%,#1a1030) 96%)}
 .nm-glow{-webkit-text-fill-color:color-mix(in oklab,var(--nm-a) 66%,#fff);text-shadow:0 0 .3em color-mix(in srgb,var(--nm-one) 62%,transparent),0 0 .8em color-mix(in srgb,var(--nm-one) 48%,transparent)}
-:root[data-theme="light"] .nm-glow:not(:is(.has-mdec-np,.has-account-nameplate,[style*="--profile-theme-bg"]) *),.nm-preview.is-light .nm-glow{-webkit-text-fill-color:var(--nm-a);text-shadow:0 0 .32em color-mix(in srgb,var(--nm-one) 65%,transparent),0 0 .6em color-mix(in srgb,var(--nm-one) 40%,transparent)}
+:root[data-theme="light"] .nm-glow:not(:is(.has-mdec-np,.has-account-nameplate,.profile-themed) *),.nm-preview.is-light .nm-glow{-webkit-text-fill-color:var(--nm-a);text-shadow:0 0 .32em color-mix(in srgb,var(--nm-one) 65%,transparent),0 0 .6em color-mix(in srgb,var(--nm-one) 40%,transparent)}
 .nm-preview.is-dark .nm-glow.nm-glow.nm-glow{-webkit-text-fill-color:color-mix(in oklab,var(--nm-a) 66%,#fff);text-shadow:0 0 .3em color-mix(in srgb,var(--nm-one) 62%,transparent),0 0 .8em color-mix(in srgb,var(--nm-one) 48%,transparent)}
 .nm-sticker{-webkit-text-fill-color:color-mix(in oklab,var(--nm-one) 78%,#17112a);-webkit-text-stroke:.2em var(--nm-edge);paint-order:stroke fill;padding-inline:.08em}
 .nm-shadow{-webkit-text-fill-color:var(--nm-a);text-shadow:.045em .045em 0 var(--nm-b),.09em .09em 0 var(--nm-b)}
 .nm-shadow{--nm-b:color-mix(in oklab,var(--nm-two) 70%,#000)!important}
-:root[data-theme="light"] .nm-shadow:not(:is(.has-mdec-np,.has-account-nameplate,[style*="--profile-theme-bg"]) *),.nm-preview.is-light .nm-shadow{--nm-b:color-mix(in oklab,var(--nm-two) 60%,#fff)!important}
+:root[data-theme="light"] .nm-shadow:not(:is(.has-mdec-np,.has-account-nameplate,.profile-themed) *),.nm-preview.is-light .nm-shadow{--nm-b:color-mix(in oklab,var(--nm-two) 60%,#fff)!important}
 .nm-preview.is-dark .nm-shadow.nm-shadow{--nm-b:color-mix(in oklab,var(--nm-two) 70%,#000)!important}
 /* A light fill inside a dark edge. */
-:root[data-theme="light"] .nm-sticker:not(:is(.has-mdec-np,.has-account-nameplate,[style*="--profile-theme-bg"]) *),.nm-preview.is-light .nm-sticker{-webkit-text-fill-color:color-mix(in oklab,var(--nm-one) 80%,#fff)}
+:root[data-theme="light"] .nm-sticker:not(:is(.has-mdec-np,.has-account-nameplate,.profile-themed) *),.nm-preview.is-light .nm-sticker{-webkit-text-fill-color:color-mix(in oklab,var(--nm-one) 80%,#fff)}
 .nm-preview.is-dark .nm-sticker.nm-sticker.nm-sticker{-webkit-text-fill-color:color-mix(in oklab,var(--nm-one) 78%,#17112a)}
 @media(forced-colors:active){.nm,.nm nm-l{-webkit-text-fill-color:currentColor;background:none;text-shadow:none;-webkit-text-stroke:0}}
 
@@ -46,11 +46,11 @@ nm-e{-webkit-text-fill-color:initial;-webkit-text-stroke:0;text-shadow:none}
 .nm-stripes{background-image:repeating-linear-gradient(-45deg,var(--nm-a) 0 .16em,var(--nm-b) .16em .32em);background-size:calc(100% + .45255em) 100%}
 .nm-ember{background-image:linear-gradient(0deg,var(--nm-a) 18%,color-mix(in oklab,var(--nm-a),var(--nm-b)) 48%,var(--nm-b) 82%);filter:drop-shadow(0 -.04em .2em color-mix(in srgb,var(--nm-one) 50%,transparent))}
 .nm-chrome{background-size:300% 100%,100% 100%;background-position:100% 0,0 0;background-image:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%),linear-gradient(180deg,color-mix(in oklab,var(--nm-a) 25%,#fff) 14%,var(--nm-a) 46%,color-mix(in oklab,var(--nm-a) 55%,#120d20) 52%,var(--nm-a) 66%,color-mix(in oklab,var(--nm-a) 30%,#fff) 92%)}
-:root[data-theme="light"] .nm-chrome:not(:is(.has-mdec-np,.has-account-nameplate,[style*="--profile-theme-bg"]) *),.nm-preview.is-light .nm-chrome{background-image:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%),linear-gradient(180deg,color-mix(in oklab,var(--nm-a) 65%,#fff) 14%,var(--nm-a) 46%,color-mix(in oklab,var(--nm-a) 45%,#120d20) 52%,var(--nm-a) 92%)}
+:root[data-theme="light"] .nm-chrome:not(:is(.has-mdec-np,.has-account-nameplate,.profile-themed) *),.nm-preview.is-light .nm-chrome{background-image:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%),linear-gradient(180deg,color-mix(in oklab,var(--nm-a) 65%,#fff) 14%,var(--nm-a) 46%,color-mix(in oklab,var(--nm-a) 45%,#120d20) 52%,var(--nm-a) 92%)}
 .nm-hollow{-webkit-text-fill-color:transparent;-webkit-text-stroke:max(1px,.045em) var(--nm-a)}
 .nm-echo{-webkit-text-fill-color:var(--nm-a);text-shadow:.1em 0 0 color-mix(in srgb,var(--nm-b) 60%,transparent),.2em 0 0 color-mix(in srgb,var(--nm-b) 28%,transparent)}
 .nm-galaxy{background-image:radial-gradient(circle at 20% 35%,#fff 0 .035em,transparent .05em),radial-gradient(circle at 70% 60%,#fff 0 .03em,transparent .045em),linear-gradient(100deg,#7f9bff,#c07bff 35%,#ff7fd0 62%,#69c8ff);background-size:.7em .8em,1.1em .7em,100% 100%}
-:root[data-theme="light"] .nm-galaxy:not(:is(.has-mdec-np,.has-account-nameplate,[style*="--profile-theme-bg"]) *),.nm-preview.is-light .nm-galaxy{background-image:linear-gradient(90deg,#2c3fae,#7a2bbd 18%,#b3247f 31%,#1a6fa3 50%,#b3247f 69%,#7a2bbd 82%,#2c3fae);background-size:200% 100%}
+:root[data-theme="light"] .nm-galaxy:not(:is(.has-mdec-np,.has-account-nameplate,.profile-themed) *),.nm-preview.is-light .nm-galaxy{background-image:linear-gradient(90deg,#2c3fae,#7a2bbd 18%,#b3247f 31%,#1a6fa3 50%,#b3247f 69%,#7a2bbd 82%,#2c3fae);background-size:200% 100%}
 /* Shapes: every letter is placed on its own. Padding makes room for tails, so a painted letter is never cut off. */
 nm-l{display:inline-block;padding-block:.16em;margin-block:-.16em;line-height:inherit;white-space:pre;translate:0 var(--nm-y,0);rotate:var(--nm-turn,0deg);font-size:calc(1em*var(--nm-grow,1))}
 /* Room at the sides too, so bold edges and long tails are painted in full. */

@@ -40,7 +40,10 @@
 
  /* ===== You dock spacing ===== */
  /* The floating You bar replaces the bottom tab bar: 68px tall with a 12px gap inside the safe area (80px in total). */
- :root body.has-mooted-app:not(.mobile-keyboard-open):not(.mobile-chat-mode):not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app{
+ /* The status bar and home bar areas match the chat between them. */
+ :root:not([data-colour-theme=true]) body.mobile-chat-mode.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app{background:var(--mr-bg)!important}
+ /* Set once, never per screen: everything in the app inherits it, so changing it restyles every element. */
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app{
   --mobile-nav-height:calc(80px + env(safe-area-inset-bottom,0px))!important;
  }
 
@@ -138,7 +141,7 @@
   height:68px!important;min-height:68px!important;padding:7px 8px 7px 7px!important;border-radius:24px!important;overflow:hidden!important;
   border:1px solid color-mix(in srgb,var(--yp-accent) 42%,#ffffff1f)!important;
   background-color:color-mix(in srgb,var(--yp-accent) 46%,#17141f)!important;
-  background-image:var(--yp-banner),radial-gradient(120% 160% at 10% 0%,color-mix(in srgb,var(--yp-accent) 78%,#fff 6%),transparent 58%),linear-gradient(100deg,color-mix(in srgb,var(--yp-accent) 68%,#14111c),color-mix(in srgb,var(--yp-accent) 26%,#14111c) 62%,color-mix(in srgb,var(--yp-accent) 44%,#0d0b12))!important;
+  background-image:radial-gradient(120% 160% at 10% 0%,color-mix(in srgb,var(--yp-accent) 78%,#fff 6%),transparent 58%),linear-gradient(100deg,color-mix(in srgb,var(--yp-accent) 68%,#14111c),color-mix(in srgb,var(--yp-accent) 26%,#14111c) 62%,color-mix(in srgb,var(--yp-accent) 44%,#0d0b12))!important;
   background-size:cover!important;background-position:center!important;
   box-shadow:0 12px 28px #00000066,inset 0 1px 0 #ffffff26!important;
   translate:none!important;scale:none!important;
@@ -152,6 +155,9 @@
   content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff1f 0%,#ffffff00 32%);
   mix-blend-mode:soft-light;
  }
+ /* A nameplate covers the bar, without the dots of the plain one. */
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3)>.mobile-you-bar.has-account-nameplate::before{display:none}
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3)>.mobile-you-bar.has-account-nameplate .mobile-you-bar-copy{text-shadow:0 1px 2px #000c}
  /* In a call the call bar sits directly on top of the You bar as one unit: shared corners and no seam. */
  :root body.has-mooted-app:has(>.mobile-voice-launcher):not(.mobile-chat-mode):not(.m3-popup-open):not(#_phone_r1):not(#_phone_r2):not(#_phone_r3)>.mobile-you-bar{
   border-top:0!important;border-radius:0 0 24px 24px!important;
@@ -170,7 +176,6 @@
     dock height, so the bar is covered by the incoming view or matches its resting place. No padding jump, no pop. */
  :root body.has-mooted-app.m3-drawer-motion.m3-drawer-hides-you:not(.mobile-keyboard-open):not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app{
   padding-bottom:var(--mobile-bottom-safe,env(safe-area-inset-bottom,0px))!important;
-  --mobile-nav-height:calc(80px + env(safe-area-inset-bottom,0px))!important;
  }
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-you-bar button{
   font-family:inherit!important;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
@@ -272,7 +277,7 @@
   background:linear-gradient(180deg,#0000 38%,color-mix(in srgb,var(--profile-theme-bg-end,var(--mr-bg)) 82%,transparent) 100%),linear-gradient(90deg,#00000038,#0000 60%)!important;
  }
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-you-page .mobile-you-settings{
-  position:absolute!important;top:12px!important;left:14px!important;right:auto!important;z-index:2;
+  position:absolute!important;top:12px!important;left:14px!important;right:auto!important;z-index:62!important; /* above the profile effect and frame, like the avatar row */
   display:grid!important;place-items:center!important;width:40px!important;height:40px!important;min-height:0!important;padding:0!important;
   border:1px solid #ffffff2e!important;border-radius:50%!important;background:#0f0d16a6!important;color:#fff!important;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
@@ -381,8 +386,12 @@
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-profile-sheet>.mobile-profile-dismiss>svg{width:19px!important;height:19px!important}
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-profile-backdrop>.mobile-profile-sheet.mobile-profile-sheet-full{
   padding:0 0 env(safe-area-inset-bottom,0px)!important;
-  background:var(--profile-theme-bg,#100e14) no-repeat!important;
+  background:var(--profile-theme-bg,var(--ct-gradient,var(--mr-bg))) no-repeat!important;
  }
+ /* One background for the whole sheet: the profile inside adds none, so no strip of another colour shows under it. */
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-profile-sheet.profile-themed>:is(.mobile-you-page,.full-profile-modal,.community-member-profile,.dm-member-profile-card,.dm-profile-card),
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-profile-sheet-you>.mobile-you-page,
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-profile-sheet-full>.mobile-you-page{background:none!important}
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-profile-sheet-full>.full-profile-modal{
   position:relative!important;inset:auto!important;display:block!important;box-sizing:border-box!important;
   width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;
@@ -616,9 +625,10 @@
  }
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app :is(.community-view>.community-channel-header,.dm-view>header,.notes-header){
   position:relative!important;flex:0 0 56px!important;height:56px!important;min-height:56px!important;box-sizing:border-box!important;
-  padding:0 8px 0 56px!important;gap:6px!important;border:0!important;border-bottom:1px solid var(--mr-line)!important;
-  background:color-mix(in srgb,var(--mr-bg) 86%,transparent)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  flex-wrap:nowrap!important; /* a long channel name is shortened instead of pushing buttons onto a second line */
+  padding:0 8px 0 54px!important;gap:4px!important;border:0!important;border-bottom:1px solid var(--mr-line)!important;
+  /* Messages stop below the header, so it needs no colour or blur of its own. */
+  background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   box-shadow:none!important;z-index:25!important;
  }
  /* The chat header is the first thing under the status bar. While a keyboard is open it stays pinned as a flex child
@@ -637,11 +647,14 @@
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app .community-view>.community-channel-header>button:active{background:var(--mr-card-2)!important}
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app .community-view>.community-channel-header>button>svg{width:18px!important;height:18px!important}
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app .community-view>.community-channel-header>b{
-  flex:0 1 auto!important;max-width:calc(100% - 168px)!important;display:flex!important;align-items:center!important;gap:5px!important;
-  min-width:0!important;margin:0 auto 0 0!important;padding:0 4px 0 0!important;color:var(--mr-text)!important;
+  flex:0 1 auto!important;max-width:none!important;display:flex!important;align-items:center!important;gap:2px!important;
+  min-width:0!important;margin:0 auto 0 0!important;padding:0 15px 0 0!important;color:var(--mr-text)!important;
   font-size:16.5px!important;line-height:22px!important;font-weight:750!important;letter-spacing:-.01em!important;
   overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
  }
+ /* The channel name opens the member list on phones, so a second button for it only takes room from the name. */
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app .community-view>.community-channel-header>button[title="Member list"]{display:none!important}
+ .community-channel-header-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app .community-view>.community-channel-header>b>.mobile-channel-members-trigger{border-radius:10px!important;-webkit-tap-highlight-color:transparent}
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app .dm-view>header>.dm-header-avatars>.dm-avatar:only-child{
   width:34px!important;height:34px!important;
@@ -665,8 +678,8 @@
 
  /* Composer: a floating rounded bar that hugs the bottom edge (and the keyboard when it is open). */
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app .community-composer-area{
-  flex:none!important;box-sizing:border-box!important;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;margin:0!important;
-  background:var(--mr-bg)!important;border:0!important;
+  flex:none!important;box-sizing:border-box!important;padding:6px 8px 8px!important;margin:0!important;
+  background:transparent!important;border:0!important;
  }
  :root body.mobile-chat-mode:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app :is(form.community-composer,form.dm-composer,form.notes-composer){
   box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;align-self:stretch!important;
@@ -675,7 +688,7 @@
   box-shadow:0 8px 24px #00000030!important;
  }
  :root body.mobile-chat-mode:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app :is(form.dm-composer,form.notes-composer){
-  width:auto!important;margin:6px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;margin:6px 8px 8px!important;
  }
  :root body.mobile-chat-mode:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app :is(form.community-composer,form.dm-composer,form.notes-composer):focus-within{
   border-color:color-mix(in srgb,var(--mr-accent) 62%,transparent)!important;
@@ -1206,7 +1219,7 @@
  :root body.mobile-picker-handoff:not(#_pk1):not(#_pk2):not(#_pk3) .mooted-app{
   position:fixed!important;top:var(--mobile-top,0px)!important;left:0!important;right:0!important;bottom:auto!important;
   height:min(var(--mobile-height,100dvh),calc(var(--mobile-full-height,100dvh) - var(--mobile-picker-height,0px)))!important;
-  min-height:0!important;padding-bottom:0!important;overflow:hidden!important;--mobile-nav-height:0px;--mobile-bottom-safe:0px;
+  min-height:0!important;padding-bottom:0!important;overflow:hidden!important;
  }
  :root body.mobile-picker-handoff:not(#_pk1):not(#_pk2):not(#_pk3) .mooted-app>:is(.community-view,.dm-view,.notes-view){
   display:flex!important;flex-direction:column!important;flex:1 1 0!important;height:auto!important;min-height:0!important;overflow:hidden!important;
@@ -1226,6 +1239,15 @@
   background:var(--ct-solid,var(--theme-panel,#1d1b23));color:var(--ct-text,var(--theme-text,#ece8f3));
   box-shadow:0 -12px 36px #0007;
  }
+ /* iPhones zoom the whole page into a text box whose letters are smaller than 16px. */
+ :root body.has-mooted-app .mobile-picker-dock :is(input,textarea):not(#_p):not(#_q):not(#_r):not(#_s){font-size:16px!important}
+ /* While searching, the picker fills the space the keyboard leaves, so the results are not behind it. */
+ :root body.mobile-keyboard-open .mobile-picker-dock:focus-within:not([data-dragging]){
+  top:calc(var(--mobile-top,0px) + env(safe-area-inset-top,0px) + 8px);bottom:auto;padding-bottom:0;
+  height:calc(var(--mobile-height,100dvh) - env(safe-area-inset-top,0px) - 8px)!important;max-height:none;
+ }
+ /* What shows for a moment between the chat and the picker or keyboard is the chat's colour, not black. */
+ :root.has-mooted-app body:is(.mobile-picker-open,.mobile-picker-handoff,.mobile-keyboard-open){background:var(--ct-panel,var(--theme-panel,#1a181e))!important}
  .mobile-picker-dock-grip{display:grid;place-items:center;flex:none;height:24px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
  .mobile-picker-dock-grip>span{width:38px;height:4px;border-radius:4px;background:currentColor;opacity:.35}
  .mobile-picker-dock-content{display:flex;flex:1 1 0;min-height:0}
@@ -1239,10 +1261,6 @@
  /* ===== Phone speed: keep the tints without backdrop blur on fixed bars and sheets ===== */
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app>.mobile-navigation-toggle{
   background:color-mix(in srgb,var(--mr-bg) 94%,transparent)!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
- }
- :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app :is(.community-view>.community-channel-header,.dm-view>header,.notes-header){
-  background:var(--mr-bg)!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
  }
  :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-you-page .mobile-you-settings,

@@ -41,3 +41,25 @@
 :root[data-theme="light"] .pin-card-body>header b,:root[data-theme="light"] .pins-empty b{color:#1d1b22}
 :root[data-theme="light"] .pin-card-content{color:#33303a}
 :root[data-theme="light"] .pin-card-actions button{background:#fff;border-color:#d7d3df;color:#2b2830}
+
+/* Phones: pinned messages fill the slide-up sheet and take its colours, like every other sheet. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root:root:has(.mooted-app) .mobile-app-sheet-pins :is(.community-pins-panel,.dm-pins-popout){position:static!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:inherit!important;font-family:inherit!important;translate:none!important;box-shadow:none!important;overflow:visible!important}
+ :root:root:has(.mooted-app) .mobile-app-sheet-pins :is(.community-pins-panel,.dm-pins-popout)>header{position:sticky;top:0;z-index:2;padding:0 8px 0 16px!important;border:0!important;background:var(--ct-solid,var(--theme-panel,#1d1b23))!important}
+ :root:root:has(.mooted-app) .mobile-app-sheet-pins :is(.community-pins-panel,.dm-pins-popout)>header :is(h3,b){font-size:17px!important;color:inherit!important}
+ :root:root:has(.mooted-app) .mobile-app-sheet-pins :is(.community-pins-panel,.dm-pins-popout)>header button{width:44px;height:44px;background:transparent!important;color:inherit}
+ :root:root:has(.mooted-app) .mobile-app-sheet-pins :is(.community-pinned-list,.dm-pins-popout>main){overflow:visible;padding:4px 12px 14px!important}
+ .mobile-app-sheet-pins{font-family:var(--ph-font,inherit)}
+ :is(.mobile-app-sheet-pins>.mobile-app-sheet-content,.dm-details-pins) *{box-sizing:border-box}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pin-card.pin-card{flex-wrap:wrap;border-color:var(--ct-border,color-mix(in srgb,currentColor 10%,transparent));border-radius:14px;background:color-mix(in srgb,currentColor 6%,transparent)}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pin-card :is(.pin-card-body>header b,.pin-card-content){color:inherit}
+ /* There is no hover on a phone, so the buttons are always shown, under the message. */
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pin-card .pin-card-actions{position:static;order:3;flex:1 0 100%;gap:8px;opacity:1;pointer-events:auto}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pin-card .pin-card-actions button{height:40px;border-color:transparent;border-radius:20px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;font-size:14px;box-shadow:none}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pin-card .pin-card-jump{flex:1}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pin-card .pin-card-unpin{width:48px}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pins-empty{color:inherit}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pins-empty>span{background:color-mix(in srgb,currentColor 9%,transparent);color:inherit}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pins-empty b{color:inherit}
+ :is(.mobile-app-sheet-pins,.dm-details-pins) .pins-empty p{opacity:.72}
+}

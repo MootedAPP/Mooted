@@ -5,8 +5,8 @@
 .badge-settings-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:14px 0}
 :root:root body .ps .badge-settings-tile:not(#_p){position:relative;display:grid;place-items:center;width:100%;height:50px;min-height:0!important;margin:0;padding:0;border:0;border-radius:10px;background:#0000004d!important;color:inherit!important;cursor:pointer;filter:none;transition:background .12s,opacity .12s}
 :root:root body .ps .badge-settings-tile:not(#_p):hover{background:#00000073!important}
-:root[data-theme="light"]:root body .ps .ps-card:not([style*="--profile-theme-bg"]) .badge-settings-tile:not(#_p){background:#241f3024!important}
-:root[data-theme="light"]:root body .ps .ps-card:not([style*="--profile-theme-bg"]) .badge-settings-tile:not(#_p):hover{background:#241f303b!important}
+:root[data-theme="light"]:root body .ps .ps-card:not(.profile-themed) .badge-settings-tile:not(#_p){background:#241f3024!important}
+:root[data-theme="light"]:root body .ps .ps-card:not(.profile-themed) .badge-settings-tile:not(#_p):hover{background:#241f303b!important}
 .badge-settings-tile>img{width:28px;height:28px;object-fit:contain;transition:opacity .12s}
 .badge-settings-tile>svg{position:absolute;top:4px;right:4px;width:17px;height:17px;opacity:0;transition:opacity .12s}
 .badge-settings-tile:is(:hover,:focus-visible)>svg{opacity:.75}

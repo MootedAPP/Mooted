@@ -358,7 +358,10 @@
  .mooted-app>.mobile-navigation-toggle{position:absolute!important}
  body.mobile-chat-mode .mooted-app{padding-bottom:var(--mobile-bottom-safe)!important}
  body.mobile-chat-mode .community-composer,body.mobile-chat-mode .notes-composer,body.mobile-chat-mode .dm-composer{margin-bottom:8px!important}
- body.mobile-keyboard-open .mooted-app{--mobile-nav-height:0px;--mobile-bottom-safe:0px;padding-bottom:0!important}
+ body.mobile-keyboard-open .mooted-app{padding-bottom:0!important}
+ /* No bottom bar while typing. These are set directly, because changing --mobile-nav-height would restyle the whole app. */
+ body.mobile-keyboard-open .mooted-app.mooted-app>:is(.server-rail,.dm-panel,.discover-view,.mobile-notifications-page){bottom:0!important}
+ body.mobile-keyboard-open .mooted-app.mooted-app>.plus-home-workspace{padding-bottom:0}
  body.mobile-keyboard-open .mobile-bottom-navigation{display:none!important}
 }
 /* The home bar and its safe area share one surface, without a second footer band. */
@@ -750,8 +753,8 @@ button.community-sidebar-banner-art{display:block;padding:0;margin:0;border:0;ba
  :root body.mobile-drawer-open .mooted-app.mooted-app>.server-rail{border-right:0!important}
 }
 @media(max-width:767px),(max-width:1023px) and (pointer:coarse){
- :root:has(.mooted-app) body.mobile-drawer-open .mooted-app.mooted-app.mooted-app{--mobile-sidebar-surface:var(--ct-sidebar,var(--theme-panel,#17151d));background:var(--mobile-sidebar-surface)!important}
- :root:has(.mooted-app) body.mobile-drawer-open .mooted-app.mooted-app.mooted-app>.server-rail{background:var(--mobile-sidebar-surface)!important}
+ :root:has(.mooted-app) body.mobile-drawer-open .mooted-app.mooted-app.mooted-app{background:var(--ct-sidebar,var(--theme-panel,#17151d))!important}
+ :root:has(.mooted-app) body.mobile-drawer-open .mooted-app.mooted-app.mooted-app>.server-rail{background:var(--ct-sidebar,var(--theme-panel,#17151d))!important}
 }
 
 /* Messages header shares the drawer surface and current theme controls. */
@@ -775,7 +778,7 @@ button.community-sidebar-banner-art{display:block;padding:0;margin:0;border:0;ba
 }
 
 @media(max-width:767px),(max-width:1023px) and (pointer:coarse){
- :root:has(.mooted-app) body .mooted-app .server-rail .server-button>:is(.home-unread-badge,.server-mention-badge){outline:3px solid var(--mobile-sidebar-surface,var(--ct-sidebar,var(--theme-rail,#17151d)))!important;outline-offset:0;border-color:var(--mobile-sidebar-surface,var(--ct-sidebar,var(--theme-rail,#17151d)))!important}
+ :root:has(.mooted-app) body .mooted-app .server-rail .server-button>:is(.home-unread-badge,.server-mention-badge){outline:3px solid var(--ct-sidebar,var(--theme-panel,#17151d))!important;outline-offset:0;border-color:var(--mobile-sidebar-surface,var(--ct-sidebar,var(--theme-rail,#17151d)))!important}
 }
 
 @media(max-width:767px),(max-width:1023px) and (pointer:coarse){

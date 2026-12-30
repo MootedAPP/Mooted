@@ -13,7 +13,8 @@
 .pin-confirm-preview small { display: block; max-height: 70px; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
 .pin-confirm-avatar { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
 .pin-confirm-image { display: block; margin-top: 6px; max-width: 100%; max-height: 100px; border-radius: 6px; }
-.pin-confirm-panel footer { margin-top: 18px; }
+.pin-confirm-panel footer { margin-top: 18px; padding: 0; }
+@media (max-width:767px),(max-width:1023px) and (pointer:coarse) { .pin-confirm-panel .pin-confirm-shortcut { display: none; } }
 .pin-confirm-panel button { border: 0; border-radius: 6px; background: #ffffff1a; color: inherit; cursor: pointer; }
 .pin-confirm-panel header button { display: grid; place-items: center; padding: 5px; background: transparent; }
 .pin-confirm-panel footer button { flex: 1; padding: 10px; font-weight: 650; }

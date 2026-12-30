@@ -119,7 +119,7 @@
 :root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>.profile-local-time+b{margin-top:21px!important}
 :root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>p{margin:0!important;color:var(--profile-theme-text,#eeeaf1)!important;opacity:1!important;font-size:13px}
 :root:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card)>section>p:not(:last-child){margin-bottom:0!important}
-:root[data-theme="light"]:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card):not([style*="--profile-theme-bg"])>section>p{color:#1f1d24!important}
+:root[data-theme="light"]:has(.mooted-app) :is(.note-author-card,.dm-profile-card,.dm-member-profile-card):not(.profile-themed)>section>p{color:#1f1d24!important}
 
 /* Desktop: community name sits on top of the banner (badge + name left, chevron right). */
 @media (min-width:768px) and (pointer:fine){

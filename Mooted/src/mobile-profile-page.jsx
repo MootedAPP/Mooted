@@ -2,7 +2,7 @@
 // Keeping one layout makes every profile sheet look and behave the same.
 import React from 'react';
 import {safeHex} from './safe-colour.js';
-import {profileThemeStyle} from './colour-themes.js';
+import {profileThemeStyle,profileThemeClass} from './colour-themes.js';
 import {NameText} from './name-style.jsx';
 import {StatusText} from './status-text.jsx';
 import {ProfileBadges} from './profile-badge.jsx';
@@ -13,7 +13,7 @@ export function MobileProfilePage({member,self=false,bannerAction=null,controls=
  const status=member.online===false||member.status==='invisible'?'offline':member.status||'online';
  const badge=self?ownMobileBadgeClass(status):mobileBadgeClass(member,status);
  const banner=member.bannerUrl?`url("${member.bannerUrl}") center/cover`:safeHex(member.settings?.accentColor||member.accentColor,'#6757ff');
- return <section className={'mobile-you-page mobile-profile-page'+(frameClass(member)||'')+(className?' '+className:'')} style={profileThemeStyle(member.settings?.profileTheme)}>
+ return <section className={'mobile-you-page mobile-profile-page'+(frameClass(member)||'')+profileThemeClass(member.settings?.profileTheme)+(className?' '+className:'')} style={profileThemeStyle(member.settings?.profileTheme)}>
   <ProfileFrame id={member.decorations?.frame}/>
   <div className="mobile-you-banner" style={{background:banner}}>
    <span className="mobile-you-banner-shade" aria-hidden="true"/>

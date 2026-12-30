@@ -65,7 +65,7 @@
   background-clip: padding-box !important;
 }
 
-:root body:has(.mooted-app) :is(.note-author-card,.community-member-profile,.dm-profile-card,.dm-member-profile-card,.moot-user-card)[style*="--profile-theme-bg"] {
+:root body:has(.mooted-app) :is(.note-author-card,.community-member-profile,.dm-profile-card,.dm-member-profile-card,.moot-user-card).profile-themed {
   border: 2px solid transparent !important;
   background: var(--profile-theme-bg) padding-box, var(--profile-theme-border) border-box !important;
   background-clip: padding-box, border-box !important;

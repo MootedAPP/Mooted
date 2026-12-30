@@ -47,8 +47,8 @@
 
 /* The profile */
 .ps-card{--ps-card:#29282f;--profile-avatar-ring:var(--ps-card);position:relative;box-sizing:border-box;min-width:0;padding:0 18px 20px;border:3px solid transparent;border-radius:18px;background:var(--ps-card)}
-:root[data-theme="light"] .ps-card:not([style*="--profile-theme-bg"]){--ps-card:#fff;box-shadow:0 0 0 1px #d9d5e4}
-.ps-card[style*="--profile-theme-bg"]{--ps-card:var(--profile-theme-top);background:var(--profile-theme-bg) padding-box,var(--profile-theme-border) border-box;color:#fff;box-shadow:none!important}
+:root[data-theme="light"] .ps-card:not(.profile-themed){--ps-card:#fff;box-shadow:0 0 0 1px #d9d5e4}
+.ps-card.profile-themed{--ps-card:var(--profile-theme-top);background:var(--profile-theme-bg) padding-box,var(--profile-theme-border) border-box;color:#fff;box-shadow:none!important}
 .ps-banner{height:124px;margin:0 -18px;border-radius:15px 15px 0 0;background:var(--profile-accent)}
 .ps-face{position:relative;z-index:3;height:50px}
 :root:root body .ps .ps-face>button:not(#_p){position:absolute;top:-48px;left:-5px;display:grid;place-items:center;box-sizing:border-box;width:98px;height:98px;min-height:0!important;margin:0;padding:0;border:5px solid var(--ps-card);border-radius:50%;background:var(--profile-accent)!important;color:#fff!important;font-size:32px!important;font-weight:750;overflow:visible;cursor:pointer;filter:none}
@@ -71,7 +71,7 @@
 .ps-edit{position:relative}
 .ps-edit.is-name{margin-top:4px}
 :root:root body .ps .ps-edit>:is(input,textarea):not(#_p){display:block;box-sizing:border-box;width:100%;height:32px;min-height:0;margin:0;padding:0 9px;border:0!important;border-radius:8px;background:#0000004a!important;color:inherit!important;font:inherit;font-size:14px;outline:2px solid var(--ps-accent)!important;box-shadow:none}
-:root[data-theme="light"]:root body .ps .ps-card:not([style*="--profile-theme-bg"]) .ps-edit>:is(input,textarea):not(#_p){background:#f0eef6!important}
+:root[data-theme="light"]:root body .ps .ps-card:not(.profile-themed) .ps-edit>:is(input,textarea):not(#_p){background:#f0eef6!important}
 :root:root body .ps .ps-edit.is-name>input:not(#_p){height:33px;font-size:20px;font-weight:750}
 :root:root body .ps .ps-edit.is-bio>textarea:not(#_p){height:112px;padding:9px 40px 9px 10px;line-height:20px;resize:vertical}
 :root:root body .ps .ps-edit>.emoji-field-button:not(#_p){position:absolute;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;min-height:0!important;margin:0;padding:0;border:0;border-radius:7px;background:none!important;color:inherit!important;cursor:pointer}
@@ -94,7 +94,7 @@
 :root:root body .ps .ps-tags>.profile-badges:not(#_p){margin:0!important}
 .ps-panels{position:relative;z-index:3;display:grid;gap:8px;margin-top:16px}
 .ps-panel{min-width:0;padding:13px 14px;border-radius:14px;background:color-mix(in srgb,currentColor 6%,transparent)}
-.ps-card[style*="--profile-theme-bg"] .ps-panel{background:var(--profile-theme-panel)}
+.ps-card.profile-themed .ps-panel{background:var(--profile-theme-panel)}
 :root:root body .ps .ps-panel h3:not(#_p){margin:0;font-size:13px!important;line-height:20px}
 :root:root body .ps .ps-panel :is(p,.profile-local-time>span):not(#_p){margin:0;font-size:14px!important;line-height:20px;color:inherit!important;overflow-wrap:anywhere}
 :root:root body .ps .ps-text.is-bio:not(#_p){display:flex;align-items:flex-start;width:calc(100% + 12px);margin-top:2px;padding:3px 6px}
@@ -146,9 +146,9 @@
 .ps-handle>.ps-text>svg{position:absolute;right:-9px}
 :root:root body .ps .ps-handle>.ps-text:not(#_p):is(:hover,:focus-visible){z-index:1}
 :root:root body .ps .ps-face>.profile-status-bubble:not(#_p){border:0;background:color-mix(in srgb,var(--ps-card) 86%,#fff)!important;color:inherit!important}
-:root[data-theme="light"]:root body .ps .ps-card:not([style*="--profile-theme-bg"]) .profile-status-bubble:not(#_p){background:#2b2833!important}
+:root[data-theme="light"]:root body .ps .ps-card:not(.profile-themed) .profile-status-bubble:not(#_p){background:#2b2833!important}
 :root:root body .ps :is(*,h3,b,p,button,input,textarea,span,small):not(#_p):not(.ps-name-art *):not(.is-name *):not(.is-nameplate *):not(.ps-sheet *){font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
-:root[data-theme="light"]:root body .ps .ps-card:not([style*="--profile-theme-bg"]) .is-name .ps-shown:not(#_p),:root[data-theme="light"]:root body .ps .ps-name-art:not(#_p){color:#241f30!important}
+:root[data-theme="light"]:root body .ps .ps-card:not(.profile-themed) .is-name .ps-shown:not(#_p),:root[data-theme="light"]:root body .ps .ps-name-art:not(#_p){color:#241f30!important}
 @media(max-width:767px),(max-width:1023px) and (pointer:coarse){.ps{margin-top:-14px}}
 :root:root .ps .profile-status-bubble:before,:root:root .ps .profile-status-bubble:after{content:none!important;display:none!important}
 /* Effects step back while you type, so they never cover the words */
@@ -159,12 +159,12 @@
 .ps-card.has-mdec-frame{margin-top:16px}
 @media(max-width:767px),(max-width:1023px) and (pointer:coarse){.ps-card{max-width:none}.ps-card.has-mdec-frame{margin:22px 8px 14px;width:auto}}
 /* A themed card is dark in light mode too, so its words stay light */
-:root[data-theme="light"]:root body:not(#_l):not(#_m) .ps .ps-card[style*="--profile-theme-bg"] :is(.ps-shown,.ps-shown *,.server-tag-trigger,.server-tag-trigger>span,.profile-time-actions>button,.ps-link,.ps-pill,.profile-local-time>span):not(#_p){color:#fff!important}
-:root[data-theme="light"]:root body:not(#_l):not(#_m) .ps .ps-card[style*="--profile-theme-bg"] :is(.is-empty .ps-shown,.ps-handle .ps-shown,h3,section>b,.profile-time-editor>b,small):not(#_p){color:#ffffffb3!important}
+:root[data-theme="light"]:root body:not(#_l):not(#_m) .ps .ps-card.profile-themed :is(.ps-shown,.ps-shown *,.server-tag-trigger,.server-tag-trigger>span,.profile-time-actions>button,.ps-link,.ps-pill,.profile-local-time>span):not(#_p){color:#fff!important}
+:root[data-theme="light"]:root body:not(#_l):not(#_m) .ps .ps-card.profile-themed :is(.is-empty .ps-shown,.ps-handle .ps-shown,h3,section>b,.profile-time-editor>b,small):not(#_p){color:#ffffffb3!important}
 /* Room to scroll clear of the save bar */
 .profile-settings.has-unsaved-changes>.ps{padding-bottom:96px}
 .ps-badges-popout{position:absolute;z-index:2;top:calc(100% + 8px);left:0;right:0;border-radius:16px;background:color-mix(in srgb,var(--ps-card) 88%,#fff);box-shadow:0 0 0 1px #ffffff1f,0 18px 44px #0009;animation:ps-pop .14s ease-out}
-:root[data-theme="light"] .ps-card:not([style*="--profile-theme-bg"]) .ps-badges-popout{background:#fff;box-shadow:0 0 0 1px #d9d5e4,0 18px 44px #241f3033}
+:root[data-theme="light"] .ps-card:not(.profile-themed) .ps-badges-popout{background:#fff;box-shadow:0 0 0 1px #d9d5e4,0 18px 44px #241f3033}
 :root:root body .ps .ps-badges-popout>.badge-settings:not(#_p){margin:0!important;border:0!important;background:none!important}
 @keyframes ps-pop{from{opacity:0;transform:translateY(-6px)}}
 
@@ -220,7 +220,7 @@
 .is-window>.ps-main{min-width:0;min-height:0;box-sizing:border-box;padding:28px}
 .ps-window.is-framed .ps-main{padding:42px 40px}
 .ps-sheet{--ps-sheet:var(--ct-raised,var(--theme-panel-alt,#29282f));--fpb-line:color-mix(in srgb,currentColor 10%,transparent);--fpb-card:color-mix(in srgb,currentColor 5%,transparent);--fpb-soft:color-mix(in srgb,currentColor 66%,transparent);position:relative;display:grid;grid-template-columns:372px minmax(0,1fr);box-sizing:border-box;height:100%;padding-left:32px;overflow:hidden;border:1px solid var(--fpb-line);border-radius:22px;background:var(--ps-sheet)}
-.ps-sheet[style*="--profile-theme-bg"]{--ps-sheet:var(--profile-theme-top);border-color:transparent;background:var(--profile-theme-bg) padding-box,var(--profile-theme-border) border-box;color:#fff}
+.ps-sheet.profile-themed{--ps-sheet:var(--profile-theme-top);border-color:transparent;background:var(--profile-theme-bg) padding-box,var(--profile-theme-border) border-box;color:#fff}
 .ps-sheet>:is(.ps-card,.ps-board){position:relative;min-width:0;min-height:0}
 .ps-sheet>.ps-card.ps-card.ps-card{--ps-card:color-mix(in srgb,currentColor 3%,var(--ps-sheet));margin:32px 0 0;padding:0 24px 28px;overflow:hidden auto;border:0;border-radius:18px 18px 0 0;background:color-mix(in srgb,currentColor 3%,transparent);box-shadow:none!important}
 .ps-sheet .ps-banner{height:148px;margin:0 -24px;border-radius:0}
@@ -249,7 +249,7 @@
 .ps-sheet .ps-status.is-online{background:var(--fri-status-online,#2fbf71)}
 :root:root body .ps .ps-sheet :is(button,input,textarea):not(#_p){font-family:inherit}
 .ps-sheet .ps-text.is-name>svg{position:absolute;right:-12px}
-:root[data-theme]:root body:not(#_l):not(#_m):not(#_n):not(#_o):not(#_q) .ps-sheet[style*="--profile-theme-bg"] .ps-badges-popout{background:color-mix(in srgb,var(--profile-theme-top) 88%,#fff)!important}
+:root[data-theme]:root body:not(#_l):not(#_m):not(#_n):not(#_o):not(#_q) .ps-sheet.profile-themed .ps-badges-popout{background:color-mix(in srgb,var(--profile-theme-top) 88%,#fff)!important}
 :root[data-theme]:root body:not(#_l):not(#_m):not(#_n):not(#_o):not(#_q) .ps-sheet .ps-badges-popout>.badge-settings{background:none!important}
 /* Effects show in full while you pick them on the left, and step back when you come over to edit */
 @media(hover:hover){.ps-sheet:hover>mdec-l.mdec-scene{opacity:.3!important}}

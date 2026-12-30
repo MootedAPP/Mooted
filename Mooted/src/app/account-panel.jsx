@@ -10,7 +10,7 @@ import {NameText} from '../name-style.jsx';
 import {AccountSwitcher} from '../account-switcher.jsx';
 import {ActivityLine, ActivityCard, useActivity} from '../rich-presence.jsx';
 import {ServerTag} from '../server-tags.jsx';
-import {profileThemeStyle} from '../colour-themes.js';
+import {profileThemeStyle,profileThemeClass} from '../colour-themes.js';
 import {HoverBackground} from '../animated-media.jsx';
 import {ProfileBadges} from '../profile-badge.jsx';
 import {ProfileBio} from '../profile-bio.jsx';
@@ -162,7 +162,7 @@ export function BottomAccountPanel({
         <AccountTooltip label="User settings" shortcut="settings" bindings={user?.settings?.shortcuts}/>
       </button>
       {open && (
-        <div role="dialog" aria-label="Your profile and account" className={"moot-user-card"+frameClass(user)} style={{ "--profile-accent": safeHex(user.settings?.accentColor, "#625bea"),...profileThemeStyle(user.settings?.profileTheme) }}>
+        <div role="dialog" aria-label="Your profile and account" className={"moot-user-card"+frameClass(user)+profileThemeClass(user.settings?.profileTheme)} style={{ "--profile-accent": safeHex(user.settings?.accentColor, "#625bea"),...profileThemeStyle(user.settings?.profileTheme) }}>
           <ProfileEffect id={user.decorations?.effect}/><ProfileFrame id={user.decorations?.frame}/>
           <HoverBackground className={`moot-user-banner${user.bannerUrl ? " has-banner" : ""}`} src={user.bannerUrl} playAnimation style={url=>url ? { "--account-banner": `url("${url}")` } : undefined}/>
           <UserAvatar user={user} className="moot-user-avatar profile-full-trigger" playAnimation presence decorationLive role="button" tabIndex={0} aria-label="View your full profile" onClick={()=>{setOpen(false);window.dispatchEvent(new CustomEvent('mooted-open-full-profile',{detail:{member:{...user,self:true}}}))}} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setOpen(false);window.dispatchEvent(new CustomEvent('mooted-open-full-profile',{detail:{member:{...user,self:true}}}))}}}/>

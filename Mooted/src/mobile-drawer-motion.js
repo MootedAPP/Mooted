@@ -72,19 +72,23 @@ export function createDrawerMotion(doc, { drawerWanted, youBarHidden }) {
     finish();
     const app = doc.querySelector('.mooted-app');
     if (!app) return false;
-    body.classList.add(DRAWER_MOTION_CLASS, 'mobile-drawer-open');
     const content = [...app.querySelectorAll(CONTENT)], panels = [...app.querySelectorAll(DRAWER)];
     if (!content.length || !panels.length) { body.classList.remove(DRAWER_MOTION_CLASS, DRAWER_HIDES_YOU_CLASS); body.classList.toggle('mobile-drawer-open', Boolean(drawerWanted())); return false; }
     const hidesYou = Boolean(youBarHidden?.());
     const youBar = hidesYou ? doc.querySelector('body > .mobile-you-bar') : null;
+    // Everything that measures comes before the class changes. The other way round, the page is worked out twice.
+    const width = app.clientWidth || view.innerWidth || 375;
+    for (const element of [...content, ...panels, ...(youBar ? [youBar] : [])]) {
+      for (const animation of element.getAnimations?.() || []) { try { animation.finish(); } catch {} } // e.g. a tab fade still running
+    }
+    body.classList.add(DRAWER_MOTION_CLASS, 'mobile-drawer-open');
     body.classList.toggle(DRAWER_HIDES_YOU_CLASS, Boolean(youBar));
     // Fullscreen chat views use chat mode: the floating pill composer, chat text sizes and the back button.
     // Add it at the start of the slide so a swipe preview shows the final look, not a restyle at the end.
     if (hidesYou) body.classList.add('mobile-chat-mode');
     const drawer = panels;
-    run = { content, drawer, youBar, width: app.clientWidth || view.innerWidth || 375, progress: p, animations: [], drag: [], timer: 0, done: null };
+    run = { content, drawer, youBar, width, progress: p, animations: [], drag: [], timer: 0, done: null };
     for (const element of [...content, ...drawer, ...(youBar ? [youBar] : [])]) {
-      for (const animation of element.getAnimations?.() || []) { try { animation.finish(); } catch {} } // e.g. a tab fade still running
       element.style.setProperty('will-change', 'transform');
     }
     run.drag = [...content.map(element => scrub(element, contentTransform, run.width)), ...drawer.map(element => scrub(element, drawerTransform, run.width)), ...(youBar ? [scrub(youBar, youBarTransform, run.width)] : [])];

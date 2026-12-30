@@ -11,7 +11,7 @@ import {useServerSearch, ServerSearchBox, ServerSearchResults} from '../server-s
 import {setPendingJump, takePendingJump, flashMessage} from '../message-jump.js';
 import {useQuickReply} from '../quick-reply.js';
 import {prepareOutgoing} from '../chat-prefs.js';
-import {useMobileAppSheet} from '../mobile-app-sheet.jsx';
+import {MobileAppSheet, useMobileAppSheet} from '../mobile-app-sheet.jsx';
 import {blurComposerKeyboard, closeKeyboardBeforePicker} from '../mobile-picker-handoff.js';
 import {useChannelDraft, useDraft, useDraftReply} from '../channel-draft.js';
 import {EmojiText} from '../emoji-text.jsx';
@@ -938,7 +938,7 @@ export function CommunityView({
     const dismiss = (event) => {
       if (
         pinnedOpen &&
-        !event.target.closest('.community-pins-panel,.pin-confirm-layer,[title="Pinned messages"]')
+        !event.target.closest('.community-pins-panel,.mobile-app-sheet-pins,.pin-confirm-layer,[title="Pinned messages"]')
       )
         setPinnedOpen(false);
     };
@@ -1294,7 +1294,7 @@ export function CommunityView({
                 <i className="channel-private-lock" aria-label="Private channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M7 8V6a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h1Zm2 0h6V6a3 3 0 0 0-6 0v2Z"/></svg></i>
               )}
             </span>
-            {channel?.name || "general"}
+            <span className="community-channel-header-name">{channel?.name || "general"}</span>
           <button type="button" className="mobile-channel-members-trigger" aria-label={`Open member list for ${channel?.name || 'general'}`} aria-expanded={membersOpen} onClick={()=>{search.close();setMobileMemberTab('members');setMembersOpen(true)}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
           </b>
           {channel?.topic ? (
@@ -1341,7 +1341,7 @@ export function CommunityView({
           <button type="button" onClick={jumpToPresent}>Jump to Present</button>
         </div>}
         {pinsPresent && (
-          <div className="community-pins-panel pin-popout-fade" data-closing={pinnedOpen?undefined:true} inert={!pinnedOpen} role="dialog" aria-label="Pinned messages">
+          <MobileAppSheet title="Pinned messages" kind="pins" header={false} onClose={()=>setPinnedOpen(false)}><div className="community-pins-panel pin-popout-fade" data-closing={pinnedOpen?undefined:true} inert={!pinnedOpen} role="dialog" aria-label="Pinned messages">
             <header>
               <Pin />
               <b>Pinned Messages</b>
@@ -1374,7 +1374,7 @@ export function CommunityView({
             ) : (
               <PinsEmpty where="channel" />
             )}
-          </div>
+          </div></MobileAppSheet>
         )}
         <div className="community-messages" ref={attachMessagesList}>
           {historyLoadingDirection === "older" && (

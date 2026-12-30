@@ -1308,7 +1308,8 @@ export function MootedApp() {
       ".community-pins-panel",
       ".community-search-panel",
       ".image-context-menu",
-      ".reaction-hover-card",
+      // Every reaction has a card, hidden until the mouse is on it.
+      "button:hover>.reaction-hover-card",
       ".pinned-notes-panel",
     ].join(",");
     let frame = 0, popupsOpen = false;
@@ -1316,7 +1317,8 @@ export function MootedApp() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         // Runs for every DOM change and scroll frame: skip the layout reads unless a popup is open.
-        const popups = document.querySelectorAll(selector);
+        // Slide-up sheets place themselves, so they are left out before anything is measured.
+        const popups = [...document.querySelectorAll(selector)].filter(element => !element.closest(".mobile-message-action-sheet,.mobile-channel-action-sheet,.mobile-profile-sheet,.mobile-community-sheet,[data-phone-popup],.mobile-picker-dock,.mobile-app-sheet"));
         popupsOpen = popups.length > 0;
         if (!popupsOpen) return;
         const app = document.querySelector(".mooted-app"),
@@ -1325,7 +1327,7 @@ export function MootedApp() {
               ? app.getBoundingClientRect().width / app.offsetWidth
               : 1;
         popups.forEach((element) => {
-          if (!element.getClientRects().length || element.closest(".mobile-message-action-sheet,.mobile-channel-action-sheet,.mobile-profile-sheet,.mobile-community-sheet,[data-phone-popup],.mobile-picker-dock")) return;
+          if (!element.getClientRects().length) return;
           element.style.translate = "";
           const rect = element.getBoundingClientRect(),
             margin = 8;

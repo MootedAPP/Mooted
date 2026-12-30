@@ -13,7 +13,7 @@
  :root body [data-phone-popup]:not(#_s) input:not([type=range],[type=checkbox],[type=radio]){min-height:44px!important;font-size:16px!important}
 
  /* A menu that lives inside a bar is lifted above the rest of the page together with that bar. */
- :root body .mooted-app :is(.community-channel-header,.dm-view>header,.community-composer-area,.community-composer):has([data-phone-popup]):not(#_s){z-index:1100061!important}
+ :root body .mooted-app :is(.community-channel-header,.dm-view>header,.community-composer-area,.community-composer):has([data-phone-popup]):not(#_s):not(#_t):not(#_u):not(#_v){z-index:1100061!important}
 
  /* Built-in dialogs */
  :root body dialog:is(.dm-friend-dialog,.case-dialog,.data-request-dialog,.website-verification-dialog)[open]:not(#_s){position:fixed!important;inset:auto 0 0!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;max-height:calc(100dvh - 48px - env(safe-area-inset-top))!important;margin:0!important;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important;border-width:1px 0 0!important;border-radius:20px 20px 0 0!important;transform:none!important}

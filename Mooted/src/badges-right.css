@@ -5,7 +5,7 @@
 
 /* The blue badges need a dark background to be seen; it takes a tint from the profile's own colours. */
 :root:root:root body .profile-badges.profile-badges:not(#_p):not(#_q){border-color:#ffffff14!important;background:color-mix(in srgb,var(--profile-theme-top,#2c2934) 66%,#0e0c13)!important}
-:root[data-theme="light"]:root:root body .profile-badges.profile-badges:not(#_p):not(#_q):not([style*="--profile-theme"] *){border-color:#00000012!important;background:#00000009!important}
+:root[data-theme="light"]:root:root body .profile-badges.profile-badges:not(#_p):not(#_q):not(.profile-themed *){border-color:#00000012!important;background:#00000009!important}
 
 /* Small profile cards: badges sit right beside the username, so a long name or a server tag never pushes them onto a row of their own. */
 :root:root:root body .mini-username-row:not(#_p){display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px 8px!important;max-width:100%}

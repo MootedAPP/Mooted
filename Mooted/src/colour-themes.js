@@ -62,3 +62,6 @@ export function profileThemeStyle(value){
  const shade=(hex,amount)=>{const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),max=Math.max(...rgb),depth=max?(max-Math.min(...rgb))/max:0,more=depth&&depth<.62?Math.min(.62,depth*1.8)/depth:1;return 'rgb('+rgb.map(c=>Math.round((max-(max-c)*more)*amount)).join(' ')+')'};
  return {'--profile-theme-bg':'linear-gradient(180deg,'+shade(t.primary,.32)+' 0%,'+shade(t.primary,.32)+' 25%,'+shade(t.secondary,.42)+' 100%)','--profile-theme-top':shade(t.primary,.32),'--profile-theme-border':'linear-gradient(180deg,'+t.primary+' 0%,'+t.secondary+' 100%)','--profile-theme-bg-end':shade(t.secondary,.42),'--profile-theme-panel':'rgb(0 0 0 / 24%)','--profile-accent':t.primary,'--profile-theme-text':'#fff','--profile-theme-muted':'#c5c9d3'}
 }
+// Goes on every element that gets profileThemeStyle. Style rules look for this class: looking for the inline style
+// instead makes the browser restyle a whole view each time any inline style on it changes.
+export const profileThemeClass=value=>PROFILE_THEMES_ENABLED&&normaliseProfileTheme(value).enabled?' profile-themed':'';

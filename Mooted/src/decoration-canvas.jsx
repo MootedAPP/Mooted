@@ -13,7 +13,9 @@ const STILL = 8.2, MAX_PIXELS = 900000;
 const PACES = [[40, 1], [30, .8], [20, .6]];
 const ROW = 'button,a,article,li,[role=button],[role=listitem],.community-member-list-item,.has-mdec-np,.account-strip';
 const running = new Set();
-let frame = 0, last = 0, before = 0, pace = 0, gaps = 0, counted = 0;
+// The most of each second that drawing may use, so taps and scrolling always have room, even on a slow phone.
+const SHARE = .2, SLOWEST = 125;
+let frame = 0, last = 0, before = 0, pace = 0, gaps = 0, counted = 0, cost = 0;
 function tick(now) {
   frame = running.size ? requestAnimationFrame(tick) : 0;
   const gap = now - before;
@@ -24,12 +26,17 @@ function tick(now) {
     if (gaps / counted > 26 && pace < PACES.length - 1) pace += 1;
     gaps = counted = 0;
   }
-  if (now - last < 1000 / PACES[pace][0] - 4) return;
+  if (now - last < Math.max(1000 / PACES[pace][0], Math.min(SLOWEST, cost / SHARE)) - 4) return;
+  // Nothing is drawn while the phone's screens slide; the picture carries on when they stop.
+  if (document.body.classList.contains('m3-drawer-motion')) return;
   last = now;
+  const began = performance.now();
   for (const draw of running) draw(now);
+  // A single slow drawing (the first one prepares its pieces) counts for little; steady slow drawing counts in full.
+  cost += (Math.min(performance.now() - began, 60) - cost) * .2;
 }
 export const run = draw => {
-  if (!running.size) pace = gaps = counted = 0; // everything was closed, so the next profile starts at full quality
+  if (!running.size) pace = gaps = counted = cost = 0; // everything was closed, so the next profile starts at full quality
   running.add(draw); frame ||= requestAnimationFrame(tick); return () => running.delete(draw);
 };
 
@@ -59,7 +66,9 @@ export function Painting({kind, id, live, className, corner}) {
     };
     // offsetWidth ignores zoom and entrance animations, so the picture never starts out squashed.
     const size = () => { const next = [canvas.offsetWidth, canvas.offsetHeight]; if (next[0] === width && next[1] === height) return; [width, height] = next; draw(); };
-    size(); update();
+    // The observer reports the first size before anything is shown, without measuring the page a second time.
+    if (typeof ResizeObserver === 'undefined') size();
+    update();
     const sizes = new ResizeObserver(size), view = new IntersectionObserver(entries => { seen = entries.at(-1).isIntersecting; update(); });
     sizes.observe(canvas); view.observe(canvas);
     const mode = new MutationObserver(update); mode.observe(document.documentElement, {attributes: true, attributeFilter: ['class']});

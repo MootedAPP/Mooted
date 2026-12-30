@@ -44,4 +44,4 @@
 :root body:has(.mooted-app) .dm-person-panel.dm-person-panel .dm-person-avatar>.dm-avatar>i:not(.status-typing):not(._){width:20px!important;height:20px!important;right:0!important;bottom:0!important}
 :root[data-theme="light"] .dm-view.dm-view>header>button.dm-header-icon.active{color:var(--theme-text,#1d1b22)!important;background:var(--ct-selected,var(--theme-hover,#e2dfe9))!important}
 /* On a themed profile the ring around the picture and its status is the theme's top colour. */
-:root body:has(.mooted-app) .dm-person-panel[style*="--profile-theme-top"] .dm-person-avatar>.dm-avatar>i:not(.status-typing):not(._):not(#_p){border-color:var(--profile-theme-top)!important}
+:root body:has(.mooted-app) .dm-person-panel.profile-themed .dm-person-avatar>.dm-avatar>i:not(.status-typing):not(._):not(#_p){border-color:var(--profile-theme-top)!important}
