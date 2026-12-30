@@ -22,6 +22,15 @@ assert.equal(classes.get('mobile-keyboard-open'),false);
 assert.equal(styles.get('--mobile-top'),'0px');
 assert.equal(styles.get('--mobile-height'),'800px');
 assert.equal(win.scrollY,0,'Recover after keyboard dismissal without moving the chat scroller');
+// Android Back hides the keyboard but can leave the field focused: deselect it when the keyboard is gone.
+let blurred=0;
+const field={matches:()=>true,blur:()=>{blurred++;field.matches=()=>false}};
+doc.activeElement=field;
+viewport.height=600;viewport.offsetTop=0;viewport.fire('resize');
+assert.equal(classes.get('mobile-keyboard-open'),true,'Keyboard opening while the field is focused');
+viewport.height=800;viewport.fire('resize');
+assert.equal(classes.get('mobile-keyboard-open'),false);
+assert.equal(blurred,1,'Deselect the text box when the keyboard closes while it stays focused');
 cleanup();assert.equal(styles.size,0);
 // Installed iPhone apps must not inherit a shorter, stale Safari viewport.
 win.navigator={standalone:true};viewport.height=700;win.innerHeight=852;win.scrollY=40;

@@ -14,9 +14,13 @@ export function installMobileViewport(win,doc){
   if(Math.abs(win.innerWidth-width)>80){baseline=0;keyboard=false;width=win.innerWidth}
   const focused=!!doc.activeElement?.matches('textarea,input:not([type=checkbox]):not([type=radio]),[contenteditable=true]');
   // Read no layout property here: focus and keyboard resize events must not force a full reflow of the chat.
+  const wasOpen=keyboard;
   const geometry=mobileViewportGeometry({height:viewport?.height,innerHeight:win.innerHeight,offsetTop:viewport?.offsetTop,scale:viewport?.scale,baseline,focused,wasKeyboardOpen:keyboard});
   if(!geometry)return;
   baseline=geometry.baseline;keyboard=geometry.keyboard;
+  // Android's Back button hides the keyboard but leaves the text box selected, with its focus border and no caret.
+  // Deselect it once the keyboard is gone, unless the app moved focus on purpose.
+  if(wasOpen&&!keyboard&&focused&&doc.activeElement?.blur)doc.activeElement.blur();
   // Keep the whole shell (chat header, messages, composer) inside the part of the screen the keyboard leaves visible.
   // Home-screen WebKit can retain Safari's shorter visualViewport after launch, so CSS dynamic viewport units describe
   // the standalone window correctly while no keyboard is open. While typing, the shell fits the visible area and its

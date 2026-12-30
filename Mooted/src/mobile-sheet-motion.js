@@ -232,6 +232,7 @@ function slide(panel, opening, timing, from = 0) {
 
 // Last position seen before a tap/tap-close removed a sheet. A removed element can no longer be measured.
 const offsetSnapshots = new WeakMap();
+const openShades = new Set();
 function visibleOffset(element) {
   try {
     const style = getComputedStyle(element);
@@ -250,8 +251,10 @@ function visibleOffset(element) {
 }
 function rememberOffsets() {
   if (!isMobile()) return;
-  for (const shade of document.querySelectorAll('[data-m3-open]')) {
-    if (shade.hasAttribute('data-m3-ghost')) continue;
+  // Called on every tap and key press: keep the open sheets in a set instead of scanning the whole page.
+  if (!openShades.size) return;
+  for (const shade of openShades) {
+    if (!shade.isConnected || !shade.hasAttribute('data-m3-open')) { openShades.delete(shade); continue; }
     const panel = panelOf(shade);
     if (!panel) continue;
     const offset = visibleOffset(panel);
@@ -315,6 +318,7 @@ function raiseAbove(shade) {
 function animateOpen(shade) {
   if (shade.hasAttribute('data-m3-open') || skipShade(shade) || !isMobile()) return;
   shade.setAttribute('data-m3-open', '');
+  openShades.add(shade);
   raiseAbove(shade);
   const panel = panelOf(shade);
   if (panel) panel.setAttribute('data-m3-motion', '');
@@ -389,6 +393,7 @@ function coversNavigation(element) {
 const POPUPS = '[role=dialog],[role=alertdialog],[role=menu],[role=listbox],dialog[open],.server-context-menu,[data-phone-popup]';
 function popupUnderBar() {
   if (document.querySelector('[data-phone-popup]:not([data-phone-popup-ghost])')) return true;
+  if (!document.querySelector(POPUPS)) return false;
   return [.2, .5, .8].some(x => document.elementsFromPoint(window.innerWidth * x, window.innerHeight - 30)
     .some(node => { const popup = node.closest(POPUPS); return popup && !popup.closest(GHOST) && !popup.closest('.mobile-bottom-navigation,.mobile-you-bar'); }));
 }
@@ -403,15 +408,22 @@ function updateNavigation() {
   // Some popups (e.g. the member sheet) open and close by class changes deep in the app, which the
   // observer doesn't watch; re-check now and then while one is open.
   clearInterval(navPoll);
-  navPoll = open ? setInterval(updateNavigation, 400) : null;
+  navPoll = open ? setInterval(scheduleNavigation, 400) : null;
   document.body.classList.toggle('m3-popup-open', open);
   for (const nav of navBars()) {
     nav.inert = open;
     for (const animation of nav.getAnimations?.() || []) { try { animation.cancel(); } catch {} }
     nav.style.opacity = open ? '0' : '';
     if (reducedMotion()) continue;
-    try { nav.animate(open ? [{opacity: 1}, {opacity: 0}] : [{opacity: 0}, {opacity: 1}], {duration: open ? 160 : 220, easing: 'ease-out'}); } catch {}
+    try { nav.animate(open ? [{opacity: 1}, {opacity: 0}] : [{opacity: 0}, {opacity: 1}], {duration: open ? 160 : 210, easing: 'ease-out'}); } catch {}
   }
+}
+// Several body classes can change in one frame (keyboard, dock handoff, drawer motion): check once per frame.
+let navFrame = 0;
+function scheduleNavigation() {
+  if (navFrame) return;
+  const schedule = window.requestAnimationFrame || (callback => setTimeout(callback, 0));
+  navFrame = schedule(() => { navFrame = 0; updateNavigation(); });
 }
 
 const relevant = node => node instanceof Element && (node.matches(`${LAYERS},${POPUPS},.mobile-bottom-navigation,.mobile-you-bar`) || Boolean(node.querySelector(`${LAYERS},${POPUPS}`)));
@@ -479,6 +491,7 @@ export function installMobileSheetMotion() {
     shades.push(...root.querySelectorAll(SHADES));
     for (const shade of shades) {
       if (skipShade(shade)) continue;
+      if (shade.hasAttribute('data-m3-open')) openShades.add(shade);
       convert(shade);
       animateOpen(shade);
     }
@@ -507,13 +520,14 @@ export function installMobileSheetMotion() {
       }
     }
     if (scrolled.size) forgetDetached(); // after animateClose has copied their scroll positions
-    if (check) updateNavigation();
+    for (const shade of openShades) if (!shade.isConnected) openShades.delete(shade);
+    if (check) scheduleNavigation();
   });
   observer.observe(document.body, {childList: true, subtree: true});
   // Body classes (chat mode, keyboard, drawer) change which layers are visible.
-  new MutationObserver(updateNavigation).observe(document.body, {attributes: true, attributeFilter: ['class']});
-  mobileQuery?.addEventListener?.('change', updateNavigation);
+  new MutationObserver(scheduleNavigation).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  mobileQuery?.addEventListener?.('change', scheduleNavigation);
   // Taps open most popups; catch the ones that appear through a class change.
-  document.addEventListener('click', () => { if (isMobile()) { setTimeout(updateNavigation, 0); setTimeout(updateNavigation, 300); } }, true);
-  window.addEventListener('resize', updateNavigation);
+  document.addEventListener('click', () => { if (isMobile()) { setTimeout(scheduleNavigation, 0); setTimeout(scheduleNavigation, 300); } }, true);
+  window.addEventListener('resize', scheduleNavigation);
 }

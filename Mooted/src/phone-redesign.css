@@ -1208,5 +1208,29 @@
   position:static!important;inset:auto!important;z-index:auto!important;transform:none!important;translate:none!important;zoom:1!important;scale:1!important;
   width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
   margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+
+ /* ===== Phone speed: keep the tints without backdrop blur on fixed bars and sheets ===== */
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app>.mobile-navigation-toggle{
+  background:color-mix(in srgb,var(--mr-bg) 94%,transparent)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mooted-app :is(.community-view>.community-channel-header,.dm-view>header,.notes-header){
+  background:var(--mr-bg)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-you-page .mobile-you-settings,
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-profile-sheet>.mobile-profile-dismiss{
+  background:#0f0d16d9!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .mobile-status-shade{
+  background:#000000a6!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .server-channel-scroll .server-title-row.has-banner>.server-scrolled-header,
+ :root body.has-mooted-app:not(#_phone_r1):not(#_phone_r2):not(#_phone_r3) .server-channel-scroll .server-title-row.has-banner>.server-scrolled-header::before{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
  }
 }

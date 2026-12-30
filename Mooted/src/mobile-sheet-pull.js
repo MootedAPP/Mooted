@@ -218,6 +218,19 @@ export function installMobileSheetPull() {
   let drag = null;
   let suppressClick = false;
   let suppressTimer = 0;
+  let moveListening = false;
+  // A non-passive touchmove listener anywhere on the document makes every scroll wait for JavaScript.
+  // Attach it only for a touch that starts on a pullable sheet, and remove it as soon as that gesture scrolls or ends.
+  const listenForMove = () => {
+    if (moveListening) return;
+    moveListening = true;
+    document.addEventListener('touchmove', move, {passive: false, capture: true});
+  };
+  const stopListeningForMove = () => {
+    if (!moveListening) return;
+    moveListening = false;
+    document.removeEventListener('touchmove', move, {passive: false, capture: true});
+  };
 
   const suppressNextClick = () => {
     suppressClick = true;
@@ -236,6 +249,7 @@ export function installMobileSheetPull() {
   const cancelDrag = restore => {
     const current = drag;
     drag = null;
+    stopListeningForMove();
     if (!current) return;
     current.panel.removeAttribute('data-sheet-dragging');
     if (current.axis !== 'y') return;
@@ -276,6 +290,7 @@ export function installMobileSheetPull() {
       deferred,
       prior: {value: panel.style.getPropertyValue('translate'), priority: panel.style.getPropertyPriority('translate')},
     };
+    listenForMove();
   };
 
   const move = event => {
@@ -311,6 +326,7 @@ export function installMobileSheetPull() {
       // Upward or sideways movement stays with the page.
       if (dy <= DEAD_ZONE || Math.abs(dx) * 1.15 > dy || !drag.panel.isConnected) {
         drag = null;
+        stopListeningForMove();
         return;
       }
       drag.axis = 'y';
@@ -332,6 +348,7 @@ export function installMobileSheetPull() {
     const touch = touchById(event.changedTouches, current.id);
     if (!touch) return;
     drag = null;
+    stopListeningForMove();
     current.panel.removeAttribute('data-sheet-dragging');
     if (current.axis !== 'y') return;
     const distance = Math.max(0, touch.clientY - current.y - DEAD_ZONE);
@@ -358,7 +375,6 @@ export function installMobileSheetPull() {
   };
 
   document.addEventListener('touchstart', start, {passive: true, capture: true});
-  document.addEventListener('touchmove', move, {passive: false, capture: true});
   document.addEventListener('touchend', finish, {passive: true, capture: true});
   document.addEventListener('touchcancel', cancel, {passive: true, capture: true});
   document.addEventListener('click', onClick, true);

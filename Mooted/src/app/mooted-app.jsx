@@ -1307,13 +1307,14 @@ export function MootedApp() {
       ".reaction-hover-card",
       ".pinned-notes-panel",
     ].join(",");
-    let frame = 0;
+    let frame = 0, popupsOpen = false;
     const clamp = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         // Runs for every DOM change and scroll frame: skip the layout reads unless a popup is open.
         const popups = document.querySelectorAll(selector);
-        if (!popups.length) return;
+        popupsOpen = popups.length > 0;
+        if (!popupsOpen) return;
         const app = document.querySelector(".mooted-app"),
           scale =
             app && app.offsetWidth
@@ -1349,13 +1350,18 @@ export function MootedApp() {
     };
     const observer = new MutationObserver(clamp);
     observer.observe(document.body, { childList: true, subtree: true });
+    // A tap can open or close a menu by changing classes only; check once after it.
+    const afterClick = () => clamp();
+    const onScroll = () => { if (popupsOpen) clamp(); };
+    document.addEventListener("click", afterClick, true);
     window.addEventListener("resize", clamp);
-    window.addEventListener("scroll", clamp, true);
+    window.addEventListener("scroll", onScroll, true);
     clamp();
     return () => {
       observer.disconnect();
+      document.removeEventListener("click", afterClick, true);
       window.removeEventListener("resize", clamp);
-      window.removeEventListener("scroll", clamp, true);
+      window.removeEventListener("scroll", onScroll, true);
       cancelAnimationFrame(frame);
     };
   }, []);
