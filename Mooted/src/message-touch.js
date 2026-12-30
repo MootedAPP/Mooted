@@ -1,4 +1,4 @@
-// Touch on chat messages (phones): tap shows the three dots, hold opens the options, swipe left starts a reply.
+// Touch on chat messages (phones): hold opens the options, swipe left starts a reply, a plain tap does nothing.
 import React from 'react';
 import {installHorizontalSwipe} from './mobile-swipe.js';
 import {prefersReducedMotion} from './motion-preference.js';
@@ -9,13 +9,6 @@ const HOLD_MS=420,MOVE=10;
 // How far the message is pulled before letting go sends it to the reply bar.
 export const REPLY_DISTANCE=56;
 const FIELDS='input,textarea,select,[contenteditable=true],[role=slider],[data-no-swipe]';
-const CONTROLS=FIELDS+',button,a,summary,img,video,audio,[role=button],[data-spoiler]';
-
-// ---- which message shows its three dots -----------------------------------------------------------
-let tapped=null;const listeners=new Set();
-function setTapped(id){if(tapped===id)return;tapped=id;listeners.forEach(listener=>listener())}
-const subscribe=listener=>{listeners.add(listener);return()=>listeners.delete(listener)};
-export function useMessageTapped(id){return React.useSyncExternalStore(subscribe,()=>Boolean(id)&&tapped===id,()=>false)}
 
 // ---- replies ---------------------------------------------------------------------------------------
 const replies=new Map();
@@ -47,7 +40,7 @@ function replyDrag(doc,article,run){
    if(ready!==armed){armed=ready;icon.toggleAttribute('data-ready',armed);if(armed)view.navigator.vibrate?.(10)}
   },
   end:()=>{
-   finish();setTapped(null);if(!armed)return;
+   finish();if(!armed)return;
    run();
    // Focus inside the touch itself: iPhones only open the keyboard then.
    doc.querySelector('.community-composer .community-composer-rich,.dm-composer .community-composer-rich,.dm-composer textarea')?.focus();
@@ -79,12 +72,8 @@ export function installMessageTouch(doc=document){
  // Lifting the finger after a hold must not also press the link, picture or button underneath.
  const lift=event=>{if(held&&event.cancelable)event.preventDefault()};
  const click=event=>{
-  if(held){held=false;if(event.target.closest?.(MESSAGE)){event.preventDefault();event.stopImmediatePropagation();return}}
-  if(!phone.matches)return;
-  if(event.target.closest?.('.message-tap-more'))return;
-  const article=event.target.closest?.(MESSAGE);
-  if(!article||event.target.closest(CONTROLS)){setTapped(null);return}
-  setTapped(tapped===article.id?null:article.id);
+  if(!held)return;
+  held=false;if(event.target.closest?.(MESSAGE)){event.preventDefault();event.stopImmediatePropagation()}
  };
  doc.addEventListener('pointerdown',down,true);doc.addEventListener('pointermove',move,true);doc.addEventListener('pointerup',cancel,true);doc.addEventListener('pointercancel',cancel,true);
  doc.addEventListener('contextmenu',native,true);doc.addEventListener('touchend',lift,{capture:true,passive:false});doc.addEventListener('click',click,true);

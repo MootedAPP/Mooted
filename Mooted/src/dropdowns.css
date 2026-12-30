@@ -45,7 +45,21 @@
 .language-picker-menu .language-picker-option{border-radius:4px}
 .discovery-select-menu>button.selected svg{color:inherit!important}
 
+/* The community language/category selectors (DiscoverySelect) use the same menu rows as every other select menu. */
+:root body .discovery-select-menu.discovery-select-menu:not(#dd){max-width:none!important;padding:4px!important;overflow-y:auto!important;scrollbar-width:thin}
+:root body .discovery-select-menu.discovery-select-menu:not(#dd)>button{
+ display:flex;align-items:center;justify-content:flex-start;gap:7px;box-sizing:border-box;width:100%;height:auto!important;min-height:32px;padding:6px 10px 6px 8px;
+ border:0;border-radius:4px;background:transparent!important;color:var(--dd-text)!important;
+ font-family:inherit;font-size:14px;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;
+}
+:root body .discovery-select-menu.discovery-select-menu>button>span{min-width:0;flex:1;overflow-wrap:anywhere}
+:root body .discovery-select-menu.discovery-select-menu>button>svg{width:16px;height:16px;flex:none;color:inherit;visibility:hidden}
+:root body .discovery-select-menu.discovery-select-menu>button.selected>svg{visibility:visible;color:inherit!important}
+:root body .discovery-select-menu.discovery-select-menu:not(#dd)>button:is(:hover,.active):not(.selected):not(:disabled){background:var(--dd-hover)!important;color:var(--dd-text)!important}
+:root body .discovery-select-menu.discovery-select-menu:not(#dd)>button:disabled{opacity:.5;cursor:default}
+
 @media (pointer:coarse){
  :root body .mooted-select.mooted-select.mooted-select:not(#dd,.chat-audio-speed,.status-clear *,.member-sort *){min-height:42px}
- :root body .mooted-select-menu.mooted-select-menu:not(#dd)>button{min-height:44px!important;font-size:15px}
+ :root body .mooted-select-menu.mooted-select-menu:not(#dd)>button,
+ :root body .discovery-select-menu.discovery-select-menu:not(#dd)>button{min-height:44px!important;font-size:15px}
 }

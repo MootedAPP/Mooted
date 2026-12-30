@@ -4,7 +4,9 @@ import React from 'react';
 import {X} from 'lucide-react';
 import {safeHex} from './safe-colour.js';
 import {BotTag} from './bot-verification.jsx';
-import {MobileProfileSheet} from './mobile-profile-sheet.jsx';
+import {MobileProfileSheet,ProfileSurface} from './mobile-profile-sheet.jsx';
+import {useMobileAppSheet} from './mobile-app-sheet.jsx';
+import {MobileProfilePage} from './mobile-profile-page.jsx';
 import './webhook-profile.css';
 
 const nameOf=member=>member.displayName||member.username||'Webhook',accentOf=member=>safeHex(member.accentColor||member.settings?.accentColor,'#625bea');
@@ -24,11 +26,14 @@ export function WebhookCard({member,position,onClose,onOpen,Avatar}){
 }
 
 export function WebhookFullProfile({member,onClose,Avatar}){
- const accent=accentOf(member),name=nameOf(member);
- return <div className="full-profile-shade" onMouseDown={event=>event.target===event.currentTarget&&onClose()}><section className="full-profile-modal official-full-profile" role="dialog" aria-modal="true" aria-label={`${name}, webhook`} style={{'--profile-accent':accent}}>
+ const accent=accentOf(member),name=nameOf(member),mobile=useMobileAppSheet();
+ if(mobile)return <MobileProfileSheet onClose={onClose} sheetClass="mobile-profile-sheet-full" label={`${name}, webhook`}>
+  <MobileProfilePage member={{...member,displayName:name,username:member.username||'webhook',bannerUrl:undefined,settings:{...(member.settings||{}),accentColor:accent}}} titleExtra={<BotTag/>}/>
+ </MobileProfileSheet>;
+ return <ProfileSurface onClose={onClose}><section className="full-profile-modal official-full-profile" role="dialog" aria-modal="true" aria-label={`${name}, webhook`} style={{'--profile-accent':accent}}>
   <button type="button" className="full-profile-close" aria-label="Close profile" onClick={onClose}><X/></button>
   <div className="full-profile-banner" style={{background:accent}}/>
   <div className="full-profile-head"><div className="full-profile-avatar-wrap"><Avatar user={{...member,displayName:name}} className="full-profile-avatar" playAnimation/></div></div>
   <div className="full-profile-identity"><h1 className="profile-display-name">{name}<BotTag/></h1></div>
- </section></div>;
+ </section></ProfileSurface>;
 }

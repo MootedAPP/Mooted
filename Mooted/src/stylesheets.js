@@ -271,4 +271,5 @@ import './badge-sizes.css';
 import './phone-motion.css';
 import './light-surfaces.css';
 import './light-fixes.css';
+import './phone-redesign.css';
 import './a11y-modes.css';

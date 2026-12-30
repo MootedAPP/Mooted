@@ -2,6 +2,7 @@ import React from 'react';
 import {createPortal} from 'react-dom';
 import {Mic,Pause,Play,RotateCcw,Send,Square,Volume2,VolumeX,X} from 'lucide-react';
 import {requestMicrophone} from './voice-media.js';
+import {useSheetDrag} from './use-sheet-drag.js';
 import {shortcutHint} from './shortcuts.js';
 import {parseVoiceMessage,voiceMessageName,waveform,VOICE_MESSAGE_MAX_SECONDS} from './voice-message-format.js';
 import './voice-message.css';
@@ -116,6 +117,9 @@ export function VoiceMessageRecorder({user,onSend,onClose}){
   const [phase,setPhase]=React.useState('starting'),[seconds,setSeconds]=React.useState(0),[levels,setLevels]=React.useState([]);
   const [clip,setClip]=React.useState(null),[error,setError]=React.useState('');
   const session=React.useRef(null),attempt=React.useRef(0),panel=React.useRef(null);
+  const phaseRef=React.useRef(phase);phaseRef.current=phase;
+  const closeSheet=React.useCallback(()=>{if(phaseRef.current!=='sending')onClose?.()},[onClose]);
+  const drag=useSheetDrag('.voice-recorder',closeSheet,{expandable:true});
 
   const release=current=>{
     if(!current)return;
@@ -191,8 +195,9 @@ export function VoiceMessageRecorder({user,onSend,onClose}){
     }
   };
   const shown=clip&&(phase==='ready'||phase==='sending');
-  return createPortal(<div className="voice-recorder-shade" onKeyDown={keys}>
-    <section ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="voice-recorder-title" className="voice-recorder">
+  return createPortal(<div className="voice-recorder-shade" onKeyDown={keys} onMouseDown={event=>{event.stopPropagation();if(event.target===event.currentTarget&&phase!=='sending')onClose()}}>
+    <section ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="voice-recorder-title" className="voice-recorder" onMouseDown={event=>event.stopPropagation()}>
+      <div className="voice-recorder-grip" aria-label="Drag down to close" {...drag}><span/></div>
       <header><h2 id="voice-recorder-title">Send voice message</h2><button type="button" aria-label="Close" disabled={phase==='sending'} onClick={onClose}><X/></button></header>
       {shown?<VoiceMessagePlayer key={clip.url} src={clip.url} seconds={clip.seconds} bars={clip.bars}/>:
         <div className="voice-recorder-live" aria-hidden="true">{levels.map((level,index)=><i key={index} style={{height:`${Math.max(4,Math.min(100,Math.sqrt(level)*190))}%`}}/>)}</div>}

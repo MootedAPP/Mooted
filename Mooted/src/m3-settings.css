@@ -1,15 +1,15 @@
 /* Mobile batch (22 Nov 2026): settings */
-/* Mobile settings open in a 3/4-height bottom sheet (MobileAppSheet kind="settings"), styled like the community sheet. */
+/* Mobile settings open fullscreen (MobileAppSheet kind="settings"), above the app and its bars. */
 .mobile-app-sheet-settings{--ms-bg:#1b1821;--ms-card:#27232e;--ms-card-press:#332d3b;--ms-line:#ffffff12;--ms-text:#ece7f2;--ms-muted:#a39cad;--ms-icon:#e6e0ee;--ms-field:#141118;--ms-field-line:#3f3848;--ms-grip:#77717e}
 :root[data-theme="light"] .mobile-app-sheet-settings{--ms-bg:#f4f3f7;--ms-card:#ffffff;--ms-card-press:#ebe8f1;--ms-line:#0000001a;--ms-text:#1d1b22;--ms-muted:#5d5868;--ms-icon:#3b3645;--ms-field:#ffffff;--ms-field-line:#d3cfdc;--ms-grip:#aaa4b4}
 :root[data-colour-theme="true"] .mobile-app-sheet-settings{--ms-bg:var(--ct-solid,var(--ct-panel,#1b1821));--ms-card:var(--ct-raised,#27232e);--ms-card-press:var(--ct-hover,#332d3b);--ms-line:var(--ct-border,#ffffff12);--ms-text:var(--ct-text,#ece7f2);--ms-muted:var(--ct-muted,#a39cad);--ms-icon:var(--ct-text,#e6e0ee)}
 
 @media (max-width:767px),(max-width:1023px) and (pointer:coarse){
- /* Sheet frame */
- .mobile-app-sheet-backdrop>.mobile-app-sheet.mobile-app-sheet-settings{width:100%;max-width:none;height:75dvh;max-height:100%;border:1px solid #39333f;border-bottom:0;border-radius:24px 24px 0 0;background:var(--ms-bg);color:var(--ms-text);box-shadow:0 -10px 40px #0003;padding-bottom:0}
- :root[data-theme="light"] .mobile-app-sheet-backdrop>.mobile-app-sheet.mobile-app-sheet-settings{border-color:#dcd8e3}
- .mobile-app-sheet-settings>.mobile-app-sheet-grip{position:absolute;z-index:30;top:0;left:50%;translate:-50% 0;width:96px;height:22px;cursor:grab}
- .mobile-app-sheet-settings>.mobile-app-sheet-grip>span{width:40px;height:4px;background:var(--ms-grip);opacity:1}
+ /* Fullscreen frame */
+ .mobile-app-sheet-backdrop:has(>.mobile-app-sheet.mobile-app-sheet-settings){align-items:stretch!important;padding:0!important;background:#0d0b11!important}
+ :root[data-theme="light"] .mobile-app-sheet-backdrop:has(>.mobile-app-sheet.mobile-app-sheet-settings){background:#f4f3f7!important}
+ .mobile-app-sheet-backdrop>.mobile-app-sheet.mobile-app-sheet-settings{width:100%;max-width:none;height:100%;max-height:none;border:0;border-radius:0;background:var(--ms-bg);color:var(--ms-text);box-shadow:none;padding-bottom:0}
+ .mobile-app-sheet-settings>.mobile-app-sheet-grip{display:none!important}
  .mobile-app-sheet-settings{position:relative}
  .mobile-app-sheet-settings>.mobile-app-sheet-content{position:relative;flex:1;min-height:0;overflow:hidden}
 
@@ -18,7 +18,7 @@
 
  /* Settings list */
  .mobile-app-sheet-settings .mobile-settings-index{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:0;background:var(--ms-bg)!important;color:var(--ms-text)!important;overflow:hidden}
- .mobile-app-sheet-settings .mobile-settings-index>header{display:flex!important;align-items:center;gap:14px;height:auto!important;min-height:0!important;padding:22px 16px 10px!important;background:transparent!important;border:0!important}
+ .mobile-app-sheet-settings .mobile-settings-index>header{display:flex!important;align-items:center;gap:14px;height:auto!important;min-height:0!important;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px 10px!important;background:transparent!important;border:0!important}
  .mobile-app-sheet-settings .mobile-settings-index>header>button{display:grid;place-items:center;flex:none;width:40px;height:40px;margin-left:-6px;border:0;border-radius:50%;background:transparent!important;color:var(--ms-text)!important}
  .mobile-app-sheet-settings .mobile-settings-index>header>button:active{background:var(--ms-card)!important}
  .mobile-app-sheet-settings .mobile-settings-index>header svg{width:24px;height:24px}
@@ -53,7 +53,7 @@
  :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page>.settings-content>.community-sidebar-scroll>div{padding:0 16px calc(28px + env(safe-area-inset-bottom))!important;box-sizing:border-box}
  .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-close{display:none!important}
  /* Page header: back arrow, large bold title, thin divider. */
- :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title{position:sticky!important;top:0;z-index:20;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px;min-height:0!important;max-height:none!important;height:auto!important;margin:0 -16px 18px!important;padding:22px 16px 12px!important;border:0!important;border-bottom:1px solid var(--ms-line)!important;background:var(--ms-bg)!important;color:var(--ms-text)!important}
+ :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title{position:sticky!important;top:0;z-index:20;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px;min-height:0!important;max-height:none!important;height:auto!important;margin:0 -16px 18px!important;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px 12px!important;border:0!important;border-bottom:1px solid var(--ms-line)!important;background:var(--ms-bg)!important;color:var(--ms-text)!important}
  :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title>.mobile-settings-back{position:static!important;display:grid!important;place-items:center;flex:none;width:40px!important;height:40px!important;margin:0 0 0 -6px!important;padding:0!important;border:0!important;border-radius:50%;background:transparent!important;color:var(--ms-text)!important}
  .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title>.mobile-settings-back svg{width:24px;height:24px}
  :root body .mobile-app-sheet-settings .settings-mooted.mobile-settings-page .settings-title h1{width:auto!important;margin:0!important;font-size:22px!important;font-weight:800!important;line-height:1.2!important;text-align:left!important;color:var(--ms-text)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

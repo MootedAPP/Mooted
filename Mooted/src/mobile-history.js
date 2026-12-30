@@ -2,6 +2,8 @@
 // step, and whatever is open over it (a chat, Friends, Notifications, You) is one step above. Going back inside Mooted
 // removes that step again instead of adding another, so Back on the list never reopens an old chat.
 export const ownBack={pending:false}; // a Back that Mooted asked for itself; popups must not swallow it
+export const historyIgnore={count:0}; // programmatic history steps (Settings cleanup) must not close the popup underneath
+export function ignoreHistoryPop(){historyIgnore.count++}
 const isList=screen=>screen.page==='home'&&screen.drawer;
 
 export function createMobileHistory(win,{screen,restore}){
@@ -18,6 +20,7 @@ export function createMobileHistory(win,{screen,restore}){
   else save(false);
  };
  const back=event=>{
+  if(historyIgnore.count>0){historyIgnore.count--;return}
   if(ownBack.pending){ownBack.pending=false;clearTimeout(timer);sync();return}
   if(event.state?.mootedMobileSettings)return;
   if(owed){owed=false;sync();return}

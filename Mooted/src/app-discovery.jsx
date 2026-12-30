@@ -5,18 +5,18 @@ import React from 'react';
 import MessageMarkdown from './message-markdown.jsx';
 import {plainMessageText} from './dm-preview.js';
 import {AvatarImage} from './animated-media.jsx';
-import {THEMES_ENABLED} from './features.js';
 import './bot-discovery-detail.css';
 import {AppLinkIcon} from './app-links.jsx';
-import {useLiveEffect} from './live-updates.js';
+
 let currentSurface='communities';
 /** Switches Explore to Communities, Bots or Themes, also before it is on screen. */
-export const showDiscoverySurface=next=>{currentSurface=next;window.dispatchEvent(new CustomEvent('mooted-discovery-surface',{detail:next}))};
+export const showDiscoverySurface=next=>{if(!['communities','apps','themes'].includes(next))return;currentSurface=next;window.dispatchEvent(new CustomEvent('mooted-discovery-surface',{detail:next}))};
 export function useDiscoverySurface(){const [surface,setSurface]=React.useState(()=>new URLSearchParams(location.search).has('bot')?'apps':currentSurface);React.useEffect(()=>{const update=e=>setSurface(e.detail);window.addEventListener('mooted-discovery-surface',update);return()=>window.removeEventListener('mooted-discovery-surface',update)},[]);return [surface,showDiscoverySurface]}
-// Phones only (hidden on desktop, where the sidebar does this): page title and the Communities / Bots / Themes switch.
-export function DiscoveryPhoneHead({surface}){
- const [,setSurface]=useDiscoverySurface();
- return <div className="discover-phone-head"><h1>Explore</h1><div role="group" aria-label="What to explore">{[['communities','Communities'],['apps','Bots'],...(THEMES_ENABLED?[['themes','Themes']]:[])].map(([value,label])=><button key={value} type="button" aria-pressed={surface===value} onClick={()=>setSurface(value)}>{label}</button>)}</div></div>;
+// Phones only (hidden on desktop, where the sidebar does this): page title. The Explore channels are in the drawer.
+export function DiscoveryPhoneHead(){
+ return <div className="discover-phone-head">
+  <div className="discover-phone-title"><h1>Explore</h1></div>
+ </div>;
 }
 // Shared app card: same layout as server discovery cards (icon overlapping the banner). Also used as the chat embed for app invite links.
 export function AppCard({bot,embed=false,href:installHref,onOpen}){
@@ -34,23 +34,45 @@ export function AppCard({bot,embed=false,href:installHref,onOpen}){
   <a className="app-discovery-install" onClick={event=>{event.stopPropagation();event.preventDefault();setInstallOpen(true)}} href={href}>Add Bot</a>
  </article>{installOpen&&<BotInstallDialog bot={bot} installOptions={botInstallLink(href)} onClose={closeInstall}/>}</>
 }
+
+const BOT_CATEGORIES=[['all','All'],['gaming','Gaming'],['social','Social'],['entertainment','Entertainment'],['education','Education'],['technology','Technology'],['other','Other']];
+const BOT_TAG_ALIASES={gaming:['gaming','games','game'],social:['social','community','moderation'],entertainment:['entertainment','music','fun'],education:['education','learning','study'],technology:['technology','tech','tools','utility','utilities','developer']};
+
 export function AppDiscoveryGallery(){
  const [selected,setSelected]=React.useState(null);
  const [sharedId]=React.useState(()=>new URLSearchParams(location.search).get('bot'));
+ const [error,setError]=React.useState('');
+ const [category,setCategory]=React.useState('all');
+ const [query,setQuery]=React.useState(''),[search,setSearch]=React.useState('');
+ const [reload,setReload]=React.useState(0);
+ const [bots,setBots]=React.useState([]),[loading,setLoading]=React.useState(true);
+ // Wait for a pause in typing so every keystroke does not fire a new request.
+ React.useEffect(()=>{const timer=setTimeout(()=>setSearch(query.trim()),220);return()=>clearTimeout(timer)},[query]);
  React.useEffect(()=>{
   if(!sharedId)return;const abort=new AbortController();
-  fetch('/api/bot-discovery?id='+encodeURIComponent(sharedId),{signal:abort.signal}).then(async response=>{if(!response.ok)throw Error('Could not load this bot.');return response.json()}).then(data=>{if(data.bots?.[0])setSelected(data.bots[0]);else setError('This bot is no longer listed in Discovery.')}).catch(error=>{if(error.name!=='AbortError')setError(error.message)});
+  fetch('/api/bot-discovery?id='+encodeURIComponent(sharedId),{signal:abort.signal}).then(async response=>{if(!response.ok)throw Error('Could not load this bot.');return response.json()}).then(data=>{if(data.bots?.[0])setSelected(data.bots[0]);else setError('This bot is no longer listed in Discovery.')}).catch(reason=>{if(reason.name!=='AbortError')setError(reason.message)});
   return()=>abort.abort();
  },[sharedId]);
-
- const [category,setCategory]=React.useState('all');
- const categories=[['all','All'],['gaming','Gaming'],['social','Social'],['entertainment','Entertainment'],['education','Education'],['technology','Technology'],['other','Other']];
- const [query,setQuery]=React.useState(''),[bots,setBots]=React.useState([]),[loading,setLoading]=React.useState(true),[error,setError]=React.useState('');
- useLiveEffect(()=>{const abort=new AbortController();setLoading(true);setError('');fetch('/api/bot-discovery?q='+encodeURIComponent(query),{signal:abort.signal}).then(async r=>{if(!r.ok)throw Error('Could not load bots.');return r.json()}).then(d=>setBots(d.bots||[])).catch(e=>{if(e.name!=='AbortError')setError(e.message)}).finally(()=>{if(!abort.signal.aborted)setLoading(false)});return()=>abort.abort()},[query]);
- const aliases={gaming:['gaming','games','game'],social:['social','community','moderation'],entertainment:['entertainment','music','fun'],education:['education','learning','study'],technology:['technology','tech','tools','utility','utilities','developer']};
- const visible=bots.filter(bot=>{const tags=(bot.tags||[]).map(tag=>tag.toLowerCase());if(category==='all')return true;if(category==='other')return !Object.values(aliases).flat().some(tag=>tags.includes(tag));return aliases[category]?.some(tag=>tags.includes(tag))});
- if(selected)return <BotDiscoveryDetail bot={bots.find(bot=>bot.id===selected.id)||selected} onBack={()=>{setSelected(null);const url=new URL(location.href);url.searchParams.delete('bot');history.replaceState(history.state,'',url.pathname+url.search+url.hash)}}/>;
- return <section className="discover-view app-discovery-view"><header className="discover-header"><DiscoveryPhoneHead surface="apps"/><div className="discover-tabs" role="tablist" aria-label="Bot categories">{categories.map(([value,label])=><button key={value} type="button" role="tab" aria-selected={category===value} className={category===value?'active':''} onClick={()=>setCategory(value)}>{label}</button>)}</div><div className="discover-tools"><label><Search/><input aria-label="Search bots" placeholder="Search bots by name, description or tag" value={query} onChange={e=>setQuery(e.target.value)}/></label></div></header><div className="discover-results">{error?<p role="alert">{error}</p>:loading?<p role="status">Loading bots…</p>:<><p>{visible.length} bots found</p><div className="discover-grid">{visible.map(bot=><AppCard key={bot.id} bot={bot} onOpen={()=>setSelected(bot)}/>)}</div>{!visible.length&&<div className="discover-empty"><h2>No bots found</h2><p>Try a different search. Verified developers can publish bots from their developer portal.</p></div>}</>}</div></section>;
+ React.useEffect(()=>{
+  const abort=new AbortController();setLoading(true);setError('');
+  fetch('/api/bot-discovery?q='+encodeURIComponent(search),{signal:abort.signal}).then(async response=>{if(!response.ok)throw Error('Could not load bots.');return response.json()}).then(data=>setBots(data.bots||[])).catch(reason=>{if(reason.name!=='AbortError')setError(reason.message)}).finally(()=>{if(!abort.signal.aborted)setLoading(false)});
+  return()=>abort.abort();
+ },[search,reload]);
+ const visible=bots.filter(bot=>{const tags=(bot.tags||[]).map(tag=>tag.toLowerCase());if(category==='all')return true;if(category==='other')return !Object.values(BOT_TAG_ALIASES).flat().some(tag=>tags.includes(tag));return BOT_TAG_ALIASES[category]?.some(tag=>tags.includes(tag))});
+ const back=React.useCallback(()=>{setSelected(null);const url=new URL(location.href);url.searchParams.delete('bot');history.replaceState(history.state,'',url.pathname+url.search+url.hash)},[]);
+ if(selected)return <BotDiscoveryDetail bot={bots.find(bot=>bot.id===selected.id)||selected} onBack={back}/>;
+ return <section className="discover-view app-discovery-view" aria-label="Explore bots">
+  <header className="discover-header">
+   <DiscoveryPhoneHead/>
+   <div className="discover-tabs" role="tablist" aria-label="Bot categories">{BOT_CATEGORIES.map(([value,label])=><button key={value} type="button" role="tab" aria-selected={category===value} className={category===value?'active':''} onClick={()=>setCategory(value)}>{label}</button>)}</div>
+   <div className="discover-tools"><label><Search aria-hidden="true"/><input type="search" enterKeyHint="search" aria-label="Search bots" placeholder="Search bots" value={query} onChange={event=>setQuery(event.target.value)}/></label></div>
+  </header>
+  <div className="discover-results">
+   {error?<div className="discover-empty"><h2>{error}</h2><button type="button" className="discover-retry" onClick={()=>setReload(value=>value+1)}>Try again</button></div>
+   :loading&&!bots.length?<p role="status" className="discover-status">Loading bots…</p>
+   :<><p role="status" className="discover-status">{visible.length===1?'1 bot':`${visible.length} bots`}</p>{visible.length?<div className="discover-grid">{visible.map(bot=><AppCard key={bot.id} bot={bot} onOpen={()=>setSelected(bot)}/>)}</div>:<div className="discover-empty"><h2>No bots found</h2><p>Try a different search or category. Verified developers can publish bots from their developer portal.</p></div>}</>}
+  </div>
+ </section>;
 }
 export {AppListingEditor as DeveloperDiscoverySettings} from './app-listing-editor.jsx';
 
