@@ -45,6 +45,8 @@ const CONVERT = [
   '.timeout-member-shade',
   '.duplicate-channel-shade',
   '.private-access-shade',
+  '.private-chat-shade',             // private chat: lock, safety check and recovery code
+  '.report-shade',                   // report dialog, including reports from private chats
   '.install-app-shade',
   '.add-account-popup-shade',
   '.voice-warning-shade',

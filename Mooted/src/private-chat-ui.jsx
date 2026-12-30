@@ -57,16 +57,18 @@ export function PrivateChatButton({chat,care,conversation,account,name,onChanged
   {open&&createPortal(<div className="private-chat-shade" onMouseDown={event=>event.target===event.currentTarget&&setOpen(false)}>
    <section className="private-chat-window" role="dialog" aria-modal="true" aria-label="Private chat" tabIndex={-1} ref={panel}>
     <header><h2>Private chat <small>Beta</small></h2><button type="button" aria-label="Close" onClick={()=>setOpen(false)}><X/></button></header>
-    <p>{chat.on?<>New messages and photos here are locked on your device. Only you and <b>{name}</b> can open them. Mooted can’t.</>:<>Lock new messages and photos so only you and <b>{name}</b> can open them. Mooted can’t. <b>{name}</b> has to agree first.</>}</p>
-    {chat.on&&<><SafetyPart care={care} name={name}/><RecoveryPart care={care}/></>}
-    <details open={!chat.on}><summary>Good to know{chat.on&&<small/>}</summary><ul>
-     <li>Bot commands, link previews and forwarding are off here.</li>
-     <li>Notifications don’t show what these messages say. Search runs on your device.</li>
-     <li>Mooted can still see who you message and when, the size of files, and reactions.</li>
-     <li>GIFs load from KLIPY, so KLIPY can see that your device opened one.</li>
-     <li>If you report a message, what it says is sent to Mooted’s safety team.</li>
-    </ul></details>
-    {error&&<p className="private-chat-error" role="alert">{error}</p>}
+    <div className="private-chat-body">
+     <p>{chat.on?<>New messages and photos here are locked on your device. Only you and <b>{name}</b> can open them. Mooted can’t.</>:<>Lock new messages and photos so only you and <b>{name}</b> can open them. Mooted can’t. <b>{name}</b> has to agree first.</>}</p>
+     {chat.on&&<><SafetyPart care={care} name={name}/><RecoveryPart care={care}/></>}
+     <details open={!chat.on}><summary>Good to know{chat.on&&<small/>}</summary><ul>
+      <li>Bot commands, link previews and forwarding are off here.</li>
+      <li>Notifications don’t show what these messages say. Search runs on your device.</li>
+      <li>Mooted can still see who you message and when, the size of files, and reactions.</li>
+      <li>GIFs load from KLIPY, so KLIPY can see that your device opened one.</li>
+      <li>If you report a message, what it says is sent to Mooted’s safety team.</li>
+     </ul></details>
+     {error&&<p className="private-chat-error" role="alert">{error}</p>}
+    </div>
     <footer><button type="button" onClick={()=>setOpen(false)}>Close</button>
      {chat.on||waiting?<button type="button" className="danger" disabled={busy} onClick={()=>change(false)}>{waiting?'Cancel request':'Turn off'}</button>
       :<button type="button" className="primary" disabled={busy} onClick={()=>change(true)}>{busy?'Setting up…':chat.state==='asked'?'Turn on':`Ask ${name}`}</button>}
