@@ -20,3 +20,8 @@
  ):not(.is-closing,.closing,.profile-card-closing,.mobile-sheet-closing):not([data-closing="true"]){animation:mooted-popup-fade-in 150ms ease-out backwards!important}
  :root body:has(.mooted-app) dialog[open]::backdrop{animation:mooted-popup-fade-in 150ms ease-out backwards!important}
 }
+/* Closing copies (ghosts) only slide or fade out; an entrance animation must never play on them again. */
+:root body:has(.mooted-app) :is([data-m3-ghost],[data-surface-ghost],[data-phone-popup-ghost]):not(#_g):not(#_h),
+:root body:has(.mooted-app) :is([data-m3-ghost],[data-surface-ghost],[data-phone-popup-ghost]):not(#_g):not(#_h) *,
+:root body:has(.mooted-app) :is([data-m3-ghost],[data-surface-ghost],[data-phone-popup-ghost]):not(#_g):not(#_h) *::before,
+:root body:has(.mooted-app) :is([data-m3-ghost],[data-surface-ghost],[data-phone-popup-ghost]):not(#_g):not(#_h) *::after{animation:none!important;transition:none!important}

@@ -39,7 +39,7 @@ export function ThemeGallery({user,onUser,onOpenPlus}){
  const publish=()=>plus?setPublishing(true):onOpenPlus?.();
  return <section className="discover-view theme-gallery" aria-label="Themes">
   <header className="discover-header">
-   <DiscoveryPhoneHead surface="themes"/>
+   <DiscoveryPhoneHead/>
    <div className="discover-tabs" role="tablist" aria-label="Which themes to show">{views.map(([value,label])=><button key={value} type="button" role="tab" aria-selected={show===value} className={show===value?'active':''} onClick={()=>setShow(value)}>{label}</button>)}</div>
    <div className="discover-tools"><label><Search/><input aria-label="Search themes" placeholder="Search themes" value={query} maxLength={40} onChange={event=>setQuery(event.target.value)}/></label><button type="button" className="theme-gallery-publish" onClick={publish}><Plus aria-hidden="true"/><span>Publish</span></button></div>
   </header>

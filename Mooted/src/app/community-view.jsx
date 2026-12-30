@@ -66,6 +66,7 @@ import {replaceEmojiShortcodes, encodeCustomEmojiShortcodes} from './emoji.js';
 import {ServerEmojiPicker} from './emoji-picker.jsx';
 import {CommunityMessage} from './community-message.jsx';
 import {CommunityMemberProfile} from './member-profile.jsx';
+import {resolveCommunityProfile} from '../community-profile.js';
 
 async function openAnnouncementFollowModal(channel) {
   const response = await fetch(
@@ -948,7 +949,10 @@ export function CommunityView({
       )
       .catch(() => setEmojiGroups([]));
   }, [detail.community.id, detail.community.iconUrl]);
+  const mobileProfileOpen = () => window.matchMedia?.('(max-width:767px), (max-width:1023px) and (pointer:coarse)').matches;
+  const openFullProfile = (member) => window.dispatchEvent(new CustomEvent('mooted-open-full-profile', {detail: resolveCommunityProfile(detail, {...member, self: String(member.id) === String(user.id)})}));
   const openMember = (event, member) => {
+    if (mobileProfileOpen()) { openFullProfile(member); return; }
     const box = event.currentTarget.getBoundingClientRect(),
       cardWidth = 300;
     setMemberProfile((current) =>
@@ -1818,7 +1822,7 @@ export function CommunityView({
           close={() => setMemberProfile(null)}
         />
       )}
-      {memberContext&&<MemberContextMenu key={memberContext.member.id} context={memberContext} detail={{...detail,permissions:communityDetail.permissions}} user={user} onClose={()=>setMemberContext(null)} onProfile={()=>setMemberProfile({member:memberContext.member,left:Math.max(12,memberContext.left-312),top:Math.max(12,memberContext.top-70)})} onMention={()=>{setDraft(value=>value+(value&&!value.endsWith(' ')?' ':'')+'<@'+(memberContext.member.publicId||memberContext.member.id)+'> ');requestAnimationFrame(()=>composerRef.current?.focus())}}/>}
+      {memberContext&&<MemberContextMenu key={memberContext.member.id} context={memberContext} detail={{...detail,permissions:communityDetail.permissions}} user={user} onClose={()=>setMemberContext(null)} onProfile={()=>{if(mobileProfileOpen())openFullProfile(memberContext.member);else setMemberProfile({member:memberContext.member,left:Math.max(12,memberContext.left-312),top:Math.max(12,memberContext.top-70)})}} onMention={()=>{setDraft(value=>value+(value&&!value.endsWith(' ')?' ':'')+'<@'+(memberContext.member.publicId||memberContext.member.id)+'> ');requestAnimationFrame(()=>composerRef.current?.focus())}}/>}
       {forwardingMessage && createPortal((
         <div className="community-forward-shade" onMouseDown={(event) => event.target === event.currentTarget && setForwardingMessage(null)}>
           <section className="community-forward-dialog forward-to-dialog">

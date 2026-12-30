@@ -8,6 +8,8 @@
 // path reaches: animation end, a ~600ms failsafe, finish() on a new touch, cancel() or destroy().
 // Only transform/opacity are animated, with the Web Animations API (CSS transitions are off app-wide).
 export const DRAWER_MOTION_CLASS = 'm3-drawer-motion';
+// Set while the moving content is a fullscreen view that hides the You bar, so the bar rides with the drawer.
+export const DRAWER_HIDES_YOU_CLASS = 'm3-drawer-hides-you';
 const CONTENT = ':scope>:is(.community-view,.dm-view,.notes-view,.friends-view,.discover-view,.mooted-forum,.voice-channel-view,.plus-reference,.mobile-you-page,.mobile-notifications-page,.mobile-navigation-toggle)';
 const DRAWER = ':scope>:is(.server-rail,.dm-panel)';
 const PARALLAX = 0.28, EASE = 'cubic-bezier(.22,.9,.24,1)', MIN_MS = 160, MAX_MS = 320, FAILSAFE_MS = 700;
@@ -18,7 +20,8 @@ export const reducedMotion = () => prefersReducedMotion();
 const clamp = value => Math.min(1, Math.max(0, value));
 
 // `drawerWanted()` says whether React currently wants `mobile-drawer-open` on body.
-export function createDrawerMotion(doc, { drawerWanted }) {
+// `youBarHidden()` says the fullscreen view this slide opens hides the You bar; the bar is pushed out left with it.
+export function createDrawerMotion(doc, { drawerWanted, youBarHidden }) {
   const view = doc.defaultView, body = doc.body;
   let run = null; // { content, drawer, width, progress, animations, timer, done } while something moves
 
@@ -26,6 +29,9 @@ export function createDrawerMotion(doc, { drawerWanted }) {
   // everything inside the element (theme rules look at [style*=…]), which dropped frames on phones.
   const contentTransform = (p, width) => `translate3d(${Math.round((1 - p) * width)}px,0,0)`;
   const drawerTransform = (p, width) => `translate3d(${Math.round(-p * width * PARALLAX)}px,0,0)`;
+  // The You bar is a body-level layer above the app, so the incoming view cannot cover it.
+  // It leaves the screen fully to the left instead (its right edge stays 8px left of the content edge).
+  const youBarTransform = (p, width) => `translate3d(${Math.round(-p * width)}px,0,0)`;
   const SCRUB = 1000; // length of the paused animation; progress p sits at p * SCRUB
   const scrub = (element, transform, width) => {
     const animation = element.animate([{ transform: transform(0, width) }, { transform: transform(1, width) }], { duration: SCRUB, fill: 'both' });
@@ -43,11 +49,15 @@ export function createDrawerMotion(doc, { drawerWanted }) {
     if (!current) return;
     clearTimeout(current.timer);
     for (const animation of [...current.animations, ...current.drag]) { try { animation.cancel(); } catch {} }
-    for (const element of [...current.content, ...current.drawer]) {
+    for (const element of [...current.content, ...current.drawer, ...(current.youBar ? [current.youBar] : [])]) {
       element.style.removeProperty('will-change');
     }
-    body.classList.remove(DRAWER_MOTION_CLASS);
-    body.classList.toggle('mobile-drawer-open', Boolean(drawerWanted()));
+    body.classList.remove(DRAWER_MOTION_CLASS, DRAWER_HIDES_YOU_CLASS);
+    const drawerOpen = Boolean(drawerWanted?.());
+    body.classList.toggle('mobile-drawer-open', drawerOpen);
+    // A swipe preview adds chat mode early so the view looks final while it slides in.
+    // Put it back when the drawer wins again; otherwise React keeps it on.
+    if (drawerOpen) body.classList.remove('mobile-chat-mode');
   }
 
   // Snap whatever is moving to its end state (commits a settling gesture). Safe to call any time.
@@ -63,14 +73,21 @@ export function createDrawerMotion(doc, { drawerWanted }) {
     const app = doc.querySelector('.mooted-app');
     if (!app) return false;
     body.classList.add(DRAWER_MOTION_CLASS, 'mobile-drawer-open');
-    const content = [...app.querySelectorAll(CONTENT)], drawer = [...app.querySelectorAll(DRAWER)];
-    if (!content.length || !drawer.length) { body.classList.remove(DRAWER_MOTION_CLASS); body.classList.toggle('mobile-drawer-open', Boolean(drawerWanted())); return false; }
-    run = { content, drawer, width: app.clientWidth || view.innerWidth || 375, progress: p, animations: [], drag: [], timer: 0, done: null };
-    for (const element of [...content, ...drawer]) {
+    const content = [...app.querySelectorAll(CONTENT)], panels = [...app.querySelectorAll(DRAWER)];
+    if (!content.length || !panels.length) { body.classList.remove(DRAWER_MOTION_CLASS, DRAWER_HIDES_YOU_CLASS); body.classList.toggle('mobile-drawer-open', Boolean(drawerWanted())); return false; }
+    const hidesYou = Boolean(youBarHidden?.());
+    const youBar = hidesYou ? doc.querySelector('body > .mobile-you-bar') : null;
+    body.classList.toggle(DRAWER_HIDES_YOU_CLASS, Boolean(youBar));
+    // Fullscreen chat views use chat mode: the floating pill composer, chat text sizes and the back button.
+    // Add it at the start of the slide so a swipe preview shows the final look, not a restyle at the end.
+    if (hidesYou) body.classList.add('mobile-chat-mode');
+    const drawer = panels;
+    run = { content, drawer, youBar, width: app.clientWidth || view.innerWidth || 375, progress: p, animations: [], drag: [], timer: 0, done: null };
+    for (const element of [...content, ...drawer, ...(youBar ? [youBar] : [])]) {
       for (const animation of element.getAnimations?.() || []) { try { animation.finish(); } catch {} } // e.g. a tab fade still running
       element.style.setProperty('will-change', 'transform');
     }
-    run.drag = [...content.map(element => scrub(element, contentTransform, run.width)), ...drawer.map(element => scrub(element, drawerTransform, run.width))];
+    run.drag = [...content.map(element => scrub(element, contentTransform, run.width)), ...drawer.map(element => scrub(element, drawerTransform, run.width)), ...(youBar ? [scrub(youBar, youBarTransform, run.width)] : [])];
     paint(p);
     return true;
   }
@@ -99,6 +116,7 @@ export function createDrawerMotion(doc, { drawerWanted }) {
       current.animations = [
         ...current.content.map(element => element.animate([{ transform: contentTransform(from, current.width) }, { transform: contentTransform(target, current.width) }], options)),
         ...current.drawer.map(element => element.animate([{ transform: drawerTransform(from, current.width) }, { transform: drawerTransform(target, current.width) }], options)),
+        ...(current.youBar ? [current.youBar.animate([{ transform: youBarTransform(from, current.width) }, { transform: youBarTransform(target, current.width) }], options)] : []),
       ];
     } catch (error) { console.error(error); current.done(); return; }
     // The paused drag animation sits under this one; put it at the end state so nothing jumps back.

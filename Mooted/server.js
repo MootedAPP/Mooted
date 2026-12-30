@@ -1246,9 +1246,14 @@ installAccountVerification({
 });
 
 // A chat counts as being viewed while one of the user's sockets reports it open and visible (heartbeat every 15s).
-const userViewingChat=(userId,key)=>{for(const socket of socketClients.get(userId)||[])if(socket.readyState===1&&socket.activeChat?.key===key&&Date.now()-socket.activeChat.at<35000)return true;return false};
-const userAppVisible=userId=>{for(const socket of socketClients.get(userId)||[])if(socket.readyState===1&&socket.appVisibleAt&&Date.now()-socket.appVisibleAt<35000)return true;return false};
-installMobilePush({app,db,requireUser,can,moderationFor,viewingChat:userViewingChat,appVisible:userAppVisible,sessionHash:req=>tokenHash(req.cookies[cookieName]||''),blocked:(sender,recipient)=>usersBlocked(db,sender,recipient)});
+// Active-device checks expire quickly so a phone alert is never held back by an app that closed or went to the background.
+const liveWindow=20000;
+const userViewingChat=(userId,key)=>{for(const socket of socketClients.get(userId)||[])if(socket.readyState===1&&socket.activeChat?.key===key&&Date.now()-socket.activeChat.at<liveWindow)return true;return false};
+const userAppVisible=userId=>{for(const socket of socketClients.get(userId)||[])if(socket.readyState===1&&socket.appVisibleAt&&Date.now()-socket.appVisibleAt<liveWindow)return true;return false};
+const sessionSockets=hash=>{const list=[];for(const sockets of socketClients.values())for(const socket of sockets)if(socket.sessionHash===hash&&socket.readyState===1)list.push(socket);return list};
+const sessionVisible=hash=>sessionSockets(hash).some(socket=>socket.appVisibleAt&&Date.now()-socket.appVisibleAt<liveWindow);
+const sessionViewingChat=(hash,key)=>sessionSockets(hash).some(socket=>socket.activeChat?.key===key&&Date.now()-socket.activeChat.at<liveWindow);
+installMobilePush({app,db,requireUser,can,moderationFor,viewingChat:userViewingChat,appVisible:userAppVisible,sessionVisible,sessionViewingChat,sessionHash:req=>tokenHash(req.cookies[cookieName]||''),blocked:(sender,recipient)=>usersBlocked(db,sender,recipient)});
 app.use('/api',(req,res)=>res.status(404).json({error:'API route not found.'}));
 if(production){
   app.get('/company',(req,res)=>res.redirect(301,'/about'+new URL(req.originalUrl,'http://localhost').search))

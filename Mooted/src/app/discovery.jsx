@@ -129,21 +129,22 @@ export function DiscoverySelect({
 
 export function DiscoverySidebar() {
  const [surface,setSurface]=useDiscoverySurface();
+ const open=next=>{setSurface(next);window.dispatchEvent(new Event('mooted-mobile-open-chat'))};
   return (
     <div className="discover-sidebar">
       <h2>Explore</h2>
-      <nav>
-        <button className={surface==='communities'?'active':''} onClick={()=>{setSurface('communities');window.dispatchEvent(new Event('mooted-mobile-open-chat'))}}>
+      <nav aria-label="Explore channels">
+        <button type="button" className={surface==='communities'?'active':''} aria-current={surface==='communities'?'page':undefined} onClick={()=>open('communities')}>
           <Users />
-          Communities
+          <span>Communities</span>
         </button>
-        <button className={surface==='apps'?'active':''} onClick={()=>{setSurface('apps');window.dispatchEvent(new Event('mooted-mobile-open-chat'))}}>
+        <button type="button" className={surface==='apps'?'active':''} aria-current={surface==='apps'?'page':undefined} onClick={()=>open('apps')}>
           <Gamepad2 />
-          Bots
+          <span>Bots</span>
         </button>
-        {THEMES_ENABLED&&<button className={surface==='themes'?'active':''} onClick={()=>{setSurface('themes');window.dispatchEvent(new Event('mooted-mobile-open-chat'))}}>
+        {THEMES_ENABLED&&<button type="button" className={surface==='themes'?'active':''} aria-current={surface==='themes'?'page':undefined} onClick={()=>open('themes')}>
           <Palette />
-          Themes
+          <span>Themes</span>
         </button>}
       </nav>
     </div>
@@ -224,7 +225,7 @@ export function DiscoveryView({ onOpen, loadCommunities, user, onUser, onOpenPlu
   return (
     <section className="discover-view">
       <header className="discover-header">
-        <DiscoveryPhoneHead surface="communities" />
+        <DiscoveryPhoneHead />
         <div className="discover-tabs" role="tablist">
           {discoveryCategories.map(([value, label]) => (
             <button

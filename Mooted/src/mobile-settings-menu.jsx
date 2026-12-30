@@ -3,9 +3,11 @@ import {prefersReducedMotion} from './motion-preference.js';
 import {ChevronRight,LogOut,Search,X} from 'lucide-react';
 import {MobileSettingsResults} from './settings-search.jsx';
 
-// Slides the mobile settings sheet down before closing it.
+// Slides the fullscreen mobile settings page down before closing it.
 export function dismissMobileSettingsSheet(onClose){
  const sheet=document.querySelector('.mobile-app-sheet-settings'),shade=sheet?.parentElement;
+ // The close animation is done here, so mobile-sheet-motion.js must not add its own closing copy.
+ sheet?.setAttribute('data-m3-dismissed','');shade?.setAttribute('data-m3-dismissed','');
  if(!sheet?.animate||prefersReducedMotion()){onClose();return}
  if(sheet.dataset.closing)return;
  sheet.dataset.closing='true';

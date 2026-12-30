@@ -13,6 +13,7 @@ import {IncomingDmCalls} from '../dm-calls.jsx';
 import {useAppNotTranslated} from '../crash-guard.jsx';
 import {PlusPage, FullProfileModal, DiscoverySidebar, DiscoveryView, QuickSwitcher, ForumChannelView, CommunityInviteModal, CommunityModal, FullSettingsModal, preloadChatParts} from '../lazy-parts.jsx';
 import {MobileAddFriendSheet} from '../mobile-add-friend.jsx';
+import {useMobileAppSheet} from '../mobile-app-sheet.jsx';
 import {VoiceParticipantMenu} from '../voice-participant-menu.jsx';
 import {MobileNotifications} from '../mobile-notifications.jsx';
 import {useMessageNotificationSound} from '../use-notification-sound.js';
@@ -185,6 +186,7 @@ function SidebarDivider({ label, side, onWidth }) {
 }
 
 export function MootedApp() {
+  const phone = useMobileAppSheet();
   React.useEffect(()=>preloadChatParts(),[]);
   useAppNotTranslated();
   const [sidebarWidths, setSidebarWidths] = React.useState(() => {
@@ -386,10 +388,29 @@ export function MootedApp() {
   const activeChatKey=settingsOpen?null:selectedCommunity&&selectedChannel&&/^\d+$/.test(String(selectedChannel))?`channel:${selectedChannel}`:!selectedCommunity&&tab==="dm"&&selectedDm?`dm:${selectedDm}`:null;
   // The DM you are looking at never shows as unread (no flash in the rail or DM list before it is marked read).
   const shownDmConversations=React.useMemo(()=>activeChatKey?.startsWith("dm:")?dmConversations.map(item=>`dm:${item.id}`===activeChatKey&&item.unreadCount?{...item,unreadCount:0}:item):dmConversations,[dmConversations,activeChatKey]);
+  // A push notification tapped while the app is already open asks the app to switch chat without a full reload.
+  React.useEffect(()=>{
+    if(!('serviceWorker' in navigator))return;
+    const open=event=>{
+      if(event.data?.type!=='mooted-open-push'||typeof event.data.url!=='string')return;
+      let url;try{url=new URL(event.data.url,location.origin)}catch{return}
+      if(url.origin!==location.origin)return;
+      pushRoute.current=new URLSearchParams(url.search);
+      if(url.pathname==='/channels/@me'){
+        if(pushRoute.current.has('pushFriends')){pushRoute.current.delete('pushFriends');setSettingsOpen(false);setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(null);setTab('pending');window.dispatchEvent(new Event('mooted-mobile-open-chat'));return}
+        const pushId=Number(pushRoute.current.get('pushDm'));
+        if(pushId){pushRoute.current.delete('pushDm');setSettingsOpen(false);setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(pushId);setTab('dm');window.dispatchEvent(new Event('mooted-mobile-open-chat'));}
+        return;
+      }
+      window.location.assign(url.href);
+    };
+    navigator.serviceWorker.addEventListener('message',open);
+    return()=>navigator.serviceWorker.removeEventListener('message',open);
+  },[]);
   React.useEffect(()=>{
     const report=()=>sendRealtime({type:"active-chat",chat:document.visibilityState==="visible"&&document.hasFocus()?activeChatKey:null,visible:document.visibilityState==="visible"});
     report();
-    const timer=setInterval(report,15000);
+    const timer=setInterval(report,10000);
     const hidden=()=>sendRealtime({type:"active-chat",chat:null,visible:false});
     document.addEventListener("visibilitychange",report);
     window.addEventListener("focus",report);
@@ -421,7 +442,7 @@ export function MootedApp() {
     const r = await fetch("/api/friends");
     if (r.ok) {
       setFriends(await r.json());
-      if(pushRoute.current.has('pushFriends')){pushRoute.current.delete('pushFriends');setTab('pending')}
+      if(pushRoute.current.has('pushFriends')){pushRoute.current.delete('pushFriends');setTab('pending');window.dispatchEvent(new Event('mooted-mobile-open-chat'))}
     }
   }, []);
   const dmListSerial=React.useRef(0);
@@ -432,7 +453,7 @@ export function MootedApp() {
     if (response.ok){const data=await response.json(),conversations=data.conversations||[];if(serial!==dmListSerial.current||accountId!==activeAccount.current)return;setDmConversations(current=>reconcileDmConversations(current,conversations));setDmFolders(current=>JSON.stringify(current)===JSON.stringify(data.folders||[])?current:data.folders||[]);
       const pushId=Number(pushRoute.current.get('pushDm'));
       if(pushId&&conversations.some(conversation=>conversation.id===pushId)){
-        pushRoute.current.delete('pushDm');setSelectedDm(pushId);setTab('dm');
+        pushRoute.current.delete('pushDm');setSelectedDm(pushId);setTab('dm');window.dispatchEvent(new Event('mooted-mobile-open-chat'));
       }
       for(const conversation of conversations.slice(0,8))void deviceChats.read(activeAccount.current,'dm:'+conversation.id);}
   }), [queueDmList]);
@@ -1655,7 +1676,7 @@ export function MootedApp() {
       <NotificationInbox key={`inbox:${user.id}`} onOpen={item=>{if(item.kind==='dm'){setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(item.dmId);setTab('dm')}else{if(String(selectedCommunity)!==String(item.communityId)){setCommunityDetail(null);setCommunityMessages([])}setSelectedCommunity(item.communityId);setSelectedChannel(item.channelId);setTab('community')}let tries=0;const jump=()=>{const el=document.getElementById((item.kind==='dm'?'dm-message-':'message-')+item.id);if(el){el.scrollIntoView({block:'center',behavior:'auto'});el.classList.add('inbox-jump-highlight');setTimeout(()=>el.classList.remove('inbox-jump-highlight'),1800)}else if(++tries<30)setTimeout(jump,100)};setTimeout(jump,150)}}/>
 
       <DesktopChatTabs user={user} key={`tabs:${user.id}`} hidden={user.settings?.showTabBar===false} userId={user.id} communities={communities} conversations={shownDmConversations} current={tabEntry} onOpen={openTabEntry} onSearch={()=>setQuickSwitcherOpen(true)}/>
-      <MobileNavigation serverId={selectedCommunity} selection={String(selectedChannel)+':'+String(selectedDm)+':'+tab} user={user} decorationParts={{AvatarDecoration,ProfileFrame,avatarDecorationClass,frameClass}} renderBadges={member=><ProfileBadges user={member}/>} communities={communities} conversations={shownDmConversations} isChat={!!selectedCommunity||tab==='dm'} onCommunity={selectCommunity} onConversation={id=>{setSelectedCommunity(null);setSelectedDm(id);setTab('dm')}} onFriends={next=>{setSelectedCommunity(null);setSelectedDm(null);setTab(next||'online')}} onMessages={()=>{setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null)}} onUser={setUser} onSettings={(next,direct)=>{setSettingsTab(next||'profile');setSettingsMobilePage(!!direct);setSettingsOpen(true)}}/>
+      <MobileNavigation serverId={selectedCommunity} selection={String(selectedChannel)+':'+String(selectedDm)+':'+tab} user={user} decorationParts={{AvatarDecoration,ProfileFrame,avatarDecorationClass,frameClass}} renderBadges={member=><ProfileBadges user={member}/>} communities={communities} conversations={shownDmConversations} isChat={!!selectedCommunity||tab==='dm'} fullscreen={!!selectedCommunity||tab==='dm'||tab==='discover'} onCommunity={selectCommunity} onConversation={id=>{setSelectedCommunity(null);setSelectedDm(id);setTab('dm')}} onFriends={next=>{setSelectedCommunity(null);setSelectedDm(null);setTab(next||'online')}} onMessages={()=>{setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null)}} onUser={setUser} onSettings={(next,direct)=>{setSettingsTab(next||'profile');setSettingsMobilePage(!!direct);setSettingsOpen(true)}}/>
       <aside className="server-rail">
         <button
           className={`server-button home ${!favouritesView && !selectedCommunity && !notesOpen && tab !== "discover" ? "active" : ""}`}
@@ -1683,11 +1704,11 @@ export function MootedApp() {
         <button
           className={`server-button ghost ${tab === "discover" ? "active" : ""}`}
           title="Explore communities"
-          data-mobile-open-content
           onClick={() => {
             setSelectedCommunity(null);
             setCommunityDetail(null);
             setSelectedChannel(null);
+            setSelectedDm(null);
             setTab("discover");
           }}
         >
@@ -1946,7 +1967,7 @@ export function MootedApp() {
           <DiscoverySidebar />
         ) : (
           <>
-            <div className="mobile-messages-header"><h1>Messages</h1><span className="mobile-messages-actions"><button type="button" className="mobile-messages-search" aria-label="Search messages and conversations" onClick={()=>setQuickSwitcherOpen(true)}><Search/></button><button type="button" className="mobile-add-friends-pill" aria-label={friends.incoming.length?`Add friends, ${friends.incoming.length} incoming friend request${friends.incoming.length===1?'':'s'}`:'Add friends'} onClick={()=>setAddFriendOpen(true)}><UserPlus/><span>Add friends</span>{friends.incoming.length>0&&<b aria-hidden="true">{friends.incoming.length>99?'99+':friends.incoming.length}</b>}</button></span></div>
+            <div className="mobile-messages-header"><h1>Messages</h1><span className="mobile-messages-actions"><button type="button" className="mobile-messages-explore" aria-label="Explore communities, bots and themes" title="Explore" onClick={()=>{setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(null);setTab("discover");window.dispatchEvent(new Event('mooted-mobile-open-chat'))}}><Compass/></button><button type="button" className="mobile-messages-search" aria-label="Search messages and conversations" onClick={()=>setQuickSwitcherOpen(true)}><Search/></button><button type="button" className="mobile-add-friends-pill" aria-label={friends.incoming.length?`Add friends, ${friends.incoming.length} incoming friend request${friends.incoming.length===1?'':'s'}`:'Add friends'} onClick={()=>setAddFriendOpen(true)}><UserPlus/><span>Add friends</span>{friends.incoming.length>0&&<b aria-hidden="true">{friends.incoming.length>99?'99+':friends.incoming.length}</b>}</button></span></div>
             <button
               className="quick-switch"
               title={["","Disabled"].includes(shortcutHint("switcher",user.settings?.shortcuts))?undefined:shortcutHint("switcher",user.settings?.shortcuts)}
@@ -2172,15 +2193,15 @@ export function MootedApp() {
               )}
             </button>
             <button
-              className={`add-friend ${tab === "add" ? "active" : ""}`}
-              onClick={() => setTab("add")}
+              className={`add-friend ${!phone && tab === "add" ? "active" : ""}`}
+              onClick={() => phone ? setAddFriendOpen(true) : setTab("add")}
             >
               Add friend
             </button>
             <span />
             <InboxButton/>
           </header>
-          {tab === "add" ? (
+          {tab === "add" && !phone ? (
             <div className="add-friend-view">
               <section className="add-friend-card" aria-labelledby="add-friend-heading">
                 <header>
@@ -2329,7 +2350,7 @@ export function MootedApp() {
                       ? "They’ll show up here when they’re back."
                       : "Where we’re going, we need more friends."}
                   </p>
-                  <button onClick={() => setTab("add")}>
+                  <button onClick={() => phone ? setAddFriendOpen(true) : setTab("add")}>
                     <UserPlus /> Add your first friend
                   </button>
                 </div>
@@ -2377,7 +2398,7 @@ export function MootedApp() {
           githubConnectionResult={githubConnectionResult}
           onClose={() => {setSettingsOpen(false);setSettingsMobilePage(false)}}
           onOpenPlus={openPlusPage}
-          onExploreThemes={()=>{setSettingsOpen(false);setSettingsMobilePage(false);setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);showDiscoverySurface('themes');setTab("discover");window.dispatchEvent(new Event('mooted-mobile-open-chat'))}}
+          onExploreThemes={()=>{setSettingsOpen(false);setSettingsMobilePage(false);setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(null);showDiscoverySurface('themes');setTab("discover");window.dispatchEvent(new Event('mooted-mobile-open-chat'))}}
           onSave={saveProfile}
           onUser={setUser}
           socket={socketRef.current}

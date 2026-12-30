@@ -12,27 +12,22 @@ export function installMobileViewport(win,doc){
   frame=0;
   if(Math.abs(win.innerWidth-width)>80){baseline=0;keyboard=false;width=win.innerWidth}
   const focused=!!doc.activeElement?.matches('textarea,input:not([type=checkbox]):not([type=radio]),[contenteditable=true]');
-  const geometry=mobileViewportGeometry({height:viewport?.height,innerHeight:win.innerHeight,layoutHeight:root.clientHeight,offsetTop:viewport?.offsetTop,scale:viewport?.scale,baseline,focused,wasKeyboardOpen:keyboard&&(!standalone||focused)});
+  const geometry=mobileViewportGeometry({height:viewport?.height,innerHeight:win.innerHeight,layoutHeight:root.clientHeight,offsetTop:viewport?.offsetTop,scale:viewport?.scale,baseline,focused,wasKeyboardOpen:keyboard});
   if(!geometry)return;
   baseline=geometry.baseline;keyboard=geometry.keyboard;
-  const forumComposing=!!doc.activeElement?.closest?.('.forum-post-composer');
-  const liftChat=standalone&&keyboard&&!forumComposing;
-  // Home-screen WebKit can retain Safari's shorter visualViewport after launch.
-  // CSS dynamic viewport units describe the standalone window correctly.
-  // In the installed app, keep the full chat height and lift the entire shell
-  // by the keyboard occlusion. Its bottom stays at the visible viewport edge;
-  // the header naturally moves out of view instead of squeezing the messages.
-  // The forum form starts at the top, so fit it inside the visible viewport.
-  root.style.setProperty('--mobile-height',liftChat?geometry.baseline+'px':standalone&&!keyboard?'100dvh':geometry.height+'px');
-  root.style.setProperty('--mobile-top',keyboard?(geometry.top-(liftChat?geometry.baseline-geometry.height:0))+'px':'0px');
+  // Keep the whole shell (chat header, messages, composer) inside the part of the screen the keyboard leaves visible.
+  // Home-screen WebKit can retain Safari's shorter visualViewport after launch, so CSS dynamic viewport units describe
+  // the standalone window correctly while no keyboard is open. While typing, the shell fits the visible area and its
+  // top edge follows the visual viewport, so the channel or DM header never scrolls away behind the status bar.
+  root.style.setProperty('--mobile-height',standalone&&!keyboard?'100dvh':geometry.height+'px');
+  root.style.setProperty('--mobile-top',keyboard?geometry.top+'px':'0px');
   doc.body.classList.toggle('mobile-keyboard-open',keyboard);
-  // Safari can retain document scrolling after focusing an input, even though
-  // the app itself is fixed. Only the chat's inner scroller should move.
+  // Safari can retain document scrolling after focusing an input, even though the app itself is fixed. Only the chat's
+  // inner scroller should move.
   if(!standalone&&!focused&&!keyboard&&(win.scrollY||win.scrollX))win.scrollTo(0,0);
  };
  const schedule=()=>{if(!frame)frame=win.requestAnimationFrame(update)};
- // Resize/scroll events already describe each frame of the native keyboard
- // animation. Delayed retries made the header jump again after it settled.
+ // Resize/scroll events already describe each frame of the native keyboard animation. Delayed retries made the header jump again after it settled.
  const recover=()=>{if(frame){win.cancelAnimationFrame(frame);frame=0}update()};
  viewport?.addEventListener('resize',schedule);viewport?.addEventListener('scroll',schedule);
  win.addEventListener('resize',schedule);win.addEventListener('orientationchange',recover);win.addEventListener('scroll',schedule);win.addEventListener('pageshow',recover);

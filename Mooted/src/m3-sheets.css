@@ -7,7 +7,7 @@
    Instead mobile-sheet-motion.js marks the body with .m3-popup-open while any popup covers the
    bottom of the screen; the bar then fades out and is inert, so taps land on the popup's backdrop. */
 @media (max-width:767px),(max-width:1023px) and (pointer:coarse){
- body.m3-popup-open>.mobile-bottom-navigation{pointer-events:none!important}
+ body.m3-popup-open>.mobile-bottom-navigation,body.m3-popup-open>.mobile-you-bar{pointer-events:none!important}
 
  /* Centred modal dialogs become bottom sheets (attributes set by mobile-sheet-motion.js). */
  :root body [data-m3-sheet][data-m3-sheet]{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;padding:max(24px,env(safe-area-inset-top)) 0 0!important;box-sizing:border-box!important;overflow:hidden!important;transform:none!important;place-items:normal!important}

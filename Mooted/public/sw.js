@@ -1,4 +1,4 @@
-const CACHE='mooted-offline-v8',ASSETS='mooted-assets-v1',ASSET_LIMIT=60;
+const CACHE='mooted-offline-v9',ASSETS='mooted-assets-v1',ASSET_LIMIT=60;
 // Built files never change under the same name, so once downloaded they open straight from the device.
 const isAsset=request=>{if(request.method!=='GET'||request.headers.has('range'))return false;const url=new URL(request.url);return url.origin===self.location.origin&&/^\/assets\/[^/]+-[\w-]{8}\.(?:js|css|woff2?|png|webp|svg)$/.test(url.pathname)};
 async function asset(event){
@@ -16,15 +16,18 @@ self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.key
 self.addEventListener('fetch',event=>{if(event.request.mode==='navigate'&&event.request.method==='GET')event.respondWith(page(event));else if(isAsset(event.request))event.respondWith(asset(event));else if(event.request.method==='GET'&&['/offline.js','/pwa-192.png'].includes(new URL(event.request.url).pathname)&&new URL(event.request.url).origin===location.origin)event.respondWith(fetch(event.request).catch(()=>caches.match(event.request)))});
 
 self.addEventListener('push',event=>{
-  let data={};
+  let data={}
   try{data=event.data?.json()||{}}catch{}
   // With Mooted closed nothing counts what is waiting, so its icon gets a plain dot until it is opened.
   event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(open=>open.length?undefined:self.navigator.setAppBadge?.()).catch(()=>{}));
+  const tag=typeof data.tag==='string'&&data.tag?data.tag:undefined;
   event.waitUntil(self.registration.showNotification(data.title||'Mooted',{
     body:data.body||'You have new activity.',
     icon:data.icon?.startsWith('/')&&!data.icon.startsWith('//')?data.icon:'/mooted-home-icon-192.png',
     // Android's status bar uses only the shape of this image; without it the icon there is a plain Chrome or bell symbol.
     badge:'/mooted-notification-badge.png',
+    timestamp:Date.now(),
+    ...(tag?{tag,renotify:true}:{}),
     ...(data.silent===true?{silent:true}:{}),
     data:{url:data.url},
   }));
@@ -36,7 +39,20 @@ self.addEventListener('notificationclick',event=>{
     if(url.origin!==self.location.origin||!url.pathname.startsWith('/channels/'))return;
     const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
     const client=clients.find(item=>new URL(item.url).origin===url.origin);
-    if(client){await client.navigate(url.href);await client.focus();}
+    if(client){
+      // Let the open app switch to the conversation without reloading everything.
+      client.postMessage({type:'mooted-open-push',url:url.pathname+url.search});
+      await client.focus();
+    }
     else await self.clients.openWindow(url.href);
   })());
+});
+// The push service can rotate an endpoint. Re-subscribe and hand the new subscription to the server so alerts keep arriving.
+self.addEventListener('pushsubscriptionchange',event=>{
+  event.waitUntil((async()=>{
+    const key=event.oldSubscription?.options?.applicationServerKey;
+    if(!key)return;
+    const subscription=await self.registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    await fetch('/api/mobile-push',{method:'PUT',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify(subscription)});
+  })().catch(()=>{}));
 });
