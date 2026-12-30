@@ -12,6 +12,7 @@ import {setPendingJump, takePendingJump, flashMessage} from '../message-jump.js'
 import {useQuickReply} from '../quick-reply.js';
 import {prepareOutgoing} from '../chat-prefs.js';
 import {useMobileAppSheet} from '../mobile-app-sheet.jsx';
+import {blurComposerKeyboard, closeKeyboardBeforePicker} from '../mobile-picker-handoff.js';
 import {useChannelDraft, useDraft, useDraftReply} from '../channel-draft.js';
 import {EmojiText} from '../emoji-text.jsx';
 import {localDate} from '../local-date.js';
@@ -281,6 +282,19 @@ export function CommunityView({
   const [composerMenu, setComposerMenu] = React.useState(false);
   const [pollDialog, setPollDialog] = React.useState(false);
   const [emojiPicker, setEmojiPicker] = React.useState(false);
+  const pickerRequest = React.useRef(0);
+  const toggleComposerPicker = (tab) => {
+    if (emojiPicker === tab) {
+      pickerRequest.current++;
+      setEmojiPicker(false);
+      return;
+    }
+    const request = ++pickerRequest.current;
+    setComposerMenu(false);
+    closeKeyboardBeforePicker(() => {
+      if (pickerRequest.current === request) setEmojiPicker(tab);
+    });
+  };
   const [emojiGroups, setEmojiGroups] = React.useState([]);
   const [uploading, setUploading] = React.useState(false);
   const [pendingImage, setPendingImage] = React.useState(null);
@@ -909,7 +923,7 @@ export function CommunityView({
     const dismiss = (event) => {
       if (
         !event.target.closest(
-          ".community-composer,.server-composer-menu,.server-composer-emoji,.emoji-favourite-menu",
+          ".community-composer,.server-composer-menu,.server-composer-emoji,.emoji-favourite-menu,.mobile-picker-dock",
         )
       ) {
         setComposerMenu(false);
@@ -1645,32 +1659,24 @@ export function CommunityView({
               className={`composer-gif-button${emojiPicker === "gifs" ? " composer-picker-active" : ""}`}
               aria-pressed={emojiPicker === "gifs"}
               aria-label="GIFs" data-composer-tooltip="GIFs"
-              onClick={() => {
-                setEmojiPicker((value) => (value === "gifs" ? false : "gifs"));
-                setComposerMenu(false);
-              }}
+              onPointerDown={blurComposerKeyboard}
+              onClick={() => toggleComposerPicker("gifs")}
             ><ComposerGifIcon/></button>
             <button
               type="button"
               className={`composer-gif-button composer-sticker-button${emojiPicker === "stickers" ? " composer-picker-active" : ""}`}
               aria-pressed={emojiPicker === "stickers"}
               aria-label="Stickers" data-composer-tooltip="Stickers"
-              onClick={() => {
-                setEmojiPicker((value) => (value === "stickers" ? false : "stickers"));
-                setComposerMenu(false);
-              }}
+              onPointerDown={blurComposerKeyboard}
+              onClick={() => toggleComposerPicker("stickers")}
             ><ComposerStickerIcon/></button>
             <button
               type="button"
               aria-label="Emoji" data-composer-tooltip="Emoji"
               className={`composer-emoji-button${emojiPicker === "emoji" ? " composer-picker-active" : ""}`}
               aria-pressed={emojiPicker === "emoji"}
-              onClick={() => {
-                setEmojiPicker((value) =>
-                  value === "emoji" ? false : "emoji",
-                );
-                setComposerMenu(false);
-              }}
+              onPointerDown={blurComposerKeyboard}
+              onClick={() => toggleComposerPicker("emoji")}
             >
               <ComposerEmojiIcon/>
             </button>

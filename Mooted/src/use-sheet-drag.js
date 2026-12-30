@@ -63,6 +63,16 @@ export function useSheetSwipe(panelRef,onClose,active=true){
   return()=>{drag=null;panel.removeEventListener('touchstart',start);panel.removeEventListener('touchmove',move);panel.removeEventListener('touchend',finish);panel.removeEventListener('touchcancel',cancel)};
  },[panelRef,active]);
 }
+// A sheet may only grow to full screen when its content needs a scroll bar at the smaller height.
+function sheetOverflows(panel){
+ if(panel.scrollHeight>panel.clientHeight+1)return true;
+ for(const node of panel.querySelectorAll('*')){
+  if(node.scrollHeight<=node.clientHeight+1)continue;
+  const overflow=getComputedStyle(node).overflowY;
+  if(overflow==='auto'||overflow==='scroll'||overflow==='overlay')return true;
+ }
+ return false;
+}
 export function useSheetDrag(selector,onClose,options={}){
  const gesture=React.useRef(null),timer=React.useRef(null),close=React.useRef(onClose);
  close.current=onClose;
@@ -70,7 +80,7 @@ export function useSheetDrag(selector,onClose,options={}){
  const finish=(event,cancelled=false)=>{
   const drag=gesture.current;if(!drag||drag.id!==event.pointerId)return;
   event.stopPropagation();gesture.current=null;
-  if(options.expandable){
+  if(drag.expandable){
    const delta=event.clientY-drag.y,elapsed=performance.now()-drag.time;
    const expanded=drag.panel.dataset.expanded==='true';
    const dismiss=!cancelled&&!expanded&&shouldDismissSheet(Math.max(0,delta),elapsed,drag.height);
@@ -93,10 +103,10 @@ export function useSheetDrag(selector,onClose,options={}){
    if(!event.isPrimary||event.button!==0||!matchMedia('(max-width:767px), (max-width:1023px) and (pointer:coarse)').matches)return;
    const panel=event.currentTarget.closest(selector);if(!panel)return;
    event.preventDefault();event.stopPropagation();clearTimeout(timer.current);
-   gesture.current={panel,height:panel.getBoundingClientRect().height,id:event.pointerId,y:event.clientY,time:performance.now(),styles:['transform','transition'].map(name=>[name,panel.style.getPropertyValue(name),panel.style.getPropertyPriority(name)])};
+   gesture.current={panel,height:panel.getBoundingClientRect().height,id:event.pointerId,y:event.clientY,time:performance.now(),expandable:Boolean(options.expandable&&(panel.dataset.expanded==='true'||sheetOverflows(panel))),styles:['transform','transition'].map(name=>[name,panel.style.getPropertyValue(name),panel.style.getPropertyPriority(name)])};
    panel.style.setProperty('transition','none','important');event.currentTarget.setPointerCapture(event.pointerId);
   },
-  onPointerMove:event=>{const drag=gesture.current;if(!drag||drag.id!==event.pointerId)return;event.preventDefault();event.stopPropagation();if(options.expandable){const height=Math.min(innerHeight*.75,Math.max(120,drag.height-(event.clientY-drag.y)));drag.panel.style.setProperty('max-height','75dvh','important');drag.panel.style.setProperty('height',`${height}px`,'important')}else drag.panel.style.setProperty('transform',`translateY(${Math.max(0,event.clientY-drag.y)}px)`,'important')},
+  onPointerMove:event=>{const drag=gesture.current;if(!drag||drag.id!==event.pointerId)return;event.preventDefault();event.stopPropagation();if(drag.expandable){const height=Math.min(innerHeight*.75,Math.max(120,drag.height-(event.clientY-drag.y)));drag.panel.style.setProperty('max-height','75dvh','important');drag.panel.style.setProperty('height',`${height}px`,'important')}else drag.panel.style.setProperty('transform',`translateY(${Math.max(0,event.clientY-drag.y)}px)`,'important')},
   onPointerUp:event=>finish(event),
   onPointerCancel:event=>finish(event,true),
  };

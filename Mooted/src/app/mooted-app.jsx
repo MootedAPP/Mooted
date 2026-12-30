@@ -1320,7 +1320,7 @@ export function MootedApp() {
               ? app.getBoundingClientRect().width / app.offsetWidth
               : 1;
         popups.forEach((element) => {
-          if (!element.getClientRects().length || element.closest(".mobile-message-action-sheet,.mobile-channel-action-sheet,.mobile-profile-sheet,.mobile-community-sheet,[data-phone-popup]")) return;
+          if (!element.getClientRects().length || element.closest(".mobile-message-action-sheet,.mobile-channel-action-sheet,.mobile-profile-sheet,.mobile-community-sheet,[data-phone-popup],.mobile-picker-dock")) return;
           element.style.translate = "";
           const rect = element.getBoundingClientRect(),
             margin = 8;
