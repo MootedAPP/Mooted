@@ -58,6 +58,10 @@ nm-l{display:inline-block;padding-block:.16em;margin-block:-.16em;line-height:in
 .nm-shaped nm-l:is(.nm-blend,.nm-split,.nm-jelly,.nm-stripes,.nm-ember,.nm-chrome,.nm-rainbow,.nm-galaxy){padding-inline:.14em;margin-inline:-.14em}
 .nm-shaped nm-l.nm-sticker{padding-inline:0}
 .nm-shaped nm-l:is(.nm-blend,.nm-rainbow){background-size:calc(var(--nm-count)*200%) 100%;background-position:calc(var(--nm-at)*(var(--nm-count) - 1)/(var(--nm-count)*2 - 1)*100%) 0}
+/* A role's gradient cannot reach letters that are placed on their own, so each one paints its own slice of it, upright (see FILLED in name-style.jsx). */
+[style*="background-clip"] :is(.nm-role,.nm-role nm-l){background-image:inherit;-webkit-background-clip:text;background-clip:text}
+[style*="background-clip"] .nm-role nm-l{padding-inline:.14em;margin-inline:-.14em;rotate:none;background-size:calc(var(--nm-count)*200%) 100%;background-position:calc(var(--nm-at)*(var(--nm-count) - 1)/(var(--nm-count)*2 - 1)*100%) 0}
+[style*="background-clip"] .nm-role nm-l.nm-emoji{background-image:none;color:#fff;-webkit-text-fill-color:#fff}
 :is(.nm-beads,.nm-keys,.nm-cutout):not(.nm-role){letter-spacing:0!important}
 :is(.nm-beads,.nm-keys,.nm-cutout):not(.nm-role) nm-l:not(.nm-emoji){--nm-tile:var(--nm-one);--nm-ink:var(--nm-ink-one);-webkit-text-stroke-color:var(--nm-ink);margin:0 calc(.05em + var(--nm-gap,0em)/2);-webkit-text-fill-color:var(--nm-ink);text-align:center;line-height:1}
 :is(.nm-beads,.nm-keys,.nm-cutout):not(.nm-role) nm-l.nm-odd{--nm-tile:var(--nm-two);--nm-ink:var(--nm-ink-two)}

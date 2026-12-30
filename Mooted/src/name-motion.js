@@ -36,14 +36,14 @@ const SHAPES = {
 
 function start(name) {
   const style = getComputedStyle(name), painted = name.matches('[style*="background-clip"]');
-  if (painted) return [flow(name, style, 2600)];
+  if (painted) return name.querySelector('.nm-role') ? [] : [flow(name, style, 2600)];
   const moves = [], letters = [...name.querySelectorAll('nm-l:not(.nm-emoji)')];
   for (const node of letters.length ? letters : [name]) {
     const effect = [...node.classList].map(name => EFFECTS[name.slice(3)]).find(Boolean);
     if (effect) moves.push(effect(node, getComputedStyle(node)));
+    else if (letters.length && name.closest('[style*="background-clip"]')) moves.push(flow(node, getComputedStyle(node), 2600));
   }
-  // Letters painted by a role's gradient belong to one picture, and would drop out of it if they moved.
-  const shape = !name.closest('[style*="background-clip"]') && [...name.classList].map(name => SHAPES[name.slice(3)]).find(Boolean);
+  const shape = [...name.classList].map(name => SHAPES[name.slice(3)]).find(Boolean);
   if (shape) letters.forEach((letter, index) => moves.push(shape(letter, index, getComputedStyle(letter))));
   return moves;
 }

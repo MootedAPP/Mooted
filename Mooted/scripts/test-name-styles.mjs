@@ -15,6 +15,8 @@ const saved=normaliseDecorations({frame:null,name:good});assert.equal(saved.name
 assert.equal(normaliseDecorations({...saved,effect:null}).name.font,'pixel');assert.equal(normaliseDecorations({...saved,name:null}).name,null);
 assert.equal(decorationsError({name:good}),'');assert.equal(decorationsError({name:null}),'');assert.notEqual(decorationsError({name:{font:'x'}}),'');
 const css=readFileSync(new URL('../src/name-style.css',import.meta.url),'utf8');for(const effect of NAME_EFFECTS)assert.ok(css.includes('.nm-'+effect.id),effect.id);
+// A gradient role must reach letters that are placed one by one, or shaped names turn invisible.
+assert.match(css,/\[style\*="background-clip"\] \.nm-role nm-l\{[^}]*rotate:none/);assert.match(css,/:is\(\.nm-role,\.nm-role nm-l\)\{background-image:inherit/);
 assert.equal(new Set(NAME_FONTS.map(font=>font.id)).size,NAME_FONTS.length);assert.ok(NAME_COLOURS.every(colour=>/^#[0-9a-f]{6}$/.test(colour)));
 // Styles saved before shapes existed still work, and an unknown shape falls back to straight.
 assert.equal(normaliseNameStyle({...good,shape:'x"}body{'}).shape,'straight');for(const shape of NAME_SHAPES)assert.equal(normaliseNameStyle({...good,shape:shape.id}).shape,shape.id);
