@@ -1,5 +1,6 @@
 // Regression tests for the realtime audit fixes (voice, WebSocket, live invalidation, push).
 // Starts its own server from this tree on 127.0.0.1 with a throwaway data directory and removes it afterwards.
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -28,7 +29,7 @@ async function api(user,method,url,body){
  return {status:response.status,body:json};
 }
 async function register(prefix){
- const name=`${prefix}${++users}x${Math.random().toString(36).slice(2,6)}`;
+ const name=`${prefix}${++users}x${nameTag(4)}`;
  const response=await fetch(base+'/api/register',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({email:name+'@example.test',username:name,displayName:name,password:'Passw0rd!x-test',birthday:'1990-01-01'})});
  const cookie=response.headers.getSetCookie().map(value=>value.split(';')[0]).find(value=>value.startsWith('mooted_session='));
  assert.ok(cookie,'register '+response.status);

@@ -1,5 +1,6 @@
 // Checks stage channels end to end: going live, topics, raised hands, invitations, stepping down, ending, and who stays muted.
 // Starts a real server on a free loopback port with a throwaway data folder and removes everything again.
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -22,7 +23,7 @@ class Client{
   const response=await fetch(origin+url,{method,headers,body:payload});for(const cookie of response.headers.getSetCookie())if(cookie.startsWith('mooted_session='))this.cookie=cookie.split(';')[0];
   const text=await response.text();let json;try{json=JSON.parse(text)}catch{json=text}return {status:response.status,json};
  }
- async register(){const username=this.name+Math.random().toString(36).slice(2,8);const made=await this.req('POST','/api/register',{email:username+'@example.test',username,displayName:this.name,password:'audit-pass-'+username,birthday:'1990-01-01'});assert.ok(made.status<300,JSON.stringify(made.json));this.id=(await this.req('GET','/api/me')).json.user.id;return this}
+ async register(){const username=this.name+nameTag();const made=await this.req('POST','/api/register',{email:username+'@example.test',username,displayName:this.name,password:'audit-pass-'+username,birthday:'1990-01-01'});assert.ok(made.status<300,JSON.stringify(made.json));this.id=(await this.req('GET','/api/me')).json.user.id;return this}
  async join(channelId){
   this.peerId=`stage-peer-${this.name}-${Math.random().toString(36).slice(2,8)}`;this.muted=null;
   const socket=this.socket=new WebSocket(`ws://127.0.0.1:${port}/ws`,{headers:{Cookie:this.cookie,Origin:origin}});

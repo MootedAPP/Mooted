@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 export function registerDirectMessages({
  communityUploadDir,db,app,defaultSettings,friendIds,notifyUsers,notifyDm,dmMembership,profileFor,isDeletedProfile,isWebhookAccount,officialAccount,
- requireUser,storedMediaPath,communityIconUpload,compressCommunityImage,dmFolders
+ requireUser,storedMediaPath,communityIconUpload,compressCommunityImage,dmFolders,privateChats
 }){
  app.get('/api/dms',requireUser,(req,res)=>{
    const memberships=db.prepare("SELECT conversation_id AS conversationId,last_read_message_id AS lastReadMessageId,muted,pinned_at AS pinnedAt FROM direct_conversation_members WHERE user_id=? AND hidden=0 AND request_state='accepted'").all(req.user.id)
@@ -12,7 +12,7 @@ export function registerDirectMessages({
    const conversationQuery=db.prepare('SELECT * FROM direct_conversations WHERE id=?')
    const lastQuery=db.prepare('SELECT dm.id,dm.content,dm.image_url AS imageUrl,dm.attachments_json AS attachmentsJson,dm.created_at AS createdAt,dm.user_id AS userId,u.display_name AS displayName FROM direct_messages dm JOIN users u ON u.id=dm.user_id WHERE dm.conversation_id=? ORDER BY dm.id DESC LIMIT 1')
    const unreadQuery=db.prepare('SELECT COUNT(*) AS count FROM direct_messages WHERE conversation_id=? AND id>? AND user_id<>?')
-   const conversations=memberships.map(membership=>{const conversation=conversationQuery.get(membership.conversationId),members=memberQuery.all(membership.conversationId).map(row=>profileFor(row,req.user.id)),lastMessage=lastQuery.get(membership.conversationId)||null;return {id:conversation.id,name:conversation.name,avatarUrl:conversation.avatar_url||'',ownerId:conversation.owner_id,group:Boolean(conversation.is_group),notes:Boolean(conversation.is_notes),members,lastMessage,unreadCount:unreadQuery.get(conversation.id,membership.lastReadMessageId,req.user.id).count,muted:Boolean(membership.muted),pinnedAt:membership.pinnedAt,updatedAt:conversation.updated_at}}).sort((a,b)=>Number(Boolean(b.pinnedAt))-Number(Boolean(a.pinnedAt))||a.pinnedAt.localeCompare(b.pinnedAt)||new Date(b.lastMessage?.createdAt||b.updatedAt)-new Date(a.lastMessage?.createdAt||a.updatedAt))
+   const conversations=memberships.map(membership=>{const conversation=conversationQuery.get(membership.conversationId),members=memberQuery.all(membership.conversationId).map(row=>profileFor(row,req.user.id)),lastMessage=lastQuery.get(membership.conversationId)||null;return {id:conversation.id,name:conversation.name,avatarUrl:conversation.avatar_url||'',ownerId:conversation.owner_id,group:Boolean(conversation.is_group),notes:Boolean(conversation.is_notes),private:privateChats.describe(conversation),members,lastMessage,unreadCount:unreadQuery.get(conversation.id,membership.lastReadMessageId,req.user.id).count,muted:Boolean(membership.muted),pinnedAt:membership.pinnedAt,updatedAt:conversation.updated_at}}).sort((a,b)=>Number(Boolean(b.pinnedAt))-Number(Boolean(a.pinnedAt))||a.pinnedAt.localeCompare(b.pinnedAt)||new Date(b.lastMessage?.createdAt||b.updatedAt)-new Date(a.lastMessage?.createdAt||a.updatedAt))
    res.json({conversations,folders:dmFolders(req.user.id)})
  })
 

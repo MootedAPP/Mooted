@@ -51,7 +51,7 @@ export function registerMessageSearch({app,db,requireUser,can,communityMembershi
     dm.forwarded_from_id AS forwardedFromId,dm.forwarded_author AS forwardedDisplayName,dm.embeds_json AS embedsJson,dm.created_at AS createdAt,dm.updated_at AS updatedAt,
     u.id AS userId,u.is_bot AS bot,u.username,u.display_name AS displayName,u.avatar_url AS avatarUrl
     FROM direct_messages dm JOIN users u ON u.id=dm.user_id
-    WHERE dm.conversation_id IN (SELECT value FROM json_each(?)) AND dm.pin_target_id IS NULL${words.sql} ORDER BY dm.id DESC LIMIT ${SCAN_LIMIT}`)
+    WHERE dm.conversation_id IN (SELECT value FROM json_each(?)) AND dm.pin_target_id IS NULL AND dm.encrypted_json=''${words.sql} ORDER BY dm.id DESC LIMIT ${SCAN_LIMIT}`)
    .all(JSON.stringify([...conversations.keys()]),...words.values).map(({embedsJson,...message})=>{
     const conversation=conversations.get(message.conversationId);
     return {...message,kind:'dm',channelName:conversation.title,group:Boolean(conversation.isGroup),hidden:Boolean(conversation.hidden),peerId:conversation.peerId,

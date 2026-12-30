@@ -24,6 +24,10 @@ function flush(){
   }).finally(()=>{if(waiting.size&&!timer)timer=setTimeout(flush,30)});
 }
 
+// Emojis inside private messages. Asking the server about them would tell it part of what a message says.
+const privateKeys=new Set();
+export const keepEmojisPrivate=text=>{for(const key of String(text||'').match(KEY)||[])privateKeys.add(key.toLowerCase())};
+
 export function useCustomEmojiLookup(text,known){
   const [,setVersion]=React.useState(0);
   const missing=React.useMemo(()=>{
@@ -37,7 +41,7 @@ export function useCustomEmojiLookup(text,known){
     const listener=()=>setVersion(value=>value+1);
     listeners.add(listener);
     let queued=false;
-    for(const key of missing)if(!cache.has(key)&&!waiting.has(key)){waiting.add(key);queued=true}
+    for(const key of missing)if(!cache.has(key)&&!waiting.has(key)&&!privateKeys.has(key)){waiting.add(key);queued=true}
     if(queued&&!timer)timer=setTimeout(flush,30);
     return()=>listeners.delete(listener);
   },[missing]);

@@ -65,6 +65,7 @@ import {liveInvalidationMiddleware} from './scripts/live-invalidation.js'
 // The routes and their helpers, by subject. They are switched on further down, in the order that matters to Express.
 import {installSchema} from './src/server/schema.js';
 import {registerPeople} from './src/server/people.js';
+import {installPrivateChats,privateChatsEnabled} from './src/server/private-chats.js';
 import {registerGifs} from './src/server/gifs.js';
 import {installAutomod} from './src/server/automod.js';
 import {installUploads} from './src/server/uploads.js';
@@ -154,8 +155,10 @@ installProductionAssetProtection(app,production)
 const sessionJson=express.json({limit:'32kb',inflate:false})
 // A webhook message can hold ten embeds and five rows of buttons, which does not fit in 32 KB.
 const webhookJson=express.json({limit:'128kb',inflate:false})
+// Locked messages and keys are longer than what they hold.
+const lockedBody=privateChatsEnabled(process.env)?/^\/api\/(?:private\/|dms\/\d+\/messages\/?$|dm-messages\/\d+\/?$|reports\/?$)/i:/$^/
 // The game being played comes with its icon (64 KB at most, sent as text). Only for that one address.
-app.use((req,res,next)=>/^\/api\/v1(?:\/|$)/i.test(req.path)||/^\/api\/support\/email\/events\/?$/i.test(req.path)/* signed: needs the exact bytes */?next():(/^\/api\/webhooks\/[\w-]{20,64}(?:\/|$)/i.test(req.path)||/^\/api\/me\/activity\/?$/i.test(req.path)?webhookJson:sessionJson)(req,res,next))
+app.use((req,res,next)=>/^\/api\/v1(?:\/|$)/i.test(req.path)||/^\/api\/support\/email\/events\/?$/i.test(req.path)/* signed: needs the exact bytes */?next():(/^\/api\/webhooks\/[\w-]{20,64}(?:\/|$)/i.test(req.path)||/^\/api\/me\/activity\/?$/i.test(req.path)||lockedBody.test(req.path)?webhookJson:sessionJson)(req,res,next))
 app.use((req,res,next)=>{req.body ||= {};next()})
 app.use(cookieParser())
 // cookie-parser turns a value such as j:{"a":1} into an object. Every cookie this server reads is a plain string,
@@ -762,6 +765,9 @@ for(const [name,type] of [['report_kind',"TEXT NOT NULL DEFAULT ''"],['message_s
 installStaffAudit({app,db,currentUser});
 app.use('/api',(req,res,next)=>{const user=currentUser(req);if(!user||!['banned','suspended'].includes(moderationFor(user.id)?.status))return next();const allowed=(req.method==='GET'&&['/me','/account/standing','/account-switch'].includes(req.path))||(req.method==='POST'&&['/login','/logout','/account-switch/switch','/account-switch/remove'].includes(req.path))/* Appeals: their own support requests, and the bug board anyone can read. */||/^\/support\//i.test(req.path)||(req.method==='GET'&&/^\/bugs(?:\/|$)/i.test(req.path));if(allowed)return next();return res.status(403).json({error:'This account can only access its account status.'})});
 
+// Before every other direct message route, so a private chat can turn down what it does not support.
+const privateChats=installPrivateChats({app,db,requireUser,sessionHash:req=>tokenHash(req.cookies[cookieName]||''),notifyUsers,notifyDm,dmMembership,deletedDm,fileDir:communityUploadDir,hasMootedPlus,officialAccount,siteOrigin,onNotice:id=>emitMessageSound('dm',id),deleteMessage:message=>deleteDirectMessage(message)});
+
 // Profiles of other people, server tags and mentions.
 const {knownUser,githubProfile}=registerPeople({
  db,app,siteOrigin,voiceRelay,cookieName,tokenHash,serverTagFor,mayUseVoice,friendIds,communityPeerIds,notifyUsers,maySeeDetails,profileFor,
@@ -1159,7 +1165,7 @@ const {channelViewerIds,deleteCommunityMessage,forwardIntoChannel,polls}=registe
  requireUser,safeKlipyUrl,gifEmbedFromText,denyRestricted,enforceMessageRateLimit,neutraliseEveryone,communityMembership,can,denyModeration2fa,
  memberActions,denyPermission,deniedMentionPermission,enforceAutomod,removeUnreferencedMedia,communityMessageUpload,chatUploadError,notifyCommunity,
  broadcastVoiceModeration,channelPosition,notifyChannelReads,voiceRoomUserIds,mayToggleChannelReaction,hydrateMessageEmojis,validateSentEmojis,
- later:{get messageRequests(){return messageRequests}}
+ later:{get messageRequests(){return messageRequests},privateChats}
 });
 
 // Inviting friends to a server, and blocking people.
@@ -1191,7 +1197,7 @@ const {messageRequests,personalNotes,dmFolders}=registerInbox({
 // The list of direct messages, and groups and their members.
 registerDirectMessages({
  communityUploadDir,db,app,defaultSettings,friendIds,notifyUsers,notifyDm,dmMembership,profileFor,isDeletedProfile,isWebhookAccount,officialAccount,
- requireUser,storedMediaPath,communityIconUpload,compressCommunityImage,dmFolders
+ requireUser,storedMediaPath,communityIconUpload,compressCommunityImage,dmFolders,privateChats
 });
 
 notifyDmCall=registerDmCalls(app,{db,requireUser,dmMembership,canSend:(id,userId)=>messageRequests.canSend(id,userId)&&!deletedDm(id)&&!personalNotes.is(id),calls:dmCalls,mayRing:(starterId,userId)=>{let allowed='everyone';try{allowed=JSON.parse(db.prepare('SELECT settings_json FROM users WHERE id=?').get(userId)?.settings_json||'{}').allowedCallers||'everyone'}catch{}return allowed==='everyone'||allowed==='friends'&&areFriends(starterId,userId)},participants:id=>[...(voiceRooms.get('dm:'+id)?.values()||[])].map(peer=>peer.participant),notifyUsers,dmMemberIds});
@@ -1199,7 +1205,7 @@ notifyDmCall=registerDmCalls(app,{db,requireUser,dmMembership,canSend:(id,userId
 const {deleteDirectMessage}=registerDirectMessageChat({
  db,app,imageExpiryForUser,messageLimitForUser,messageLengthError,dmCalls,notifyDm,dmMembership,requireUser,safeKlipyUrl,gifEmbedFromText,denyRestricted,
  denyPermission,removeUnreferencedMedia,communityMessageUpload,chatUploadError,hydrateMessageEmojis,validateSentEmojis,forwardIntoChannel,
- messageRequests
+ messageRequests,privateChats
 });
 
 // Friends and friend requests.

@@ -6,6 +6,7 @@ This policy explains what personal information Mooted collects, why we need it, 
 
 - We collect what we need to run your account, deliver your messages and keep Mooted safe.
 - We don’t sell your personal data, and we don’t show adverts.
+- You can choose to end-to-end encrypt a direct message with one other person. It’s optional and off by default. When it’s on, we can’t read your new messages there.
 - Voice and video calls are peer-to-peer. That keeps them off our servers, but other people in a call may see your IP address.
 - Images are removed after 7 days, or 14 days with Mooted Plus. Videos are removed after 3 days, or 5 days with Plus.
 - You can download a copy of your data and delete your account from Settings at any time.
@@ -52,7 +53,31 @@ You can contact us about privacy at privacy@mooted.app.
 
 **Push notifications.** If you turn on push notifications, your browser gives us a push address and encryption keys. We link these to your session so we can send you notifications.
 
-**On your device.** Mooted stores some information in your browser, such as a cache of recent chats so the app loads quickly, and your light or dark preference on our public pages.
+**On your device.** Mooted stores some information in your browser, such as a cache of recent chats so the app loads quickly, the keys for your private chats if you use them, and your light or dark preference on our public pages.
+
+## Private chats: optional end-to-end encryption
+
+Direct messages between two people can be made private with end-to-end encryption. **It’s optional and off by default.** One person asks, and it only turns on if the other person agrees. Either person can turn it off at any time. This feature is in beta.
+
+**When it’s on,** new messages, photos, videos, voice messages and other files are locked on your device before they’re sent. Only the devices of the two people in the chat can unlock them. Mooted stores the locked versions and doesn’t have the keys, so we can’t read them or give anyone else a readable copy.
+
+**What it doesn’t cover.** Messages sent before private chat was turned on, or after it’s turned off, aren’t end-to-end encrypted. Neither are group chats, communities or direct messages where it hasn’t been turned on. We can read those when we need to, for the reasons in this policy.
+
+**What we can still see in a private chat:**
+
+- who is in the chat, and when messages are sent, edited, deleted or pinned;
+- which message is a reply to another, and any reactions;
+- how many files are sent and how big they are;
+- sometimes, which sticker or custom emoji pictures your device loads when you pick them;
+- which devices use private chats, and their public keys.
+
+**GIFs.** The link to a GIF is locked, but the GIF loads from KLIPY, so KLIPY can see your IP address when you view it.
+
+**Recovery codes.** You can make a recovery code to read your private messages on a new device. We store a locked copy of your message keys, but we never receive the code, so we can’t open that copy or reset the code. If you lose the code and your devices, we can’t get your messages back. Your device keeps the code for up to an hour so you can save it.
+
+**Reports.** If you report a private message, your device sends us what the message says so our team can review it. You can also choose to include up to 5 messages before it and 3 after it.
+
+Encryption protects messages on their way and on our servers. It can’t stop the other person sharing what you send, or protect a device that someone else can get into.
 
 ## Voice and video calls
 
@@ -94,7 +119,7 @@ We don’t use your messages for advertising. We don’t make decisions about yo
 - **Community members** can see what you post in channels they have access to. Moderators can also see the community’s audit log.
 - **People in a direct message or group chat** can see what you send there.
 - **Bots and apps** added to a community can read and act on content in the channels their permissions allow.
-- **Mooted staff** can access information when it’s needed to investigate reports, enforce our rules, provide support, keep Mooted secure or meet legal obligations.
+- **Mooted staff** can access information when it’s needed to investigate reports, enforce our rules, provide support, keep Mooted secure or meet legal obligations. They can’t read end-to-end encrypted messages unless someone in the chat reports them.
 
 ## Who we share information with
 
@@ -103,7 +128,7 @@ We don’t sell your personal information. We share it only in these situations:
 - **Resend** sends our emails, such as verification codes and password reset links. It receives your email address and the contents of the email.
 - **Our hosting provider** stores and runs Mooted. [Hosting provider and server location — to be confirmed]
 - **KLIPY** powers GIF search. When you search, our servers send KLIPY your search terms, not your account details. GIFs then load directly from KLIPY’s servers, so KLIPY can see your IP address when you view them.
-- **Push services** run by your browser or device maker, such as Apple, Google, Mozilla or Microsoft, deliver push notifications. A notification can include the chat name and the first line of a message.
+- **Push services** run by your browser or device maker, such as Apple, Google, Mozilla or Microsoft, deliver push notifications. A notification can include the chat name and the first line of a message. For private chats, it never includes what the message says.
 - **Ko-fi** handles donations you choose to make through our [donations page](/donate) and purchases of Mooted Plus. When you buy Plus, Ko-fi sends us the order and your email address so we can email you a link to claim it. We delete that email address from the order once the email is sent. Review Ko-fi’s privacy policy before sharing information there.
 - **Google** runs the STUN server used to connect calls, as described above.
 - **Websites you link to.** When you post a link, our server fetches the page to build a preview. The website sees our server’s request, not yours, but images in the preview may load from that website.
@@ -117,6 +142,7 @@ We don’t sell your personal information. We share it only in these situations:
 - **Messages and posts:** until you, a moderator or a community owner deletes them, or the conversation or community is deleted.
 - **Recently played games:** 30 days, or until you remove them or turn the feature off.
 - **Image and video attachments:** images are removed 7 days after posting, or 14 days if you have Plus. Videos are removed 3 days after posting, or 5 days if you have Plus. GIFs from GIF search don’t expire.
+- **Files in private chats:** until the message is deleted. They don’t expire like other attachments, because we can’t tell what kind of file they are.
 - **Unfinished sign-ups:** deleted after 24 hours. Email codes expire after 10 minutes.
 - **Sessions:** until you sign out, revoke the session, or it expires after 30 days.
 - **Bot event queues:** deleted after 7 days.
@@ -127,7 +153,7 @@ We don’t sell your personal information. We share it only in these situations:
 
 You can delete your account in Settings, under Account. It’s deleted after 7 days if you confirm with an email code or your password, or after 30 days if you choose not to verify. You can cancel any time before then. You’ll need to transfer ownership of any communities you own first.
 
-When the deletion happens, we erase your account details, profile and profile images, settings, sessions, friendships, and any apps and bots you own, and we remove reports made about you. **Messages you sent stay in their conversations, but are shown as written by “Deleted User”**, so other people’s conversations still make sense. Attachments on those messages stay until they expire. Mentions of you are changed to “@Deleted User”. If you want your messages removed, delete them before you delete your account.
+When the deletion happens, we erase your account details, profile and profile images, settings, sessions, friendships, and any apps and bots you own, and we remove reports made about you. **Messages you sent stay in their conversations, but are shown as written by “Deleted User”**, so other people’s conversations still make sense. Attachments on those messages stay until they expire. End-to-end encrypted messages you sent are deleted for both people, along with their files and your keys. Mentions of you are changed to “@Deleted User”. If you want your messages removed, delete them before you delete your account.
 
 We keep your email address for up to 7 days afterwards so we can send you a confirmation that your account was deleted.
 
@@ -145,7 +171,7 @@ Depending on where you live, you may have the right to:
 
 Many of these you can do yourself:
 
-- **Download your data:** in Settings → Privacy, under Activity & data, choose Request data. You can include your account details, your settings and the messages you wrote. You’ll get a PDF with a JSON copy and your available uploaded files attached.
+- **Download your data:** in Settings → Privacy, under Activity & data, choose Request data. You can include your account details, your settings and the messages you wrote. You’ll get a PDF with a JSON copy and your available uploaded files attached. It can’t include what your end-to-end encrypted messages say, because we can’t read them.
 - **Correct your data:** edit your profile and account details in Settings.
 - **Control contact:** choose who can send you friend requests and direct messages, turn on message requests, filter sensitive media and spam, and choose whether friends can see your activity, all in Settings → Privacy.
 - **Delete your account:** in Settings, under Account.

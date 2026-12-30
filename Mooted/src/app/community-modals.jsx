@@ -1,4 +1,5 @@
 // Windows for creating, joining, inviting to and muting a server.
+import {refusePrivateChat} from '../private-chat-pin.js';
 import React from 'react';
 import {Check, ArrowRight, Hash, X, Download, Search, Plus, Link2, House} from 'lucide-react';
 import {useMobileAppSheet} from '../mobile-app-sheet.jsx';
@@ -472,6 +473,7 @@ export function CommunityInviteModal({ detail, onClose, initialChannelId }) {
       const dm = await fetch("/api/dms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userIds: [friend.id] }) });
       const conversation = await dm.json().catch(() => ({}));
       if (!dm.ok) throw new Error(conversation.error || "Could not open a DM with this friend.");
+      refusePrivateChat(conversation.id);
       const message = await fetch(`/api/dms/${conversation.id}/messages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: invite.url }) });
       if (!message.ok) throw new Error((await message.json().catch(() => ({}))).error || "Could not send the invite.");
       setSent((current) => ({ ...current, [friend.id]: "sent" }));

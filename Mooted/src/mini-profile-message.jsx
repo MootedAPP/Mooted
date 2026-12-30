@@ -1,3 +1,4 @@
+import {refusePrivateChat} from './private-chat-pin.js';
 import {MobileProfileActions} from './mobile-profile-actions.jsx';
 
 import React from 'react';
@@ -18,6 +19,7 @@ export function MiniProfileMessage({member,onClose,EmojiPanel,communityId}){
   try{
    const conversation=await fetch('/api/dms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:member.id})});
    const data=await conversation.json();if(!conversation.ok)throw Error(data.error||'Could not open this conversation.');
+   refusePrivateChat(data.id);
    const response=await fetch(`/api/dms/${data.id}/messages`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:text.trim()})});
    if(!response.ok)throw Error((await response.json()).error||'Could not send your message.');
    window.dispatchEvent(new CustomEvent('mooted-open-dm',{detail:member.id}));onClose();

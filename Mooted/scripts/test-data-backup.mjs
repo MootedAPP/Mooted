@@ -1,5 +1,6 @@
 // The full backup: only one account can make it, it needs the password (and two-factor code), the link works once,
 // and the file unpacks to the same data with a database that opens. Uses a real server and a throwaway data folder.
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -21,7 +22,7 @@ class Client{
  constructor(name){this.name=name;this.cookie='';this.password=crypto.randomUUID()}
  async raw(method,url,body){const response=await fetch(origin+url,{method,headers:{Origin:origin,...(this.cookie?{Cookie:this.cookie}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});const set=response.headers.getSetCookie().find(value=>value.startsWith('mooted_session='));if(set)this.cookie=set.split(';')[0];return response}
  async req(method,url,body){const response=await this.raw(method,url,body);return {status:response.status,body:await response.json().catch(()=>null)}}
- async register(){this.username=this.name+crypto.randomBytes(3).toString('hex');const made=await this.req('POST','/api/register',{email:this.username+'@example.test',username:this.username,displayName:this.name,password:this.password,birthday:'1990-01-01'});assert.equal(made.status,201,JSON.stringify(made.body)+log);return this}
+ async register(){this.username=this.name+nameTag();const made=await this.req('POST','/api/register',{email:this.username+'@example.test',username:this.username,displayName:this.name,password:this.password,birthday:'1990-01-01'});assert.equal(made.status,201,JSON.stringify(made.body)+log);return this}
 }
 const base32=secret=>{let bits='';for(const letter of secret)bits+='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(letter).toString(2).padStart(5,'0');return Buffer.from(bits.match(/.{8}/g).map(byte=>parseInt(byte,2)))};
 const totp=(secret,step)=>{const count=Buffer.alloc(8);count.writeBigUInt64BE(BigInt(step));const hash=crypto.createHmac('sha1',base32(secret)).update(count).digest(),at=hash.at(-1)&15;return String((hash.readUInt32BE(at)&0x7fffffff)%1e6).padStart(6,'0')};

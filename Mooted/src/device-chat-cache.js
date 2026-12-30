@@ -1,3 +1,4 @@
+import {forgetCodes} from './private-recovery-link.js';
 import {forgetDrafts} from './channel-draft.js';
 // Bounded, account-scoped snapshots. IndexedDB stores data, never executable markup.
 const MAX_CHATS=24,MAX_MESSAGES=300,MAX_AGE=6*60*60*1000;
@@ -22,7 +23,7 @@ export const deviceChats={
  async delete(account,chat){versions.set(String(account),version(account)+1);memory.delete(account,chat);const database=await db();if(database)await operation(database,'readwrite',store=>store.delete(JSON.stringify([String(account),String(chat)])))},
  // Every sign-out path and an expired session (401 from /api/me) clear the cache, so recent chats do not stay
  // on a shared device. clearAll is for when the signed-out account is not known.
- async clearAll(){forgetDrafts();generation++;memory.clear();const database=await db();if(database)await operation(database,'readwrite',store=>{store.clear()})},
+ async clearAll(){forgetDrafts();forgetCodes();generation++;memory.clear();const database=await db();if(database)await operation(database,'readwrite',store=>{store.clear()})},
  // The six-hour limit was enforced only on read; expired rows are now also removed at startup.
  async purgeExpired(){
   const database=await db();
@@ -32,7 +33,7 @@ export const deviceChats={
    request.onsuccess=()=>{const cursor=request.result;if(cursor){store.delete(cursor.primaryKey);cursor.continue()}};
   });
  },
- async clear(account){forgetDrafts(account);versions.set(String(account),(versions.get(String(account))||0)+1);memory.clear(account);const database=await db();if(database)await operation(database,'readwrite',store=>{const request=store.openCursor();request.onsuccess=()=>{const cursor=request.result;if(cursor){if(cursor.value.account===String(account))cursor.delete();cursor.continue()}}})}
+ async clear(account){forgetDrafts(account);forgetCodes(account);versions.set(String(account),(versions.get(String(account))||0)+1);memory.clear(account);const database=await db();if(database)await operation(database,'readwrite',store=>{const request=store.openCursor();request.onsuccess=()=>{const cursor=request.result;if(cursor){if(cursor.value.account===String(account))cursor.delete();cursor.continue()}}})}
 };
 // Ask for changed records while retaining unchanged message objects locally.
 export async function fetchDeviceChat(url,account,chat,{signal}={}){

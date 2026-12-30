@@ -232,6 +232,8 @@ export function eraseAccountData(db, user, directories, uniquePublicId, onErase,
       OR direct_message_id IN (SELECT id FROM direct_messages WHERE user_id=?)`).run(user.id,user.id,user.id);
     db.prepare(`DELETE FROM community_audit_log WHERE action LIKE 'MEMBER_%' AND target IN (?,?,?)`)
       .run(String(user.id),user.public_id,user.username);
+    // Private messages only open while they name who sent them, so without the account they could never be read again.
+    if (db.prepare('PRAGMA table_info(direct_messages)').all().some(column=>column.name==='encrypted_json')) db.prepare("DELETE FROM direct_messages WHERE user_id=? AND encrypted_json<>''").run(user.id);
     db.prepare("UPDATE direct_messages SET client_message_id='' WHERE user_id=?").run(user.id);
     erasePersonalNotes(db,user.id);
     if (db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='moderator_applications'").get()) db.prepare('DELETE FROM moderator_applications WHERE user_id=?').run(user.id);

@@ -19,6 +19,8 @@ export function MessageSticker({src}){
  // Which server it is from is looked up each time the card opens; a removed sticker no longer has one.
  React.useEffect(()=>{
   if(!popup)return undefined;
+  // From a private chat: asking about it would tell the server which sticker was sent.
+  if(src.startsWith('blob:')){setInfo({communityPrivate:true});return undefined}
   let live=true;
   fetch('/api/stickers/lookup?url='+encodeURIComponent(src)).then(response=>response.ok?response.json():null).catch(()=>null).then(data=>{if(live)setInfo(data?.sticker||{communityPrivate:true})});
   return()=>{live=false};

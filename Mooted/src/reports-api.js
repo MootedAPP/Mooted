@@ -2,6 +2,7 @@
 //
 // The reported message is copied when the report is made, with a few messages around it, so deleting or editing it
 // afterwards does not hide what happened. Around a direct message that copy is only made when the reporter agrees.
+import {PRIVATE_PLACEHOLDER} from './private-chat-format.js';
 import {REPORT_OUTCOMES,reportDetail,reportPriority,reportReason} from './report-reasons.js';
 
 const around={before:5,after:3,length:600};
@@ -30,10 +31,10 @@ export function registerReports({app,db,requireUser,themesEnabled,blogPost,dmMem
  db.transaction(()=>{for(const row of db.prepare("SELECT * FROM reports WHERE subject_key=''").all())setKey.run(subjectKey(row),row.id)})();
 
  const mediaOf=row=>{let list=[];try{list=JSON.parse(row.attachments_json||'[]')}catch{}list=[...new Set([row.image_url,...(Array.isArray(list)?list:[])])].filter(value=>typeof value==='string'&&value);return {pictures:list.filter(url=>pictures.test(url)).slice(0,4),files:list.filter(url=>!pictures.test(url)).length}};
- const contextOf=(table,place,placeId,id,alone)=>{
+ const contextOf=(table,place,placeId,id,alone,opened)=>{
   const read=(compare,order,limit)=>limit?db.prepare(`SELECT m.id,m.content,m.image_url,m.attachments_json,m.created_at,m.user_id,u.display_name AS name FROM ${table} m JOIN users u ON u.id=m.user_id WHERE m.${place}=? AND m.id${compare}? ORDER BY m.id ${order} LIMIT ?`).all(placeId,id,limit):[];
   return [...read('<','DESC',alone?0:around.before).reverse(),...read('=','ASC',1),...read('>','ASC',alone?0:around.after)]
-   .map(row=>({author:row.name,authorId:row.user_id,text:row.content.slice(0,row.id===id?6000:around.length),at:row.created_at,...mediaOf(row),...(row.id===id?{reported:true}:{})}));
+   .map(row=>({author:row.name,authorId:row.user_id,text:(opened?.get(row.id)||row.content).slice(0,row.id===id?6000:around.length),at:row.created_at,...mediaOf(row),...(row.id===id?{reported:true}:{})}));
  };
 
  app.post('/api/reports',requireUser,(req,res)=>{
@@ -54,10 +55,12 @@ export function registerReports({app,db,requireUser,themesEnabled,blogPost,dmMem
   }
   if(!reportedUserId&&!messageId&&!directMessageId&&!eventId&&!communityId&&!forumPostId&&!forumReplyId)return refuse(400,'Choose a user, message, event, or community to report.');
   if(directMessageId){
-   const message=db.prepare('SELECT id,user_id,conversation_id,content FROM direct_messages WHERE id=?').get(directMessageId);
+   const message=db.prepare('SELECT id,user_id,conversation_id,content,encrypted_json AS encrypted FROM direct_messages WHERE id=?').get(directMessageId);
    if(!message||!dmMembership(message.conversation_id,req.user.id))return refuse(404,'Message not found.');
-   reportedUserId=message.user_id;communityId=null;snapshot=message.content||'Image attachment';
-   context=contextOf('direct_messages','conversation_id',message.conversation_id,message.id,body.includeContext!==true);
+   // Private messages can only be read on the two people's devices, so the reporter's app sends what it shows. Nobody can prove it.
+   const opened=new Map();for(const item of Array.isArray(body.revealed)?body.revealed.slice(0,20):[]){const row=db.prepare("SELECT id FROM direct_messages WHERE id=? AND conversation_id=? AND encrypted_json<>''").get(Number(item?.id)||0,message.conversation_id);if(row&&typeof item.text==='string')opened.set(row.id,'[Private message as shown by the person reporting it. Mooted can’t check it.] '+item.text)}
+   reportedUserId=message.user_id;communityId=null;snapshot=(opened.get(message.id)||message.content||'Image attachment').slice(0,6000);
+   context=contextOf('direct_messages','conversation_id',message.conversation_id,message.id,body.includeContext!==true,opened);
   }
   if(messageId){
    const message=db.prepare('SELECT cm.id,cm.content,cm.user_id AS userId,ch.community_id AS communityId,ch.id AS channelId FROM community_messages cm JOIN community_channels ch ON ch.id=cm.channel_id JOIN community_members member ON member.community_id=ch.community_id AND member.user_id=? WHERE cm.id=?').get(req.user.id,messageId);
@@ -136,7 +139,7 @@ export function registerReports({app,db,requireUser,themesEnabled,blogPost,dmMem
  const staffRow=row=>{
   const ticket=row.supportTicketId?ticketOf.get(row.supportTicketId):null,guest=ticket&&!ticket.userId;
   let context=[];try{context=JSON.parse(row.contextJson||'[]')}catch{}
-  const current=row.currentContent,copied=row.snapshot;
+  const copied=row.snapshot,current=row.currentContent===PRIVATE_PLACEHOLDER?copied:row.currentContent;
   return {context,nowSays:copied&&current!==null&&current!==copied?current:undefined,contextJson:undefined,snapshot:undefined,currentContent:undefined,detail:reportDetail(row.category,row.detail)?.label||'',reporterRecord:guest?{total:0,upheld:0,dismissed:0}:record.get(row.reporterId),supportTicketId:undefined,supportId:ticket?.id,...(guest?{reporterId:null,reporterName:ticket.email}:{}),
    messageState:!/^(?:message|dm):/.test(row.subjectKey||'')?null:current===null?'deleted':copied&&copied!==current&&!(current===''&&copied==='Image attachment')?'edited':'same'};
  };

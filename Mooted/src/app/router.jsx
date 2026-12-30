@@ -1,3 +1,5 @@
+import {isMootedUrl} from '../mooted-links.js';
+import {openRecoveryLink} from '../private-recovery-link.js';
 // Chooses the page for the address, and the report windows that can open on any page.
 import React from 'react';
 import {botInstallChatUrl} from '../bot-install-links.js';
@@ -57,6 +59,8 @@ export function Router() {
       } catch {
         return;
       }
+      const chat=isMootedUrl(url,location.origin)&&url.pathname==='/channels/@me'&&/^\d+$/.test(url.searchParams.get('pushDm')||'')&&url.searchParams.get('pushDm');
+      if(chat&&document.querySelector('.mooted-app')){event.preventDefault();event.stopPropagation();if(url.searchParams.has('recovery'))openRecoveryLink(chat,url.searchParams.get('recovery'));window.dispatchEvent(new CustomEvent('mooted-open-conversation',{detail:chat}));window.dispatchEvent(new Event('mooted-mobile-open-chat'));return}
       const themeMatch=THEMES_ENABLED&&url.origin===location.origin&&url.pathname.match(/^\/theme\/([a-f0-9]{12})$/);
       if(themeMatch&&document.querySelector('.mooted-app')){event.preventDefault();fetch('/api/themes/shared/'+themeMatch[1]).then(r=>r.ok?r.json():null).then(d=>{if(d?.theme)window.dispatchEvent(new CustomEvent('mooted-open-colour-editor',{detail:{value:{...d.theme,id:'custom-'+clientId()}}}))}).catch(()=>{});return}
       const match =
@@ -126,8 +130,8 @@ export function ReportTargetDialog(){
   const [target,setTarget]=React.useState(null);
   React.useEffect(()=>{const open=event=>setTarget(event.detail);window.addEventListener('mooted-report-target',open);return()=>window.removeEventListener('mooted-report-target',open)},[]);
   if(!target)return null;
-  const {reportedUserId,directMessageId,themeId,profilePostId,eventId,targetName,targetContent,targetAvatar,targetDate}=target;
-  return <ReportDialog kind={directMessageId?'message':themeId?'theme':profilePostId?'post':eventId?'event':'profile'} privateChat={Boolean(directMessageId)} target={{reportedUserId,directMessageId,themeId,profilePostId,eventId}} person={reportedUserId?{id:reportedUserId,name:targetName}:null} name={targetName} content={targetContent} avatar={targetAvatar} date={targetDate} onClose={()=>setTarget(null)}/>;
+  const {revealed,reportedUserId,directMessageId,themeId,profilePostId,eventId,targetName,targetContent,targetAvatar,targetDate}=target;
+  return <ReportDialog kind={directMessageId?'message':themeId?'theme':profilePostId?'post':eventId?'event':'profile'} privateChat={Boolean(directMessageId)} target={{reportedUserId,directMessageId,themeId,profilePostId,eventId,revealed}} person={reportedUserId?{id:reportedUserId,name:targetName}:null} name={targetName} content={targetContent} avatar={targetAvatar} date={targetDate} onClose={()=>setTarget(null)}/>;
 }
 
 export function CommunityReportDialog(){
