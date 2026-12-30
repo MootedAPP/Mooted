@@ -10,6 +10,7 @@ import {MemberRowMenu, AnchoredMenu} from '../member-row-menu.jsx';
 import OwnerCrown from '../owner-crown.jsx';
 import {UserAvatar} from './user-avatar.jsx';
 import {CommunityMemberProfile} from './member-profile.jsx';
+import {resolveCommunityProfile} from '../community-profile.js';
 
 export function CommunityMembersPage({ detail, user, reloadCommunity }) {
   const [query, setQuery] = React.useState(""),
@@ -80,6 +81,7 @@ export function CommunityMembersPage({ detail, user, reloadCommunity }) {
   const fullDate = (value) =>
     localDate(value).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
   const open = (event, member, anchor) => {
+    if (window.matchMedia?.('(max-width:767px), (max-width:1023px) and (pointer:coarse)').matches) { window.dispatchEvent(new CustomEvent('mooted-open-full-profile', {detail: resolveCommunityProfile(detail, {...member, self: String(member.id) === String(user.id)})})); return; }
     const box = (anchor || event.currentTarget).getBoundingClientRect();
     setProfile((current) =>
       current?.member.id === member.id && !anchor

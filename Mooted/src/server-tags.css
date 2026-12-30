@@ -114,3 +114,16 @@
 .server-tag-popover .server-tag-community-icon:has(> img) {
   background: #55545d;
 }
+
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root:root body .server-tag-menu[data-phone-popup]:not(#_p){box-sizing:border-box;padding:26px 12px calc(12px + env(safe-area-inset-bottom))!important;background:var(--ct-solid,var(--background-secondary,#292532))!important;color:var(--ct-text,var(--theme-text,#eee9f5))!important;border-color:var(--ct-border,#4a4355)!important;box-shadow:0 -10px 36px #0006!important}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-search{flex:none;margin-bottom:8px;background:color-mix(in srgb,currentColor 6%,transparent)}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-search>svg{width:18px;height:18px}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-search input{min-height:44px!important;font-size:16px!important}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-options{max-height:none!important;overflow:visible!important;margin-top:4px}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-options>button{display:flex;align-items:center;gap:10px;min-height:48px!important;padding:8px 10px!important;border-radius:10px!important;font-size:16px!important}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-options>button>svg{flex:none;width:20px;height:20px}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-server-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-options>button[aria-pressed=true]{background:color-mix(in srgb,#625bea 18%,transparent)!important}
+ :root body .server-tag-menu[data-phone-popup] .server-tag-no-results{padding:12px 4px;font-size:14px}
+}

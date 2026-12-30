@@ -54,8 +54,9 @@ export function installMobilePush({app,db,requireUser,sessionHash,can,blocked,mo
   const keys=configured||db.prepare('SELECT * FROM mobile_push_keys WHERE id=1').get();
   if(!keys.private_key)throw Error('The stored VAPID private key was removed; set MOOTED_VAPID_PUBLIC_KEY and MOOTED_VAPID_PRIVATE_KEY.');
   const session=req=>db.prepare('SELECT id FROM sessions WHERE token_hash=? AND user_id=?').get(sessionHash(req),req.user.id)?.id;
-  const send=(subscription,{title,body,icon,url})=>webPush.sendNotification({endpoint:subscription.endpoint,keys:JSON.parse(subscription.keys_json)},
-    JSON.stringify({title,body,icon,url,...(subscription.silent?{silent:true}:{})}),{...PUSH_OPTIONS,vapidDetails:{subject:'mailto:support@mooted.app',publicKey:keys.public_key,privateKey:keys.private_key}})
+  const send=(subscription,{title,body,icon,url,chat})=>webPush.sendNotification({endpoint:subscription.endpoint,keys:JSON.parse(subscription.keys_json)},
+    // One notification per conversation: a newer message replaces the older one instead of stacking up.
+    JSON.stringify({title,body,icon,url,tag:chat?'chat-'+chat.replace(':','-'):'mooted-friend-requests',...(subscription.silent?{silent:true}:{})}),{...PUSH_OPTIONS,vapidDetails:{subject:'mailto:support@mooted.app',publicKey:keys.public_key,privateKey:keys.private_key}})
     .catch(error=>{if([404,410].includes(error.statusCode))db.prepare('DELETE FROM mobile_push_subscriptions WHERE endpoint=? AND session_id=?').run(subscription.endpoint,subscription.session_id)});
   app.get('/api/mobile-push',requireUser,(req,res)=>{
     const row=db.prepare('SELECT silent FROM mobile_push_subscriptions WHERE session_id=?').get(session(req));
@@ -146,35 +147,45 @@ export function installMobilePush({app,db,requireUser,sessionHash,can,blocked,mo
     return {sender:message.user_id,ids,chat:`channel:${message.channel_id}`,setting:'notifyMentions',title:`${message.server_name} - #${message.channel_name}`,icon:message.server_icon,body:firstLine(message.content)||'You were mentioned in a server.',url:`/channels/${message.server_public}/${message.channel_public}`};
   }
 
+  // A temporary push-service error may be retried; events are dropped after three attempts or one day.
+  if(!db.prepare('PRAGMA table_info(mobile_push_events)').all().some(column=>column.name==='attempts'))db.exec('ALTER TABLE mobile_push_events ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0');
   let busy=false;
+  // Poll often: events are inserted by database triggers the moment a message is saved, so waiting seconds only adds delay.
   setInterval(async()=>{
     if(busy)return;
     busy=true;
     try{
-      const events=db.prepare("SELECT * FROM mobile_push_events WHERE created_at>=datetime('now','-5 minutes') ORDER BY id LIMIT 20").all();
-      db.prepare("DELETE FROM mobile_push_events WHERE created_at<datetime('now','-5 minutes')").run();
+      const events=db.prepare("SELECT * FROM mobile_push_events WHERE attempts<3 AND created_at>=datetime('now','-1 day') ORDER BY id LIMIT 50").all();
+      if(events.length)db.prepare("DELETE FROM mobile_push_events WHERE created_at<datetime('now','-1 day')").run();
       for(const event of events){
-        db.prepare('DELETE FROM mobile_push_events WHERE id=?').run(event.id);
-        const target=audience(event);
-        if(!target)continue;
-        const deliveries=[];
-        for(const [id,content] of [...target.ids.map(id=>[id,target]),...(target.requests?.ids||[]).map(id=>[id,target.requests])]){
-          if(id===target.sender||blocked(target.sender,id)||['banned','suspended'].includes(moderationFor(id)?.status))continue;
-          // Don't buzz the phone for a chat the user currently has open and visible.
-          if(target.chat&&viewingChat(id,target.chat))continue;
-          // No phone notifications while the person has Mooted open and visible on any device.
-          if(appVisible(id))continue;
-          const subscriptions=db.prepare(`SELECT p.*,u.settings_json,u.disabled,u.status FROM mobile_push_subscriptions p
-            JOIN sessions s ON s.id=p.session_id JOIN users u ON u.id=s.user_id WHERE s.user_id=? AND s.expires_at>?`).all(id,new Date().toISOString());
-          for(const subscription of subscriptions){
-            const settings=JSON.parse(subscription.settings_json||'{}');
-            if(subscription.disabled||subscription.status==='dnd'||settings.quietHours||settings[target.setting]===false)continue;
-            deliveries.push(send(subscription,content));
+        try{
+          const target=audience(event);
+          if(target){
+            const deliveries=[];
+            for(const [id,content] of [...target.ids.map(id=>[id,target]),...(target.requests?.ids||[]).map(id=>[id,target.requests])]){
+              if(id===target.sender||blocked(target.sender,id)||['banned','suspended'].includes(moderationFor(id)?.status))continue;
+              // Don't buzz the phone for a chat the user currently has open and visible.
+              if(target.chat&&viewingChat(id,target.chat))continue;
+              // No phone notifications while the person has Mooted open and visible on any device.
+              if(appVisible(id))continue;
+              const subscriptions=db.prepare(`SELECT p.*,u.settings_json,u.disabled,u.status FROM mobile_push_subscriptions p
+                JOIN sessions s ON s.id=p.session_id JOIN users u ON u.id=s.user_id WHERE s.user_id=? AND s.expires_at>?`).all(id,new Date().toISOString());
+              for(const subscription of subscriptions){
+                const settings=JSON.parse(subscription.settings_json||'{}');
+                if(subscription.disabled||subscription.status==='dnd'||settings.quietHours||settings[target.setting]===false)continue;
+                deliveries.push(send(subscription,content));
+              }
+            }
+            await Promise.all(deliveries);
           }
+          db.prepare('DELETE FROM mobile_push_events WHERE id=?').run(event.id);
+        }catch(error){
+          console.error('Mobile push delivery failed:',error.code||error.name);
+          db.prepare('UPDATE mobile_push_events SET attempts=attempts+1 WHERE id=?').run(event.id);
+          db.prepare('DELETE FROM mobile_push_events WHERE id=? AND attempts>=3').run(event.id);
         }
-        await Promise.all(deliveries);
       }
     }catch(error){console.error('Mobile push processing failed:',error.code||error.name)}
     finally{busy=false}
-  },2000).unref();
+  },300).unref();
 }

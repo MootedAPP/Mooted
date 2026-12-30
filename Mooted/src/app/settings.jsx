@@ -36,6 +36,7 @@ import {GitHubConnectionsSettings} from '../github-connections.jsx';
 import {ComposerStickerIcon} from '../sticker-ui.jsx';
 import {ComposerGifIcon, ComposerEmojiIcon} from '../composer-controls.jsx';
 import {MobileSettingsMenu, dismissMobileSettingsSheet} from '../mobile-settings-menu.jsx';
+import {ignoreHistoryPop} from '../mobile-history.js';
 import {AccountStanding} from '../account-standing.jsx';
 import {ShortcutSettings} from '../shortcut-settings.jsx';
 import {LanguagePicker} from '../language-picker.jsx';
@@ -104,7 +105,7 @@ export function FullSettingsModal({
     const marker='settings-'+Date.now();mobileHistory.current.marker=marker;history.pushState({...history.state,mootedMobileSettings:marker},'',location.href);
     // Back on a sub-page returns to the settings list (each sub-page pushes its own entry); back on the list closes settings.
     const back=event=>{if(event.state?.mootedMobileSettings===marker&&!event.state.mootedSettingsPage){mobileHistory.current.toMenu?.();return}onClose()};window.addEventListener('popstate',back);
-    return()=>{window.removeEventListener('popstate',back);mobileHistory.current.marker=null;const state=history.state;if(state?.mootedMobileSettings===marker)history.go(state.mootedSettingsPage?-2:-1)};
+    return()=>{window.removeEventListener('popstate',back);mobileHistory.current.marker=null;const state=history.state;if(state?.mootedMobileSettings===marker){ignoreHistoryPop();history.go(state.mootedSettingsPage?-2:-1)}};
   },[]);
   const [dataRequestOpen,setDataRequestOpen]=React.useState(false);
   const [notice, setNotice] = React.useState("");

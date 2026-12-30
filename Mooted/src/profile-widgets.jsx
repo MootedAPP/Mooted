@@ -6,6 +6,7 @@ import {MootedSelect} from './mooted-select.jsx';
 import {RecentGames} from './recent-games.jsx';
 import {FavouriteGame, GAME_LISTS, GameFields, GameList} from './game-widgets.jsx';
 import {prefersReducedMotion} from './motion-preference.js';
+import {useMobileAppSheet} from './mobile-app-sheet.jsx';
 import './profile-widgets.css';
 
 const KINDS = {
@@ -195,18 +196,28 @@ function PictureField({draft, set, onError}) {
 }
 
 function WidgetEditor({widget, state, onClose: closed}) {
-  // Fades out before it goes away.
-  const closing = React.useRef(false), onClose = () => {
+  const phone = useMobileAppSheet();
+  // Fades out before it goes away on computers; phones use the bottom-sheet close motion.
+  const closing = React.useRef(false), dialog = React.useRef(null), onClose = () => {
     if (closing.current) return;
-    if (prefersReducedMotion() || !dialog.current) return closed();
+    if (phone || prefersReducedMotion() || !dialog.current) return closed();
     closing.current = true; dialog.current.dataset.closing = 'true'; setTimeout(closed, 150);
   };
-  const dialog = React.useRef(null), title = React.useId(), existing = state.widgets.findIndex(item => item.id === widget.id && widget.id);
+  const title = React.useId(), existing = state.widgets.findIndex(item => item.id === widget.id && widget.id);
   const left = KINDS_LEFT(state.widgets.filter(item => item.id !== widget.id || !widget.id));
   const accounts = (state.github?.accounts || []).filter(account => account.visible);
   const fresh = type => ({type, title: '', text: '', date: '', rows: [], links: [], githubId: accounts[0]?.id || '', showPrivate: false, showContributions: true, games: [], list: left.lists[0] || 'like', note: '', level: '', feeling: ''});
   const [draft, setDraft] = React.useState(() => widget.id ? {...fresh(widget.type), ...widget} : null), [busy, setBusy] = React.useState(false), [error, setError] = React.useState('');
-  React.useEffect(() => { dialog.current?.showModal(); }, []);
+  const live = React.useRef({}); live.current = {busy, onClose};
+  React.useEffect(() => {
+    const previous = document.activeElement, node = dialog.current;
+    node?.focus({preventScroll: true});
+    const key = event => {
+      if (event.key === 'Escape' && !live.current.busy && !node?.querySelector('.gw-pop')) { event.preventDefault(); event.stopPropagation(); live.current.onClose(); }
+    };
+    window.addEventListener('keydown', key, true);
+    return () => { window.removeEventListener('keydown', key, true); if (previous?.isConnected) previous.focus?.({preventScroll: true}); };
+  }, []);
   const set = values => setDraft(value => ({...value, ...values}));
   const run = async (job, close = true) => {
     setBusy(true); setError('');
@@ -227,7 +238,9 @@ function WidgetEditor({widget, state, onClose: closed}) {
       <button type="button" title="Remove" aria-label={`Remove ${key === 'rows' ? 'stat' : 'link'} ${index + 1}`} onClick={() => set({[key]: draft[key].filter((_, place) => place !== index)})}><X aria-hidden="true"/></button></div>)}
     {draft[key].length < limit && <button type="button" className="pw-more" onClick={() => set({[key]: [...draft[key], blank]})}><Plus aria-hidden="true"/>{add}</button>}
   </fieldset>;
-  return createPortal(<dialog ref={dialog} className="pw-dialog" aria-labelledby={title} onCancel={event => { event.preventDefault(); if (!busy && !dialog.current.querySelector('.gw-pop')) onClose(); }} onKeyDown={event => event.stopPropagation()} onMouseDown={event => event.stopPropagation()} onPointerDown={event => { if (event.target === event.currentTarget && !busy && !event.nativeEvent.closedPopup) onClose(); }}>
+  const backdrop = event => { event.stopPropagation(); if (event.target === event.currentTarget && !busy && !dialog.current?.querySelector('.gw-pop')) onClose(); };
+  return createPortal(<div className="pw-dialog-shade" onMouseDown={backdrop} onPointerDown={event => { event.stopPropagation(); if (event.target === event.currentTarget && !busy && !event.nativeEvent.closedPopup && !dialog.current?.querySelector('.gw-pop')) onClose(); }}>
+    <section ref={dialog} tabIndex={-1} className="pw-dialog" role="dialog" aria-modal="true" aria-labelledby={title} onKeyDown={event => event.stopPropagation()} onMouseDown={event => event.stopPropagation()} onClick={event => event.stopPropagation()}>
     <form onSubmit={event => { event.preventDefault(); if (draft && !busy) run(async () => { await state.save(next()); if (needsAccess) await askGitHub(true); }); }}>
       <header><h2 id={title}>{draft ? existing >= 0 ? `Edit ${KINDS[draft.type].name.toLowerCase().replace('github', 'GitHub')}` : KINDS[draft.type].name : 'Add a widget'}</h2><button type="button" aria-label="Close" disabled={busy} onClick={onClose}><X aria-hidden="true"/></button></header>
       <div className="pw-body">
@@ -261,5 +274,6 @@ function WidgetEditor({widget, state, onClose: closed}) {
           : <button type="submit" className="is-main" disabled={busy || picksGames && !draft.games.length}>{busy ? 'Saving…' : needsAccess ? 'Save and allow on GitHub' : existing >= 0 ? 'Save' : 'Add widget'}</button>}
       </footer>}
     </form>
-  </dialog>, document.body);
+    </section>
+  </div>, document.body);
 }

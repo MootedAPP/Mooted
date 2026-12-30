@@ -7,7 +7,7 @@ const apiOrigin=process.env.MOOTED_API_ORIGIN||'http://127.0.0.1:4173'
 
 // The private chat encryption loads its own .wasm file from next to itself, so the development server must leave it in place.
 export default defineConfig(({command})=>{
-  if(command==='serve'&&process.env.NODE_ENV==='production')throw Error('Do not run the Vite development or preview server in production. Use npm start.');
+  if(command==='serve'&&process.env.NODE_ENV==='production'&&process.env.MOOTED_LAN!=='1')throw Error('Do not run the Vite development or preview server in production. Use npm start.');
   return {
   optimizeDeps:{exclude:['@matrix-org/matrix-sdk-crypto-wasm']},
   define:{__MOOTED_BUILD_TIME__:JSON.stringify(process.env.MOOTED_BUILD_TIME||new Date().toISOString())},

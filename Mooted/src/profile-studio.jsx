@@ -25,6 +25,7 @@ import {normaliseProfileTabs} from './profile-tabs.js';
 import {profileThemeStyle} from './colour-themes.js';
 import {prefersReducedMotion} from './motion-preference.js';
 import {useProfileWidgets} from './profile-widgets.jsx';
+import {useMobileAppSheet} from './mobile-app-sheet.jsx';
 import {PROFILE_BANNERS_ENABLED, PROFILE_THEMES_ENABLED} from './features.js';
 import './profile-studio.css';
 
@@ -64,14 +65,16 @@ function InPlace({label, value, onChange, children, empty, maxLength, disabled, 
 
 // Floats over the profile, so opening it moves nothing. Clicking away or Escape closes it.
 function BadgesPopout({onClose, children}) {
-  const box = React.useRef(null), close = React.useRef(onClose); close.current = onClose;
+  const phone = useMobileAppSheet(), box = React.useRef(null), close = React.useRef(onClose); close.current = onClose;
   React.useEffect(() => {
     const away = event => { if (!box.current?.contains(event.target) && !event.target.closest?.('.ps-badge-button')) close.current(); };
     const keys = event => { if (event.key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); close.current(); document.querySelector('.ps-badge-button')?.focus({preventScroll: true}); } };
-    document.addEventListener('pointerdown', away, true); window.addEventListener('keydown', keys, true); window.addEventListener('mooted-open-badges', away);
-    return () => { document.removeEventListener('pointerdown', away, true); window.removeEventListener('keydown', keys, true); window.removeEventListener('mooted-open-badges', away); };
+    const opened = () => close.current();
+    document.addEventListener('pointerdown', away, true); window.addEventListener('keydown', keys, true); window.addEventListener('mooted-open-badges', opened);
+    return () => { document.removeEventListener('pointerdown', away, true); window.removeEventListener('keydown', keys, true); window.removeEventListener('mooted-open-badges', opened); };
   }, []);
-  return <div ref={box} className="ps-badges-popout" role="dialog" aria-label="Customise your badges">{children}</div>;
+  const panel = <div ref={box} className="ps-badges-popout" role="dialog" aria-modal={phone || undefined} aria-label="Customise your badges">{children}</div>;
+  return phone ? createPortal(panel, document.body) : panel;
 }
 
 function Tile({label, onClick, onRemove, disabled, filled, wide, children, className = ''}) {
@@ -178,7 +181,7 @@ export function ProfileStudio({windowed = false, onClose, saveBar, user, draft, 
     <section className="ps-board fpb" aria-label="Your board">
       <nav className="fpb-tabs" aria-label="Profile tabs">{tabs.map(id => <button type="button" key={id} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => setChosen(id)}>{TAB_NAMES[id]}</button>)}
         <button type="button" className="ps-arrange" data-setting="Profile tabs" aria-label="Reorder tabs" title="Reorder tabs" aria-expanded={arranging} onClick={() => setArranging(!arranging)}>{arranging ? <X aria-hidden="true"/> : <ArrowUpDown aria-hidden="true"/>}<span>Reorder</span></button></nav>
-      {arranging && <ProfileTabSettings value={draft.profileTabs} disabled={saving} onChange={value => change('profileTabs', value)}/>}
+      {arranging && <ProfileTabSettings value={draft.profileTabs} disabled={saving} onChange={value => change('profileTabs', value)} onClose={() => setArranging(false)}/>}
       <div className="fpb-panel" key={tab} ref={board}>
         {tab === 'overview' ? <ProfileBoard member={member} showActivity={canShowStatus(user)} activity={<ActivityCard userId={user.id} visible={canShowStatus(user)}/>} widgets={widgets}/> : tab === 'activity' ? <RecentGames member={member} visible={canShowStatus(user)}/> : <ProfileBlog member={member} Avatar={Avatar}/>}
       </div>

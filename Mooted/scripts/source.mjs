@@ -25,6 +25,8 @@ export async function openClient(){
  set('document',{documentElement:element(),body:element(),head:element(),title:'',cookie:'',hidden:false,visibilityState:'visible',createElement:element,getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[],hasFocus:()=>true,...target()});
  for(const name of ['ResizeObserver','MutationObserver','IntersectionObserver'])set(name,class{observe(){}unobserve(){}disconnect(){}});
  set('innerWidth',1280);set('innerHeight',800);set('devicePixelRatio',1);set('requestAnimationFrame',callback=>setTimeout(callback,0));set('cancelAnimationFrame',clearTimeout);
+ // A page may repeat something for as long as it is open. Here that must not keep a finished test from ending.
+ const repeat=globalThis.setInterval;globalThis.setInterval=(...given)=>repeat(...given).unref();
  set('window',Object.assign(globalThis,target()));
  const vite=await createServer({root,server:{middlewareMode:true,ws:false},appType:'custom',logLevel:'error',optimizeDeps:{noDiscovery:true}});
  return {load:file=>vite.ssrLoadModule('/'+file),close:()=>vite.close()};

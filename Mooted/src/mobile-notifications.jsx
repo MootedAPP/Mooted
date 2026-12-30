@@ -62,7 +62,13 @@ export function MobileNotifications({userId,prompt=false,Toggle}){
       const registration=await navigator.serviceWorker.getRegistration();
       const subscription=await registration?.pushManager.getSubscription();
       if(!active)return;
-      setEnabled(data.enabled&&!!subscription&&Notification.permission==='granted');
+      if(subscription&&Notification.permission==='granted'&&!data.enabled){
+        // This device is still subscribed but the server does not know it (for example after a database reset or a
+        // rotated endpoint): register the existing subscription again so new alerts arrive straight away.
+        const saved=await fetch('/api/mobile-push',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(subscription)}).catch(()=>null);
+        if(!active)return;
+        setEnabled(Boolean(saved?.ok));
+      } else setEnabled(data.enabled&&!!subscription&&Notification.permission==='granted');
       setSilent(Boolean(data.silent));
     }).catch(()=>{});
     return()=>{active=false};

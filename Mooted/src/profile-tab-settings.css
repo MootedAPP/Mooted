@@ -5,3 +5,19 @@
 .profile-tab-row{--pw-soft:color-mix(in srgb,currentColor 60%,transparent);display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:42px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent)}
 .profile-tab-row>b{flex:1;font-size:14px;font-weight:600}
 .profile-tab-row>small{font-size:12px;color:var(--pw-soft)}
+
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ .profile-tab-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+ .profile-tab-head>h3{margin:0;font-size:17px!important;line-height:22px;font-weight:700;color:inherit}
+ :root:root body .profile-tab-settings[data-phone-popup]{box-sizing:border-box;max-height:min(72dvh,620px)!important;background:var(--ct-solid,var(--theme-panel,#232228))!important;color:var(--ct-text,var(--theme-text,#f4f2f7))!important;border:1px solid var(--ct-border,#ffffff1a)!important;border-width:1px 0 0!important;box-shadow:0 -10px 36px #0006!important}
+ :root:root body .profile-tab-settings[data-phone-popup] .profile-tab-head>h3{font-size:17px!important;line-height:22px;margin:0}
+ :root:root body .profile-tab-settings[data-phone-popup] .profile-tab-close:not(#_p){display:grid;place-items:center;flex:none;width:48px;height:48px;min-height:48px!important;margin:-8px -6px -8px 0;padding:0;border:0;border-radius:12px;background:transparent;color:inherit;cursor:pointer}
+ :root:root body .profile-tab-settings[data-phone-popup] .profile-tab-close:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+ :root:root body .profile-tab-settings[data-phone-popup] .profile-tab-close>svg{width:20px;height:20px}
+ :root:root body .profile-tab-settings[data-phone-popup]>p{margin:0 0 14px;font-size:13px;line-height:19px}
+ :root:root body .profile-tab-settings[data-phone-popup] .profile-tab-list{max-width:none;gap:8px}
+ :root:root body .profile-tab-settings[data-phone-popup] .profile-tab-row{min-height:56px;padding:4px 10px 4px 6px;border-radius:14px;background:color-mix(in srgb,currentColor 8%,transparent)}
+ :root:root body .profile-tab-settings[data-phone-popup] .profile-tab-row>b{font-size:16px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ :root:root body .profile-tab-settings[data-phone-popup] .profile-tab-row>small{flex:none;font-size:12px;color:color-mix(in srgb,currentColor 64%,transparent)}
+ :root:root body .profile-tab-settings[data-phone-popup] .pw-grip:not(#_p){width:48px;height:48px;min-height:48px!important;margin:0;color:inherit}
+}

@@ -3,8 +3,8 @@
 // Mobile batch (22 Nov): the swipe follows the finger. Once locked to 'x' the caller gets a drag handle
 // that receives every move and is always ended or cancelled exactly once (touchend, touchcancel, a second
 // finger, a new touch, blur/hidden page or uninstall), so a gesture can never stay half-way.
-export const SWIPE_LOCK_DISTANCE = 10, SWIPE_AXIS_RATIO = 1.5, SWIPE_DISTANCE = 64, SWIPE_FLICK_DISTANCE = 36, SWIPE_FLICK_MS = 260;
-export const SWIPE_FLICK_VELOCITY = 0.25; // px per ms at release
+export const SWIPE_LOCK_DISTANCE = 8, SWIPE_AXIS_RATIO = 1.2, SWIPE_DISTANCE = 56, SWIPE_FLICK_DISTANCE = 32, SWIPE_FLICK_MS = 280;
+export const SWIPE_FLICK_VELOCITY = 0.22; // px per ms at release
 
 // Places that own horizontal drags themselves: text editing, dialogs/sheets, sliders and activity boards.
 const BLOCKED = [
@@ -53,7 +53,7 @@ export function dragCompleted(dx, direction, velocity, width, elapsed = Infinity
   if (velocity * direction <= -SWIPE_FLICK_VELOCITY) return false; // flung back
   if (velocity * direction >= SWIPE_FLICK_VELOCITY && travel >= SWIPE_FLICK_DISTANCE / 2) return true;
   if (travel >= SWIPE_FLICK_DISTANCE && elapsed <= SWIPE_FLICK_MS) return true; // a short quick swipe
-  return travel >= Math.min(SWIPE_DISTANCE * 1.5, width * 0.3);
+  return travel >= Math.min(SWIPE_DISTANCE * 1.4, width * 0.26);
 }
 
 // Listens with passive touch listeners (they keep firing while the browser scrolls, unlike pointer

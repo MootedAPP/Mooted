@@ -30,7 +30,13 @@
  :root body .friends-view:not(#_f) .friend-row>button.accept{background:#23855a!important;color:#fff!important}
  :root body .friends-view:not(#_f) .mini-empty{margin-top:12px;padding:28px 16px;border-radius:16px;background:var(--pf-card);color:var(--pf-muted);font-size:14px;text-align:center}
 
- /* Nobody here yet */
+ /* Nobody here yet: the same round icon badge as the Notifications empty state. */
+ :root body .friends-view:not(#_f) .friends-empty .people-art{
+  display:grid!important;place-items:center!important;width:64px!important;height:64px!important;margin:0 0 18px!important;
+  border-radius:50%!important;background:var(--pf-card)!important;color:var(--pf-accent)!important;opacity:1!important;overflow:hidden;
+ }
+ :root body .friends-view:not(#_f) .friends-empty .people-art>svg{display:block!important;width:26px!important;height:26px!important}
+ :root body .friends-view:not(#_f) .friends-empty .people-art>span{display:none!important}
  :root body .friends-view:not(#_f) .friends-empty h1{margin:18px 0 4px!important;color:var(--pf-text)!important;font-size:19px!important;line-height:25px!important;font-weight:700!important}
  :root body .friends-view:not(#_f) .friends-empty p{margin:0 0 20px!important;color:var(--pf-muted)!important;font-size:15px!important;line-height:21px!important}
  :root body .friends-view:not(#_f) .friends-empty button{min-height:46px!important;padding:0 20px!important;border:0!important;border-radius:23px!important;background:var(--pf-accent)!important;color:#fff!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important}

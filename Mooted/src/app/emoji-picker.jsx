@@ -1,7 +1,8 @@
 // The emoji, GIF and sticker picker.
 import React from 'react';
 import {ChevronDown, Search} from 'lucide-react';
-import {MobileAppSheet} from '../mobile-app-sheet.jsx';
+import {MobileAppSheet,useMobileAppSheet} from '../mobile-app-sheet.jsx';
+import MobilePickerDock from '../mobile-picker-dock.jsx';
 import {EmojiFavouriteMenu} from '../emoji-favourite-menu.jsx';
 import {useEmojiFavourites} from '../emoji-favourites.js';
 import {Twemoji} from '../twemoji.jsx';
@@ -44,6 +45,9 @@ export function ServerEmojiPicker({
   // The composer buttons switch the open picker's tab without remounting it.
   React.useEffect(() => { setTab(startTab); }, [startTab]);
   const selectTab = (next) => { setTab(next); onTabChange?.(next); };
+  const mobile=useMobileAppSheet();
+  const docked=Boolean(mobile&&onClose&&/(?:^|\s)(?:dm-composer-emoji|server-composer-emoji)(?:\s|$)/.test(className));
+  const [emojiLimit,setEmojiLimit]=React.useState(160);
   const [favourites,toggleFavourite]=useEmojiFavourites();
   const frequent=useFrequentEmojis();
   const [emojiMenu,setEmojiMenu]=React.useState(null);
@@ -69,6 +73,16 @@ export function ServerEmojiPicker({
   }));
   // While searching, community emoji groups with no matches are left out entirely (no empty headers).
   const searchedGroups=groups.map(group=>({...group,emojis:group.emojis.filter(emoji=>!search||emoji.name.toLowerCase().includes(search))})).filter(group=>!search||group.emojis.length>0);
+  // On the phone dock, add emoji sections in chunks so opening the picker stays fast.
+  const totalFiltered=filtered.reduce((count,section)=>count+section.emojis.length,0);
+  let remainingEmojis=docked?emojiLimit:Infinity;
+  const sectionRows=filtered.map(section=>{
+    if(!Number.isFinite(remainingEmojis))return {...section,visible:section.emojis};
+    if(remainingEmojis<=0||!section.emojis.length)return {...section,visible:[]};
+    const visible=section.emojis.slice(0,remainingEmojis);
+    remainingEmojis-=visible.length;
+    return {...section,visible};
+  });
   const railIds=[...(visibleFrequent.length?["recent"]:[]),...(visibleFavourites.length?["favourites"]:[]),...searchedGroups.map(group=>`custom-${group.communityId}`),...filtered.map(section=>section.id)];
   const currentCategory=railIds.includes(activeCategory)?activeCategory:railIds[0];
   const choose = (emoji, name) => {
@@ -106,6 +120,15 @@ export function ServerEmojiPicker({
     jumpedTo.current = Date.now();
     if (id.startsWith("custom-")) expand(setCollapsedServers, Number(id.slice(7)) || id.slice(7));
     else expand(setCollapsedSections, id);
+    const unicodeIndex = docked ? filtered.findIndex((section) => section.id === id) : -1;
+    if (unicodeIndex >= 0) {
+      let needed = 0;
+      for (let index = 0; index < unicodeIndex; index++) needed += filtered[index].emojis.length;
+      const target = needed + Math.min(filtered[unicodeIndex].emojis.length, 120);
+      setEmojiLimit((current) => Math.max(current, target));
+      requestAnimationFrame(() => requestAnimationFrame(() => sections.current[id]?.scrollIntoView({ behavior: "auto", block: "start" })));
+      return;
+    }
     sections.current[id]?.scrollIntoView({
       behavior: "auto",
       block: "start",
@@ -115,6 +138,9 @@ export function ServerEmojiPicker({
   const trackScroll = () => {
     const main = scrollRef.current;
     if (!main) return;
+    if (docked && main.scrollHeight - main.scrollTop - main.clientHeight < 420) {
+      setEmojiLimit((limit) => (limit < totalFiltered ? Math.min(totalFiltered, limit + 180) : limit));
+    }
     // Don't let the jump from a rail click re-pick a neighbouring section (e.g. a short one at the end).
     if (Date.now() - (jumpedTo.current || 0) < 120) return;
     const top = main.getBoundingClientRect().top + 12;
@@ -141,8 +167,9 @@ export function ServerEmojiPicker({
     const src = group.communityIcon || (group.communityId === communityId && communityIcon);
     return src ? <img src={src} alt="" /> : <span>{group.communityName.slice(0, 2).toUpperCase()}</span>;
   };
-  return (
-    <MobileAppSheet title={stickers?"Emojis, GIFs and stickers":"Emojis and GIFs"} kind="emoji" onClose={onClose}><div
+  const title=stickers?"Emojis, GIFs and stickers":"Emojis and GIFs";
+  const picker=(
+    <div
       className={`mooted-emoji-picker ${className}`}
       data-picker-tab={tab}
       onKeyDown={event=>navigatePicker(event,tab)}
@@ -187,7 +214,7 @@ export function ServerEmojiPicker({
               <Search />
               <input
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => { setEmojiLimit(160); setQuery(event.target.value); }}
                 autoFocus={!window.matchMedia('(max-width:767px), (max-width:1023px) and (pointer:coarse)').matches}
                 placeholder="Find the emoji of your dreams"
               />
@@ -288,9 +315,9 @@ export function ServerEmojiPicker({
                   )}
                 </section>
               ))}
-              {filtered.map(
+              {sectionRows.map(
                 (section) =>
-                  section.emojis.length > 0 && (
+                  section.visible.length > 0 && (
                     <section
                       key={section.id}
                       data-section={section.id}
@@ -299,7 +326,7 @@ export function ServerEmojiPicker({
                       {sectionHeading(section.id, section.name, <EmojiSectionIcon id={section.id} />, collapsedSections.has(section.id), () => toggleSection(section.id))}
                       {!collapsedSections.has(section.id) && (
                         <div>
-                          {section.emojis.map((item, index) => (
+                          {section.visible.map((item, index) => (
                             <button
                               type="button"
                               key={`${section.id}-${index}`}
@@ -342,6 +369,11 @@ export function ServerEmojiPicker({
       ) : (
         <GifBrowser onPick={(gif) => onPick("", { gif })} />
       )}
-    </div></MobileAppSheet>
+    </div>
   );
+  // In a phone chat the picker replaces the keyboard instead of covering the chat as a popup.
+  if(docked){
+    return <MobilePickerDock title={title} onClose={onClose}>{picker}</MobilePickerDock>;
+  }
+  return <MobileAppSheet title={title} kind="emoji" onClose={onClose}>{picker}</MobileAppSheet>;
 }
