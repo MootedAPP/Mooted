@@ -28,6 +28,24 @@ npm test
 
 Many tests start their own server with a temporary database, so they do not touch your local data. Some older tests are out of date and fail on `main`. `npm test` ignores those by name (see `scripts/run-tests.mjs`) and fails on any other. Repairing one is a good first contribution.
 
+## Sign your commits off
+
+Add `-s` when you commit:
+
+```sh
+git commit -s -m "Your message"
+```
+
+This adds a `Signed-off-by` line confirming that you wrote the change, or have the right to share it, under the [Developer Certificate of Origin](https://developercertificate.org). You keep the copyright in your work. Your name and email will be public, so you can use [GitHub's private email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address).
+
+A check on each pull request looks for the line. If you forgot it, sign off every commit on your branch, then push again:
+
+```sh
+git fetch https://github.com/MootedAPP/Mooted.git main
+git rebase --signoff FETCH_HEAD
+git push --force-with-lease
+```
+
 ## Licence
 
 Mooted uses the [AGPL-3.0](LICENSE). By sending a contribution, you agree to license it under the same terms, and you confirm that you have the right to do so. If you include someone else's code or artwork, say where it comes from and add it to [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

@@ -1,0 +1,39 @@
+# Checks that every commit in a pull request has a Signed-off-by line from its author. See CONTRIBUTING.md.
+name: Sign-off
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  sign-off:
+    # Pull requests opened by bots, such as Dependabot, are skipped.
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Look for Signed-off-by lines
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          commits=$(git rev-list --no-merges "$BASE..$HEAD")
+          missing=0
+          for commit in $commits; do
+            email=$(git log -1 --format=%ae "$commit")
+            signed=$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$commit")
+            if ! grep -qiF -- "<$email>" <<< "$signed"; then
+              echo "Missing sign-off from the author: $commit"
+              missing=1
+            fi
+          done
+          if [ "$missing" = 1 ]; then
+            echo "::error::Some commits are not signed off. See 'Sign your commits off' in CONTRIBUTING.md for how to fix it."
+            exit 1
+          fi
+          echo "Every commit is signed off."
