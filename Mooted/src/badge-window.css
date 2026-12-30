@@ -37,5 +37,21 @@
 :root body .profile-badges>.profile-badge-item{cursor:pointer}
 @keyframes badge-window-in{from{opacity:0}}
 @keyframes badge-pop{from{opacity:0;transform:scale(.8)}}
-@media(max-width:767px){.badge-window-shade{place-items:end center;padding:0}.badge-window{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);width:100%;height:94dvh;border-width:1px 0 0;border-radius:20px 20px 0 0}.badge-window>aside>h2{padding:20px 62px 0 18px}.badge-window>aside>p{display:none}.badge-list{display:flex;flex:none;align-items:center;gap:8px;padding:14px 18px;overflow:auto hidden;scrollbar-width:none}.badge-list h3{display:none}.badge-list nav{display:flex}.badge-list nav button{width:46px}.badge-window .badge-side-button{margin:0 18px 14px}.badge-window>main{gap:16px;padding:22px 16px calc(26px + env(safe-area-inset-bottom))}.badge-panel{padding:17px 15px}}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ .badge-window-shade{place-items:end center;box-sizing:border-box;height:100dvh;padding:max(24px,env(safe-area-inset-top)) 0 0}
+ .badge-window-shade[data-m3-open]{animation:none}
+ .badge-window{position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);width:100%;height:min(88dvh,780px);max-height:100%;border-width:1px 0 0;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #0006;overscroll-behavior:contain}
+ .badge-window::before{content:"";position:absolute;z-index:5;top:9px;left:calc(50% - 18px);width:36px;height:4px;border-radius:4px;background:currentColor;opacity:.35;pointer-events:none}
+ .badge-window>aside>h2{padding:26px 64px 0 18px}
+ .badge-window>aside>p{display:none}
+ .badge-list{display:flex;flex:none;align-items:center;gap:8px;padding:14px 18px;overflow:auto hidden;scrollbar-width:none}
+ .badge-list h3{display:none}
+ .badge-list nav{display:flex}
+ .badge-list nav button{width:48px}
+ .badge-list nav img{width:27px;height:27px}
+ .badge-window .badge-side-button{margin:0 18px 14px;min-height:44px}
+ .badge-window-close{top:18px;right:14px;width:44px;height:44px}
+ .badge-window>main{gap:16px;padding:24px 16px calc(26px + env(safe-area-inset-bottom))}
+ .badge-panel{padding:17px 15px}
+}
 @media(prefers-reduced-motion:reduce){.badge-window-shade,.badge-window>main>header>img{animation:none}}

@@ -25,6 +25,8 @@ const NATIVE = [
   ['.voice-recorder-shade', '.voice-recorder'],
   ['.moderator-actions-shade', '.moderator-actions-page'],
   ['.full-profile-shade', '.full-profile-modal'],
+  ['.badge-window-shade', '.badge-window'],
+  ['.deco-picker-shade', '.deco-picker'],
 ];
 // Centred modal dialogs that become bottom sheets on mobile. Their dialog is the first child.
 // Left out on purpose: viewers (images, PDFs), emoji pickers, full-screen settings pages, and popups
@@ -71,6 +73,7 @@ const CONVERT = [
   '.act-picker-backdrop',
   'body>.discover-preview',         // Explore: community preview
   '.transfer-ownership-shade',       // members page: transfer server ownership
+  '.pw-dialog-shade',                // profile editor: add and edit profile widgets
 ].join(',');
 const NATIVE_SHADES = NATIVE.map(([shade]) => shade).join(',');
 const SHADES = NATIVE_SHADES + ',' + CONVERT;

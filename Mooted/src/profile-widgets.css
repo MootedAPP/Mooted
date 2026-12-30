@@ -37,7 +37,10 @@
 .pw-error{margin:10px 0 0;color:#ff8494;font-size:13px;line-height:18px}
 :root[data-theme="light"] .pw-error{color:#c02638}
 
-.pw-dialog{--pw-soft:color-mix(in srgb,currentColor 68%,transparent);box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 24px));margin:auto;padding:0;overflow:hidden;border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:20px;background:var(--ct-solid,var(--theme-panel,#232228));color:var(--ct-text,var(--theme-text,#f4f2f7));font-family:inherit;box-shadow:0 24px 70px #0009}
+.pw-dialog-shade{position:fixed;inset:0;z-index:1000700;display:grid;place-items:center;box-sizing:border-box;padding:24px;background:#000a}
+.pw-dialog-shade[data-m3-open]{animation:none}
+.pw-dialog-shade>.pw-dialog{width:min(480px,100%);max-height:min(720px,100%);margin:0}
+.pw-dialog{--pw-soft:color-mix(in srgb,currentColor 68%,transparent);box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 24px));margin:auto;padding:0;overflow:hidden;border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:20px;background:var(--ct-solid,var(--theme-panel,#232228));color:var(--ct-text,var(--theme-text,#f4f2f7));font-family:inherit;box-shadow:0 24px 70px #0009;outline:0}
 .pw-dialog::backdrop{background:#000a}
 .pw-dialog>form{display:flex;flex-direction:column;max-height:inherit;margin:0}
 :root:root body .pw-dialog header:not(#_p){flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px 20px;border:0;background:none}
@@ -97,3 +100,19 @@
 .pw-image{display:block;max-width:100%;max-height:340px;width:auto;height:auto;border-radius:12px}
 .pw-dialog .pw-image{max-height:160px;margin-bottom:8px}
 .pw-picture{display:flex;flex-wrap:wrap;gap:8px}
+
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .pw-dialog-shade>.pw-dialog[data-m3-sheet-panel]{display:flex!important;flex-direction:column!important;overflow:hidden!important;overscroll-behavior:contain}
+ :root body .pw-dialog[data-m3-sheet-panel]>form{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;max-height:none}
+ :root body .pw-dialog[data-m3-sheet-panel] header:not(#_p){padding:8px 12px 10px 18px}
+ :root body .pw-dialog[data-m3-sheet-panel] header>button:not(#_p){width:44px;height:44px;margin-right:-4px}
+ :root body .pw-dialog[data-m3-sheet-panel] .pw-body{flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 18px 16px;gap:12px}
+ :root body .pw-dialog[data-m3-sheet-panel] footer:not(#_p){flex-wrap:wrap;gap:8px;padding:12px 16px 4px}
+ :root body .pw-dialog[data-m3-sheet-panel] footer>button:not(#_p){flex:1 1 auto;min-height:44px}
+ :root body .pw-dialog[data-m3-sheet-panel] footer>.pw-tools{flex:0 0 auto;margin-right:0}
+ :root body .pw-dialog[data-m3-sheet-panel] footer>.pw-tools>button:not(#_p){width:44px;height:44px;min-height:44px!important}
+ :root body .pw-dialog[data-m3-sheet-panel] .pw-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 44px}
+ :root body .pw-dialog[data-m3-sheet-panel] .pw-row>button:not(#_p){width:44px;height:44px}
+ :root body .pw-dialog[data-m3-sheet-panel] :is(input:not([type=checkbox],[type=color]),textarea){min-height:44px!important;font-size:16px!important}
+ :root body .pw-dialog[data-m3-sheet-panel] .pw-kinds>button:not(#_p){min-height:60px}
+}

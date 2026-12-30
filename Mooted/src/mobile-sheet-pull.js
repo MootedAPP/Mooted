@@ -20,10 +20,12 @@ const PANELS = [
   '.voice-recorder',
   '.moderator-actions-page',
   '.full-profile-modal',
+  '.badge-window',
+  '.deco-picker',
   '[data-m3-sheet-panel]',
   '.mooted-app>.community-members',
 ].join(',');
-const IGNORE = 'input,textarea,select,[contenteditable=""],[contenteditable="true"],[role="slider"],[data-no-swipe],[data-m3-grip],.mobile-profile-grip,.mobile-status-grip,.mobile-app-sheet-grip,.mobile-community-sheet-grip,.mobile-channel-action-grip,.mobile-message-action-grip,.voice-recorder-grip,.mobile-member-grip';
+const IGNORE = 'input,textarea,select,[contenteditable=""],[contenteditable="true"],[role="slider"],[data-no-swipe],[data-m3-grip],.pw-grip,.mobile-profile-grip,.mobile-status-grip,.mobile-app-sheet-grip,.mobile-community-sheet-grip,.mobile-channel-action-grip,.mobile-message-action-grip,.voice-recorder-grip,.mobile-member-grip';
 const GHOSTS = '[data-m3-ghost],[data-phone-popup-ghost],[data-surface-ghost]';
 // These sheets slide themselves out from their current position when their backdrop is pressed.
 const SELF_ANIMATED = '.mobile-profile-backdrop,.moderator-actions-shade,.mobile-community-sheet-shade';
