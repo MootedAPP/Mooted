@@ -1,6 +1,7 @@
 // The Windows app's game overlay: tells it who is in the call, and carries out the buttons and replies pressed in it.
 // Older versions of the app have no window.mootedDesktop.overlay, and then none of this runs.
 import React from 'react';
+import {refusePrivateChat} from './private-chat-pin.js';
 
 const bridge=()=>typeof window==='undefined'?null:window.mootedDesktop?.overlay||null;
 const id=value=>/^[\w-]{1,64}$/.test(String(value??''))?String(value):'';
@@ -26,6 +27,7 @@ export function replyAddress(target){
 async function sendReply(target,text){
   const address=replyAddress(target);
   if(!address)throw Error('Open Mooted to reply to this one.');
+  if(target.type!=='channel')refusePrivateChat(target.conversationId);
   const response=await fetch(address,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:text})});
   if(!response.ok)throw Error((await response.json().catch(()=>null))?.error||'Could not send. Try again.');
 }

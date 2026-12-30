@@ -94,12 +94,12 @@ export function ChatMedia({src,file,...props}){
   const [pdfOpen,setPdfOpen]=React.useState(false);
   if(!file&&isVoiceMessage(src))return <VoiceMessage src={src}/>;
   if(isPdfMedia(src,file)){
-    let name=file?.name||'PDF document';if(!file)try{const stored=decodeURIComponent(new URL(src,location.origin).pathname.split('/').pop());name=stored.replace(/^message-\d+-\d+-[a-f0-9]+-/,'')||name}catch{}
+    let name=file?.name||'PDF document';if(!file)try{const stored=src.startsWith('blob:')?videoName(src):decodeURIComponent(new URL(src,location.origin).pathname.split('/').pop());name=stored.replace(/^message-\d+-\d+-[a-f0-9]+-/,'')||name}catch{}
     return <><div className="chat-pdf-card" onClick={event=>event.stopPropagation()}><FileText aria-hidden="true"/><span><button type="button" className="chat-pdf-open" onClick={()=>setPdfOpen(true)} title="View PDF in Mooted">{name}</button><small>PDF document</small></span><button type="button" className="chat-pdf-action" onClick={()=>setPdfOpen(true)} aria-label="View PDF in Mooted" title="View PDF in Mooted"><FileText/></button><a className="chat-pdf-action" href={src} download={name} aria-label="Download PDF" title="Download PDF"><Download/></a></div>{pdfOpen&&<PdfViewer src={src} name={name} onClose={()=>setPdfOpen(false)}/>}</>;
   }
   if(isMp3Media(src,file)){
     let name=file?.name||'MP3 attachment';
-    if(!file)try{name=decodeURIComponent(new URL(src,location.origin).pathname.split('/').pop())||name}catch{}
+    if(!file)try{name=(src.startsWith('blob:')?videoName(src):decodeURIComponent(new URL(src,location.origin).pathname.split('/').pop()))||name}catch{}
     return <ChatAudio key={src} src={src} name={name}/>;
   }
   return <OffsiteImageGate src={src} trusted={Boolean(file)||knownGifHost(src)} className="offsite-image-gate">{isVideoMedia(src,file)?<ChatVideo src={src} name={file?.name} className={props.className}/>:(url,failed)=>mayBeAnimatedImage(src)?<HoverGif src={url} hoverTarget=".message-gif-embed" {...props} onError={failed||props.onError}/>:<img src={url} {...props} onError={failed||props.onError}/>}</OffsiteImageGate>;

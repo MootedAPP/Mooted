@@ -1,5 +1,6 @@
 // Checks /api/search/messages (scopes, permissions, filters, dates, sorting, pages) and loading a channel around one message.
 // Starts a real server on a free loopback port with a throwaway data folder and removes everything again.
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -38,7 +39,7 @@ class Client{
   const response=await fetch(origin+url,{method,headers,body:payload});for(const cookie of response.headers.getSetCookie())if(cookie.startsWith('mooted_session='))this.cookie=cookie.split(';')[0];
   const text=await response.text();let json;try{json=JSON.parse(text)}catch{json=text}return {status:response.status,json};
  }
- async register(){this.username=this.name+Math.random().toString(36).slice(2,8);const made=await this.req('POST','/api/register',{email:this.username+'@example.test',username:this.username,displayName:this.name,password:'audit-pass-'+this.username,birthday:'1990-01-01'});assert.ok(made.status<300,JSON.stringify(made.json));this.id=(await this.req('GET','/api/me')).json.user.id;return this}
+ async register(){this.username=this.name+nameTag();const made=await this.req('POST','/api/register',{email:this.username+'@example.test',username:this.username,displayName:this.name,password:'audit-pass-'+this.username,birthday:'1990-01-01'});assert.ok(made.status<300,JSON.stringify(made.json));this.id=(await this.req('GET','/api/me')).json.user.id;return this}
  async search(params){const result=await this.req('GET','/api/search/messages?'+new URLSearchParams(params));return {status:result.status,...result.json,texts:(result.json.messages||[]).map(message=>message.content)}}
 }
 try{

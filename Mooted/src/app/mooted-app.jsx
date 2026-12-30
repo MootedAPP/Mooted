@@ -1,4 +1,5 @@
 // The chat app itself: the server list, conversations and everything they open.
+import {openRecoveryLink} from '../private-recovery-link.js';
 import React from 'react';
 import {createPortal} from 'react-dom';
 import {MoreVertical, Infinity as InfinityIcon, Hash, Settings, X, Activity, Shield, MessageCircle, Search, CircleCheck, Eye, EyeOff, UserRound, Star, Folder, Plus, Compass, Volume2, UserPlus, LogOut, Trash2, Copy, MailOpen, Snowflake, Flag, TriangleAlert, Clock3} from 'lucide-react';
@@ -453,6 +454,7 @@ export function MootedApp() {
     if (response.ok){const data=await response.json(),conversations=data.conversations||[];if(serial!==dmListSerial.current||accountId!==activeAccount.current)return;setDmConversations(current=>reconcileDmConversations(current,conversations));setDmFolders(current=>JSON.stringify(current)===JSON.stringify(data.folders||[])?current:data.folders||[]);
       const pushId=Number(pushRoute.current.get('pushDm'));
       if(pushId&&conversations.some(conversation=>conversation.id===pushId)){
+        if(pushRoute.current.has('recovery')){openRecoveryLink(pushId,pushRoute.current.get('recovery'));pushRoute.current.delete('recovery')}
         pushRoute.current.delete('pushDm');setSelectedDm(pushId);setTab('dm');window.dispatchEvent(new Event('mooted-mobile-open-chat'));
       }
       for(const conversation of conversations.slice(0,8))void deviceChats.read(activeAccount.current,'dm:'+conversation.id);}
@@ -726,6 +728,7 @@ export function MootedApp() {
         );
       if(message.type === "dm-call-updated")window.dispatchEvent(new CustomEvent("mooted-dm-call-updated",{detail:message}));
       if(message.type === "friends-updated")window.dispatchEvent(new Event("mooted-friends-updated"));
+      if(message.type === "private-keys")window.dispatchEvent(new Event("mooted-private-keys"));
       if (message.type === "dms-read") loadDms();
       if (message.type === "dms-updated") {
         loadDms();

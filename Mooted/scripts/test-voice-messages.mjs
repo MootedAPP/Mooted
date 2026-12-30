@@ -1,5 +1,6 @@
 // Voice messages: file-name format, upload rules, permissions and delivery in channels and DMs.
 // Starts its own server from this checkout on a loopback port with a temporary data directory.
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import fs from 'node:fs/promises';
@@ -35,7 +36,7 @@ function client(){
   };
 }
 async function register(){
-  const req=client(),username='voice'+(++counter)+Math.random().toString(36).slice(2,6);
+  const req=client(),username='voice'+(++counter)+nameTag(4);
   const made=await req('/api/register',{method:'POST',body:{email:username+'@example.test',username,displayName:username,password,confirmPassword:password,birthday:'2000-01-01',acceptTerms:true}});
   assert.ok(made.status<300,'register: '+JSON.stringify(made.json));
   return {req,username,user:made.json.user||(await req('/api/me')).json.user};

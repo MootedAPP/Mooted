@@ -32,7 +32,7 @@ const noChannels=[];
 const readRecent=key=>{try{const list=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(list)?list.filter(item=>typeof item==='string').slice(0,RECENT_LIMIT):[]}catch{return []}};
 
 // Everything the search box and the results panel share.
-export function useServerSearch({communityId,conversationId,userId,onOpen,onClose}){
+export function useServerSearch({communityId,conversationId,userId,onOpen,onClose,searchHere}){
  const here=conversationId?'conversation':'community',place=conversationId||communityId;
  const [query,setQuery]=React.useState(''),[submitted,setSubmitted]=React.useState(''),[open,setOpen]=React.useState(false);
  const [scope,setScope]=React.useState(here),[sort,setSort]=React.useState('newest');
@@ -50,6 +50,8 @@ export function useServerSearch({communityId,conversationId,userId,onOpen,onClos
   if(Number.isFinite(range.since))params.set('since',String(range.since));
   if(Number.isFinite(range.until))params.set('until',String(range.until));
   try{
+   // A private chat is searched on this device, so what is typed here stays here.
+   if(nextScope===here&&searchHere){const data=await searchHere(text,{range,sort:nextSort,page});if(!controller.signal.aborted)setResult(data);return}
    const response=await fetch('/api/search/messages?'+params,{signal:controller.signal}),data=await response.json().catch(()=>({}));
    if(controller.signal.aborted)return;
    if(!response.ok)throw Error(data.error||'Could not search messages. Try again.');

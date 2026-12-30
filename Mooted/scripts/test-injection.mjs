@@ -20,7 +20,7 @@ const directory=await fs.mkdtemp(path.join(os.tmpdir(),'mooted-injection-')),dat
 // fast, so the flood limits (tested elsewhere) keep clearing instead of hiding the routes behind them.
 const offline=path.join(directory,'offline.mjs');
 await fs.writeFile(offline,"import dns from 'node:dns';import https from 'node:https';const no=()=>{throw Error('Offline in this test')};globalThis.fetch=async()=>no();https.request=https.get=no;dns.promises.lookup=dns.promises.resolve=async()=>no();const real=Date.now,start=real();Date.now=()=>Math.round(start+(real()-start)*900);\n");
-const env={...process.env,PORT:String(port),MOOTED_HOST:'127.0.0.1',MOOTED_DATA_DIR:data,NODE_ENV:'test',MOOTED_ADMIN_IDS:'',IGDB_CLIENT_ID:'',IGDB_CLIENT_SECRET:'',RESEND_API_KEY:''};
+const env={...process.env,PORT:String(port),MOOTED_HOST:'127.0.0.1',MOOTED_DATA_DIR:data,NODE_ENV:'test',MOOTED_ADMIN_IDS:'',IGDB_CLIENT_ID:'',IGDB_CLIENT_SECRET:'',RESEND_API_KEY:'',MOOTED_PRIVATE_CHATS:''};
 let server,diagnostics='';
 const database=()=>new Database(path.join(data,'mooted.db'));
 const sql=(statement,...values)=>{const db=database();try{db.pragma('busy_timeout=5000');const prepared=db.prepare(statement);return prepared.reader?prepared.all(...values):prepared.run(...values)}finally{db.close()}};

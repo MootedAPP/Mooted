@@ -34,7 +34,7 @@ export function ReportDialog({kind='profile',target,person,name,content,avatar,d
  React.useEffect(()=>{box.current?.scrollTo(0,0);if(step!=='reason')box.current?.focus()},[step]);
  const submit=async event=>{
   event.preventDefault();if(busy)return;setBusy(true);setError('');
-  try{await sendReport(target,{category:reason,detail:choice.detail,details:text.trim(),...(privateChat?{includeContext:context}:{})});setStep('sent')}catch(problem){setError(problem.message)}finally{setBusy(false)}
+  try{const revealed=target.revealed?.filter(item=>context||item.id===target.directMessageId);await sendReport({...target,revealed},{category:reason,detail:choice.detail,details:text.trim(),...(privateChat?{includeContext:context}:{})});setStep('sent')}catch(problem){setError(problem.message)}finally{setBusy(false)}
  };
  const block=async()=>{
   setBusy(true);setError('');

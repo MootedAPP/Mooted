@@ -1,5 +1,6 @@
 // Pauses for people who keep getting refused, easy passwords, two-factor guesses and bans, on a real server behind a
 // pretend proxy (so each request can come from its own address).
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -45,7 +46,7 @@ const request=(ip,cookie,method,url,body)=>new Promise((resolve,reject)=>{
  const text=body===undefined?null:JSON.stringify(body),call=http.request({host:'127.0.0.1',port,path:url,method,agent:false,headers:{Origin:origin,'X-Forwarded-For':ip,...(cookie?{Cookie:cookie}:{}),...(text?{'Content-Type':'application/json','Content-Length':Buffer.byteLength(text)}:{})}},response=>{let raw='';response.on('data',chunk=>raw+=chunk);response.on('end',()=>{let data=null;try{data=JSON.parse(raw)}catch{}resolve({status:response.statusCode,data,raw,cookie:(response.headers['set-cookie']||[]).map(value=>value.split(';')[0]).join('; '),headers:response.headers})})});
  call.on('error',reject);call.end(text||undefined);
 });
-let counter=0;const make=(ip,password='a-fine-long-pass-1')=>{const username='abuse'+(++counter)+crypto.randomInt(1e6).toString(36);return request(ip,'','POST','/api/register',{email:username+'@example.test',username,displayName:'Abuse '+counter,password,birthday:'1990-01-01'}).then(response=>({...response,username,password}))};
+let counter=0;const make=(ip,password='a-fine-long-pass-1')=>{const username='abuse'+(++counter)+nameTag();return request(ip,'','POST','/api/register',{email:username+'@example.test',username,displayName:'Abuse '+counter,password,birthday:'1990-01-01'}).then(response=>({...response,username,password}))};
 const signIn=(ip,account,password=account.password)=>request(ip,'','POST','/api/login',{identifier:account.username,password});
 const idOf=account=>sql('SELECT id FROM users WHERE username=?',account.username)[0].id;
 const totp=secret=>{const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits='';for(const letter of secret)bits+=alphabet.indexOf(letter).toString(2).padStart(5,'0');const bytes=Buffer.from(bits.match(/.{8}/g).map(byte=>parseInt(byte,2))),counterBytes=Buffer.alloc(8);counterBytes.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const mac=crypto.createHmac('sha1',bytes).update(counterBytes).digest(),at=mac[19]&15;return String((mac.readUInt32BE(at)&0x7fffffff)%1e6).padStart(6,'0')};

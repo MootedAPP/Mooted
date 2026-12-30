@@ -23,7 +23,7 @@ export function waveform(levels=[],bars=VOICE_WAVEFORM_BARS){
 }
 
 export function parseVoiceMessage(url){
-  let name=String(url||'').split(/[?#]/)[0].split('/').pop();
+  const address=String(url||'');let name=(address.startsWith('blob:')?address:address.split(/[?#]/)[0]).split('/').pop();
   try{name=decodeURIComponent(name)}catch{}
   const match=name.match(NAME);
   if(!match)return null;

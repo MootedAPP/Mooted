@@ -1,5 +1,6 @@
 // Regression tests for the "social" audit findings (staff powers, blocks, message requests, reports, reactions).
 // Starts its own server from this checkout on a loopback port with a temporary data directory.
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import fs from 'node:fs/promises';
@@ -18,7 +19,7 @@ function client(){
  return {req};
 }
 let counter=0;const password='Temporary-test-password-123!';
-async function register(name){const c=client(),username=name+(++counter)+Math.random().toString(36).slice(2,6);let r;for(let attempt=0;attempt<3;attempt++){r=await c.req('/api/register',{method:'POST',body:{email:username+'@example.test',username,displayName:username,password,birthday:'2000-01-01'}});if(r.status!==429)break;await new Promise(resolve=>setTimeout(resolve,61000))}/* registration is throttled to 20 a minute per address */const me=await c.req('/api/me');assert.equal(me.status,200,'register '+r.status+' '+JSON.stringify(r.json));c.user=me.json.user;c.username=username;c.email=username+'@example.test';return c}
+async function register(name){const c=client(),username=name+(++counter)+nameTag(4);let r;for(let attempt=0;attempt<3;attempt++){r=await c.req('/api/register',{method:'POST',body:{email:username+'@example.test',username,displayName:username,password,birthday:'2000-01-01'}});if(r.status!==429)break;await new Promise(resolve=>setTimeout(resolve,61000))}/* registration is throttled to 20 a minute per address */const me=await c.req('/api/me');assert.equal(me.status,200,'register '+r.status+' '+JSON.stringify(r.json));c.user=me.json.user;c.username=username;c.email=username+'@example.test';return c}
 async function befriend(a,b){await a.req('/api/friends/request',{method:'POST',body:{username:b.username}});await b.req('/api/friends/request',{method:'POST',body:{username:a.username}})}
 const login=async(identifier,secret)=>(await client().req('/api/login',{method:'POST',body:{identifier,password:secret}})).status;
 

@@ -14,6 +14,7 @@ The `package-lock.json` in each folder records every dependency and its licence.
 - **ffmpeg-static** (GPL-3.0-or-later) downloads an FFmpeg binary, and **ffprobe-static** includes ffprobe binaries. The server runs them as separate programs. You can use a system FFmpeg instead: see `Mooted/deploy/FFMPEG.md`.
 - **sharp** uses prebuilt libvips binaries (LGPL-3.0-or-later).
 - **web-push** and **lightningcss** are MPL-2.0.
+- **@matrix-org/matrix-sdk-crypto-wasm** (Apache-2.0) does the encryption for private chats. It includes a WebAssembly file that is sent to browsers.
 
 ## External services
 

@@ -1,4 +1,5 @@
 // Two people who both ask are friends, and nobody gets requests they turned off. Real server, throwaway data folder.
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,7 +19,7 @@ const stop=async()=>{if(!server)return;const gone=new Promise(resolve=>server.on
 class Client{
  constructor(name){this.name=name;this.cookie=''}
  async req(method,url,body){const response=await fetch(origin+url,{method,headers:{Origin:origin,...(this.cookie?{Cookie:this.cookie}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});const set=response.headers.getSetCookie().find(value=>value.startsWith('mooted_session='));if(set)this.cookie=set.split(';')[0];return {status:response.status,body:await response.json().catch(()=>null)}}
- async register(){this.username=this.name+crypto.randomBytes(3).toString('hex');const made=await this.req('POST','/api/register',{email:this.username+'@example.test',username:this.username,displayName:this.name,password:crypto.randomUUID(),birthday:'1990-01-01'});assert.equal(made.status,201,JSON.stringify(made.body)+log);this.id=made.body.user.id;return this}
+ async register(){this.username=this.name+nameTag();const made=await this.req('POST','/api/register',{email:this.username+'@example.test',username:this.username,displayName:this.name,password:crypto.randomUUID(),birthday:'1990-01-01'});assert.equal(made.status,201,JSON.stringify(made.body)+log);this.id=made.body.user.id;return this}
 }
 const person=name=>new Client(name).register();
 let db;

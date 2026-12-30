@@ -7,13 +7,14 @@ export function publicOrigin(production,configured){
 // frames only from this origin (plus its WebSocket origin). Images and media may come from any HTTPS host
 // because messages embed remote images, GIFs and videos; styles allow inline because React sets style
 // attributes; Google Fonts serves the web fonts.
-export const contentSecurityPolicy=socketOrigin=>["default-src 'self'","script-src 'self'","style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src 'self' data: https://fonts.gstatic.com","img-src 'self' data: blob: https:","media-src 'self' data: blob: https:","connect-src 'self' "+socketOrigin,"worker-src 'self'","manifest-src 'self'","frame-src 'self'","object-src 'none'","base-uri 'self'","frame-ancestors 'none'","form-action 'self'"].join('; ');
+// Private chats run their encryption as WebAssembly, which needs its own permission. It does not allow eval.
+export const contentSecurityPolicy=(socketOrigin,privateChats=false)=>["default-src 'self'","script-src 'self'"+(privateChats?" 'wasm-unsafe-eval'":''),"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src 'self' data: https://fonts.gstatic.com","img-src 'self' data: blob: https:","media-src 'self' data: blob: https:","connect-src 'self' "+socketOrigin,"worker-src 'self'","manifest-src 'self'","frame-src 'self'"+(privateChats?' blob:':''),"object-src 'none'","base-uri 'self'","frame-ancestors 'none'","form-action 'self'"].join('; ');
 // The in-app PDF viewer frames uploaded PDFs from this origin, so only those responses may be framed,
 // and only by this origin. The PDF response gets no other CSP directive: Chrome's PDF viewer
 // is a plugin, and object-src or sandbox on the PDF document itself can stop it rendering.
 const framedPdf=/^\/(?:uploads|community-uploads|note-uploads)\/(?:[\w-]+\/)?[^/]+\.pdf$/i;
 export function installSecurityHeaders(app,production){
-  const policy=contentSecurityPolicy(publicOrigin(production,process.env.PUBLIC_ORIGIN).replace(/^http/,'ws'));
+  const policy=contentSecurityPolicy(publicOrigin(production,process.env.PUBLIC_ORIGIN).replace(/^http/,'ws'),/^(1|true|yes)$/i.test(String(process.env.MOOTED_PRIVATE_CHATS||'')));
   app.use((req,res,next)=>{
     const pdf=framedPdf.test(req.path);
     res.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':pdf?'SAMEORIGIN':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Cross-Origin-Opener-Policy':'same-origin-allow-popups','X-Permitted-Cross-Domain-Policies':'none','Permissions-Policy':'camera=(self), microphone=(self), display-capture=(self)','Content-Security-Policy':pdf?"frame-ancestors 'self'":policy});

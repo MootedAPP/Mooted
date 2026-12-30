@@ -1,6 +1,7 @@
 // Regression checks for the messages part of the security audit.
 // Starts a real server from this checkout on a free loopback port with a throwaway data folder, talks to it over HTTP
 // with ordinary signed-in sessions, and removes everything again. Exits non-zero on the first failed check.
+import {nameTag} from './name-tag.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -35,7 +36,7 @@ class Client{
     return {status:response.status,json,headers:response.headers};
   }
   async register(){
-    const tag=this.name+Math.random().toString(36).slice(2,8);
+    const tag=this.name+nameTag();
     this.username=tag;const response=await this.req('POST','/api/register',{email:`${tag}@example.test`,username:tag,displayName:this.name,password:'audit-pass-'+tag,birthday:'1990-01-01'});
     assert.ok(response.status<300,'register '+response.status+' '+JSON.stringify(response.json));
     this.id=(await this.req('GET','/api/me')).json.user.id;return this;

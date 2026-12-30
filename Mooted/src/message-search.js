@@ -94,7 +94,8 @@ const getLinks = content => (content.match(/https?:\/\/[^\s<>"']+/gi) || []).fla
   try { return [new URL(link.replace(/[),.!?]+$/, ''))]; } catch { return []; }
 });
 function filenameFor(message) {
-  const name = String(message.imageUrl || '').split(/[?#]/)[0].split('/').at(-1);
+  // A file opened from a private chat keeps its name after the #.
+  const address = String(message.imageUrl || ''), name = (address.startsWith('blob:') ? address : address.split(/[?#]/)[0]).split('/').at(-1);
   try { return decodeURIComponent(name).toLowerCase(); } catch { return name.toLowerCase(); }
 }
 export function searchAttachmentKind(message) {

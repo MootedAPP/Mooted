@@ -42,7 +42,7 @@ export function DmDetailsSheet({conversation,user,title,Avatar,GroupAvatar,refre
         {group?<button type="button" className="dm-details-new-group" onClick={()=>later(onInvite)}><i><UserPlus/></i><span><b>Add people</b><small>Invite friends to {title}</small></span><ChevronRight/></button>
           :peer&&!peer.bot&&!peer.deleted&&<button type="button" className="dm-details-new-group" onClick={()=>later(()=>window.dispatchEvent(new CustomEvent('mooted-new-group',{detail:{userIds:[peer.id]}})))}><i><MessageCircle/></i><span><b>New group</b><small>Create a new group with {peer.displayName||peer.username}</small></span><ChevronRight/></button>}
         {section('Online',online)}{section('Offline',offline)}
-      </div>:<div className="dm-details-pins" role="tabpanel"><DmPinsList conversationId={conversation.id} refreshKey={refreshKey} onJump={message=>later(()=>onJumpToPin(message))}/></div>}
+      </div>:<div className="dm-details-pins" role="tabpanel"><DmPinsList account={user.id} conversationId={conversation.id} refreshKey={refreshKey} onJump={message=>later(()=>onJumpToPin(message))}/></div>}
     </div>
     {more&&<MobileAppSheet title={title} kind="dm-more" onClose={()=>setMore(false)}>
       <div className="dm-details-more">{group?<>
