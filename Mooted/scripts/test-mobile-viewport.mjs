@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {installMobileViewport} from '../src/mobile-viewport.js';
 
-const surface=()=>{const listeners=new Map();return {addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),fire:name=>listeners.get(name)?.()}};
+const surface=()=>{const listeners=new Map();return {addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),fire:(name,event)=>listeners.get(name)?.(event)}};
 const frames=[],timers=new Map(),styles=new Map(),classes=new Map();
 const viewport={...surface(),height:700,offsetTop:0,scale:1};
 const win={...surface(),visualViewport:viewport,innerWidth:390,innerHeight:800,scrollY:90,scrollX:0,requestAnimationFrame:fn=>(frames.push(fn),frames.length),cancelAnimationFrame:()=>{},setTimeout:fn=>{const id=timers.size+1;timers.set(id,fn);return id},clearTimeout:id=>timers.delete(id),scrollTo:()=>{win.scrollY=0;win.scrollX=0}};
@@ -33,6 +33,7 @@ assert.equal(classes.get('mobile-keyboard-open'),false);
 assert.equal(blurred,1,'Deselect the text box when the keyboard closes while it stays focused');
 cleanup();assert.equal(styles.size,0);
 // Installed iPhone apps must not inherit a shorter, stale Safari viewport.
+let clock=1000;win.performance={now:()=>clock};
 win.navigator={standalone:true};viewport.height=700;win.innerHeight=852;win.scrollY=40;
 const cleanupStandalone=installMobileViewport(win,doc);
 assert.equal(styles.get('--mobile-height'),'100dvh');
@@ -40,16 +41,34 @@ assert.equal(win.scrollY,40,'Allow document scrolling in the installed app');
 doc.activeElement.matches=()=>true;viewport.height=420;viewport.offsetTop=60;viewport.fire('resize');flush();
 assert.equal(styles.get('--mobile-height'),'420px','Shrink the shell instead of lifting the header off screen');
 assert.equal(styles.get('--mobile-top'),'0px','A leftover shift the size of the status bar must not push the message box behind the keyboard');
-assert.equal(win.scrollY,40,'Do not fight native keyboard panning');
-win.scrollY=250;viewport.offsetTop=250;viewport.fire('scroll');flush();
-assert.equal(styles.get('--mobile-top'),'250px','Follow the visual viewport when Safari pans the page');
+assert.equal(win.scrollY,40,'Do not fight the iPhone over the page position');
+win.scrollY=338;viewport.offsetTop=338;viewport.fire('scroll');flush();
+assert.equal(styles.get('--mobile-top'),'0px','Do not jump to a slide the iPhone reports before it has happened');
+assert.equal(win.scrollY,338,'Scrolling back makes the iPhone slide again, over and over');
+assert.ok(timers.size>0,'Look again once the page has settled');
+clock+=600;for(const run of [...timers.values()])run();flush();
+assert.equal(styles.get('--mobile-top'),'279px','Follow a slide that stays, without the status bar the iPhone adds to it');
+viewport.offsetTop=71;for(const run of [...timers.values()])run();flush();
+assert.equal(styles.get('--mobile-top'),'0px','A few pixels left over must not push the message box down');
+viewport.offsetTop=0;for(const run of [...timers.values()])run();flush();
+assert.equal(styles.get('--mobile-top'),'0px','Return when the page moves back without an event');
 assert.equal(styles.get('--mobile-height'),'420px');
-assert.equal(win.scrollY,250);
 viewport.height=852;viewport.offsetTop=0;win.scrollY=250;
 doc.activeElement.matches=()=>false;doc.fire('focusout');flush();
 assert.equal(styles.get('--mobile-height'),'100dvh','Restore full standalone height even if visualViewport remains stale');
 assert.equal(styles.get('--mobile-top'),'0px');
 assert.equal(classes.get('mobile-keyboard-open'),false);
-assert.equal(timers.size,0,'Keyboard movement must not schedule delayed layout retries');
+assert.equal(timers.size,0,'Nothing is left waiting after the keyboard closes');
+// The message box hides for the moment the iPhone decides whether to slide the page.
+const box={style:{opacity:''},matches:()=>true};
+doc.fire('focusin',{target:box});assert.equal(box.style.opacity,'0');
+for(const run of [...timers.values()])run();flush();
+assert.equal(box.style.opacity,'','The message box always comes back');
+const other={style:{opacity:''},matches:selector=>!selector.includes('composer')};
+doc.fire('focusin',{target:other});flush();assert.equal(other.style.opacity,'','Other text boxes are left alone');
 cleanupStandalone();
+// Only iPhones get the setting that stops the zoom into text boxes.
+const meta={content:'width=device-width'};doc.querySelector=()=>meta;
+const cleanupZoom=installMobileViewport(win,doc);assert.match(meta.content,/maximum-scale=1/);cleanupZoom();assert.equal(meta.content,'width=device-width');
+win.navigator={};installMobileViewport(win,doc)();assert.equal(meta.content,'width=device-width');
 console.log('Mobile viewport recovery checks passed');
