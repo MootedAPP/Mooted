@@ -53,6 +53,7 @@ export function describeAction({method,route,details={},targetName}){
  if(is('PATCH','discovery-applications/:id'))return `${details.status==='approved'?'approved':'denied'} a Discovery application`;
  if(is('PATCH','bot-verifications/:id'))return `${details.status||'reviewed'} a bot verification`;
  if(is('POST','bot-verifications/grant'))return 'verified a bot directly';
+ if(is('PATCH','moderator-applications'))return `${details.closed===false?'opened':'closed'} moderator applications`;
  if(is('POST','moderator-applications/:id/decision'))return `${details.status==='accepted'?'accepted':'declined'} moderator application #${details.target}`;
  if(is('POST','moderator-applications/:id/messages'))return `${details.internal?'added a note to':'asked a question about'} moderator application #${details.target}`;
  if(is('POST','community-updates'))return 'sent an announcement';

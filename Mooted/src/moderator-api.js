@@ -9,7 +9,8 @@ const TABLE=`CREATE TABLE IF NOT EXISTS moderator_applications(id INTEGER PRIMAR
  CREATE UNIQUE INDEX IF NOT EXISTS moderator_applications_open ON moderator_applications(user_id) WHERE status IN ('draft','pending','question');
  CREATE INDEX IF NOT EXISTS moderator_applications_queue ON moderator_applications(status,sent_at);
  CREATE TABLE IF NOT EXISTS moderator_application_messages(id INTEGER PRIMARY KEY AUTOINCREMENT,application_id INTEGER NOT NULL REFERENCES moderator_applications(id) ON DELETE CASCADE,kind TEXT NOT NULL CHECK(kind IN ('staff','user','note')),author_id INTEGER REFERENCES users(id) ON DELETE SET NULL,body TEXT NOT NULL,created_at INTEGER NOT NULL);
- CREATE INDEX IF NOT EXISTS moderator_application_messages_of ON moderator_application_messages(application_id,id)`;
+ CREATE INDEX IF NOT EXISTS moderator_application_messages_of ON moderator_application_messages(application_id,id);
+ CREATE TABLE IF NOT EXISTS moderator_application_door(id INTEGER PRIMARY KEY CHECK(id=1),closed INTEGER NOT NULL)`;
 const shuffle=list=>{const out=[...list];for(let at=out.length-1;at>0;at--){const other=crypto.randomInt(at+1);[out[at],out[other]]=[out[other],out[at]]}return out};
 const text=(value,max)=>typeof value==='string'?value.replace(/\r\n/g,'\n').slice(0,max):'';
 const pick=(value,choices)=>choices.some(([id])=>id===value)?value:'';
@@ -28,14 +29,16 @@ export function registerModeratorApplications({app,db,requireUser,requireStaff,i
  const read=row=>row&&{...row,data:JSON.parse(row.data),dealt:JSON.parse(row.dealt)};
  const tell=(id,message)=>{try{send(id,message)}catch(error){console.error('Moderator application notice failed:',error.code||error.message)}};
  const page=`${siteOrigin}/moderators`;
+ // Staff can close applications. Drafts are kept, and what was already sent can still be reviewed.
+ const isClosed=()=>Boolean(db.prepare('SELECT closed FROM moderator_application_door WHERE id=1').pluck().get()),CLOSED='Applications are closed right now.';
 
  // Why somebody can't start right now, or ''. Withdrawing or starting again doesn't get around a wait.
  const standing=user=>{
   const declined=db.prepare("SELECT MAX(decided_at) FROM moderator_applications WHERE user_id=? AND status='declined'").pluck().get(user.id),again=declined?declined+RULES.reapplyDays*DAY:0;
   const limited=(moderationFor(user.id)?.status||'active')!=='active'||Object.values(moderationFor(user.id)?.restrictions||{}).some(Boolean);
-  return {goodStanding:!limited,reapplyAt:again>now()?iso(again):null};
+  return {closed:isClosed(),goodStanding:!limited,reapplyAt:again>now()?iso(again):null};
  };
- const mayApply=state=>state.goodStanding&&!state.reapplyAt;
+ const mayApply=state=>!state.closed&&state.goodStanding&&!state.reapplyAt;
  // The last failed quiz, whichever application it was in.
  const quizWait=userId=>{const at=db.prepare("SELECT MAX(json_extract(dealt,'$.failedAt')) FROM moderator_applications WHERE user_id=?").pluck().get(userId);return at&&at+RULES.quizRetryHours*HOUR>now()?at+RULES.quizRetryHours*HOUR:0};
  // Hands out a new quiz when there is none and the wait is over.
@@ -57,13 +60,14 @@ export function registerModeratorApplications({app,db,requireUser,requireStaff,i
  const reply=(req,res,status=200)=>res.status(status).set('Cache-Control','no-store').json(view(db.prepare('SELECT * FROM users WHERE id=?').get(req.user.id)));
  const draft=(req,res)=>{const row=read(latest.get(req.user.id));if(row?.status==='draft')return row;res.status(409).json({error:'This application can’t be changed any more. Refresh the page.'});return null};
 
+ app.get('/api/moderator-application/open',(req,res)=>res.set('Cache-Control','no-store').json({closed:isClosed()}));
  app.get('/api/moderator-application',requireUser,(req,res)=>reply(req,res));
  app.post('/api/moderator-application',requireUser,(req,res)=>{
   const user=db.prepare('SELECT * FROM users WHERE id=?').get(req.user.id),last=latest.get(user.id),state=standing(user);
   if(user.is_bot)return res.status(403).json({error:'Bots can’t apply.'});
   if(badgesOf(user.id).includes('moderator'))return res.status(409).json({error:'You already have the Verified Moderator badge.'});
   if(['draft','pending','question'].includes(last?.status))return reply(req,res);
-  if(!mayApply(state))return res.status(403).json({error:!state.goodStanding?'Your account has a restriction right now, so you can’t apply.':'You can’t apply again yet.'});
+  if(!mayApply(state))return res.status(403).json({error:state.closed?CLOSED:!state.goodStanding?'Your account has a restriction right now, so you can’t apply.':'You can’t apply again yet.'});
   const at=now();db.prepare('INSERT INTO moderator_applications(user_id,data,dealt,created_at,updated_at) VALUES(?,?,?,?,?)').run(user.id,'{}',JSON.stringify({cases:shuffle(CASES).slice(0,RULES.cases).map(item=>item.id)}),at,at);
   reply(req,res,201);
  });
@@ -91,6 +95,7 @@ export function registerModeratorApplications({app,db,requireUser,requireStaff,i
  app.post('/api/moderator-application/send',requireUser,(req,res)=>{
   const row=draft(req,res);if(!row)return;const state=standing(db.prepare('SELECT * FROM users WHERE id=?').get(req.user.id));
   if(!state.goodStanding)return res.status(403).json({error:'Your account has a restriction right now, so you can’t apply.'});
+  if(state.closed)return res.status(403).json({error:CLOSED+' Your answers are saved, so you can send them when we open again.'});
   for(const [step,label] of STEPS){const problem=missing(step,row.data,{quizPassed:row.dealt.quizPassed,cases:row.dealt.cases.map(id=>({id}))});if(problem)return res.status(400).json({error:`${label}: ${problem}`,step})}
   if(req.body?.agree!==true)return res.status(400).json({error:'Confirm that these are your own answers.',step:'send'});
   db.prepare("UPDATE moderator_applications SET status='pending',sent_at=?,updated_at=? WHERE id=? AND status='draft'").run(now(),now(),row.id);reply(req,res);
@@ -123,7 +128,11 @@ export function registerModeratorApplications({app,db,requireUser,requireStaff,i
  app.get(base,requireUser,requireStaff,(req,res)=>{
   const status=['pending','question','accepted','declined'].includes(req.query.status)?req.query.status:'pending',counts=Object.fromEntries(db.prepare('SELECT status,COUNT(*) AS n FROM moderator_applications GROUP BY status').all().map(row=>[row.status,row.n]));
   const pages=Math.max(1,Math.ceil((counts[status]||0)/PAGE)),at=Math.min(pages,Math.max(1,Number.parseInt(req.query.page,10)||1)),order=['accepted','declined'].includes(status)?'a.decided_at DESC,a.id DESC':'a.sent_at,a.id';
-  res.json({applications:db.prepare(`${people} WHERE a.status=? ORDER BY ${order} LIMIT ? OFFSET ?`).all(status,PAGE,(at-1)*PAGE).map(row=>summary(read(row))),counts:{pending:counts.pending||0,question:counts.question||0,accepted:counts.accepted||0,declined:counts.declined||0},page:at,pages});
+  res.json({applications:db.prepare(`${people} WHERE a.status=? ORDER BY ${order} LIMIT ? OFFSET ?`).all(status,PAGE,(at-1)*PAGE).map(row=>summary(read(row))),counts:{pending:counts.pending||0,question:counts.question||0,accepted:counts.accepted||0,declined:counts.declined||0},closed:isClosed(),page:at,pages});
+ });
+ app.patch(base,requireUser,requireStaff,(req,res)=>{
+  if(typeof req.body?.closed!=='boolean')return res.status(400).json({error:'Choose open or closed.'});
+  db.prepare('INSERT INTO moderator_application_door(id,closed) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET closed=excluded.closed').run(Number(req.body.closed));res.json({closed:isClosed()});
  });
  app.get(base+'/:id',requireUser,requireStaff,(req,res)=>{const found=staffView(Number(req.params.id));if(!found)return res.status(404).json({error:'That application was withdrawn or deleted.'});res.json({application:found})});
  // Open applications that somebody other than the applicant is reviewing.

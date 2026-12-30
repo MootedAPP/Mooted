@@ -1,7 +1,7 @@
 // Staff dashboard: people who applied for the Verified Moderator badge (/moderators).
 import React from 'react';
-import {ArrowLeft,ChevronRight,StickyNote} from 'lucide-react';
-import {Ago,Avatar,Field,Pager,RichText,api,usePolling} from './case-ui.jsx';
+import {ArrowLeft,ChevronRight,Lock,LockOpen,StickyNote} from 'lucide-react';
+import {Ago,Avatar,CaseDialog,Field,Pager,RichText,api,usePolling} from './case-ui.jsx';
 import {CaseChat} from './moderators-page.jsx';
 import {ACTIONS,EXPERIENCE,HOURS,RULES} from './moderator-shared.js';
 import {Empty,Filters,Standing,plural,toast,useStaff} from './staff-shared.jsx';
@@ -17,9 +17,14 @@ export function StaffModerators({initialId}){
 
 function List({place,setPlace,onOpen}){
  const [data,setData]=React.useState(null),[error,setError]=React.useState(''),query=`?status=${place.status}&page=${place.page}`,latest=React.useRef(query);latest.current=query;
+ const [asking,setAsking]=React.useState(false),[busy,setBusy]=React.useState(false),{refresh}=useStaff();
  const load=React.useCallback(()=>api(base+query).then(result=>{if(latest.current===query){setData(result);setError('')}}).catch(problem=>setError(problem.message)),[query]);
  React.useEffect(()=>{setData(current=>current&&{...current,applications:null});void load()},[load]);usePolling(load,30000);
- return <><Filters label="Status" value={place.status} onChange={status=>setPlace({status,page:1})} options={Object.entries(names).map(([key,text])=>[key,text,data?.counts[key]])}/>
+ const setClosed=async closed=>{setBusy(true);setError('');try{await api(base,'PATCH',{closed});setData(current=>current&&{...current,closed});toast(closed?'Applications are closed':'Applications are open');void refresh()}catch(problem){setError(problem.message)}finally{setBusy(false);setAsking(false)}};
+ return <>{data&&<div className="sm-door"><span><b>{data.closed?'Applications are closed':'Applications are open'}</b><small>{data.closed?'Nobody can apply. You can still review the ones you have.':'Anyone in good standing can apply.'}</small></span>
+   <button type="button" className="case-button" disabled={busy} onClick={()=>data.closed?setClosed(false):setAsking(true)}>{data.closed?<LockOpen aria-hidden="true"/>:<Lock aria-hidden="true"/>}{data.closed?'Open applications':'Close applications'}</button></div>}
+  {asking&&<CaseDialog title="Close applications?" onClose={()=>setAsking(false)}><p>Nobody can send a new application until you open them again. You can still review the ones you have, and unfinished drafts are kept.</p><div className="case-actions end"><button type="button" className="case-button" onClick={()=>setAsking(false)}>Cancel</button><button type="button" className="case-button danger" disabled={busy} onClick={()=>setClosed(true)}>Close applications</button></div></CaseDialog>}
+  <Filters label="Status" value={place.status} onChange={status=>setPlace({status,page:1})} options={Object.entries(names).map(([key,text])=>[key,text,data?.counts[key]])}/>
   {error&&<p className="case-error" role="alert">{error}</p>}
   {!data?.applications?!error&&<p className="staff-loading" role="status">Loading applications…</p>:data.applications.length?<ul className="cs-list">{data.applications.map(item=><li key={item.id}><button type="button" onClick={()=>onOpen(item.id)}><Avatar person={item.user}/><span><b>{item.user.displayName}</b><small>@{item.user.username} · {label(EXPERIENCE,item.experience)} · {label(HOURS,item.hours)} a week</small></span><span className="cs-row-end"><span className="case-chip">Quiz {item.score}/{RULES.quizQuestions}</span><span className="case-chip">Cases {item.caseScore}/{item.caseTotal}</span><small><Ago value={item.decidedAt||item.sentAt}/></small><ChevronRight aria-hidden="true"/></span></button></li>)}</ul>:<Empty title={place.status==='pending'?'Nobody is waiting':'Nothing here'}/>}
   {data&&<Pager page={data.page} pages={data.pages} onPage={page=>setPlace(current=>({...current,page}))}/>}</>;

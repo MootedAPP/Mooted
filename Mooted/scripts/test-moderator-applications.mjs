@@ -114,6 +114,14 @@ try{
  const own=(await ok(staff,'POST',mine)).application;await fill(staff);await ok(staff,'POST',mine+'/quiz',{answers:answers(own.quiz.questions,RULES.quizQuestions)});await ok(staff,'POST',mine+'/send',{agree:true});
  await fails(403,staff,'POST',theirs+'/'+own.id+'/decision',{status:'accepted'});assert.equal(has(staff),false);
 
+ // Staff close applications: nobody starts or sends one, drafts are kept, and sent ones can still be reviewed
+ await fails(403,ann,'PATCH',theirs,{closed:true});await fails(400,staff,'PATCH',theirs,{closed:'yes'});
+ const held=(await ok(bob,'POST',mine)).application;await fill(bob);await ok(bob,'POST',mine+'/quiz',{answers:answers(held.quiz.questions,RULES.quizQuestions)});
+ assert.equal((await ok(staff,'PATCH',theirs,{closed:true})).closed,true);assert.equal((await ok(null,'GET',mine+'/open')).closed,true);assert.equal((await ok(staff,'GET',theirs)).closed,true);
+ const late=account('late','900000000007');state=await ok(late,'GET',mine);assert.equal(state.closed,true);assert.equal(state.mayApply,false);await fails(403,late,'POST',mine);
+ await fails(403,bob,'POST',mine+'/send',{agree:true});assert.equal((await ok(bob,'GET',mine)).application.status,'draft');await ok(staff,'GET',theirs+'/'+own.id);
+ assert.equal((await ok(staff,'PATCH',theirs,{closed:false})).closed,false);await ok(bob,'POST',mine+'/send',{agree:true});assert.equal((await ok(late,'GET',mine)).mayApply,true);
+
  // Deleting an account removes its applications
  const {eraseAccountData}=await import('../src/account-data.js');
  const folders={uploads:path.join(dataDir,'uploads'),'note-uploads':path.join(dataDir,'note-uploads'),'community-uploads':path.join(dataDir,'community-uploads')};

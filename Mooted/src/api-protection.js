@@ -73,7 +73,7 @@ function isPublicBoardRequest(path,method){
 export function isPublicApiRequest(req){
   const path=req.path.toLowerCase(),method=req.method;
   if(isPublicBoardRequest(path,method))return true;
-  if(['GET','HEAD'].includes(method))return path==='/health'||path==='/status'||path==='/account-switch'||path==='/register/verification'||path==='/bot-discovery'||/^\/(?:themes\/shared|gifts)\/[^/]+\/?$/.test(path)||/^\/invites\/[^/]+\/preview\/?$/.test(path);
+  if(['GET','HEAD'].includes(method))return path==='/health'||path==='/status'||path==='/account-switch'||path==='/register/verification'||path==='/bot-discovery'||path==='/moderator-application/open'||/^\/(?:themes\/shared|gifts)\/[^/]+\/?$/.test(path)||/^\/invites\/[^/]+\/preview\/?$/.test(path);
   if(method==='POST')return ['/login','/login/passkey','/login/passkey/options','/register','/register/verify','/register/resend','/logout','/account-switch/switch','/account-switch/remove','/account/recovery/start','/account/recovery/verify','/account/recovery/finish'].includes(path.replace(/\/$/,''));
   return false;
 }
