@@ -10,7 +10,7 @@ export const PHONE_POPUPS=[
  '.mooted-event-menu','.member-row-menu','.members-popover','.member-table-role-menu','.forum-thread-menu','.forum-sort-menu',
  '.moot-status-menu','.emoji-favourite-menu','.image-context-menu','.mooted-video-menu','.full-profile-more','.srv-results-menu',
  '.mooted-select-menu','.discovery-select-menu','.community-channel-options','.stage-menu','.rail-folder-menu',
- '.server-tag-menu','.ps-badges-popout','.profile-tab-settings',
+ '.server-tag-menu','.server-tag-popover','.ps-badges-popout','.profile-tab-settings',
 ].join(',');
 // Already part of a slide-up sheet, or a closing copy of one.
 const HOSTS='.mobile-message-action-sheet,.mobile-channel-action-sheet,.mobile-community-sheet,.voice-options-menu,[data-m3-ghost],[data-phone-popup-ghost]';
