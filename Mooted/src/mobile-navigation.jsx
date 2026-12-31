@@ -11,6 +11,13 @@ import {createMobileHistory,browserSwipe} from './mobile-history.js';
 import {createDrawerMotion,fadeInView} from './mobile-drawer-motion.js';
 import MessageMarkdown from "./message-markdown.jsx";
 import {MobileCustomStatus} from './mobile-custom-status.jsx';
+import {useProfileWidgets,ProfileWidgets} from './profile-widgets.jsx';
+import {ProfileBlog} from './profile-blog.jsx';
+import {RecentGames} from './recent-games.jsx';
+import {ActivityCard} from './rich-presence.jsx';
+import {UserAvatar} from './app/user-avatar.jsx';
+import {normaliseProfileTabs} from './profile-tabs.js';
+import {canShowStatus} from './status-value.js';
 import {useSheetDrag} from './use-sheet-drag.js';
 import {StatusText} from './status-text.jsx';
 import {ownMobileBadgeClass} from './mobile-presence.js';
@@ -22,15 +29,60 @@ import {prefersReducedMotion} from './motion-preference.js';
 import {Settings,ArrowLeft,Check,MessageCircle,AtSign,Bell,ChevronDown} from 'lucide-react';
 
 const STATUS_LABELS={online:'Online',idle:'Idle',dnd:'Do not disturb',invisible:'Offline'};
+const YOU_TAB_NAMES={overview:'Board',activity:'Activity',blog:'Blog'};
 
 // The "you bar": the phone's main navigation. It replaces the old bottom tab bar.
 // Avatar, name, presence and custom status on the person's nameplate (or their accent colour), with Home, Friends and Notifications on the right.
-function MobileYouBar({user,decorationParts,unread,page,onOpenYou,onOpenHome,onOpenFriends,onOpenNotifications}){
+function MobileYouBar({user,decorationParts,unread,page,onOpenYou,onOpenHome,onOpenFriends,onOpenNotifications,onOpenStatus}){
  const status=user.status||'online',label=STATUS_LABELS[status]||'Online';
  const plate=nameplateClass(user);
+ // Holding the You part of the bar opens the status sheet instead of your profile.
+ const identity=React.useRef(null),hold=React.useRef(null),suppressClick=React.useRef(false),suppressTimer=React.useRef(0),openStatus=React.useRef(onOpenStatus);
+ openStatus.current=onOpenStatus;
+ React.useEffect(()=>{
+  const node=identity.current;if(!node)return;
+  const stop=()=>{if(!hold.current)return;clearTimeout(hold.current.timer);hold.current=null};
+  const start=(x,y)=>{
+   if(!openStatus.current)return;
+   stop();suppressClick.current=false;clearTimeout(suppressTimer.current);
+   const state={x,y,timer:0,held:false};
+   state.timer=setTimeout(()=>{
+    if(hold.current!==state)return;
+    state.held=true;suppressClick.current=true;
+    try{navigator.vibrate?.(10)}catch{}
+    openStatus.current?.();
+   },420);
+   hold.current=state;
+  };
+  const move=(x,y)=>{const state=hold.current;if(state&&!state.held&&Math.hypot(x-state.x,y-state.y)>10)stop()};
+  const finish=(event,aborted=false)=>{
+   const state=hold.current;if(!state)return;
+   const held=state.held;stop();
+   if(aborted){suppressClick.current=false;clearTimeout(suppressTimer.current);return}
+   if(held){
+    if(event?.type==='pointerup'&&event.cancelable)event.preventDefault();
+    clearTimeout(suppressTimer.current);suppressTimer.current=setTimeout(()=>{suppressClick.current=false},300);
+   }
+  };
+  const drop=event=>finish(event,true);
+  const touchStart=event=>{if(event.touches.length!==1){stop();return}const touch=event.touches[0];start(touch.clientX,touch.clientY)};
+  const touchMove=event=>{const touch=event.touches[0];if(touch)move(touch.clientX,touch.clientY)};
+  const touchEnd=event=>finish(event);
+  const pointerStart=event=>{if(event.pointerType==='touch'||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;start(event.clientX,event.clientY)};
+  const pointerMove=event=>{if(event.pointerType!=='touch')move(event.clientX,event.clientY)};
+  const pointerEnd=event=>{if(event.pointerType!=='touch')finish(event)};
+  const preventMenu=event=>event.preventDefault();
+  node.addEventListener('touchstart',touchStart);node.addEventListener('touchmove',touchMove);
+  node.addEventListener('touchend',touchEnd);node.addEventListener('touchcancel',drop);
+  node.addEventListener('pointerdown',pointerStart);node.addEventListener('pointermove',pointerMove);
+  node.addEventListener('pointerup',pointerEnd);node.addEventListener('pointercancel',drop);node.addEventListener('contextmenu',preventMenu);
+  const swallow=event=>{if(!suppressClick.current)return;suppressClick.current=false;clearTimeout(suppressTimer.current);event.preventDefault();event.stopPropagation();event.stopImmediatePropagation()};
+  window.addEventListener('click',swallow,true);
+  return()=>{stop();suppressClick.current=false;clearTimeout(suppressTimer.current);window.removeEventListener('click',swallow,true);node.removeEventListener('touchstart',touchStart);node.removeEventListener('touchmove',touchMove);node.removeEventListener('touchend',touchEnd);node.removeEventListener('touchcancel',drop);node.removeEventListener('pointerdown',pointerStart);node.removeEventListener('pointermove',pointerMove);node.removeEventListener('pointerup',pointerEnd);node.removeEventListener('pointercancel',drop);node.removeEventListener('contextmenu',preventMenu)};
+ },[]);
  return <nav className={'mobile-you-bar'+(plate?' has-account-nameplate':'')} aria-label="Main navigation" style={{'--yp-accent':safeHex(user.settings?.accentColor,'#6757ff')}}>
   {plate&&<span className="account-nameplate has-mdec-np" aria-hidden="true"><Nameplate id={user.decorations?.nameplate}/></span>}
-  <button type="button" className="mobile-you-bar-identity" aria-current={page==='you'?'page':undefined} onClick={onOpenYou} aria-label={`Open your profile, ${user.displayName}`}>
+  <button ref={identity} type="button" className="mobile-you-bar-identity" aria-current={page==='you'?'page':undefined} onClick={onOpenYou} aria-label={`Open your profile, ${user.displayName}. Hold to change your status.`}>
    <span className={'mobile-you-bar-avatar'+(decorationParts?.avatarDecorationClass(user)||'')}>
     {user.avatarUrl?<img src={user.avatarUrl} alt=""/>:user.displayName?.slice(0,1)}
     {decorationParts&&user.decorations?.avatar&&<decorationParts.AvatarDecoration id={user.decorations.avatar} live/>}
@@ -66,6 +118,7 @@ function MobileStatusSheet({user,onUser,onClose,statusBusy,statusError,onUpdate}
 
 export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,selection,onUser,user,renderBadges,decorationParts,communities=[],conversations=[],onCommunity,onConversation,isChat,fullscreen}){
  const [statusOpen,setStatusOpen]=React.useState(false),[statusBusy,setStatusBusy]=React.useState(false),[statusError,setStatusError]=React.useState('');
+ const [youTab,setYouTab]=React.useState(null);
  const backSteps=React.useRef(null);
  const [page,setPage]=React.useState('home');
  const [notificationFilter,setNotificationFilter]=React.useState('all');
@@ -76,8 +129,12 @@ export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,
  const openChat=React.useCallback(()=>{setPage('home');setDrawer(false)},[]);
  React.useEffect(()=>{const query=matchMedia('(max-width: 767px), (max-width: 1023px) and (pointer: coarse)'),update=()=>setMobile(query.matches);update();query.addEventListener('change',update);return()=>query.removeEventListener('change',update)},[]);
  // The You profile slides up as a sheet over whatever was open; closing it returns to that screen.
- const openYou=React.useCallback(()=>{if(page==='you'){document.querySelector('.mobile-profile-sheet-you')?.scrollTo({top:0,behavior:prefersReducedMotion()?'auto':'smooth'});return}youReturn.current={page,drawer};setPage('you')},[page,drawer]);
- const closeYou=React.useCallback(()=>{const back=youReturn.current||{page:'home',drawer:true};youReturn.current=null;setPage(back.page);setDrawer(back.drawer)},[]);
+ const openYou=React.useCallback(()=>{if(page==='you'){document.querySelector('.mobile-profile-sheet-you')?.scrollTo({top:0,behavior:prefersReducedMotion()?'auto':'smooth'});return}youReturn.current={page,drawer};setYouTab(null);setPage('you')},[page,drawer]);
+ const closeYou=React.useCallback(()=>{const back=youReturn.current||{page:'home',drawer:true};youReturn.current=null;setYouTab(null);setPage(back.page);setDrawer(back.drawer)},[]);
+ const youMember=React.useMemo(()=>({...user,self:true}),[user]);
+ const youWidgets=useProfileWidgets(page==='you'?youMember:null);
+ const youTabs=normaliseProfileTabs(user.settings?.profileTabs).filter(id=>id==='overview'||id==='activity'||id==='blog');
+ const shownYouTab=youTab&&youTabs.includes(youTab)?youTab:youTabs[0]||'overview';
  // Drawer/content motion (mobile batch 22 Nov): `live` gives the swipe and motion code the latest state without re-installing listeners.
  const live=React.useRef({});live.current={mobile,drawer,page,isChat,fullscreen:fullscreen??isChat};
  const motion=React.useMemo(()=>createDrawerMotion(document,{drawerWanted:()=>live.current.mobile&&live.current.drawer,youBarHidden:()=>Boolean(live.current.fullscreen)&&live.current.page!=='notifications'&&live.current.page!=='you'}),[]);
@@ -87,6 +144,9 @@ export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,
  // Chat mode is set before the slide effect runs below: a swipe preview adds the same class early (mobile-drawer-motion.js),
  // and the effect must toggle it off first on the way back so the motion can keep it on while the view slides away.
  React.useLayoutEffect(()=>{document.body.classList.toggle('mobile-chat-mode',mobile&&!drawer&&(fullscreen??isChat)&&shownPage!=='notifications'&&page!=='you');document.body.classList.toggle('mobile-profile-page',mobile&&shownPage==='notifications');return()=>{document.body.classList.remove('mobile-chat-mode','mobile-profile-page')}},[mobile,drawer,page,isChat,fullscreen]);
+ // Tells read tracking (and the server's push check) that the phone's foreground view changed. Sent again on the next
+ // frame so a drawer slide that finishes after this render is seen too.
+ React.useEffect(()=>{if(!mobile)return;const notify=()=>window.dispatchEvent(new Event('mooted-mobile-view-change'));notify();const frame=requestAnimationFrame(notify);return()=>cancelAnimationFrame(frame)},[mobile,drawer,page,isChat,fullscreen]);
  // Animate view changes that were not made by a swipe: bottom-nav tabs fade in, opening a channel/DM slides it over the drawer, going back slides it away.
  React.useLayoutEffect(()=>{
   const previous=shown.current;shown.current={page,drawer};
@@ -165,14 +225,20 @@ export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,
  return <>
   {page==='home'&&<button className="mobile-navigation-toggle" aria-label="Back to channels" onClick={()=>setDrawer(true)}><ArrowLeft/></button>}
   {page==='you'&&<MobileProfileSheet onClose={closeYou} sheetClass="mobile-profile-sheet-you" label="Your profile">
-   <MobileProfilePage member={user} self renderBadges={renderBadges}
+   <MobileProfilePage member={youMember} self renderBadges={renderBadges} onStatusEdit={()=>{setStatusError('');setStatusOpen(true)}}
     bannerAction={<button className="mobile-you-settings" aria-label="User settings" onClick={()=>onSettings('profile')}><Settings/></button>}
     controls={<>
      <button className="mobile-you-status" onClick={()=>{setStatusError('');setStatusOpen(true)}}><i className={'presence-'+(user.status||'online')} aria-hidden="true"/><span>{statusLabel}</span><ChevronDown aria-hidden="true"/></button>
      <button className="mobile-edit-profile" onClick={()=>onSettings('profile',true)}>Edit profile</button>
-    </>}>
-    <article><h2>About me</h2><MessageMarkdown text={user.settings?.aboutMe||'No bio yet.'}/></article>
-    <article><h2>Member since</h2><p>{localDate(user.createdAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</p></article>
+    </>}
+    tabs={<nav className="mobile-profile-tabs" aria-label="Profile">{youTabs.map(id=><button type="button" key={id} className={shownYouTab===id?'active':''} aria-current={shownYouTab===id?'page':undefined} onClick={()=>setYouTab(id)}>{YOU_TAB_NAMES[id]}</button>)}</nav>}>
+    {shownYouTab==='overview'?<>
+     <article><h2>About me</h2><MessageMarkdown text={user.settings?.aboutMe||'No bio yet.'}/></article>
+     <ActivityCard userId={user.id} visible={canShowStatus(youMember)}/>
+     <article><h2>Member since</h2><p>{localDate(user.createdAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</p></article>
+     <ProfileWidgets member={youMember} state={youWidgets}/>
+    </>:shownYouTab==='activity'?<article className="mobile-profile-tab-content"><RecentGames member={youMember} visible={canShowStatus(youMember)}/></article>
+    :<article className="mobile-profile-tab-content"><ProfileBlog member={youMember} Avatar={UserAvatar}/></article>}
    </MobileProfilePage>
   </MobileProfileSheet>}
   {shownPage==='notifications'&&<section className="mobile-notifications-page">
@@ -189,6 +255,6 @@ export function MobileNavigation({serverId=null,onFriends,onMessages,onSettings,
    {!shownNotifications.length&&<div className="mobile-notifications-empty"><span className="mobile-notifications-empty-icon"><Bell aria-hidden="true"/></span><h2>{notifications.length?'Nothing here yet':'You’re all caught up'}</h2><p>{notificationFilter==='dm'?'Your unread direct messages will appear here.':notificationFilter==='mention'?'You’ll see community mentions here.':'New messages and mentions will appear here.'}</p></div>}
   </section>}
   {statusOpen&&<MobileStatusSheet user={user} onUser={onUser} onClose={()=>setStatusOpen(false)} statusBusy={statusBusy} statusError={statusError} onUpdate={updateStatus}/>}
-  {createPortal(<MobileYouBar user={user} decorationParts={decorationParts} unread={notifications.length} page={page} onOpenYou={openYou} onOpenHome={()=>{if(page==='home'&&drawer)toTop();setPage('home');setDrawer(true)}} onOpenFriends={()=>{if(page==='friends'){toTop();return}setPage('friends');setDrawer(false);onFriends('online')}} onOpenNotifications={()=>{if(page==='notifications')toTop();setPage('notifications');setDrawer(false)}}/>,document.body)}
+  {createPortal(<MobileYouBar user={user} decorationParts={decorationParts} unread={notifications.length} page={page} onOpenYou={openYou} onOpenStatus={()=>{setStatusError('');setStatusOpen(true)}} onOpenHome={()=>{if(page==='home'&&drawer)toTop();setPage('home');setDrawer(true)}} onOpenFriends={()=>{if(page==='friends'){toTop();return}setPage('friends');setDrawer(false);onFriends('online')}} onOpenNotifications={()=>{if(page==='notifications')toTop();setPage('notifications');setDrawer(false)}}/>,document.body)}
  </>;
 }

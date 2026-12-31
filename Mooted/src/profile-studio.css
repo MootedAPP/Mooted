@@ -56,7 +56,15 @@
 .ps-face>button:after{content:"";position:absolute;inset:0;border-radius:50%;background:#0009;opacity:0;transition:opacity .15s}
 .ps-face-edit{position:absolute;z-index:4;width:24px;height:24px;opacity:0;transition:opacity .15s}
 .ps-face>button:is(:hover,:focus-visible):after,.ps-face>button:is(:hover,:focus-visible)>.ps-face-edit{opacity:1}
-:root:root body .ps .ps-face>.profile-status-bubble:not(#_p){top:11px;left:104px;right:auto;max-width:calc(100% - 104px);padding:8px 13px!important;font-size:13px}
+.ps-status-wrap{position:static}
+:root:root body .ps .ps-status-wrap>.profile-status-bubble:not(#_p){top:-88px;left:104px;right:auto;max-width:calc(100% - 104px);padding:8px 13px!important;font-size:13px}
+:root:root body .ps .ps-status-wrap>.profile-status-bubble.ps-status-field:not(#_p){display:inline-flex!important;align-items:center!important;gap:5px;width:fit-content!important;height:auto!important;min-height:0!important;margin:0!important;border:0!important;border-radius:18px!important;color:#f1edf5!important;font-family:inherit!important;font-weight:500!important;line-height:1.35!important;text-align:left!important;cursor:pointer!important;white-space:normal!important}
+.ps-status-field>svg{flex:none;width:12px!important;height:12px!important;opacity:0;transition:opacity .12s}
+.ps-status-field:is(:hover,:focus-visible)>svg{opacity:.75}
+.ps-status-field.is-empty{color:#f1edf5c4!important}
+.ps-status-field.is-empty>span{font-style:italic}
+.ps-status-wrap>.ps-status-edit{position:absolute!important;top:-88px!important;left:104px!important;z-index:1;width:min(220px,calc(100% - 104px))}
+:root:root body .ps .ps-status-wrap>.ps-status-edit>input:not(#_p){height:34px!important;padding:0 12px!important;border:0!important;border-radius:17px!important;background:#292430!important;color:#f1edf5!important;font-size:13px!important;box-shadow:0 2px 10px #0005}
 :root:root body .ps .ps-text:not(#_p){position:relative;display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;max-width:calc(100% + 12px);width:auto;height:auto;min-height:0!important;margin:0 -6px;padding:2px 6px;border:0;border-radius:8px;background:none!important;color:inherit!important;font-size:14px!important;font-weight:500;line-height:20px;text-align:left;cursor:text;filter:none}
 :root:root body .ps .ps-text:not(#_p):is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 9%,transparent)!important}
 .ps-text>svg{flex:none;width:13px;height:13px;opacity:0;transition:opacity .12s}
@@ -145,12 +153,15 @@
 .ps-handle>.ps-text{padding-right:6px}
 .ps-handle>.ps-text>svg{position:absolute;right:-9px}
 :root:root body .ps .ps-handle>.ps-text:not(#_p):is(:hover,:focus-visible){z-index:1}
-:root:root body .ps .ps-face>.profile-status-bubble:not(#_p){border:0;background:color-mix(in srgb,var(--ps-card) 86%,#fff)!important;color:inherit!important}
+:root:root body .ps .ps-status-wrap>.profile-status-bubble:not(#_p){border:0;background:#292430!important;color:#f1edf5!important}
 :root[data-theme="light"]:root body .ps .ps-card:not(.profile-themed) .profile-status-bubble:not(#_p){background:#2b2833!important}
 :root:root body .ps :is(*,h3,b,p,button,input,textarea,span,small):not(#_p):not(.ps-name-art *):not(.is-name *):not(.is-nameplate *):not(.ps-sheet *){font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
 :root[data-theme="light"]:root body .ps .ps-card:not(.profile-themed) .is-name .ps-shown:not(#_p),:root[data-theme="light"]:root body .ps .ps-name-art:not(#_p){color:#241f30!important}
 @media(max-width:767px),(max-width:1023px) and (pointer:coarse){.ps{margin-top:-14px}}
-:root:root .ps .profile-status-bubble:before,:root:root .ps .profile-status-bubble:after{content:none!important;display:none!important}
+:root:root .ps .profile-status-bubble:before,:root:root .ps .profile-status-bubble:after{content:""!important;display:block!important;background:inherit!important;border:0!important;box-shadow:none!important;top:auto!important}
+:root:root .ps .profile-status-bubble:before{width:11px!important;height:11px!important;left:10px!important;bottom:-7px!important}
+:root:root .ps .profile-status-bubble:after{width:6px!important;height:6px!important;left:1px!important;bottom:-14px!important}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){.ps-status-field>svg{opacity:.6}}
 /* Effects step back while you type, so they never cover the words */
 .ps-card>mdec-l.mdec-scene{transition:opacity .2s}
 .ps-card:has(.ps-edit)>mdec-l.mdec-scene{opacity:.15!important}
@@ -200,9 +211,8 @@
 .ps-status{position:absolute;z-index:5;right:5px;bottom:5px;box-sizing:border-box;width:32px;height:32px;border:6px solid var(--ps-card);border-radius:50%;background:#8b8794}
 .ps-status.is-online{background:#3ba55d}.ps-status.is-idle{background:#f2b849}.ps-status.is-dnd{background:#ef5362}
 .ps:not(.is-window) .ps-status{right:0;bottom:0;width:24px;height:24px;border-width:4px}
-:root:root .ps.is-window .profile-status-bubble:not(#_p):before,:root:root .ps.is-window .profile-status-bubble:not(#_p):after{content:""!important;display:block!important;background:inherit!important;border:0!important;box-shadow:none!important}
-:root:root .ps.is-window .profile-status-bubble:not(#_p):before{width:18px;height:18px;top:-7px!important;right:auto!important;bottom:auto!important;left:11px!important}
-:root:root .ps.is-window .profile-status-bubble:not(#_p):after{width:9px;height:9px;top:-15px!important;right:auto!important;bottom:auto!important;left:-3px!important}
+:root:root .ps.is-window .profile-status-bubble:not(#_p):before{width:14px!important;height:14px!important;top:auto!important;right:auto!important;bottom:-9px!important;left:12px!important}
+:root:root .ps.is-window .profile-status-bubble:not(#_p):after{width:7px!important;height:7px!important;top:auto!important;right:auto!important;bottom:-17px!important;left:1px!important}
 .is-window .ps-badges-popout{top:calc(100% + 10px)}
 .is-window .ps-facts{gap:20px}.is-window .ps-facts>div{flex-wrap:wrap;gap:0 8px}.is-window .ps-facts h3{flex:0 0 100%}
 .is-window .ps-connections>header{min-height:0}
@@ -226,7 +236,8 @@
 .ps-sheet .ps-banner{height:148px;margin:0 -24px;border-radius:0}
 .ps-sheet .ps-face{height:76px}
 :root:root body .ps-sheet .ps-face>button:not(#_p){top:-66px;left:-6px;width:128px;height:128px;border-width:6px;font-size:36px!important}
-:root:root body .ps-sheet .ps-face>.profile-status-bubble:not(#_p){top:10px;left:130px;max-width:178px;padding:9px 14px!important;font-size:13px;border-radius:18px;overflow:visible}
+:root:root body .ps-sheet .ps-status-wrap>.profile-status-bubble:not(#_p){top:-112px;left:130px;max-width:178px;padding:9px 14px!important;font-size:13px;border-radius:18px;overflow:visible}
+.ps-sheet .ps-status-wrap>.ps-status-edit{top:-112px!important;left:130px!important;width:min(190px,calc(100% - 130px))}
 :root:root body .ps-sheet .ps-text.is-name:not(#_p){margin-top:0;font-size:24px!important;line-height:30px}
 .ps-actions{display:none}.ps-sheet .ps-actions{display:flex;gap:8px;margin-top:18px}
 .ps-actions>span{display:flex;align-items:center;justify-content:center;gap:7px;min-width:36px;height:36px;box-sizing:border-box;border-radius:11px;background:color-mix(in srgb,currentColor 9%,transparent);font-size:14px;font-weight:650}
@@ -244,7 +255,7 @@
 .ps-sheet>mdec-l.mdec-scene{transition:opacity .2s}
 .ps-sheet:has(.ps-edit)>mdec-l.mdec-scene{opacity:.15!important}
 .ps-window:has(.ps-dock) .ps-sheet :is(.ps-card.ps-card.ps-card,.fpb-panel){padding-bottom:104px}
-@media(max-width:1120px){.ps-sheet{grid-template-columns:310px minmax(0,1fr);padding-left:16px}.ps-sheet>.ps-card.ps-card.ps-card{margin-top:16px}:root:root body .ps-sheet .ps-face>.profile-status-bubble:not(#_p){max-width:140px}}
+@media(max-width:1120px){.ps-sheet{grid-template-columns:310px minmax(0,1fr);padding-left:16px}.ps-sheet>.ps-card.ps-card.ps-card{margin-top:16px}:root:root body .ps-sheet .ps-status-wrap>.profile-status-bubble:not(#_p){max-width:140px}.ps-sheet .ps-status-wrap>.ps-status-edit{width:min(154px,calc(100% - 130px))}}
 @media(max-width:960px){.ps-sheet{display:block;padding:0 16px;overflow:hidden auto}.ps-sheet>.ps-card.ps-card.ps-card{overflow:visible}}
 .ps-sheet .ps-status.is-online{background:var(--fri-status-online,#2fbf71)}
 :root:root body .ps .ps-sheet :is(button,input,textarea):not(#_p){font-family:inherit}

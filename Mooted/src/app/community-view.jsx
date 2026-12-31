@@ -579,8 +579,8 @@ export function CommunityView({
       if(!isLooking(document,stickMessagesToBottom.current)||unreadSince||messagePage.hasMoreAfter||String(messagesChannelId)!==String(channelId)||readInitialised.current!==String(channelId))return;
       if(Number(messages.at(-1)?.id)>Number(localStorage.getItem(readKey)||0))markRead();
     };
-    window.addEventListener('focus',back);document.addEventListener('visibilitychange',back);
-    return()=>{window.removeEventListener('focus',back);document.removeEventListener('visibilitychange',back)};
+    window.addEventListener('focus',back);document.addEventListener('visibilitychange',back);window.addEventListener('mooted-mobile-view-change',back);
+    return()=>{window.removeEventListener('focus',back);document.removeEventListener('visibilitychange',back);window.removeEventListener('mooted-mobile-view-change',back)};
   },[channelId,messagesChannelId,messages,unreadSince,messagePage.hasMoreAfter,markRead,readKey]);
   const jumpToPresent=React.useCallback(async()=>{
     const list=messagesRef.current;
@@ -633,7 +633,9 @@ export function CommunityView({
       readInitialised.current = String(channelId);
       const manual = localStorage.getItem(manualUnreadKey) === "1";
       if (storedValue === null) {
-        if (latest) {
+        // Do not mark a channel read on first load while it is hidden behind the phone's channel list.
+        // It is marked read by the view-change listener once the chat comes to the front.
+        if (latest && isLooking(document, true)) {
           localStorage.setItem(readKey, String(latest.id));
           syncReadState(latest.id);
         }

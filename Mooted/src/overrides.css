@@ -794,6 +794,7 @@ html:has(.mooted-app),body:has(.mooted-app),#root:has(.mooted-app){width:100%;he
 .community-composer-area .community-replying-bar{flex:none;min-height:39px}
 :is(.community-member-profile,.full-profile-modal,.dm-person-panel,.moot-user-card,.dm-profile-card) .message-markdown a.message-link{color:#59a8ff!important;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .desktop-profile-role-editor .member-table-role-chip,.desktop-profile-role-editor .member-table-no-role{display:none!important}
+.mobile-profile-role-editor .member-table-role-chip,.mobile-profile-role-editor .member-table-no-role{display:none!important}
 .community-profile-roles{display:flex!important;flex-wrap:wrap;min-height:20px}
 .mooted-gif-grid>button{height:auto!important;min-height:0!important;aspect-ratio:var(--gif-ratio,4/3);break-inside:avoid;overflow:hidden}
 .mooted-gif-grid>button>img{display:block;width:100%;height:100%;object-fit:cover}

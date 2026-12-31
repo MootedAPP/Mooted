@@ -29,3 +29,11 @@
 :root .profile-status-bubble{background:#292430!important;background-image:none!important;color:#f1edf5!important}
 /* Profile frame artwork must not obscure custom status text. */
 :root .profile-status-bubble{z-index:31}
+button.profile-status-bubble{appearance:none;font-family:inherit;cursor:pointer}
+button.profile-status-bubble:is(:hover,:focus-visible){filter:brightness(1.1)}
+/* Mobile profile sheets: a speech bubble on the banner beside the avatar, with the two dots trailing toward it. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){
+ :root body .mobile-you-page.mobile-profile-page>.mobile-you-banner>.profile-status-bubble{position:absolute!important;inset:auto!important;top:38px!important;left:114px!important;right:auto!important;bottom:auto!important;display:block!important;box-sizing:border-box!important;width:fit-content!important;max-width:min(290px,calc(100% - 168px))!important;height:auto!important;min-height:0!important;max-height:68px!important;margin:0!important;padding:9px 13px!important;border:1px solid color-mix(in srgb,var(--profile-theme-text,var(--mr-text,#f0edf5)) 11%,transparent)!important;border-radius:16px!important;background:color-mix(in srgb,var(--profile-theme-text,var(--mr-text,#eeeaf4)) 8%,var(--profile-theme-bg,var(--mr-bg,#211c2b)))!important;color:var(--profile-theme-text,var(--mr-text,#f0edf5))!important;box-shadow:none!important;font-size:13.5px!important;font-weight:500!important;line-height:19px!important;text-align:left!important;overflow:visible!important;z-index:31!important}
+ :root body .mobile-you-page.mobile-profile-page>.mobile-you-banner>.profile-status-bubble:before{top:auto!important;bottom:-7px!important;left:10px!important;width:10px!important;height:10px!important;background:inherit!important;border:0!important;box-shadow:none!important}
+ :root body .mobile-you-page.mobile-profile-page>.mobile-you-banner>.profile-status-bubble:after{top:auto!important;bottom:-13px!important;left:2px!important;width:5px!important;height:5px!important;background:inherit!important;border:0!important;box-shadow:none!important}
+}
