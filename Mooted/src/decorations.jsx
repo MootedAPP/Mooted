@@ -402,6 +402,13 @@ export function DecorationPicker({kind, user, value, onApply, onClose}) {
   </div>, document.body);
 }
 
+// For lists that open the pickers themselves: open(kind) shows one, and `picker` is what to draw.
+export function useDecorationPickers({user, value, onChange}) {
+  const [kind, open] = React.useState(null), current = normaliseDecorations(value), close = React.useCallback(() => open(null), []);
+  return {open, picker: kind === 'name' ? <NameStylePicker user={user} value={current.name} avatar={<StudioAvatar user={user} id={current.avatar} size={36} live={false}/>} onApply={name => onChange({...current, name})} onClose={close}/>
+    : kind && <DecorationPicker kind={kind} user={user} value={current} onApply={onChange} onClose={close}/>};
+}
+
 // The tiles beside your profile in Settings. Each shows what you wear and opens its picker. `avatar` and `banner` are
 // the two tiles that are not decorations, so everything stays in one order.
 export function DecorationTiles({user, value, disabled, onChange, Tile, avatar, banner}) {

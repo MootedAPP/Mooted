@@ -29,6 +29,7 @@ import {NameText} from '../name-style.jsx';
 import {ActivityLine} from '../rich-presence.jsx';
 import {channelReadKey} from '../channel-reads.js';
 import {canMarkDmRead as isLooking} from '../dm-read-state.js';
+import {focusForReply} from '../message-touch.js';
 import {memberRoleColour, roleColourStyle} from '../role-colour.js';
 import {insertIntoCommand} from '../command-fields.jsx';
 import {RoleMark} from '../role-icon.jsx';
@@ -1414,7 +1415,7 @@ export function CommunityView({
                     setReplyingTo(selected);
                     setReplyPing(String(selected.userId) !== String(user.id));
                     requestAnimationFrame(() =>
-                      document.querySelector(".community-composer-rich")?.focus(),
+                      focusForReply(document.querySelector(".community-composer-rich")),
                     );
                   }}
                   onForward={async (selected) => {
@@ -1460,7 +1461,7 @@ export function CommunityView({
                     setReplyingTo(selected);
                     setReplyPing(String(selected.userId) !== String(user.id));
                     requestAnimationFrame(() =>
-                      document.querySelector(".community-composer-rich")?.focus(),
+                      focusForReply(document.querySelector(".community-composer-rich")),
                     );
                   }}
                   onForward={async (selected) => {

@@ -10,7 +10,7 @@ import './composer-emoji.css';
 import {useTypeToFocus} from './use-type-to-focus.js';
 import {acceptChatFiles} from './chat-file-drop.js';
 import {clipboardText} from './clipboard-text.js';
-import {composerText,pastedLines} from './composer-text.js';
+import {composerText,pastedLines,returnStartsLine} from './composer-text.js';
 import React from 'react';
 import {createPortal} from 'react-dom';
 import {Mic,Send,Volume2,MessageCircle,Hash,Clock3,Slash} from 'lucide-react';
@@ -405,7 +405,8 @@ export function CommunityComposerInput({
         onPasteImage?.(image);
       }}
       onKeyDown={(event) => {
-        if(event.key==='Enter'&&event.repeat&&!event.shiftKey){event.preventDefault();return}
+        const newLine=event.key==='Enter'&&!event.shiftKey&&!event.ctrlKey&&!event.metaKey&&returnStartsLine(event.currentTarget);
+        if(event.key==='Enter'&&event.repeat&&!event.shiftKey&&!newLine){event.preventDefault();return}
         if(composerFormatShortcut(event))return;
         if(event.nativeEvent.isComposing)return;
         if(event.key==='Backspace'&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&deletePreviousMention(event))return;
@@ -420,6 +421,7 @@ export function CommunityComposerInput({
         if (onMentionKeyDown?.(event)) return;
         if (onEditLast && wantsEditLastMessage(event, value) && onEditLast()) { event.preventDefault(); return; }
         if (event.key === "Escape" && !event.shiftKey && onEscape?.()) { event.preventDefault(); event.stopPropagation(); return; }
+        if (newLine) { event.preventDefault(); document.execCommand('insertLineBreak'); return; }
         if (event.key === "Enter" && !event.shiftKey) {
           event.preventDefault();
           const form = event.currentTarget.closest("form");

@@ -17,6 +17,12 @@ export function composerText(node, whole = false) {
   return whole && !isBlock(previous) ? text.replace(/\n$/, '') : text;
 }
 
+// On a touch screen Return starts a new line, as in other phone apps, wherever a button to send or save is showing.
+export function returnStartsLine(editor, view = window) {
+  if (!view.matchMedia('(pointer:coarse)').matches) return false;
+  return [...(editor.closest('form')?.querySelectorAll('button[type=submit]') || [])].some(button => button.offsetWidth > 0);
+}
+
 const escaped = {'&': '&amp;', '<': '&lt;', '>': '&gt;'};
 // Line breaks as Shift+Enter makes them. Inserted as plain text, the browser would make a block of every line.
 export const pastedLines = text => text.replace(/\r\n?/g, '\n').replace(/[&<>]/g, letter => escaped[letter]).replaceAll('\n', '<br>');

@@ -10,6 +10,9 @@ const HOLD_MS=420,MOVE=10;
 export const REPLY_DISTANCE=56;
 const FIELDS='input,textarea,select,[contenteditable=true],[role=slider],[data-no-swipe]';
 
+// A swipe already selected the box; selecting it again makes the iPhone slide the whole page.
+export const focusForReply=box=>{if(box&&box.ownerDocument.activeElement!==box)box.focus({preventScroll:true})};
+
 // ---- replies ---------------------------------------------------------------------------------------
 const replies=new Map();
 export function useSwipeReply(id,onReply){
@@ -43,7 +46,7 @@ function replyDrag(doc,article,run){
    finish();if(!armed)return;
    run();
    // Focus inside the touch itself: iPhones only open the keyboard then.
-   doc.querySelector('.community-composer .community-composer-rich,.dm-composer .community-composer-rich,.dm-composer textarea')?.focus();
+   doc.querySelector('.community-composer .community-composer-rich,.dm-composer .community-composer-rich,.dm-composer textarea')?.focus({preventScroll:true});
   },
   cancel:finish,
  };

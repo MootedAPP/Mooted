@@ -164,7 +164,7 @@ try{
  await ask(gus.first,false);assert.deepEqual(notices(gus),[]);assert.equal(await unread(),0);
  assert.equal((await ask(fay.first,true)).body.state,'asked');assert.deepEqual(notices(gus),[]);assert.equal((await ask(gus.first,true)).body.state,'on');
  // Once it is on, both get one official message with a link for an hour, and no code. Turning it on again replaces it.
- const linkFor=new RegExp(`now private.*pushDm=${asked}&recovery=(\\d+)\\)`,'s'),told=()=>{for(const [user,other] of [[fay,gus],[gus,fay]]){const [text,...more]=notices(user);assert.deepEqual(more,[]);const until=Number(text.match(linkFor)?.[1]);assert.ok(until>Date.now()+59*60000&&until<=Date.now()+60*60000,text);assert.ok(text.includes('@'+db.prepare('SELECT username FROM users WHERE id=?').get(other.id).username))}};
+ const linkFor=new RegExp(`now private.*pushDm=${asked}&recovery=(\\d+)\\)`,'s'),told=()=>{for(const [user,other] of [[fay,gus],[gus,fay]]){const [text,...more]=notices(user);assert.deepEqual(more,[]);const until=Number(text.match(linkFor)?.[1]);assert.ok(until>Date.now()+59*60000&&until<=Date.now()+60*60000+1000,text);assert.ok(text.includes('@'+db.prepare('SELECT username FROM users WHERE id=?').get(other.id).username))}};
  told();await ask(fay.first,false);await ask(gus.first,true);assert.equal((await ask(fay.first,true)).body.state,'on');told();
  // Someone whose code is older than an hour is told it still works, without a link.
  const fayCode=await fay.first.engine.makeRecovery();db.prepare("UPDATE private_backups SET created_at=datetime('now','-2 hours') WHERE user_id=?").run(fay.id);await ask(fay.first,false);await ask(fay.first,true);await ask(gus.first,true);

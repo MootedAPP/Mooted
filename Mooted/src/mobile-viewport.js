@@ -1,5 +1,7 @@
 // A usual iPhone status bar, for when the real one cannot be measured.
 const STATUS_BAR=59;
+// The longest a message box stays hidden when no keyboard opens, such as with a Bluetooth one.
+const HOLD_LIMIT=1200;
 // How long the iPhone takes to finish sliding the page after the keyboard opens, and when to look again.
 const SETTLE=450,RECHECK=[120,300,SETTLE+20,900,1600];
 
@@ -54,7 +56,7 @@ export function installMobileViewport(win,doc){
    // For other text boxes the installed iPhone app slides the page up, reports that slide before it has happened and
    // counts the status bar in it. Follow it only once it has settled. Never scroll the page back here: the iPhone
    // slides it again each time, which shows as a jump and lag.
-   if(!wasOpen){opened=now();recheck()}
+   if(!wasOpen){opened=now();recheck();if(held){win.clearTimeout(holdTimer);holdTimer=win.setTimeout(release,60)}}
    const left=Math.min(viewport?.offsetTop||0,geometry.baseline-geometry.height)-statusBar;
    // A few pixels left over is only the status bar measured differently, not a slide.
    top=now()-opened<SETTLE||left<24?0:left;
@@ -74,16 +76,18 @@ export function installMobileViewport(win,doc){
  win.addEventListener('resize',direct);win.addEventListener('orientationchange',recover);win.addEventListener('scroll',schedule);win.addEventListener('pageshow',recover);
  doc.addEventListener('visibilitychange',recover);
  // The iPhone slides the whole page up when a focused text box would be under the keyboard, but leaves it alone for a
- // box it cannot see. Hide the message box for the moment it decides; the shell then shrinks to fit the keyboard.
+ // box it cannot see. Hide the message box until the keyboard is open: a tap opens it at once, a reply can take most of
+ // a second. The shell then shrinks to fit the keyboard.
  let held=null,holdTimer=0;
  const release=()=>{win.clearTimeout(holdTimer);holdTimer=0;if(held){held.style.opacity='';held=null}};
  const focusIn=event=>{
   const box=event?.target;
-  if(standalone&&!keyboard&&box?.matches?.(FITTED)){release();held=box;box.style.opacity='0';holdTimer=win.setTimeout(release,100)}
+  if(standalone&&!keyboard&&box?.matches?.(FITTED)){release();held=box;box.style.opacity='0';holdTimer=win.setTimeout(release,HOLD_LIMIT)}
   schedule();
  };
+ const focusOut=event=>{if(held&&event?.target===held)release();schedule()};
  // Focus can start or end the keyboard; let the frame loop batch the class change instead of blocking the focus event.
- doc.addEventListener('focusin',focusIn);doc.addEventListener('focusout',schedule);
+ doc.addEventListener('focusin',focusIn);doc.addEventListener('focusout',focusOut);
  update();
- return()=>{if(meta)meta.content=metaBefore;stopRechecks();release();win.cancelAnimationFrame(frame);viewport?.removeEventListener('resize',direct);viewport?.removeEventListener('scroll',direct);win.removeEventListener('resize',direct);win.removeEventListener('orientationchange',recover);win.removeEventListener('scroll',schedule);win.removeEventListener('pageshow',recover);doc.removeEventListener('visibilitychange',recover);doc.removeEventListener('focusin',focusIn);doc.removeEventListener('focusout',schedule);root.style.removeProperty('--mobile-height');root.style.removeProperty('--mobile-top');root.style.removeProperty('--mobile-full-height');doc.body.classList.remove('mobile-keyboard-open')};
+ return()=>{if(meta)meta.content=metaBefore;stopRechecks();release();win.cancelAnimationFrame(frame);viewport?.removeEventListener('resize',direct);viewport?.removeEventListener('scroll',direct);win.removeEventListener('resize',direct);win.removeEventListener('orientationchange',recover);win.removeEventListener('scroll',schedule);win.removeEventListener('pageshow',recover);doc.removeEventListener('visibilitychange',recover);doc.removeEventListener('focusin',focusIn);doc.removeEventListener('focusout',focusOut);root.style.removeProperty('--mobile-height');root.style.removeProperty('--mobile-top');root.style.removeProperty('--mobile-full-height');doc.body.classList.remove('mobile-keyboard-open')};
 }

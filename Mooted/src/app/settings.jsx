@@ -563,6 +563,7 @@ export function FullSettingsModal({
     else if (profileCrop) setProfileCrop(null);
     else onClose();
   };
+  const phoneProfile = mobile && chosenTab === "profile" && profileSection !== "profile-decorations";
   const changeUsername = () => {setNextUsername(user.username);setUsernameError("");setUsernameOpen(true)};
   const usernameSetting = (
     <div className="username-setting">
@@ -656,7 +657,7 @@ export function FullSettingsModal({
         </div></SidebarScroll>
       </aside>
       <SidebarScroll className="settings-content" label="Settings page" footer={
-        tab==="profile"&&dirty&&!profileCrop&&!(mobile&&mobileSettingsMenu)&&(
+        tab==="profile"&&dirty&&!profileCrop&&!phoneProfile&&!(mobile&&mobileSettingsMenu)&&(
           <footer className="profile-save-dock">
             <SaveBar className="profile-unsaved-bar" error={profileSaveError} busy={profileSaving} onUndo={resetDraft} onSave={saveProfile}/>
           </footer>
@@ -664,6 +665,7 @@ export function FullSettingsModal({
       }>
         <header className="settings-title"><button className="mobile-settings-back" onClick={backToMobileMenu} aria-label="Back to settings"><ArrowLeft/></button>
           {tab==='standing'&&<button type="button" aria-label="Back to Account" onClick={()=>setTab("account")}><ArrowLeft/></button>}<h1>{tab==='standing'?'Account / Account Standing':PROFILE_DECORATIONS_ENABLED&&tab==='profile'&&profileSection==='profile-decorations'?'Profile / Decorations':tab === "language" ? timeTabLabel : labels[tab]}</h1>
+          {phoneProfile&&<div className="psf-save">{dirty&&<button type="button" disabled={profileSaving} onClick={resetDraft}>Undo</button>}<button type="button" className="is-save" disabled={!dirty||profileSaving} onClick={saveProfile}>{profileSaving?'Saving…':'Save'}</button></div>}
 
           <button
             className="settings-close"
@@ -680,6 +682,7 @@ export function FullSettingsModal({
               <DecorationSettings user={{...user,displayName:draft.displayName||user.displayName,avatarUrl:previewAvatar,bannerUrl:previewBanner,pronouns:draft.pronouns,settings:{...user.settings,...draft}}} value={draft.decorations} disabled={profileSaving} onChange={value=>changeDraft("decorations",value)}/>
             </div>:<>
 
+            {phoneProfile&&dirty&&profileSaveError&&<p className="psf-error" role="alert">{profileSaveError}</p>}
             <ProfileStudio windowed={profileWindow} onClose={closeProfile} saveBar={dirty&&!profileCrop&&<SaveBar className="profile-unsaved-bar" error={profileSaveError} busy={profileSaving} onUndo={resetDraft} onSave={saveProfile}/>} user={user} draft={draft} change={changeDraft} changeTime={changes=>{setDraft(current=>({...current,...changes}));setDirty(true)}} saving={profileSaving}
               avatar={previewAvatar} banner={previewBanner} hasAvatar={Boolean(previewAvatar)&&!isDefaultAvatar(previewAvatar)} onImage={chooseProfileImage} onRemoveAvatar={removeAvatar} onRemoveBanner={()=>{setPendingBanner({removed:true});setDirty(true)}}
               tag={pendingTag} onTag={tag=>{setPendingTag(tag);setDirty(true)}} onUsername={changeUsername} onConnections={()=>mobile?openMobilePage("connections"):leaveProfile(()=>fadeProfileWindow(()=>setTab("connections")))}

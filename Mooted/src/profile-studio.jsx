@@ -27,6 +27,7 @@ import {prefersReducedMotion} from './motion-preference.js';
 import {useProfileWidgets} from './profile-widgets.jsx';
 import {useMobileAppSheet} from './mobile-app-sheet.jsx';
 import {PROFILE_BANNERS_ENABLED, PROFILE_THEMES_ENABLED} from './features.js';
+import {ProfilePhone} from './profile-phone.jsx';
 import './profile-studio.css';
 
 const EASE = 'cubic-bezier(.3,.7,.2,1)';
@@ -138,11 +139,26 @@ export function ProfileStudio({windowed = false, onClose, saveBar, user, draft, 
   React.useEffect(() => { if (!windowed) return; const before = document.activeElement; frame.current?.focus({preventScroll: true}); return () => before?.isConnected && before.focus?.({preventScroll: true}); }, [windowed]);
   const shownTab = React.useRef(tab);
   React.useLayoutEffect(() => { if (shownTab.current !== tab) { shownTab.current = tab; play(board.current, [{opacity: 0, transform: 'translateY(5px)'}, {opacity: 1, transform: 'none'}], 200); } }, [tab]);
-  // In the window both halves sit on one themed sheet, exactly like the big profile; on phones the card carries the theme itself.
+  // In the window both halves sit on one themed sheet, exactly like the big profile; on phones the profile on top carries the theme itself.
   const themed = {'--profile-accent': draft.accentColor, ...profileThemeStyle(theme)}, art = <><ProfileEffect id={look?.effect}/><ProfileFrame id={look?.frame}/></>;
-  const page = <div className={`ps${windowed ? ' is-window' : ''}`}>
+  const boardSection = <section className="ps-board fpb" aria-label="Your board">
+    <nav className="fpb-tabs" aria-label="Profile tabs">{tabs.map(id => <button type="button" key={id} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => setChosen(id)}>{TAB_NAMES[id]}</button>)}
+      <button type="button" className="ps-arrange" data-setting="Profile tabs" aria-label="Reorder tabs" title="Reorder tabs" aria-expanded={arranging} onClick={() => setArranging(!arranging)}>{arranging ? <X aria-hidden="true"/> : <ArrowUpDown aria-hidden="true"/>}<span>Reorder</span></button></nav>
+    {arranging && <ProfileTabSettings value={draft.profileTabs} disabled={saving} onChange={value => change('profileTabs', value)} onClose={() => setArranging(false)}/>}
+    <div className="fpb-panel" key={tab} ref={board}>
+      {tab === 'overview' ? <ProfileBoard member={member} showActivity={canShowStatus(user)} activity={<ActivityCard userId={user.id} visible={canShowStatus(user)}/>} widgets={widgets}/> : tab === 'activity' ? <RecentGames member={member} visible={canShowStatus(user)}/> : <ProfileBlog member={member} Avatar={Avatar}/>}
+    </div>
+  </section>;
+  if (!windowed) return <div className="ps is-phone"><div className="ps-loose">
+    <ProfilePhone {...{user, shown, draft, change, changeTime, saving, avatar, banner, hasAvatar, themed, limit, links, onRemoveAvatar, onRemoveBanner, tag, onTag, onUsername, onConnections, EmojiPicker, Select}} pickAvatar={() => avatarInput.current.click()} pickBanner={() => bannerInput.current.click()}
+      status={<StatusInPlace value={draft.customStatus || ''} disabled={saving} onChange={value => change('customStatus', value)}/>}
+      openBadges={() => setBadges(!badges)} badges={badges && <BadgesPopout onClose={() => setBadges(false)}><BadgeSettings user={user} value={draft.badgePreferences} disabled={saving} onChange={value => change('badgePreferences', value)}/></BadgesPopout>}>
+      {boardSection}{file(avatarInput, 'icon')}{file(bannerInput, 'banner')}
+    </ProfilePhone>
+  </div></div>;
+  const page = <div className="ps is-window">
     <aside className="ps-side" aria-label="Decorate your profile">
-      {windowed && <header><h2>Main profile</h2></header>}
+      <header><h2>Main profile</h2></header>
       <div className="ps-tiles">
       <DecorationTiles Tile={Tile} user={shown} value={look} disabled={saving} onChange={value => change('decorations', value)}
         avatar={<Tile label="avatar" filled className="is-avatar" disabled={saving} onClick={() => avatarInput.current.click()} onRemove={hasAvatar ? onRemoveAvatar : null}>{avatar ? <img src={avatar} alt=""/> : <b>{(draft.displayName || user.username || '?')[0]}</b>}</Tile>}
@@ -154,10 +170,9 @@ export function ProfileStudio({windowed = false, onClose, saveBar, user, draft, 
       {file(avatarInput, 'icon')}{file(bannerInput, 'banner')}
     </aside>
     <div className="ps-main">
-    <div className={windowed ? `ps-sheet${frameClass(shown)}${profileThemeClass(theme)}` : 'ps-loose'} style={windowed ? themed : undefined}>
-    {windowed && art}
-    <section className={`ps-card${windowed ? '' : frameClass(shown)}${profileThemeClass(theme)}`} aria-label="Your profile" style={themed}>
-      {!windowed && art}
+    <div className={`ps-sheet${frameClass(shown)}${profileThemeClass(theme)}`} style={themed}>
+    {art}
+    <section className={`ps-card${profileThemeClass(theme)}`} aria-label="Your profile" style={themed}>
       <div className="ps-banner" style={banner ? {background: `url(${JSON.stringify(banner)}) center/cover`} : undefined}/>
       <div className="ps-face">
         <button type="button" className={avatarDecorationClass(shown).trim() || undefined} data-setting="Avatar" aria-label="Change your avatar" title="Change avatar" disabled={saving} onClick={() => avatarInput.current.click()}>
@@ -195,18 +210,10 @@ export function ProfileStudio({windowed = false, onClose, saveBar, user, draft, 
       </div>
     </section>
 
-    <section className="ps-board fpb" aria-label="Your board">
-      <nav className="fpb-tabs" aria-label="Profile tabs">{tabs.map(id => <button type="button" key={id} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => setChosen(id)}>{TAB_NAMES[id]}</button>)}
-        <button type="button" className="ps-arrange" data-setting="Profile tabs" aria-label="Reorder tabs" title="Reorder tabs" aria-expanded={arranging} onClick={() => setArranging(!arranging)}>{arranging ? <X aria-hidden="true"/> : <ArrowUpDown aria-hidden="true"/>}<span>Reorder</span></button></nav>
-      {arranging && <ProfileTabSettings value={draft.profileTabs} disabled={saving} onChange={value => change('profileTabs', value)} onClose={() => setArranging(false)}/>}
-      <div className="fpb-panel" key={tab} ref={board}>
-        {tab === 'overview' ? <ProfileBoard member={member} showActivity={canShowStatus(user)} activity={<ActivityCard userId={user.id} visible={canShowStatus(user)}/>} widgets={widgets}/> : tab === 'activity' ? <RecentGames member={member} visible={canShowStatus(user)}/> : <ProfileBlog member={member} Avatar={Avatar}/>}
-      </div>
-    </section>
+    {boardSection}
     </div>
     </div>
   </div>;
-  if (!windowed) return page;
   return createPortal(<div className="ps-layer" onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <div ref={frame} className={`ps-window${themed['--profile-theme-bg'] ? ' is-themed' : ''}${/has-mdec-frame/.test(frameClass(shown)) ? ' is-framed' : ''}`} role="dialog" aria-modal="true" aria-label="Edit your profile" tabIndex={-1}>
       {page}

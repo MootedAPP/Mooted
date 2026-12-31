@@ -1,0 +1,65 @@
+/* Settings › Profile on phones (profile-phone.jsx) */
+.ps.is-phone{--psf-line:color-mix(in srgb,currentColor 15%,transparent);--psf-box:color-mix(in srgb,currentColor 4%,transparent);margin:0}
+.is-phone .ps-loose{display:flex;flex-direction:column;gap:0}
+.is-phone .ps-card.psf-hero.psf-hero{box-sizing:border-box;width:auto;max-width:none;margin:-38px -16px 0;padding:0 16px 20px;border:0;border-radius:0;box-shadow:none}
+.is-phone .ps-card.psf-hero.psf-hero:not(.profile-themed){background:none}
+.is-phone .ps-card.psf-hero.psf-hero.has-mdec-frame{margin:0 6px 20px;border-radius:18px}
+.is-phone .psf-hero .ps-banner{height:150px;margin:0 -16px;border-radius:0}
+.is-phone .psf-hero.has-mdec-frame .ps-banner{border-radius:18px 18px 0 0}
+:root:root body .ps .psf-pencil:not(#_p){position:absolute;z-index:6;display:grid;place-items:center;box-sizing:border-box;width:32px;height:32px;min-height:0!important;margin:0;padding:0;border:0;border-radius:50%;background:#17151cd9!important;color:#fff!important}
+:root:root body .ps .psf-pencil.is-banner:not(#_p){top:12px;right:12px;width:36px;height:36px}
+:root:root body .ps .psf-pencil.is-banner:not(#_p)::after{content:"";position:absolute;inset:-6px}
+:root:root body .ps .ps-face>button>.psf-pencil:not(#_p){top:-2px;right:-4px;width:30px;height:30px;border:3px solid var(--ps-card,#29282f);box-sizing:content-box}
+.psf-pencil>svg{width:15px;height:15px}
+:root:root body .ps .psf-name:not(#_p){margin:12px 0 0;font-size:24px!important;font-weight:750;line-height:31px;overflow-wrap:anywhere}
+.psf-handle{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:3px;font-size:15px;color:color-mix(in srgb,currentColor 78%,transparent)}
+.psf-form{display:flex;flex-direction:column;gap:22px;box-sizing:border-box;margin-bottom:26px;padding:20px 16px 22px;border-radius:18px;background:var(--ct-raised,var(--theme-panel-alt,#29282f))}
+.psf-field{min-width:0}
+:root:root body .ps .psf-field>h3:not(#_p){margin:0 0 9px;font-size:14px!important;font-weight:650;line-height:19px;letter-spacing:0;text-transform:none;color:color-mix(in srgb,currentColor 76%,transparent)!important}
+:root:root body .ps .psf-form :is(.psf-row,.psf-input,.server-tag-trigger):not(#_p){position:relative;display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:52px!important;margin:0;padding:8px 14px;border:1px solid var(--psf-line);border-radius:12px;background:var(--psf-box)!important;color:inherit!important;font-size:16px!important;font-weight:500;line-height:22px;text-align:left}
+:root:root body .ps .psf-form button.psf-row:not(#_p):active{background:color-mix(in srgb,currentColor 10%,transparent)!important}
+.psf-row>span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.psf-row>svg:last-child,.psf-form .server-tag-trigger>svg:last-child{flex:none;width:20px;height:20px;margin-left:auto;opacity:.75}
+.psf-row>.psf-none{flex:none;width:26px;height:26px;opacity:.75}
+.psf-row .is-empty,.psf-row.is-empty{opacity:.65}
+:root:root body .ps .psf-form .psf-name-art:not(#_p){padding:4px 0;font-size:23px;font-weight:750;line-height:32px;overflow:hidden}
+:root:root body .ps .psf-form .psf-input:not(#_p){padding:0 6px 0 0}
+:root:root body .ps .psf-form .psf-input:not(#_p):focus-within{border-color:var(--ct-accent,#7a70ff)}
+:root:root body .ps .psf-input>:is(input,textarea):not(#_p){display:block;flex:1;box-sizing:border-box;width:100%;min-width:0;height:50px;min-height:0!important;margin:0;padding:0 14px;border:0!important;border-radius:12px;outline:0!important;background:none!important;box-shadow:none!important;color:inherit!important;font-family:inherit;font-size:16px!important;font-weight:500}
+:root:root body .ps .psf-input>textarea:not(#_p){height:148px;padding:13px 44px 26px 14px;line-height:23px;resize:none}
+:root:root body .ps .psf-input>button:not(#_p){flex:none;display:grid;place-items:center;width:40px;height:40px;min-height:0!important;margin:0;padding:0;border:0;background:none!important;color:inherit!important;opacity:.75}
+.psf-input>button>svg{width:20px;height:20px}
+.psf-bio small{position:absolute;right:14px;bottom:9px;font-size:13px;line-height:17px;opacity:.7}
+:root:root body .ps .psf-bio .psf-input>button:not(#_p),:root:root body .ps .psf-bio .emoji-field-button:not(#_p){position:absolute;top:5px;right:5px;bottom:auto;left:auto}
+.psf-tag :is(.server-tag-picker>h3,.server-tag-picker>p:not([role=alert])){display:none}
+:root:root body .ps .psf-tag :is(.server-tag-picker,.server-tag-dropdown):not(#_p){width:100%;max-width:none;margin:0!important;padding:0!important;border:0!important}
+:root:root body .ps .psf-form .psf-tag .server-tag-trigger:not(#_p)>svg{transform:rotate(-90deg)}
+:root:root body .ps .psf-time .profile-time-editor:not(#_p){margin:0 -5px 0 auto!important}
+:root:root body .ps .psf-time .profile-time-actions>button:not(#_p){width:38px!important;height:38px!important;border-radius:10px}
+:root:root body .ps .psf-time .profile-time-actions>button:not(#_p)>svg{width:17px;height:17px}
+.psf-colours{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.psf-colour{position:relative;display:flex;align-items:center;min-width:0;min-height:60px;box-sizing:border-box;border:1px solid var(--psf-line);border-radius:12px;background:var(--psf-box)}
+.psf-colour:focus-within{border-color:var(--ct-accent,#7a70ff)}
+:root:root body .ps .psf-colour>label:not(#_p){position:relative;display:flex;flex:1;align-items:center;gap:11px;min-width:0;min-height:58px;box-sizing:border-box;margin:0;padding:8px 10px;color:inherit!important}
+.psf-colour i{flex:none;display:grid;place-items:center;box-sizing:border-box;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 28%,transparent)}
+.psf-colour i>svg{width:18px;height:18px;opacity:.8}
+.psf-colour label>span{display:grid;min-width:0}
+:root:root body .ps .psf-colour b:not(#_p){font-size:15px;font-weight:650;line-height:20px;color:inherit!important}
+:root:root body .ps .psf-colour small:not(#_p){font-size:13px;line-height:17px;color:color-mix(in srgb,currentColor 72%,transparent)!important}
+:root:root body .ps .psf-colour input:not(#_p){position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+:root:root body .ps .psf-colour>button:not(#_p){position:relative;flex:none;display:grid;place-items:center;width:38px;height:44px;min-height:0!important;margin:0;padding:0;border:0;background:none!important;color:inherit!important;opacity:.75}
+.psf-colour>button>svg{width:20px;height:20px}
+.psf-picture-options{display:flex;flex-direction:column;gap:8px;padding:4px 16px calc(18px + env(safe-area-inset-bottom))}
+:root body .psf-picture-options>button:not(#_p){display:flex;align-items:center;gap:14px;width:100%;min-height:54px;margin:0;padding:0 16px;border:0;border-radius:14px;background:color-mix(in srgb,currentColor 7%,transparent)!important;font-size:16px;font-weight:600;text-align:left}
+:root body .psf-picture-options>button.danger:not(#_p){color:#ff7b85!important}
+:root[data-theme=light] body .psf-picture-options>button.danger:not(#_p){color:#c02a3a!important}
+.psf-picture-options svg{width:21px;height:21px}
+/* Save sits at the top, where the other phone pages have their button */
+.settings-title>.psf-save{display:flex;gap:2px;margin-left:auto}
+:root:root body .settings-title>.psf-save>button:not(#_p){display:block!important;position:static!important;width:auto!important;height:44px!important;min-height:0!important;margin:0!important;padding:0 10px!important;border:0!important;background:none!important;color:var(--ms-muted,#a7a1b3)!important;font-size:16px!important;font-weight:650!important}
+:root:root body .settings-title>.psf-save>button.is-save:not(#_p){color:var(--ct-accent,#9a92ff)!important}
+:root:root[data-theme=light] body .settings-title>.psf-save>button.is-save:not(#_p){color:#5146d8!important}
+:root:root body .settings-title>.psf-save>button:not(#_p):disabled{opacity:.45}
+.psf-error{margin:0 0 14px;padding:11px 14px;border-radius:12px;background:#ef53621f;color:#ff9aa2;font-size:14px;line-height:19px}
+:root[data-theme=light] .psf-error{color:#a51f2e}
+:root[data-theme]:root body:not(#_l):not(#_m):not(#_n) .ps :is(.psf-row>span,.psf-colour>label,.psf-colour :is(span,b),.psf-tag .server-tag-trigger>span:not(.server-tag-chip)):not(#_p){color:inherit!important}

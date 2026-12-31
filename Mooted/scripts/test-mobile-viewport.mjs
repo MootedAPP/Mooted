@@ -64,6 +64,10 @@ const box={style:{opacity:''},matches:()=>true};
 doc.fire('focusin',{target:box});assert.equal(box.style.opacity,'0');
 for(const run of [...timers.values()])run();flush();
 assert.equal(box.style.opacity,'','The message box always comes back');
+// Replying opens the keyboard late, so the box stays hidden until it is open.
+doc.fire('focusin',{target:box});timers.clear();doc.activeElement.matches=()=>true;viewport.height=420;viewport.fire('resize');flush();
+assert.equal(box.style.opacity,'0','Still hidden when the keyboard opens');for(const run of [...timers.values()])run();flush();assert.equal(box.style.opacity,'','Shown once it is open');
+viewport.height=852;doc.activeElement.matches=()=>false;doc.fire('focusout',{target:box});flush();
 const other={style:{opacity:''},matches:selector=>!selector.includes('composer')};
 doc.fire('focusin',{target:other});flush();assert.equal(other.style.opacity,'','Other text boxes are left alone');
 cleanupStandalone();
