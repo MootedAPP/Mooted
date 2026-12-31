@@ -13,7 +13,7 @@ import {ProfileBoard} from './full-profile-board.jsx';
 import {ActivityCard} from './rich-presence.jsx';
 import {ProfileGitHubConnection} from './github-connections.jsx';
 import {ProfileLocalTime, ProfileTimeEditor} from './profile-local-time.jsx';
-import {ProfileStatusBubble} from './profile-status-bubble.jsx';
+import {StatusText} from './status-text.jsx';
 import {ProfileTabSettings, TAB_NAMES} from './profile-tab-settings.jsx';
 import MessageMarkdown from './message-markdown.jsx';
 import {NameText} from './name-style.jsx';
@@ -60,6 +60,23 @@ function InPlace({label, value, onChange, children, empty, maxLength, disabled, 
   </div>;
   return <button type="button" ref={shown} className={`ps-text ${className}${value ? '' : ' is-empty'}`} data-setting={label} aria-label={`${label}: ${value || 'not set'}. Edit`} disabled={disabled} onClick={event => { if (!event.target.closest('a')) setBefore(value); }}>
     <span className="ps-shown">{value ? children || value : empty}</span><Pencil aria-hidden="true"/>
+  </button>;
+}
+
+// Your custom status: a speech bubble on the banner that turns into a text box when clicked.
+function StatusInPlace({value, disabled, onChange}) {
+  const [before, setBefore] = React.useState(null), box = React.useRef(null), shown = React.useRef(null), editing = before !== null;
+  React.useEffect(() => { if (editing) { const field = box.current; field.focus({preventScroll: true}); field.setSelectionRange(field.value.length, field.value.length); } }, [editing]);
+  const finish = again => { setBefore(null); if (again) requestAnimationFrame(() => shown.current?.focus({preventScroll: true})); };
+  const keys = event => {
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); event.nativeEvent.stopImmediatePropagation(); if (value !== before) onChange(before); finish(true); }
+    else if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); finish(true); }
+  };
+  if (editing) return <div className="ps-edit ps-status-edit" data-setting="Status" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) finish(); }}>
+    <input ref={box} aria-label="Custom status" value={value} maxLength={80} placeholder="Set a status" disabled={disabled} onKeyDown={keys} onChange={event => onChange(event.target.value)}/>
+  </div>;
+  return <button type="button" ref={shown} className={`profile-status-bubble ps-status-field${value ? '' : ' is-empty'}`} data-setting="Status" aria-label={`Custom status: ${value || 'not set'}. Edit`} disabled={disabled} onClick={() => setBefore(value)}>
+    <span>{value ? <StatusText text={value}/> : 'Set a status'}</span><Pencil aria-hidden="true"/>
   </button>;
 }
 
@@ -146,7 +163,7 @@ export function ProfileStudio({windowed = false, onClose, saveBar, user, draft, 
         <button type="button" className={avatarDecorationClass(shown).trim() || undefined} data-setting="Avatar" aria-label="Change your avatar" title="Change avatar" disabled={saving} onClick={() => avatarInput.current.click()}>
           {avatar ? <img src={avatar} alt=""/> : (draft.displayName || user.username || '?')[0]}<AvatarDecoration id={look?.avatar} live/><i className={`ps-status is-${user.status || 'online'}`} aria-hidden="true"/><Pencil className="ps-face-edit" aria-hidden="true"/>
         </button>
-        <ProfileStatusBubble text={draft.customStatus}/>
+        <div className="ps-status-wrap"><StatusInPlace value={draft.customStatus || ''} disabled={saving} onChange={value => change('customStatus', value)}/></div>
       </div>
       <div className="ps-line is-first">
       <InPlace label="Display name" className="is-name" value={draft.displayName} empty={user.username} disabled={saving} onChange={value => change('displayName', value)}><NameText name={draft.displayName || user.username} look={look?.name}/></InPlace>

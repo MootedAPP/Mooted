@@ -52,6 +52,7 @@ import {MemberModViewHost} from '../member-mod-view.jsx';
 import {setGifAutoplay} from '../gif-hover.jsx';
 import {markAppScope} from '../app-scope.js';
 import {MobileNavigation} from '../mobile-navigation.jsx';
+import {chatIsInView} from '../dm-read-state.js';
 import {ProfileBadges} from '../profile-badge.jsx';
 import {currentComposer, moveIntoMessages} from '../message-navigation.js';
 import {shortcutAction, shortcutHint, setShortcutBindings} from '../shortcuts.js';
@@ -385,8 +386,28 @@ export function MootedApp() {
     if (socketRef.current?.readyState === WebSocket.OPEN)
       socketRef.current.send(JSON.stringify(payload));
   }, []);
+  // On a phone, the drawer and full-screen sheets hide the chat even though the window still has focus. They must not
+  // make new messages look read, so follow the body classes mobile-navigation.jsx keeps up to date.
+  const [chatInView,setChatInView]=React.useState(()=>chatIsInView(document));
+  const chatInViewRef=React.useRef(chatInView);
+  React.useEffect(()=>{
+    const update=()=>{
+      const next=chatIsInView(document);
+      setChatInView(next);
+      if(next!==chatInViewRef.current){
+        chatInViewRef.current=next;
+        // The drawer slide finishes after React's render, so its class change is what tells read tracking the chat is back.
+        window.dispatchEvent(new Event('mooted-mobile-view-change'));
+      }
+    };
+    update();
+    const observer=new MutationObserver(update);
+    observer.observe(document.body,{attributes:true,attributeFilter:['class'],childList:true});
+    window.addEventListener('mooted-mobile-view-change',update);
+    return()=>{observer.disconnect();window.removeEventListener('mooted-mobile-view-change',update)};
+  },[]);
   // Tell the server which chat is open and visible, so it can skip push notifications for it.
-  const activeChatKey=settingsOpen?null:selectedCommunity&&selectedChannel&&/^\d+$/.test(String(selectedChannel))?`channel:${selectedChannel}`:!selectedCommunity&&tab==="dm"&&selectedDm?`dm:${selectedDm}`:null;
+  const activeChatKey=settingsOpen||!chatInView?null:selectedCommunity&&selectedChannel&&/^\d+$/.test(String(selectedChannel))?`channel:${selectedChannel}`:!selectedCommunity&&tab==="dm"&&selectedDm?`dm:${selectedDm}`:null;
   // The DM you are looking at never shows as unread (no flash in the rail or DM list before it is marked read).
   const shownDmConversations=React.useMemo(()=>activeChatKey?.startsWith("dm:")?dmConversations.map(item=>`dm:${item.id}`===activeChatKey&&item.unreadCount?{...item,unreadCount:0}:item):dmConversations,[dmConversations,activeChatKey]);
   // A push notification tapped while the app is already open asks the app to switch chat without a full reload.

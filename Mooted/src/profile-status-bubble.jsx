@@ -2,7 +2,9 @@ import React from 'react';
 import {StatusText} from './status-text.jsx';
 import {canShowStatus} from './status-value.js';
 import './profile-status-bubble.css';
-export function ProfileStatusBubble({text,user}){
+export function ProfileStatusBubble({text,user,onClick,label}){
   if(!text?.trim()||user&&!canShowStatus(user))return null;
-  return <div className="profile-status-bubble" title={text}><span><StatusText text={text}/></span></div>;
+  const content=<span><StatusText text={text}/></span>;
+  if(onClick)return <button type="button" className="profile-status-bubble is-editable" title={label||text} aria-label={label?`${label}: ${text}`:undefined} onClick={onClick}>{content}</button>;
+  return <div className="profile-status-bubble" title={text}>{content}</div>;
 }
