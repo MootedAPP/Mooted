@@ -38,9 +38,9 @@ Download a copy of your data from Settings → Privacy, under Activity & data. Y
 
 Button: Email privacy@mooted.app | mailto:privacy@mooted.app
 
-## Mooted Plus and gifts
+## Limits and what Mooted costs
 
-Plus gives you images kept for 14 days instead of 7, videos kept for 5 days instead of 3, uploads up to 20 MB instead of 5 MB, a 300-character About Me instead of 150, custom themes, up to 20 servers instead of 10, messages up to 4,000 characters instead of 1,500 and a free 5-day Plus gift link on every billing date for paying subscribers. Profile banners and animated profile pictures and banners are free for everyone. You can see your membership in Settings → Subscriptions and any gifts in Settings → Gifts. To buy Plus, choose Get Plus on the Mooted Plus page. You pay on Ko-fi, then we email a claim link to the address you used there. Check your spam folder if you can’t see it.
+Mooted is free, and everyone gets the same features. Images are kept for 7 days and videos for 3 days. You can upload images and videos up to 5 MB, be in up to 20 servers, send messages of up to 1,500 characters and write an About Me of up to 300 characters. Custom themes, profile banners and animated profile pictures are free too. We rely on optional [donations](/donate) to help cover the costs, and our [Funding Policy](/funding) explains how that works.
 
 ## Building bots and apps
 

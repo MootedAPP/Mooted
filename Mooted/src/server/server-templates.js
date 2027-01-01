@@ -1,9 +1,10 @@
 // Copying a server: templates and importing from Discord.
+import {LIMITS,serverLimitError} from '../limits.js';
 import crypto from 'node:crypto';
 import {nestingProblem} from '../category-tree.js';
 
 export function installServerTemplates({
- db,uniquePublicId,inviteCode,defaultRolePermissions,app,normalize,plusEntitlements,notifyUsers,requireUser,denyRestricted,communitySummary,
+ db,uniquePublicId,inviteCode,defaultRolePermissions,app,normalize,notifyUsers,requireUser,denyRestricted,communitySummary,
  blockedCommunityName,auditCommunity
 }){
  // What community managers may store in a community's settings. The settings route and template copies both go
@@ -74,11 +75,11 @@ export function installServerTemplates({
  app.post('/api/discord-templates/preview',requireUser,async(req,res)=>{try{const template=await fetchDiscordTemplate(req.body.template);res.json({template:discordTemplateSummary(template)})}catch(error){res.status(400).json({error:error.message||'Could not read that Discord template.'})}})
  app.post('/api/communities/import-discord-template',requireUser,async(req,res)=>{
    if(denyRestricted(req,res,'communities'))return
-   const entitlements=plusEntitlements(req.user.id),communityCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count
-   if(communityCount>=entitlements.maxCommunities)return res.status(403).json({error:`You can be in up to ${entitlements.maxCommunities} servers${entitlements.active?'':' on Free (20 with Mooted Plus)'}. Leave a server to join or create another.`,code:'SERVER_LIMIT',limit:entitlements.maxCommunities})
+   const communityCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count
+   if(communityCount>=LIMITS.maxCommunities)return res.status(403).json(serverLimitError)
    let template;try{template=await fetchDiscordTemplate(req.body.template)}catch(error){return res.status(400).json({error:error.message||'Could not import that Discord template.'})}
    // The limit above was checked before waiting for Discord, so parallel imports could all pass it. Check again: nothing else runs from here to the insert.
-   if(db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count>=entitlements.maxCommunities)return res.status(403).json({error:`You can be in up to ${entitlements.maxCommunities} servers${entitlements.active?'':' on Free (20 with Mooted Plus)'}. Leave a server to join or create another.`,code:'SERVER_LIMIT',limit:entitlements.maxCommunities})
+   if(db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count>=LIMITS.maxCommunities)return res.status(403).json(serverLimitError)
    const guild=template.serialized_source_guild||{},name=normalize(guild.name||template.name||'Imported community').slice(0,100)
    if(name.length<2||blockedCommunityName(name))return res.status(400).json({error:'That template has a community name Mooted cannot use.'})
    const sourceChannels=Array.isArray(guild.channels)?guild.channels:[],sourceRoles=Array.isArray(guild.roles)?guild.roles:[],publicId=uniquePublicId('communities'),inviteCodeValue=inviteCode(),iconUrl=guild.icon_hash&&guild.id?`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon_hash}.png?size=256`:''

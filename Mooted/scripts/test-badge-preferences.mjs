@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {normaliseBadgePreferences,orderedBadges} from '../src/badge-preferences.js';
-assert.deepEqual(normaliseBadgePreferences({order:['plus','plus','fake','staff'],hidden:['fake','staff','staff']}),{order:['plus','staff'],hidden:['staff']});
-assert.deepEqual(orderedBadges(['moderator','plus','staff'],{}),['staff','plus','moderator']);
-assert.deepEqual(orderedBadges(['bug-hunter-gold','game-time','game-variety','streaming','account-age','stonks','partner','early-supporter','donator','staff'],{order:['stonks','partner']}),['staff'],'removed badges never show');
-assert.deepEqual(orderedBadges(['staff','plus','bug-hunter-green'],{order:['plus','staff'],hidden:['staff']}),['plus','bug-hunter-green']);
-assert.deepEqual(orderedBadges(['plus'],{order:['staff','plus'],hidden:[]}),['plus'],'Preferences cannot grant unearned badges');
-assert.deepEqual(orderedBadges(['staff','plus'],{order:['plus'],hidden:['staff']},true),['plus','staff'],'Editor retains hidden earned badges');
-assert.deepEqual(orderedBadges(['plus'],{hidden:['plus']}),[],'All earned badges can be hidden');
+assert.deepEqual(normaliseBadgePreferences({order:['moderator','moderator','fake','staff'],hidden:['fake','staff','staff']}),{order:['moderator','staff'],hidden:['staff']});
+assert.deepEqual(orderedBadges(['bug-hunter-green','moderator','staff'],{}),['staff','moderator','bug-hunter-green']);
+assert.deepEqual(orderedBadges(['bug-hunter-gold','game-time','game-variety','streaming','account-age','stonks','partner','early-supporter','donator','plus','staff'],{order:['stonks','partner']}),['staff'],'removed badges never show');
+assert.deepEqual(orderedBadges(['staff','moderator','bug-hunter-green'],{order:['moderator','staff'],hidden:['staff']}),['moderator','bug-hunter-green']);
+assert.deepEqual(orderedBadges(['moderator'],{order:['staff','moderator'],hidden:[]}),['moderator'],'Preferences cannot grant unearned badges');
+assert.deepEqual(orderedBadges(['staff','moderator'],{order:['moderator'],hidden:['staff']},true),['moderator','staff'],'Editor retains hidden earned badges');
+assert.deepEqual(orderedBadges(['moderator'],{hidden:['moderator']}),[],'All earned badges can be hidden');
 assert.deepEqual(normaliseBadgePreferences(null),{order:[],hidden:[]});
 console.log('Badge ordering, hiding, validation and earned-only checks passed.');

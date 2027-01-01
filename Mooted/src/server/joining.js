@@ -1,9 +1,10 @@
 // Joining a server with an invite.
+import {LIMITS,serverLimitError} from '../limits.js';
 import {hasStaffAccess} from '../admin-access.js';
 import {offensiveName} from '../name-filter.js';
 
 export function registerJoining({
- db,app,normalize,plusEntitlements,currentUser,requireUser,communityMembership,can,welcomeNewMember,denyPermission,communitySummary,invitesPaused,
+ db,app,normalize,currentUser,requireUser,communityMembership,can,welcomeNewMember,denyPermission,communitySummary,invitesPaused,
  denyPausedInvites,communityLiveCounts,blockedCommunityName,notifyCommunity,auditCommunity
 }){
  // Custom invite links (Engagement page): 2-32 characters, "mooted" reserved for staff and verified communities, no profanity, unique across all invite codes.
@@ -33,7 +34,7 @@ export function registerJoining({
    if(!community)return res.status(404).json({error:'That invite is invalid or has expired.'})
    if(db.prepare('SELECT 1 FROM community_bans WHERE community_id=? AND user_id=?').get(community.id,req.user.id))return res.status(403).json({error:'You are banned from this community.'})
    if(denyPausedInvites(req,res,community))return
-   if(!db.prepare('SELECT 1 FROM community_members WHERE community_id=? AND user_id=?').get(community.id,req.user.id)){const entitlements=plusEntitlements(req.user.id),communityCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count;if(communityCount>=entitlements.maxCommunities)return res.status(403).json({error:`You can be in up to ${entitlements.maxCommunities} servers${entitlements.active?'':' on Free (20 with Mooted Plus)'}. Leave a server to join or create another.`,code:'SERVER_LIMIT',limit:entitlements.maxCommunities})}
+   if(!db.prepare('SELECT 1 FROM community_members WHERE community_id=? AND user_id=?').get(community.id,req.user.id)){const communityCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count;if(communityCount>=LIMITS.maxCommunities)return res.status(403).json(serverLimitError)}
    const joinedNow=db.prepare("INSERT OR IGNORE INTO community_members (community_id,user_id,role) VALUES (?,?,'member')").run(community.id,req.user.id).changes>0
    const everyone=db.prepare("SELECT id FROM community_roles WHERE community_id=? AND name='@everyone'").get(community.id)
    if(everyone)db.prepare('INSERT OR IGNORE INTO community_member_roles(community_id,user_id,role_id) VALUES(?,?,?)').run(community.id,req.user.id,everyone.id)

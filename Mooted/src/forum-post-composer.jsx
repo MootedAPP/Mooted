@@ -10,7 +10,7 @@ export function ForumPostComposer({initialTitle='',tags=[],requireTag=false,file
  const [title,setTitle]=React.useState(draft?.title??initialTitle),[content,setContent]=React.useState(draft?.content||''),[selected,setSelected]=React.useState(draft?.selected||[]),[file,setFile]=React.useState(draft?.file||null),[emojiOpen,setEmojiOpen]=React.useState(false),[busy,setBusy]=React.useState(false),[pasteError,setPasteError]=React.useState('');
  // Pasting a picture or another file attaches it. Copied text, even with a picture beside it, pastes as text.
  const paste=event=>{const pasted=event.clipboardData.files[0];if(!pasted||busy||event.clipboardData.getData('text/plain'))return;event.preventDefault();take(pasted)};
- const take=pasted=>{const problem=media&&!isMediaPostFile(pasted)?'Media posts take an image or a video.':chatMediaError(pasted,user);setPasteError(problem);if(!problem){fileRef.current=pasted;setFile(pasted)}};
+ const take=pasted=>{const problem=media&&!isMediaPostFile(pasted)?'Media posts take an image or a video.':chatMediaError(pasted);setPasteError(problem);if(!problem){fileRef.current=pasted;setFile(pasted)}};
  const attach=next=>{setPasteError('');setFile(next)};
  const textarea=React.useRef(null),fileDrop=React.useRef(null);
  React.useLayoutEffect(()=>{fileDrop.current={node:textarea.current,disabled:busy,add:take}});

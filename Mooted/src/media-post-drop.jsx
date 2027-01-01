@@ -12,7 +12,7 @@ export function MediaPostDrop({fileRef,file,onChange,user,disabled=false}){
  const input=React.useRef(null),[error,setError]=React.useState(''),[dragging,setDragging]=React.useState(false);
  const url=React.useMemo(()=>file?URL.createObjectURL(file):'',[file]);
  React.useEffect(()=>()=>{if(url)URL.revokeObjectURL(url)},[url]);
- const choose=selected=>{if(!selected)return;if(!isMediaPostFile(selected)){setError('Media posts take an image (PNG, JPG, WebP, GIF) or a video (MP4, WebM, MOV).');return}const problem=chatMediaError(selected,user);if(problem){setError(problem);return}setError('');fileRef.current=selected;onChange(selected)};
+ const choose=selected=>{if(!selected)return;if(!isMediaPostFile(selected)){setError('Media posts take an image (PNG, JPG, WebP, GIF) or a video (MP4, WebM, MOV).');return}const problem=chatMediaError(selected);if(problem){setError(problem);return}setError('');fileRef.current=selected;onChange(selected)};
  const clear=()=>{fileRef.current=null;onChange(null)};
  const video=file&&String(file.type).startsWith('video/');
  return <div className="media-post-drop-wrap">

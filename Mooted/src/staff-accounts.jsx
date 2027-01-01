@@ -7,7 +7,7 @@ import {moderationReasons} from './staff-reasons.js';
 import {localDate} from './local-date.js';
 
 const day=864e5,filters={
- all:['Everyone',()=>true],flagged:['Restricted or banned',user=>user.standing!=='active'],plus:['Plus',user=>user.entitlements?.active],staff:['Staff',user=>user.staff],
+ all:['Everyone',()=>true],flagged:['Restricted or banned',user=>user.standing!=='active'],staff:['Staff',user=>user.staff],
  recent:['Joined this week',user=>Date.now()-localDate(user.createdAt)<7*day],bots:['Bots',user=>user.bot],
 };
 const badgeChoices=[['staff','Staff badge','/staff-badge.svg'],['moderator','Moderator','/moderator-badge.svg'],['bug-hunter-green','Bug Hunter','/bug-hunter-green.png'],['bot-developer','Verified Bot Developer','/bot-developer-badge.svg']];
@@ -25,7 +25,7 @@ export function StaffAccounts({initialId}){
    <Filters label="Filter accounts" value={filter} onChange={value=>{setFilter(value);setShown(50)}} options={Object.entries(filters).map(([id,[label,test]])=>[id,label,(users||[]).filter(test).length])}/>
    {error&&<p className="staff-error" role="alert">{error}</p>}
    <div className="staff-list-head"><span role="status">{users?plural(visible.length,'account'):'Loading…'}</span><label>Sort <MootedSelect value={sort} onChange={event=>setSort(event.target.value)}><option value="name">Name</option><option value="new">Newest</option><option value="old">Oldest</option></MootedSelect></label></div>
-   <div className="staff-rows">{visible.slice(0,shown).map(user=><button type="button" key={user.id} aria-pressed={selected===user.id} onClick={()=>choose(user.id)}><StaffAvatar user={user}/><span><b>{user.displayName}</b><small>@{user.username}</small></span>{user.standing!=='active'?<Standing value={user.standing}/>:user.staff?<em className="staff-pill">Staff</em>:user.bot?<em className="staff-pill">Bot</em>:user.entitlements?.active?<em className="staff-pill plus">Plus</em>:null}</button>)}</div>
+   <div className="staff-rows">{visible.slice(0,shown).map(user=><button type="button" key={user.id} aria-pressed={selected===user.id} onClick={()=>choose(user.id)}><StaffAvatar user={user}/><span><b>{user.displayName}</b><small>@{user.username}</small></span>{user.standing!=='active'?<Standing value={user.standing}/>:user.staff?<em className="staff-pill">Staff</em>:user.bot?<em className="staff-pill">Bot</em>:null}</button>)}</div>
    {users&&!visible.length&&<Empty title="No accounts found">Try another name or filter.</Empty>}
    {visible.length>shown&&<button type="button" className="staff-more" onClick={()=>setShown(count=>count+50)}>Show more</button>}
   </section>
@@ -40,19 +40,17 @@ function AccountDetail({id,listed,onClose,onChanged}){
  const changed=async()=>{await Promise.all([load(),onChanged()]);void refresh()};
  const close=<button type="button" className="staff-icon" aria-label="Close account" title="Close" onClick={onClose}><X/></button>;
  if(!account)return <section className="staff-detail"><header className="staff-detail-head"><span/>{close}</header>{error?<p className="staff-error" role="alert">{error}</p>:<p className="staff-loading">Loading account…</p>}</section>;
- const {user,moderation,subscription,sessions}=account,url='/api/staff/users/'+user.id,own=user.id===staff.id,restrictions=moderation?.restrictions||{},standing=listed?.standing||(['banned','suspended'].includes(moderation?.status)?moderation.status:Object.values(restrictions).some(Boolean)?'restricted':'active'),plusActive=subscription?.status==='active',protectedAccount=listed?.staff;
+ const {user,moderation,sessions}=account,url='/api/staff/users/'+user.id,own=user.id===staff.id,restrictions=moderation?.restrictions||{},standing=listed?.standing||(['banned','suspended'].includes(moderation?.status)?moderation.status:Object.values(restrictions).some(Boolean)?'restricted':'active'),protectedAccount=listed?.staff;
  const moderate=(name,text,extra={})=>setAction({title:`${moderationNames[name]}: ${user.displayName}`,text,url:url+'/moderation',method:'POST',askReason:true,reasons:moderationReasons(name),button:moderationNames[name],done:'Account standing changed',
   body:({reason,hours})=>({action:name,reason,...(name==='suspend'?{hours}:{}),...(name.startsWith('restrict')?{durationSeconds:hours?hours*3600:null}:{})}),...extra});
- const plus=(value,label,text)=><button type="button" onClick={()=>setAction({title:`${label}: ${user.displayName}`,text,url:url+'/plus',method:'POST',askReason:'optional',reasons:{cancel:'plusEnd',remove:'plusEnd',resume:'plusBack'}[value]||'gift',button:label,done:'Plus updated',danger:value==='remove',body:({reason})=>({action:value,reason})})}>{label}</button>;
- const gift=(period,quantity,label)=><button type="button" onClick={()=>setAction({title:label,text:`${user.displayName} can keep these gifts or send them to other people.`,url:url+'/gifts',method:'POST',askReason:'optional',reasons:'gift',button:'Add',done:'Gifts added',body:({reason})=>({period,quantity,reason})})}>{label}</button>;
  const direct=async(run,message)=>{setBusy(true);setError('');try{await run();toast(message);await changed()}catch(failure){setError(failure.message)}finally{setBusy(false)}};
  const badge=(key,label)=>{const badges=(listed?.badges||[]).filter(item=>badgeChoices.some(([id])=>id===item)),has=badges.includes(key),next=has?badges.filter(item=>item!==key):[...badges,key];
   void direct(()=>api(url+'/badges','PATCH',{badges:next}),`${label}${key==='staff'?'':' badge'} ${has?'removed':'added'}`)};
  const openReports=history.reportsAbout.filter(report=>report.status==='open').length;
  return <section className="staff-detail" aria-label={user.displayName}>
   <header className="staff-detail-head"><StaffAvatar user={listed||user} size={56}/><div><h2>{user.displayName}</h2><p>@{user.username} <button type="button" className="staff-copy" title="Copy account ID" onClick={()=>navigator.clipboard.writeText(user.publicId).then(()=>toast('Account ID copied'),()=>toast('Could not copy','warning'))}>{user.publicId}<Copy aria-hidden="true"/></button></p></div>{close}</header>
-  <div className="staff-tags"><Standing value={standing}/>{listed?.staff&&<em className="staff-pill">Staff</em>}{listed?.bot&&<em className="staff-pill">Bot</em>}{plusActive&&<em className="staff-pill plus">Plus</em>}{openReports>0&&<button type="button" className="staff-pill standing-restricted" onClick={()=>setTab('history')}>{plural(openReports,'open report')}</button>}</div>
-  <div className="staff-tabs" role="tablist" aria-label="Account sections" onKeyDown={event=>{const all=[...event.currentTarget.children],to=all[all.indexOf(document.activeElement)+({ArrowRight:1,ArrowLeft:-1}[event.key]||NaN)];if(to){event.preventDefault();to.focus();to.click()}}}>{[['summary','Summary'],['activity','Activity'],['safety','Safety'],['plus','Plus & gifts'],['access','Sign-in'],['history','History']].map(([key,label])=><button type="button" role="tab" key={key} aria-selected={tab===key} tabIndex={tab===key?0:-1} onClick={()=>setTab(key)}>{label}</button>)}</div>
+  <div className="staff-tags"><Standing value={standing}/>{listed?.staff&&<em className="staff-pill">Staff</em>}{listed?.bot&&<em className="staff-pill">Bot</em>}{openReports>0&&<button type="button" className="staff-pill standing-restricted" onClick={()=>setTab('history')}>{plural(openReports,'open report')}</button>}</div>
+  <div className="staff-tabs" role="tablist" aria-label="Account sections" onKeyDown={event=>{const all=[...event.currentTarget.children],to=all[all.indexOf(document.activeElement)+({ArrowRight:1,ArrowLeft:-1}[event.key]||NaN)];if(to){event.preventDefault();to.focus();to.click()}}}>{[['summary','Summary'],['activity','Activity'],['safety','Safety'],['access','Sign-in'],['history','History']].map(([key,label])=><button type="button" role="tab" key={key} aria-selected={tab===key} tabIndex={tab===key?0:-1} onClick={()=>setTab(key)}>{label}</button>)}</div>
   {error&&<p className="staff-error" role="alert">{error}</p>}
   <div role="tabpanel">
   {tab==='summary'&&<>
@@ -75,13 +73,6 @@ function AccountDetail({id,listed,onClose,onChanged}){
     {standing!=='active'&&<button type="button" className="good" onClick={()=>moderate('clear','Removes the suspension, ban and every restriction.')}><RotateCcw/><span><b>Restore account</b><small>Clears every restriction</small></span></button>}
    </div>}
    <h3>Past decisions</h3>{history.violations.length?<ul className="staff-timeline">{history.violations.map(item=><li key={item.id}><p><b>{moderationNames[item.action]||item.action}</b><span className="staff-note-text">{item.reason}</span><small>{item.clearedAt?'Cleared':item.expiresAt?`${localDate(item.expiresAt)>new Date()?'Ends':'Ended'} ${localDate(item.expiresAt).toLocaleString()}`:'No end date'}</small></p><Time value={item.createdAt}/></li>)}</ul>:<Empty title="No decisions against this account"/>}
-  </>}
-  {tab==='plus'&&<>
-   <div className="staff-notice plain"><b>{plusActive?'Mooted Plus is active':'No active Plus'}</b><p>{plusActive?subscription.endsAt?`${subscription.cancelAtEnd?'Cancelled. Benefits last until':'Runs until'} ${localDate(subscription.endsAt).toLocaleString()}.`:'Permanent. It does not run out.':'Add time below. Nothing is charged.'}</p></div>
-   <div className="staff-actions">{plus('month','Add a month','Adds one month, on top of any time left. Nothing is charged.')}{plus('year','Add a year','Adds one year, on top of any time left. Nothing is charged.')}
-    {!(plusActive&&!subscription.endsAt)&&<button type="button" onClick={()=>setAction({title:`Give permanent Plus: ${user.displayName}`,text:'Plus stays on until staff remove it. This replaces any time left.',url:url+'/subscription',method:'PATCH',button:'Give permanent Plus',done:'Plus updated',body:{active:true}})}>Give permanent Plus</button>}
-    {plusActive&&subscription.endsAt&&(subscription.cancelAtEnd?plus('resume','Undo cancellation','Plus is no longer marked as cancelled.'):plus('cancel','Cancel at expiry','Benefits last until the end date.'))}{plusActive&&plus('remove','Remove Plus now','All Plus benefits end straight away.')}</div>
-   <h3>Gifts to send</h3><p className="staff-help">{account.giftInventory.map(item=>`${item.quantity} ${item.period} ${item.quantity===1?'gift':'gifts'}`).join(', ')||'No gifts in their inventory.'}</p><div className="staff-actions">{gift('month',1,'Add a 1 month gift')}{gift('month',5,'Add five 1 month gifts')}{gift('year',1,'Add a 1 year gift')}</div>
   </>}
   {tab==='access'&&<>
    <h3>Signed-in devices</h3>{sessions.length?<ul className="staff-timeline">{sessions.map(session=><li key={session.id}><p><Monitor aria-hidden="true"/> {deviceName(session.userAgent)}<small title={session.userAgent}>Signed in {localDate(session.createdAt).toLocaleString()}</small></p></li>)}</ul>:<Empty title="Not signed in anywhere"/>}

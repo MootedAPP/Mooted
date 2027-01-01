@@ -390,9 +390,6 @@ section('PATCH /api/settings validates every key; accent colours are served as h
     ];
     for (const body of accepted) {
       const response = await attacker.patch('/api/settings', body);
-      // Custom colour themes are a Plus feature and new accounts no longer get Plus: a well-formed list passes
-      // validation and is then refused for the entitlement, not for its shape.
-      if (body.customColourThemes && response.status === 403) { assert.match(response.text, /Plus/, 'refused for the entitlement only: ' + response.text); continue; }
       assert.equal(response.status, 200, 'should accept ' + JSON.stringify(body) + ': ' + response.text);
     }
     const saved = (await attacker.get('/api/me')).json.user.settings;

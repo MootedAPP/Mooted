@@ -1,6 +1,7 @@
 // Settings › Profile: your real profile, edited where you see it. Decoration tiles on the left, the profile in the
 // middle and its board on the right. Everything goes through the settings draft and its save bar, except the board,
 // whose widgets save by themselves.
+import {LIMITS} from './limits.js';
 import React from 'react';
 import {createPortal} from 'react-dom';
 import {ArrowUpDown, Ellipsis, MessageCircle, Pencil, Plus, X} from 'lucide-react';
@@ -123,7 +124,7 @@ function ThemeTile({theme, accent, disabled, onTheme, onAccent}) {
 export function ProfileStudio({windowed = false, onClose, saveBar, user, draft, change, changeTime, saving, avatar, banner, hasAvatar, onImage, onRemoveAvatar, onRemoveBanner, tag, onTag, onUsername, onConnections, EmojiPicker, Select, Avatar}) {
   const avatarInput = React.useRef(null), bannerInput = React.useRef(null);
   const [badges, setBadges] = React.useState(false), [arranging, setArranging] = React.useState(false), [chosen, setChosen] = React.useState(null);
-  const limit = user.entitlements?.maxBioLength || (user.entitlements?.active ? 300 : 150), look = draft.decorations, theme = draft.profileTheme;
+  const limit = LIMITS.maxBioLength, look = draft.decorations, theme = draft.profileTheme;
   const settings = {...user.settings, ...draft};
   const shown = {...user, displayName: draft.displayName || user.username, avatarUrl: avatar, bannerUrl: banner, pronouns: draft.pronouns, decorations: look, settings};
   const member = React.useMemo(() => ({...user, self: true}), [user]), widgets = useProfileWidgets(member);
@@ -195,7 +196,7 @@ export function ProfileStudio({windowed = false, onClose, saveBar, user, draft, 
         {badges && <BadgesPopout onClose={() => setBadges(false)}><BadgeSettings user={user} value={draft.badgePreferences} disabled={saving} onChange={value => change('badgePreferences', value)}/></BadgesPopout>}
       </div>
       </div>
-      <div className="ps-actions" aria-hidden="true"><span><MessageCircle/>Message</span><span><Ellipsis/></span></div>
+      <div className="ps-preview-actions" aria-hidden="true"><span><MessageCircle/>Message</span><span><Ellipsis/></span></div>
       <div className="ps-panels">
         <section className="ps-panel is-about"><h3>About me</h3><InPlace label="About me" className="is-bio" rows={5} value={draft.aboutMe} empty="Tell people a little about yourself" maxLength={limit} disabled={saving} onChange={value => change('aboutMe', value)}
           extra={<><EmojiFieldButton label="Add emoji to About me" Picker={EmojiPicker} selector=".ps-edit.is-bio textarea" value={draft.aboutMe} maxLength={limit} onChange={value => change('aboutMe', value)}/><small><span>Links, emoji and Markdown work here.</span><span>{draft.aboutMe.length} / {limit}</span></small></>}><MessageMarkdown text={draft.aboutMe.trim()}/></InPlace></section>

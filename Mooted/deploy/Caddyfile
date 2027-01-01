@@ -18,9 +18,9 @@
 chat.example.com {
 	encode zstd gzip
 	request_body {
-		# Largest legitimate upload: 20 MB media for Mooted Plus (src/plus-perks.js)
-		# plus multipart overhead; the app itself enforces the per-plan limit
-		# (5 MB free, 20 MB Plus). Do not raise this.
+		# Largest legitimate upload: 20 MB staff case files, or 10 MB PDFs in chats
+		# plus multipart overhead; the app itself enforces the limits
+		# (src/limits.js). Do not raise this.
 		max_size 22MB
 	}
 	# Plain reverse proxy. WebSocket upgrades on /ws pass through automatically.

@@ -8,7 +8,7 @@ This policy explains what personal information Mooted collects, why we need it, 
 - We don’t sell your personal data, and we don’t show adverts.
 - You can choose to end-to-end encrypt a direct message with one other person. It’s optional and off by default. When it’s on, we can’t read your new messages there.
 - Voice and video calls are peer-to-peer. That keeps them off our servers, but other people in a call may see your IP address.
-- Images are removed after 7 days, or 14 days with Mooted Plus. Videos are removed after 3 days, or 5 days with Plus.
+- Images are removed after 7 days and videos after 3 days.
 - You can download a copy of your data and delete your account from Settings at any time.
 
 The rest of this policy gives the full details.
@@ -101,7 +101,7 @@ We also use your browser’s local storage and IndexedDB for the chat cache and 
 
 Data protection law requires us to have a legal basis for each way we use personal data. Here’s what we do and why.
 
-- **To provide Mooted:** creating your account, delivering messages, running calls, showing profiles and communities, and providing Plus features. Legal basis: performing our contract with you (these [Terms](/terms)).
+- **To provide Mooted:** creating your account, delivering messages, running calls, and showing profiles and communities. Legal basis: performing our contract with you (these [Terms](/terms)).
 - **To verify your email and secure your account:** sign-up codes, password resets, two-factor authentication, session management and rate limiting. Legal basis: our contract with you, and our legitimate interest in keeping Mooted secure.
 - **To send service emails:** verification codes, password reset links and account deletion notices. Legal basis: our contract with you.
 - **To send push notifications** you’ve turned on. Legal basis: your consent, which you can withdraw at any time by turning them off.
@@ -129,7 +129,7 @@ We don’t sell your personal information. We share it only in these situations:
 - **Our hosting provider** stores and runs Mooted. [Hosting provider and server location — to be confirmed]
 - **KLIPY** powers GIF search. When you search, our servers send KLIPY your search terms, not your account details. GIFs then load directly from KLIPY’s servers, so KLIPY can see your IP address when you view them.
 - **Push services** run by your browser or device maker, such as Apple, Google, Mozilla or Microsoft, deliver push notifications. A notification can include the chat name and the first line of a message. For private chats, it never includes what the message says.
-- **Ko-fi** handles donations you choose to make through our [donations page](/donate) and purchases of Mooted Plus. When you buy Plus, Ko-fi sends us the order and your email address so we can email you a link to claim it. We delete that email address from the order once the email is sent. Review Ko-fi’s privacy policy before sharing information there.
+- **Ko-fi** handles donations you choose to make through our [donations page](/donate). Review Ko-fi’s privacy policy before sharing information there.
 - **Google** runs the STUN server used to connect calls, as described above.
 - **Websites you link to.** When you post a link, our server fetches the page to build a preview. The website sees our server’s request, not yours, but images in the preview may load from that website.
 - **Bot and app developers** receive the information their bot can access in the communities that added it. They are responsible for how they use it.
@@ -141,7 +141,7 @@ We don’t sell your personal information. We share it only in these situations:
 - **Your account and profile:** for as long as your account exists.
 - **Messages and posts:** until you, a moderator or a community owner deletes them, or the conversation or community is deleted.
 - **Recently played games:** 30 days, or until you remove them or turn the feature off.
-- **Image and video attachments:** images are removed 7 days after posting, or 14 days if you have Plus. Videos are removed 3 days after posting, or 5 days if you have Plus. GIFs from GIF search don’t expire.
+- **Image and video attachments:** images are removed 7 days after posting, and videos 3 days after posting. GIFs from GIF search don’t expire.
 - **Files in private chats:** until the message is deleted. They don’t expire like other attachments, because we can’t tell what kind of file they are.
 - **Unfinished sign-ups:** deleted after 24 hours. Email codes expire after 10 minutes.
 - **Sessions:** until you sign out, revoke the session, or it expires after 30 days.

@@ -275,15 +275,3 @@
 /* Profile preview: custom status as a speech bubble beside the avatar, like real profiles */
 .settings-mooted .settings-profile-preview>.profile-status-bubble{position:absolute!important;top:62px!important;left:104px!important;right:12px!important;font-size:12px!important;padding:8px 12px!important}
 
-/* Mooted Plus page paints its own background: let it fill the whole content area, keep its sections centred. */
-@media (min-width: 768px) {
-  :root:has(.mooted-app) body .settings-mooted > .settings-content > .community-sidebar-scroll > div > .plus-new-page {
-    max-width: none !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 34px 32px 56px !important;
-    box-sizing: border-box;
-    min-height: calc(100% - 60px);
-  }
-  :root:has(.mooted-app) body .settings-mooted .plus-new-page > * { max-width: 820px; margin-left: auto !important; margin-right: auto !important; }
-}

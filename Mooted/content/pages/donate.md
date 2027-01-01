@@ -1,20 +1,32 @@
 # Support Mooted
 
-If you’d like to support Mooted, you can make an optional donation through Ko-fi.
+Mooted is free for everyone. It has no investors and isn’t run to make a profit, so we rely on donations to help keep it online.
 
 ## Make a donation
 
-All donations go directly back into Mooted to help run and improve the app. You can choose how much to give on Ko-fi.
+You can give any amount through Ko-fi. It’s completely optional, and a single small donation helps.
 
 Button: Donate on Ko-fi | https://ko-fi.com/moot
 
-## What donations mean
+## Where the money goes
 
-Donations are voluntary and do not affect staff access or moderation decisions.
+Donations help pay for what it takes to run Mooted:
 
-## Mooted Plus
+- **The server** that keeps chats, calls and communities working.
+- **The domain**, mooted.app.
+- **Emails**, such as sign-in codes and password resets.
 
-Mooted Plus is an optional membership with bigger uploads that are kept longer, room for more servers, longer messages and About Me, custom themes and gift links for paying subscribers. You can buy it a month at a time from our [Ko-fi shop](https://ko-fi.com/moot/shop). It’s a one-off payment that doesn’t renew. Donations are separate from Mooted Plus.
+Anything left over goes back into running and improving Mooted. Nobody takes a profit from it. Our [Funding Policy](/funding) has the details.
+
+## What you get for donating
+
+Our thanks, and nothing else. A donation is a gift, not a purchase. It doesn’t unlock features, and it doesn’t affect staff access or moderation decisions. Everyone on Mooted gets the same features, whether or not they donate.
+
+## Why there are no investors or adverts
+
+Mooted is independent. Nobody has bought a share of it, so nobody can push us to show adverts, sell your data or charge for features. That also means we depend on people who like Mooted to help cover the costs.
+
+Mooted isn’t a registered charity, so donations don’t qualify for Gift Aid.
 
 ## Other ways to help
 

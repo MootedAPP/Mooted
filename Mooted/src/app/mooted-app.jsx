@@ -2,7 +2,7 @@
 import {openRecoveryLink} from '../private-recovery-link.js';
 import React from 'react';
 import {createPortal} from 'react-dom';
-import {MoreVertical, Infinity as InfinityIcon, Hash, Settings, X, Activity, Shield, MessageCircle, Search, CircleCheck, Eye, EyeOff, UserRound, Star, Folder, Plus, Compass, Volume2, UserPlus, LogOut, Trash2, Copy, MailOpen, Snowflake, Flag, TriangleAlert, Clock3} from 'lucide-react';
+import {MoreVertical, Hash, Settings, X, Activity, Shield, MessageCircle, Search, CircleCheck, Eye, EyeOff, UserRound, Star, Folder, Plus, Compass, Volume2, UserPlus, LogOut, Trash2, Copy, MailOpen, Snowflake, Flag, TriangleAlert, Clock3} from 'lucide-react';
 import {formatNumber} from '../numbers.js';
 import {InAppBotInstall} from '../in-app-bot-install.jsx';
 import {pendingBotInstall} from '../bot-install-links.js';
@@ -12,7 +12,7 @@ import {setChatPrefs} from '../chat-prefs.js';
 import {confirmAction} from '../channel-delete-confirm.jsx';
 import {IncomingDmCalls} from '../dm-calls.jsx';
 import {useAppNotTranslated} from '../crash-guard.jsx';
-import {PlusPage, FullProfileModal, DiscoverySidebar, DiscoveryView, QuickSwitcher, ForumChannelView, CommunityInviteModal, CommunityModal, FullSettingsModal, preloadChatParts} from '../lazy-parts.jsx';
+import {FullProfileModal, DiscoverySidebar, DiscoveryView, QuickSwitcher, ForumChannelView, CommunityInviteModal, CommunityModal, FullSettingsModal, preloadChatParts} from '../lazy-parts.jsx';
 import {MobileAddFriendSheet} from '../mobile-add-friend.jsx';
 import {useMobileAppSheet} from '../mobile-app-sheet.jsx';
 import {VoiceParticipantMenu} from '../voice-participant-menu.jsx';
@@ -223,17 +223,14 @@ export function MootedApp() {
   const [accountsOpen, setAccountsOpen] = React.useState(false);
   const [idCopied, setIdCopied] = React.useState(false);
   const githubConnectionResult = useGitHubConnectionResult();
-  const [settingsOpen, setSettingsOpen] = React.useState(()=>Boolean(githubConnectionResult||new URLSearchParams(location.search).get("gift")||new URLSearchParams(location.search).get("settings")==="account"||sessionStorage.getItem("mooted:pending-gift")));
+  const [settingsOpen, setSettingsOpen] = React.useState(()=>Boolean(githubConnectionResult||new URLSearchParams(location.search).get("settings")==="account"));
   const [settingsMobilePage,setSettingsMobilePage]=React.useState(Boolean(githubConnectionResult));
   React.useEffect(()=>{const open=()=>{setFullProfile(null);setSettingsTab('profile');setSettingsMobilePage(true);setSettingsOpen(true)};window.addEventListener('mooted-open-profile-editor',open);return()=>window.removeEventListener('mooted-open-profile-editor',open)},[]);
   React.useEffect(()=>{const open=event=>{setFullProfile(null);setSettingsTab(event.detail);setSettingsMobilePage(true);setSettingsOpen(true)};window.addEventListener('mooted-open-settings',open);return()=>window.removeEventListener('mooted-open-settings',open)},[]);
   React.useEffect(()=>{const open=()=>{setFullProfile(null);setSettingsTab('account');setSettingsMobilePage(true);setSettingsOpen(true)};window.addEventListener('mooted-open-account-settings',open);return()=>window.removeEventListener('mooted-open-account-settings',open)},[]);
   useColourTheme(user);
   useMessageNotificationSound(user);
-  const [settingsTab, setSettingsTab] = React.useState(()=>githubConnectionResult?"connections":new URLSearchParams(location.search).has("gift")||sessionStorage.getItem("mooted:pending-gift")?"gifts":new URLSearchParams(location.search).get("settings")==="account"?"account":"profile");
-  // Mooted Plus has one page, above the direct messages; every link to it ends up there.
-  const openPlusPageRef=React.useRef(null);
-  React.useEffect(()=>{const open=()=>openPlusPageRef.current?.();window.addEventListener("mooted-open-badge-plus",open);return()=>window.removeEventListener("mooted-open-badge-plus",open)},[]);
+  const [settingsTab, setSettingsTab] = React.useState(()=>githubConnectionResult?"connections":new URLSearchParams(location.search).get("settings")==="account"?"account":"profile");
   React.useEffect(() => {
     if (!friendMenu) return;
     const close = (event) => {
@@ -454,12 +451,6 @@ export function MootedApp() {
     setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(null);
     setFocusedMessageRequest(requestId);setTab('requests');window.dispatchEvent(new Event('mooted-mobile-open-chat'));
   };
-  const openPlusPage=()=>{
-    setFullProfile(null);setSettingsOpen(false);setSettingsMobilePage(false);
-    setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(null);setTab('plus');
-    window.dispatchEvent(new Event('mooted-mobile-open-chat'));
-  };
-  openPlusPageRef.current=openPlusPage;
   React.useEffect(()=>{const open=()=>openMessageRequests();window.addEventListener('mooted-open-message-requests',open);return()=>window.removeEventListener('mooted-open-message-requests',open)},[]);
   const loadFriends = React.useCallback(async () => {
     const r = await fetch("/api/friends");
@@ -775,10 +766,9 @@ export function MootedApp() {
           setUser((current) => ({ ...current, badges: message.badges }));
         loadDms();
         if (selectedCommunity) loadCommunity(selectedCommunity);
-        setFullProfile((current) => current?.member && message.userId!=null && String(current.member.id) === String(message.userId) ? { ...current, member: { ...current.member, badges: message.badges || current.member.badges, ...(message.plusSince!==undefined?{plusSince:message.plusSince}:{}), ...(message.bannerUrl!==undefined?{bannerUrl:message.bannerUrl}:{}) } } : current);
+        setFullProfile((current) => current?.member && message.userId!=null && String(current.member.id) === String(message.userId) ? { ...current, member: { ...current.member, badges: message.badges || current.member.badges, ...(message.bannerUrl!==undefined?{bannerUrl:message.bannerUrl}:{}) } } : current);
       }
       if (message.type === "forum-reply" && user.settings?.notifyMentions!==false) window.dispatchEvent(new CustomEvent("mooted-toast",{detail:{title:"New forum reply",message:message.title,tone:"info"}}));
-      if (message.type === "plus-billing-gift") window.dispatchEvent(new CustomEvent("mooted-toast",{detail:{title:"You have a new gift link",message:`A free ${message.days||5}-day Mooted Plus gift link is ready to share in Settings → Gifts.`,tone:"success"}}));
       if (message.type === "support-reply") window.dispatchEvent(new CustomEvent("mooted-toast",{detail:{title:"Mooted Support replied",message:"Read the answer",tone:"info",href:`/support/requests/${message.ticketId}`}}));
       if (message.type === "staff-urgent-report") window.dispatchEvent(new CustomEvent("mooted-toast",{detail:{title:"Urgent report",message:message.reason,tone:"warning",href:"/mootedstaff/dashboard/account"}}));
       if (message.type === "bug-update") window.dispatchEvent(new CustomEvent("mooted-toast",{detail:{title:`Update on bug #${message.bugId}`,message:"See what changed",tone:"info",href:bugPath({id:message.bugId})}}));
@@ -917,7 +907,6 @@ export function MootedApp() {
     window.addEventListener("mooted-reads-updated", refresh);
     return () => window.removeEventListener("mooted-reads-updated", refresh);
   }, [scheduleCommunityCounts]);
-  React.useEffect(()=>{const redeemed=event=>{if(event.detail?.id)setUser(current=>current&&String(current.id)===String(event.detail.id)?{...current,...event.detail}:current)};window.addEventListener('mooted-gift-redeemed',redeemed);return()=>window.removeEventListener('mooted-gift-redeemed',redeemed)},[]);
   React.useEffect(()=>{const open=async event=>{const target=event.detail;if(!target?.communityId)return;const response=await fetch('/api/communities/'+target.communityId);if(!response.ok)return;const detail=await response.json(),channel=detail.channels?.find(c=>String(c.id)===String(target.id));if(!channel)return;setCommunityDetail(detail);setSelectedCommunity(target.communityId);setTab('community');setSelectedChannel(channel.id);if(channel.kind==='voice')setVoiceCall({channel,community:detail.community,open:()=>{setSelectedCommunity(target.communityId);setSelectedChannel(channel.id)}})};window.addEventListener('mooted-open-cross-server-channel',open);return()=>window.removeEventListener('mooted-open-cross-server-channel',open)},[]);
   React.useEffect(()=>{const open=event=>{const channel=communityDetail?.channels?.find(item=>String(item.id)===String(event.detail)||String(item.publicId)===String(event.detail));if(channel){if(channel.kind==='voice'){const community=communityDetail.community;setVoiceCall(current=>String(current?.channel?.id)===String(channel.id)?current:{channel,community,open:()=>{setSelectedCommunity(community.id);setSelectedChannel(channel.id)}})}setSelectedChannel(channel.id)}};window.addEventListener('mooted-open-channel',open);return()=>window.removeEventListener('mooted-open-channel',open)},[communityDetail]);
   // The last DM and server that were open, for the shortcut that goes back and forth between them.
@@ -950,7 +939,6 @@ export function MootedApp() {
       if(action==='switcher'){setQuickSwitcherOpen(value=>!value);return}
       if(['mute','deafen','camera','screen'].includes(action)){window.dispatchEvent(new Event('mooted-voice-'+action));return}
       if(action==='disconnect'){setVoiceCall(null);return}
-      if(action==='plus'){openPlusPageRef.current?.();return}
       if(['settings','profile','shortcuts'].includes(action)){setSettingsTab(action==='settings'?'account':action);setSettingsOpen(true);return}
       if(action==='friends'){setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(null);setTab('online');return}
       if(action==='newDm'){setDmCreateOpen(true);return}
@@ -1564,7 +1552,7 @@ export function MootedApp() {
       const conversation=dmConversations.find(item=>String(item.id)===String(selectedDm));if(!conversation)return null;
       return {kind:'dm',key:`dm:${selectedDm}`,dmId:selectedDm,label:dmTitle(conversation,user.id),icon:conversation.avatarUrl||(!conversation.group&&conversation.members?.find(member=>String(member.id)!==String(user.id))?.avatarUrl)||''};
     }
-    const page={discover:'Explore',plus:'Mooted Plus',requests:'Message requests',community:null}[tab];if(page===null)return null;
+    const page={discover:'Explore',requests:'Message requests',community:null}[tab];if(page===null)return null;
     return {kind:'page',key:`page:${page?tab:'online'}`,page:page?tab:'online',label:page||'Friends'};
   })();
   const openTabEntry=entry=>{
@@ -1682,7 +1670,6 @@ export function MootedApp() {
       data-hide-gif-button={user.settings.showGifButton === false ? "" : undefined}
       data-hide-sticker-button={user.settings.showStickerButton === false ? "" : undefined}
       data-hide-emoji-button={user.settings.showEmojiButton === false ? "" : undefined}
-      data-hide-plus-button={user.settings.showPlusButton === false ? "" : undefined}
       data-hide-favourites-button={user.settings.showFavouritesButton === false ? "" : undefined}
       data-hide-download-button={user.settings.showDownloadButton === false ? "" : undefined}
       data-dense-chat={user.settings.compactMode === true ? "" : undefined}
@@ -2025,17 +2012,6 @@ export function MootedApp() {
                 <span className="sidebar-shortcut-icon" aria-hidden="true"><PersonalNotesIcon/></span>
                 Personal notes
               </button>
-              <button
-                className={`dm-nav-plus${tab==='plus'?' selected':''}`}
-                onClick={() => {
-                  setTab("plus");
-                  setSelectedDm(null);
-                  window.dispatchEvent(new Event('mooted-mobile-open-chat'));
-                }}
-              >
-                <span className="sidebar-shortcut-icon" aria-hidden="true"><InfinityIcon/></span>
-                Mooted Plus
-              </button>
               <MessageRequests active={tab === "requests"}/>
             </nav>
             <DirectMessagesSidebar
@@ -2157,8 +2133,6 @@ export function MootedApp() {
         <main className="community-view community-loading" aria-busy="true" aria-label="Loading server" />
       ) : tab === "home" ? (
         <HomeOverview user={user} onEditProfile={()=>{setSettingsTab('profile');setSettingsOpen(true)}} onOpenServer={selectCommunity} onOpenInvite={()=>goTo('/invite/mooted')}/>
-      ) : tab === "plus" ? (
-        <main className="plus-home-workspace" aria-label="Mooted Plus"><PlusPage user={user} onOpenGifts={()=>{setSettingsTab("gifts");setSettingsMobilePage(true);setSettingsOpen(true)}} onOpenMembership={()=>{setSettingsTab("subscriptions");setSettingsMobilePage(true);setSettingsOpen(true)}}/></main>
       ) : tab === "requests" ? (
         <MessageRequestsPage page focusedRequestId={focusedMessageRequest} onRefresh={loadDms} onSelect={id=>{setSelectedDm(id);setTab("dm")}}/>
       ) : tab === "discover" ? (
@@ -2167,7 +2141,6 @@ export function MootedApp() {
           loadCommunities={loadCommunities}
           user={user}
           onUser={setUser}
-          onOpenPlus={openPlusPage}
         />
       ) : tab === "dm" &&
         selectedDm &&
@@ -2421,7 +2394,7 @@ export function MootedApp() {
           setTab("dm");
         }}
       />
-      {THEMES_ENABLED&&<ColourThemeSidebar user={user} onUser={setUser} onRevealApp={()=>setSettingsOpen(false)} onBack={()=>{setSettingsTab("theme");setSettingsOpen(true)}} onOpenPlus={openPlusPage}/>}
+      {THEMES_ENABLED&&<ColourThemeSidebar user={user} onUser={setUser} onRevealApp={()=>setSettingsOpen(false)} onBack={()=>{setSettingsTab("theme");setSettingsOpen(true)}}/>}
       {settingsOpen && (
         <FullSettingsModal
           user={user}
@@ -2430,7 +2403,6 @@ export function MootedApp() {
           mobileDirect={settingsMobilePage}
           githubConnectionResult={githubConnectionResult}
           onClose={() => {setSettingsOpen(false);setSettingsMobilePage(false)}}
-          onOpenPlus={openPlusPage}
           onExploreThemes={()=>{setSettingsOpen(false);setSettingsMobilePage(false);setSelectedCommunity(null);setCommunityDetail(null);setSelectedChannel(null);setSelectedDm(null);showDiscoverySurface('themes');setTab("discover");window.dispatchEvent(new Event('mooted-mobile-open-chat'))}}
           onSave={saveProfile}
           onUser={setUser}

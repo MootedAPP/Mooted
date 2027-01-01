@@ -241,9 +241,9 @@
 :root:root body .ps-sheet .ps-status-wrap>.profile-status-bubble:not(#_p){top:-112px;left:130px;max-width:178px;padding:9px 14px!important;font-size:13px;border-radius:18px;overflow:visible}
 .ps-sheet .ps-status-wrap>.ps-status-edit{top:-112px!important;left:130px!important;width:min(190px,calc(100% - 130px))}
 :root:root body .ps-sheet .ps-text.is-name:not(#_p){margin-top:0;font-size:24px!important;line-height:30px}
-.ps-actions{display:none}.ps-sheet .ps-actions{display:flex;gap:8px;margin-top:18px}
-.ps-actions>span{display:flex;align-items:center;justify-content:center;gap:7px;min-width:36px;height:36px;box-sizing:border-box;border-radius:11px;background:color-mix(in srgb,currentColor 9%,transparent);font-size:14px;font-weight:650}
-.ps-actions>span:first-child{padding:0 14px}.ps-actions svg{width:17px;height:17px}
+.ps-preview-actions{display:none}.ps-sheet .ps-preview-actions{display:flex;gap:8px;margin-top:18px}
+.ps-preview-actions>span{display:flex;align-items:center;justify-content:center;gap:7px;min-width:36px;height:36px;box-sizing:border-box;border-radius:11px;background:color-mix(in srgb,currentColor 9%,transparent);font-size:14px;font-weight:650}
+.ps-preview-actions>span:first-child{padding:0 14px}.ps-preview-actions svg{width:17px;height:17px}
 .ps-sheet .ps-panels{gap:22px;margin-top:22px}
 .ps-sheet .ps-card.ps-card .ps-panel{padding:0;border-radius:0;background:none}
 .ps-sheet .is-about>h3{display:none}.ps-sheet .is-about>.ps-text{margin-top:-3px}

@@ -29,7 +29,7 @@ Voice and video calls are peer-to-peer and encrypted with WebRTC. Mooted doesn�
 - Review your active sessions now and then, and sign out of any you don’t recognise.
 - If you think someone has accessed your account, change your password and review your active sessions as soon as you can. If you’re locked out, use [password recovery](/forgot-password) or contact support.
 - Never share your password, sign-in codes or bot tokens. **Mooted staff will never ask for them.**
-- Be careful with links and downloads from people you don’t know, and with anyone offering free Plus, staff access or verification in return for your details.
+- Be careful with links and downloads from people you don’t know, and with anyone offering free gifts, staff access or verification in return for your details.
 
 ## Keep bots and apps secure
 

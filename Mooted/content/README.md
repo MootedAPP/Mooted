@@ -16,6 +16,7 @@ Open the matching file in **content/pages/**:
 | Privacy Policy | pages/privacy.md |
 | Community guidelines | pages/guidelines.md |
 | Security | pages/security.md |
+| Funding | pages/funding.md |
 
 Write the main title after **#**, the introduction below it, then use **##** for each section:
 

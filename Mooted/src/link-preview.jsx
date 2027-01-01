@@ -6,7 +6,6 @@ import {ThemeEmbed,themeLinkValue} from './theme-embed.jsx';
 import {MessageEmbeds,OffsiteImageGate} from './message-embeds.jsx';
 import './message-embeds.css';
 import './link-feedback.css';
-import {GiftEmbed} from './gift-embed.jsx'
 import {HoverBackground} from './animated-media.jsx'
 import React from 'react'
 import {useChatPref} from './chat-prefs.js'
@@ -16,7 +15,6 @@ import {CalendarDays,Check,ExternalLink,Hash,MapPin,Play,Users,X} from 'lucide-r
 const anyUrl=/https?:\/\/[^\s<>()]+/gi
 const localHosts=['localhost','127.0.0.1','::1','[::1]']
 const isMootedOrigin=parsed=>isMootedUrl(parsed,location.origin)||(localHosts.includes(parsed.hostname)&&localHosts.includes(location.hostname))
-const giftCode=url=>{try{const parsed=new URL(url);if(!isMootedOrigin(parsed))return '';const code=parsed.pathname.match(/^\/gift\/([A-Za-z0-9_-]+)\/?$/)?.[1]||parsed.searchParams.get('gift')||'';return /^(?:[A-Za-z0-9]{32}|[A-Za-z0-9_-]{24})$/.test(code)?code:''}catch{return ''}}
 const appInviteId=url=>{try{const parsed=new URL(url);if(!isMootedOrigin(parsed)||!/^\/developers\/authorize\/?$/.test(parsed.pathname))return '';const id=parsed.searchParams.get('application_id')||parsed.searchParams.get('client_id')||'';return /^[A-Za-z0-9_-]{6,64}$/.test(id)?id:''}catch{return ''}}
 const templateCode=url=>{try{const parsed=new URL(url);return isMootedOrigin(parsed)?parsed.pathname.match(/^\/template\/([A-Za-z0-9_-]+)\/?$/)?.[1]||'':''}catch{return ''}}
 const inviteCode=url=>{try{const parsed=new URL(url);return isMootedOrigin(parsed)?parsed.pathname.match(/^\/invite\/([A-Za-z0-9_-]+)\/?$/)?.[1]||'':''}catch{return ''}}
@@ -25,10 +23,10 @@ const eventId=url=>{try{const parsed=new URL(url),id=parsed.searchParams.get('ev
 export default function LinkPreviews({text='',embeds=[],suppressed=false,onRemove,members,roles,channels,onMemberClick,onImageClick}){
   const [confirming,setConfirming]=React.useState(false),shown=useChatPref('embeds')
   // Links wrapped in <...> are shown as plain links without an embed.
-  const urls=[...new Set((String(text).replace(/<https?:\/\/[^\s<>]+>/gi,' ').match(anyUrl)||[]).map(url=>url.replace(/[.,!?:;]+$/,'')))].filter(url=>{try{const parsed=new URL(url);return !parsed.username&&!parsed.password&&(themeLinkValue(url)||giftCode(url)||inviteCode(url)||appInviteId(url)||templateCode(url)||eventId(url)||!isMootedOrigin(parsed)&&!localHosts.includes(parsed.hostname))}catch{return false}}).slice(0,3)
+  const urls=[...new Set((String(text).replace(/<https?:\/\/[^\s<>]+>/gi,' ').match(anyUrl)||[]).map(url=>url.replace(/[.,!?:;]+$/,'')))].filter(url=>{try{const parsed=new URL(url);return !parsed.username&&!parsed.password&&(themeLinkValue(url)||inviteCode(url)||appInviteId(url)||templateCode(url)||eventId(url)||!isMootedOrigin(parsed)&&!localHosts.includes(parsed.hostname))}catch{return false}}).slice(0,3)
   if((!urls.length&&!embeds.length)||suppressed||!shown)return null
   const remove=async()=>{await onRemove?.();setConfirming(false)}
-  return <><div className="message-link-previews"><MessageEmbeds embeds={embeds} members={members} roles={roles} channels={channels} onMemberClick={onMemberClick} onImageClick={onImageClick}/>{urls.map(url=>themeLinkValue(url)?<ThemeEmbed url={url} key={url}/>:giftCode(url)?<GiftEmbed code={giftCode(url)} key={url}/>:<LinkPreview url={url} key={url} onRemove={onRemove?event=>event.shiftKey?remove():setConfirming(true):undefined}/>)}</div>{confirming&&createPortal(<div className="embed-remove-shade" onMouseDown={event=>event.target===event.currentTarget&&setConfirming(false)}><section className="embed-remove-modal"><h2>Are you sure?</h2><p>This will remove all embeds on this message for everyone.</p><small>Hold shift when clearing embeds to skip this modal.</small><footer><button onClick={()=>setConfirming(false)}>Cancel</button><button onClick={remove}>Remove All Embeds</button></footer></section></div>,document.body)}</>
+  return <><div className="message-link-previews"><MessageEmbeds embeds={embeds} members={members} roles={roles} channels={channels} onMemberClick={onMemberClick} onImageClick={onImageClick}/>{urls.map(url=>themeLinkValue(url)?<ThemeEmbed url={url} key={url}/>:<LinkPreview url={url} key={url} onRemove={onRemove?event=>event.shiftKey?remove():setConfirming(true):undefined}/>)}</div>{confirming&&createPortal(<div className="embed-remove-shade" onMouseDown={event=>event.target===event.currentTarget&&setConfirming(false)}><section className="embed-remove-modal"><h2>Are you sure?</h2><p>This will remove all embeds on this message for everyone.</p><small>Hold shift when clearing embeds to skip this modal.</small><footer><button onClick={()=>setConfirming(false)}>Cancel</button><button onClick={remove}>Remove All Embeds</button></footer></section></div>,document.body)}</>
 }
 
 function AppInviteEmbed({url,id}){

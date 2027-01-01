@@ -79,7 +79,7 @@ function LegalPage({type}){
   return <PolicyPage data={legalPages[type]||pageData[path]} path={path} Link={SiteLink} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/>;
 }
 
-const policies = {'/terms': 'terms', '/privacy': 'privacy', '/guidelines': 'guidelines', '/security': 'security', '/getting-started': 'getting-started'};
+const policies = {'/terms': 'terms', '/privacy': 'privacy', '/guidelines': 'guidelines', '/security': 'security', '/funding': 'funding', '/getting-started': 'getting-started'};
 const ownPages = {'/about': CompanyPage, '/donate': DonationsPage, '/help': HelpPage};
 /** The website page for an address. Unknown addresses show the landing page. */
 export function WebsitePage({route}){

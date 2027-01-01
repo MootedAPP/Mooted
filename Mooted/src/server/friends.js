@@ -79,7 +79,7 @@ export function registerFriends({
  })
 
  // Personal notes were removed. Notes people already saved stay in the database: account exports include them and account deletion erases them.
- // Uploaded images are kept for 7 days (14 with Mooted Plus), videos for 3 (5 with Plus), set by the uploader's plan when sent.
+ // Uploaded images are kept for 7 days and videos for 3, counted from when they were sent.
  // Once removed, image_url is cleared but image_expires_at stays so the message can say the attachment expired.
  const cleanupExpiredNoteImages=()=>{
    const expired=db.prepare("SELECT id,user_id,image_url FROM personal_notes WHERE image_url!='' AND image_expires_at!='' AND image_expires_at<=?").all(new Date().toISOString())

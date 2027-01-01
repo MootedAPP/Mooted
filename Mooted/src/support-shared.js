@@ -4,7 +4,7 @@ export const SUPPORT_CATEGORIES=[
  {id:'security',label:'Hacked account or security issue',hint:'Someone else has access, or you found a vulnerability',guides:'account',priority:'high'},
  {id:'safety',label:'Report a person, server or something unsafe',hint:'Goes straight to our safety team',guides:'safety'},
  {id:'appeal',label:'Appeal an account action',hint:'Your account was suspended or restricted',guides:'safety'},
- {id:'billing',label:'Plus, gifts and billing',hint:'Subscriptions, gift links, payments',guides:'plus'},
+ {id:'billing',label:'Donations',hint:'A donation you made on Ko-fi'},
  {id:'technical',label:'Something isn’t working',hint:'Messages, calls, notifications, the desktop app',guides:'calls'},
  {id:'community',label:'Servers and communities',hint:'Ownership, roles, channels, Discovery',guides:'communities'},
  {id:'developer',label:'Bots and developer platform',hint:'API, bot verification, OAuth',guides:'communities'},

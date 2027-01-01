@@ -37,7 +37,7 @@ We remove this content, permanently suspend the accounts involved, and report it
 
 - Don’t impersonate other people, organisations, Mooted staff or verified bots in a way that misleads.
 - Don’t run scams, fake giveaways or phishing, or ask people for passwords, sign-in codes or bot tokens. Mooted staff will never ask you for these.
-- Don’t sell or trade accounts, invites or Plus gifts for money outside Mooted.
+- Don’t sell or trade accounts or invites for money.
 
 ## No spam or harmful software
 

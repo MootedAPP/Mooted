@@ -1,8 +1,9 @@
-export const videoExpiry=(plus,now=Date.now())=>new Date(now+(plus?5:3)*86400000).toISOString();
+import {LIMITS} from './limits.js';
+export const videoExpiry=(now=Date.now())=>new Date(now+LIMITS.videoRetentionDays*86400000).toISOString();
 export function installVideoRetention(db,{removeFile,onChange=()=>{}}){
  db.exec('CREATE TABLE IF NOT EXISTS uploaded_video_expiry(url TEXT PRIMARY KEY,expires_at TEXT NOT NULL)');
  return {
-  record(url,plus){const expires=videoExpiry(plus);db.prepare('INSERT OR REPLACE INTO uploaded_video_expiry(url,expires_at) VALUES(?,?)').run(url,expires);return expires},
+  record(url){const expires=videoExpiry();db.prepare('INSERT OR REPLACE INTO uploaded_video_expiry(url,expires_at) VALUES(?,?)').run(url,expires);return expires},
   cleanup(now=new Date().toISOString()){
    const expired=db.prepare('SELECT url,expires_at FROM uploaded_video_expiry WHERE expires_at<=?').all(now);
    for(const video of expired){

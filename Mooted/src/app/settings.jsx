@@ -1,7 +1,7 @@
 // User settings.
 import React from 'react';
 import {createPortal} from 'react-dom';
-import {RadioTower, Infinity as InfinityIcon, MonitorSmartphone, ArrowRight, ChevronDown, ArrowLeft, Mic, Settings, Sparkles, Paintbrush, X, Activity, HandHeart, ExternalLink, Heart, Shield, MessageCircle, Globe2, Search, CircleCheck, EyeOff, UserRound, Plus, SlidersHorizontal, Crown, LogOut, Layers, Gamepad2, Pencil, Link2, LayoutDashboard, Clock3} from 'lucide-react';
+import {RadioTower, MonitorSmartphone, ArrowRight, ChevronDown, ArrowLeft, Mic, Settings, Sparkles, Paintbrush, X, Activity, HandHeart, ExternalLink, Shield, MessageCircle, Globe2, Search, CircleCheck, EyeOff, UserRound, Plus, SlidersHorizontal, LogOut, Layers, Gamepad2, Pencil, Link2, LayoutDashboard, Clock3} from 'lucide-react';
 import {CameraSettings} from '../camera-settings.jsx';
 import {VoiceVolumeSettings} from '../voice-volume-settings.jsx';
 import {BrowserVoiceDevices} from '../browser-voice-devices.jsx';
@@ -48,8 +48,6 @@ import {DevicesPanel} from '../devices-panel.jsx';
 import {MobileDevicesPage} from '../mobile-devices-page.jsx';
 import {MootedSelect} from '../mooted-select.jsx';
 import SettingsSubnavMotion from '../settings-subnav-motion.jsx';
-import {SubscriptionSettings} from '../subscription-settings.jsx';
-import {GiftInventory} from '../gift-inventory.jsx';
 import {safeHex} from '../safe-colour.js';
 import {prefersReducedMotion} from '../motion-preference.js';
 import {DecorationSettings} from '../decorations.jsx';
@@ -67,27 +65,13 @@ export function FullSettingsModal({
   mobileDirect=false,
   user,
   tab: chosenTab,
-  setTab: changeTab,
-  onOpenPlus,
+  setTab,
   onExploreThemes,
   onClose,
   onSave,
   onUser,
   socket,
 }) {
-  const setTab = React.useCallback(next => {
-    if (next !== "plus") return changeTab(next);
-    // On phones, closing settings also steps back in the browser history; the page opens once that has happened.
-    const finish = () => {
-      onClose();
-      if (!document.querySelector(".mobile-app-sheet-settings")) return onOpenPlus();
-      let opened = false;
-      const open = () => { if (!opened) { opened = true; window.removeEventListener("popstate", open); setTimeout(onOpenPlus); } };
-      window.addEventListener("popstate", open); setTimeout(open, 400);
-    };
-    if (document.querySelector(".mobile-app-sheet-settings")) dismissMobileSettingsSheet(finish);
-    else dismissSettingsOverlay(document.querySelector(".settings-overlay"), finish);
-  }, [changeTab, onClose, onOpenPlus]);
   const mobile = useMobileAppSheet();
   // On computers the profile editor is a window of its own, over whichever settings page was open before it.
   const profileWindow = !mobile && chosenTab === "profile", lastPage = React.useRef("account"), openedOnProfile = React.useRef(chosenTab === "profile");
@@ -115,7 +99,6 @@ export function FullSettingsModal({
   const [mobilePageMotion,setMobilePageMotion]=React.useState(null);
   const reducedMotion=prefersReducedMotion;
   const openMobilePage=next=>{
-    if(next==="plus")return setTab(next);
     const state=history.state,marker=mobileHistory.current.marker;
     if(marker&&state?.mootedMobileSettings===marker&&!state.mootedSettingsPage)history.pushState({...state,mootedSettingsPage:true},'',location.href);
     setTab(next);setMobileSettingsMenu(false);if(mobile&&!reducedMotion())setMobilePageMotion("in");
@@ -217,14 +200,6 @@ export function FullSettingsModal({
         ...(mobile ? [["devices", "Devices", MonitorSmartphone]] : []),
         ["privacy", "Privacy", EyeOff],
         ["connections", "Connections", Link2],
-      ],
-    ],
-    [
-      "Billing",
-      [
-        ["plus", "Mooted Plus", InfinityIcon],
-        ["subscriptions", "Subscriptions", Crown],
-        ["gifts", "Gifts", Heart],
       ],
     ],
     [
@@ -545,7 +520,6 @@ export function FullSettingsModal({
   }, [tab]);
   const settingResults = query.trim() ? searchSettings(query, groups) : null;
   const openSetting = (page, label) => {
-    if (page === "plus") return setTab(page);
     if (mobile) openMobilePage(page);
     else setTab(page);
     setMobileSettingsMenu(false);
@@ -610,7 +584,7 @@ export function FullSettingsModal({
         <SidebarScroll className="settings-navigation-scroll" label="Settings navigation">{settingResults?<SettingsSearchResults results={settingResults} tab={tab} onOpen={openSetting}/>:<SettingsSidebarNav
           groups={groups}
           tab={tab}
-          setTab={next=>{setTab(next);if(next!=="plus")setMobileSettingsMenu(false)}}
+          setTab={next=>{setTab(next);setMobileSettingsMenu(false)}}
           accountSection={accountSection}
           setAccountSection={setAccountSection}
           voiceSection={voiceSection}
@@ -857,8 +831,6 @@ export function FullSettingsModal({
             </SettingsSection>
           </div>
         )}
-        {tab === "subscriptions" && <SubscriptionSettings onUser={onUser} onOpenGifts={()=>setTab("gifts")} onOpenPlus={()=>setTab("plus")}/>}
-        {tab === "gifts" && <GiftInventory key="gift-inventory" user={user} onUser={onUser} onOpenSubscriptions={()=>setTab("subscriptions")}/>}
         {tab === "appearance" && (
           <div className="account-sections">
             <SettingsSection id="appearance-messages" title="Messages">
@@ -897,7 +869,6 @@ export function FullSettingsModal({
               {!mobile && <>
                 <h3>Sidebar buttons</h3>
                 {control("showFavouritesButton", "Favourites", "The star at the top of your server list.")}
-                {control("showPlusButton", "Mooted Plus", "The button above your direct messages.")}
                 {control("showDownloadButton", "Get the app", "The download button at the bottom of your server list.")}
               </>}
             </SettingsSection>
@@ -935,7 +906,7 @@ export function FullSettingsModal({
                 Light
               </button>
             </div>
-            <ColourThemeSettings user={user} onSave={updateSetting} onOpenPlus={onOpenPlus} onExplore={onExploreThemes}/>
+            <ColourThemeSettings user={user} onSave={updateSetting} onExplore={onExploreThemes}/>
           </div>
         )}
         {tab === "notifications" && (

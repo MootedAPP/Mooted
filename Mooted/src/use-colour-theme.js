@@ -1,9 +1,8 @@
 import {THEMES_ENABLED} from './features.js';
 import React from 'react';
-import {themeVariables,matchingColourPreset} from './colour-themes.js';
+import {themeVariables} from './colour-themes.js';
 export function useColourTheme(user){
- const saved=user?.settings?.colourTheme,plus=!!user?.entitlements?.active;
- const value=THEMES_ENABLED&&(plus||matchingColourPreset(saved))?saved:null,base=THEMES_ENABLED?(user?.theme||'dark'):'dark';
+ const value=THEMES_ENABLED?user?.settings?.colourTheme||null:null,base=THEMES_ENABLED?(user?.theme||'dark'):'dark';
  React.useLayoutEffect(()=>{
   const root=document.documentElement;let frame=0,keys=[];
   const apply=(theme,appearance)=>{
@@ -18,9 +17,9 @@ export function useColourTheme(user){
    if(!THEMES_ENABLED)return;
    cancelAnimationFrame(frame);
    const detail=event.detail;
-   frame=requestAnimationFrame(()=>detail?.reset?apply(value,base):plus&&apply(detail?.value,detail?.appearance||base));
+   frame=requestAnimationFrame(()=>detail?.reset?apply(value,base):apply(detail?.value,detail?.appearance||base));
   };
   window.addEventListener('mooted-colour-theme-preview',change);
   return()=>{cancelAnimationFrame(frame);window.removeEventListener('mooted-colour-theme-preview',change);for(const key of keys)root.style.removeProperty(key);delete root.dataset.colourTheme};
- },[value,base,plus]);
+ },[value,base]);
 }

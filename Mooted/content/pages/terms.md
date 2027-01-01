@@ -73,7 +73,7 @@ You confirm that you have the rights you need to share your content, and that sh
 Please keep in mind:
 
 - Messages in a community can be read by anyone who has access to that channel. Direct messages and group chats can be read by everyone in them. Anyone who can see your content can copy it.
-- Image and video attachments are not kept forever. Images are removed 7 days after posting, or 14 days if you have Mooted Plus. Videos are removed 3 days after posting, or 5 days if you have Mooted Plus. Don’t use Mooted as your only copy of anything important.
+- Image and video attachments are not kept forever. Images are removed 7 days after posting, and videos 3 days after posting. Don’t use Mooted as your only copy of anything important.
 
 ## Voice, video and screen sharing
 
@@ -105,21 +105,11 @@ We aim to act in proportion to what happened. You can see active restrictions on
 
 If you think we got it wrong, email contact@mooted.app with the subject “Review request”. Explain what happened and include any new information.
 
-## Mooted Plus and gifts
+## What Mooted costs
 
-Mooted Plus is an optional membership with extra features: images kept for 14 days (instead of 7), videos kept for 5 days (instead of 3), uploads up to 20 MB (instead of 5 MB), an About Me of up to 300 characters (instead of 150), custom colour themes, room for 20 servers (instead of 10), messages of up to 4,000 characters (instead of 1,500), and one free 5-day Plus gift link on every billing date for paying subscribers (not for Plus received as a gift). Profile banners, including animated banners and animated profile pictures, are free for everyone.
+Mooted is free. There are no paid plans, and everyone gets the same features and limits. Mooted has no investors and isn’t run to make a profit.
 
-**You can buy Plus a month at a time through our [Ko-fi shop](https://ko-fi.com/moot/shop).** The price is shown there before you pay. It’s a one-off payment that doesn’t renew. After you pay, we email you a link to claim it, which works once. Mooted staff can also grant or remove Plus memberships and gifts. Free or gifted Plus:
-
-- has no cash value and can’t be exchanged for money;
-- may be changed or ended, and we’ll try to give reasonable notice before we end it for everyone;
-- can be revoked if it was obtained by fraud or by breaking these Terms.
-
-When Plus ends, you stay in the servers you’ve already joined, but Free limits apply to new ones. Your banner stays, because banners are free.
-
-Treat an unredeemed gift link like something of value, and only share it with the person it’s meant for.
-
-If something goes wrong with a purchase or you’d like to ask for a refund, [contact support](/support/new). Nothing here affects your legal rights, including any right you have to cancel.
+We may change limits, such as how large uploads can be or how long they’re kept, to keep Mooted running. We’ll try to give reasonable notice of a change that affects you.
 
 ## Bots, apps and the developer platform
 
@@ -141,7 +131,7 @@ Some features rely on other companies. For example, GIF search is provided by KL
 
 Messages can contain links to other websites. We don’t control those websites and aren’t responsible for them. Mooted may warn you before you leave for an external link.
 
-Optional donations are made through [Ko-fi](https://ko-fi.com/moot). Donations are separate from buying Mooted Plus. See [Support Mooted](/donate) for details.
+Optional donations are made through [Ko-fi](https://ko-fi.com/moot). A donation is a gift to help with running costs. It isn’t a purchase, and you don’t get features or anything else in return. See [Support Mooted](/donate) for details.
 
 ## Our intellectual property
 
@@ -209,7 +199,7 @@ If you keep using Mooted after a change takes effect, the new Terms apply. If yo
 
 ## Governing law and disputes
 
-[Governing law and jurisdiction — to be confirmed]
+These Terms are governed by the law of England and Wales. Any dispute about them can be brought in the courts of England and Wales. If you’re a consumer living in Scotland or Northern Ireland, you can also bring a claim in the courts there.
 
 If you live in a country whose consumer protection laws give you extra rights, those rights still apply to you. If you have a problem with Mooted, please contact us first at legal@mooted.app so we can try to sort it out.
 

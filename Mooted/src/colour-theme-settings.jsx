@@ -6,11 +6,11 @@ import {Palette,Plus,Check,Trash2,X,Moon,Sun,Shuffle} from 'lucide-react';
 import {colourPresets,validColourTheme,themeGradient,themeVariables,encodeSharedTheme,decodeSharedTheme} from './colour-themes.js';
 const resetPreview=()=>window.dispatchEvent(new CustomEvent('mooted-colour-theme-preview',{detail:{reset:true}}));
 const openEditor=value=>window.dispatchEvent(new CustomEvent('mooted-open-colour-editor',{detail:{value}}));
-export function ColourThemeSettings({user,onSave,onOpenPlus,onExplore}){
+export function ColourThemeSettings({user,onSave,onExplore}){
  const saved=user.settings?.colourTheme||null,[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
  const choose=async theme=>{setBusy(true);setError('');try{await onSave({colourTheme:theme})}catch(e){setError(e.message||'Could not save theme.')}finally{setBusy(false)}};
  return <><section className="colour-theme-settings"><header><span><Palette/><h2>Colour themes</h2></span></header><p>Pastel themes use Light. Richer colours use Dark.</p><div className="colour-theme-swatches" aria-label="Preset colour themes"><button type="button" className={!saved?'selected':''} disabled={busy} aria-label="Default colours" aria-pressed={!saved} onClick={()=>choose(null)}><Palette/>{!saved&&<Check/>}<span>Default</span></button>{colourPresets.map(theme=><button type="button" key={theme.id} disabled={busy} style={{background:themeGradient(theme)}} className={saved?.id===theme.id?'selected':''} title={theme.name} aria-label={theme.name} aria-pressed={saved?.id===theme.id} onClick={()=>choose(theme)}>{saved?.id===theme.id&&<Check/>}<span>{theme.name}</span></button>)}</div>{error&&<p className="colour-theme-error" role="alert">{error}</p>}</section>
- <ThemeLibrary user={user} onSave={onSave} onOpenPlus={onOpenPlus} onExplore={onExplore}/></>;
+ <ThemeLibrary user={user} onSave={onSave} onExplore={onExplore}/></>;
 }
 
 function hexHsv(hex){let [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),v=Math.max(r,g,b),d=v-Math.min(r,g,b),h=!d?0:v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4;return [h*60,v?d/v:0,v]}
@@ -22,18 +22,17 @@ function ThemeColourPicker({colour,onChange,disabled}){
  const point=e=>{const r=e.currentTarget.getBoundingClientRect();change([latest.current[0],Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),1-Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))])};
  return <><div className="theme-saturation" role="group" aria-label="Colour saturation and brightness" style={{backgroundColor:hsvHex(hsv[0],1,1)}} onPointerDown={e=>{if(disabled)return;e.currentTarget.setPointerCapture(e.pointerId);point(e)}} onPointerMove={e=>{if(!disabled&&e.currentTarget.hasPointerCapture(e.pointerId))point(e)}}><i style={{left:hsv[1]*100+'%',top:(1-hsv[2])*100+'%'}}/></div><input className="theme-hue" type="range" aria-label="Colour hue" min="0" max="359" value={hsv[0]} disabled={disabled} onChange={e=>change([+e.target.value,hsv[1],hsv[2]])}/><div className="theme-colour-fine"><label>Saturation<input type="range" min="0" max="100" value={hsv[1]*100} disabled={disabled} onChange={e=>change([hsv[0],+e.target.value/100,hsv[2]])}/></label><label>Brightness<input type="range" min="0" max="100" value={hsv[2]*100} disabled={disabled} onChange={e=>change([hsv[0],hsv[1],+e.target.value/100])}/></label></div></>
 }
-export function ColourThemeSidebar({user,onUser,onRevealApp,onBack,onOpenPlus}){
+export function ColourThemeSidebar({user,onUser,onRevealApp,onBack}){
  const [selected,setSelected]=React.useState(0);
  const [incoming,setIncoming]=React.useState(()=>decodeSharedTheme(sessionStorage.getItem('mooted:pending-theme')));
  React.useEffect(()=>{const code=sessionStorage.getItem('mooted:pending-theme');if(!/^[a-f0-9]{12}$/.test(code||''))return;let active=true;fetch('/api/themes/shared/'+code).then(r=>r.ok?r.json():null).then(d=>{if(active&&validColourTheme(d?.theme)&&d?.theme)setIncoming(d.theme)}).catch(()=>{});return()=>{active=false}},[]);
  const [draft,setDraft]=React.useState(null),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
- const plus=!!user.entitlements?.active,custom=(Array.isArray(user.settings?.customColourThemes)?user.settings.customColourThemes:[]).filter(value=>value&&validColourTheme(value));
+ const custom=(Array.isArray(user.settings?.customColourThemes)?user.settings.customColourThemes:[]).filter(value=>value&&validColourTheme(value));
  const close=()=>{setDraft(null);resetPreview()};
  const preview=value=>window.dispatchEvent(new CustomEvent('mooted-colour-theme-preview',{detail:{value,appearance:value.appearance}}));
- React.useEffect(()=>{const open=event=>{if(!plus){onOpenPlus?.();return}const value=event.detail?.value,next=value?{...value,colours:[...value.colours],appearance:value.appearance||(user.theme==='light'?'light':'dark')}:{id:'custom-'+clientId(),name:'My theme',colours:['#3e906c','#7046bc','#bc7939'],angle:135,intensity:70,appearance:user.theme==='light'?'light':'dark'};setSelected(0);setDraft(next);setError('');onRevealApp();preview(next)};window.addEventListener('mooted-open-colour-editor',open);return()=>window.removeEventListener('mooted-open-colour-editor',open)},[plus,user.theme,onRevealApp,onOpenPlus]);
+ React.useEffect(()=>{const open=event=>{const value=event.detail?.value,next=value?{...value,colours:[...value.colours],appearance:value.appearance||(user.theme==='light'?'light':'dark')}:{id:'custom-'+clientId(),name:'My theme',colours:['#3e906c','#7046bc','#bc7939'],angle:135,intensity:70,appearance:user.theme==='light'?'light':'dark'};setSelected(0);setDraft(next);setError('');onRevealApp();preview(next)};window.addEventListener('mooted-open-colour-editor',open);return()=>window.removeEventListener('mooted-open-colour-editor',open)},[user.theme,onRevealApp]);
  React.useEffect(()=>{document.body.classList.toggle('colour-theme-editor-open',!!draft);const key=event=>{if(event.key==='Escape'&&!busy)close()};if(draft)window.addEventListener('keydown',key);return()=>{document.body.classList.remove('colour-theme-editor-open');window.removeEventListener('keydown',key)}},[!!draft,busy]);
  React.useEffect(()=>()=>resetPreview(),[]);
- React.useEffect(()=>{if(!plus&&draft)close()},[plus]);
  const update=changes=>{const next={...draft,...changes};setDraft(next);preview(next)};
  const persist=async changes=>{setBusy(true);setError('');try{const response=await fetch('/api/settings',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(changes)}),data=await response.json();if(!response.ok)throw new Error(data.error||'Could not save theme.');onUser(data.user);close();onBack()}catch(e){setError(e.message)}finally{setBusy(false)}};
  const save=(enable=true)=>{const next={...draft,name:draft.name.trim()};if(!validColourTheme(next))return;const themes=[...custom.filter(t=>t.id!==next.id),next];if(themes.length>20){setError('You can save up to 20 custom themes. Remove one first.');return}persist({... (enable?{colourTheme:next}:{}),customColourThemes:themes})};

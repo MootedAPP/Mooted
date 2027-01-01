@@ -29,7 +29,7 @@ import {registerThemeGallery} from './src/theme-gallery.js';
 import {registerMemberModView} from './scripts/member-mod-view.mjs';
 import {installPresenceTimers,expirePresenceTimers} from './src/presence-timers.js';
 import {normaliseBadgePreferences} from './src/badge-preferences.js';
-import {plusLimits,BOT_MESSAGE_LENGTH} from './src/plus-perks.js';
+import {LIMITS} from './src/limits.js';
 import {usersBlocked,dmBlocked} from './src/block-policy.js';
 import {refreshAvatarAccent,defaultAvatarAccents} from './src/avatar-accent.js';
 import {defaultAvatarUrl} from './src/default-avatars.js';
@@ -70,7 +70,6 @@ import {registerGifs} from './src/server/gifs.js';
 import {installAutomod} from './src/server/automod.js';
 import {installUploads} from './src/server/uploads.js';
 import {registerSignIn} from './src/server/sign-in.js';
-import {registerSubscription} from './src/server/subscription.js';
 import {registerAccount} from './src/server/account.js';
 import {registerProfilePictures} from './src/server/profile-pictures.js';
 import {registerAccountData} from './src/server/account-data.js';
@@ -94,7 +93,7 @@ import {registerExpressions} from './src/server/expressions.js';
 import {registerWebhooks} from './src/server/webhooks.js';
 import {registerChannelMessages} from './src/server/channel-messages.js';
 import {registerBlocking} from './src/server/blocking.js';
-import {registerGifts} from './src/server/gifts.js';
+import {registerStaffServices} from './src/server/staff-services.js';
 import {registerStaff} from './src/server/staff.js';
 import {registerInbox} from './src/server/inbox.js';
 import {registerDirectMessages} from './src/server/direct-messages.js';
@@ -198,7 +197,7 @@ app.use('/api',liveInvalidationMiddleware({
   // Members before the write, so people removed by it (deleted community, kick, ban, leave) still refresh.
   snapshot:({path})=>{const communityId=liveCommunityId(path);return communityId?liveCommunityMembers(communityId):undefined},
   recipients:req=>{
-    const privateChange=/^\/gifs(\/|$)/.test(req.path)||req.path.startsWith('/account/sessions')||req.path.startsWith('/account/email')||req.path.startsWith('/account/passkeys')||req.path.startsWith('/account/deletion')||req.path.startsWith('/staff/gifts')||/^\/communities\/(?:reorder|\d+\/preferences)$/.test(req.path)
+    const privateChange=/^\/gifs(\/|$)/.test(req.path)||req.path.startsWith('/account/sessions')||req.path.startsWith('/account/email')||req.path.startsWith('/account/passkeys')||req.path.startsWith('/account/deletion')||/^\/communities\/(?:reorder|\d+\/preferences)$/.test(req.path)
     // Community writes reach that community's members, not every friend and peer of the caller.
     const communityId=privateChange?0:liveCommunityId(req.path)
     const users=new Set(privateChange||communityId?[req.user.id]:[req.user.id,...friendIds(req.user.id),...communityPeerIds(req.user.id)])
@@ -281,29 +280,11 @@ app.use('/desktop',express.static(desktopReleaseDir,{fallthrough:false,index:fal
 
 const normalize=value=>String(value||'').trim()
 const tokenHash=token=>crypto.createHash('sha256').update(token).digest('hex')
-const defaultSettings={profileTheme:defaultProfileTheme,colourTheme:null,customColourThemes:[],shortcuts:{},friendRequests:'everyone',groupInvites:'friends',directMessages:'everyone',showActivity:true,showMutualFriends:true,showRecentGames:true,profileVisibility:'communities',notifyMentions:true,notifyDMs:true,notifyReactions:true,notifyFriendRequests:true,notifyEvents:true,desktopNotifications:true,notificationSounds:true,emailNotifications:false,quietHours:false,compactMode:false,messageGroupSpacing:null,channelTypingDisplay:'avatars',showActiveNow:true,reducedMotion:false,followSystemMotion:true,composerFocusRing:false,announceMessageNotifications:false,chatMediaSaturation:100,chatFontSize:0,highContrast:false,underlineMessageLinks:false,dimStrikethrough:false,language:'English (UK)',timeFormat:'auto',dateFormat:'auto',profileTimeZone:'',profileTimeEnabled:false,inputMode:'voice-activity',pushToTalkKey:'Backquote',inputDevice:'Default',outputDevice:'Default',cameraDevice:'Default',inputVolume:100,outputVolume:100,noiseCancellation:true,echoCancellation:true,autoGainControl:true,cameraQuality:'1080p',screenShareQuality:'1080p',screenShareFrameRate:'30',mirrorCamera:true,aboutMe:'',accentColor:'#6c63ff',accentColorMode:'auto',developerMode:false,hardwareAcceleration:true,telemetry:false,showTabBar:true,allowedCallers:'everyone',dmPreviews:null,confirmCalls:false,confirmVoiceJoin:false,notificationTone:'',notificationVolume:100,showUnreadCount:true,showReactions:true,showDmBanners:true,spoilerDisplay:'click',hideBlockedMessages:false,convertEmoticons:false,stripLinkTracking:false,doubleClickMessages:false,trustAllLinks:false,spellcheck:true,showTimestampButton:true,showGifButton:true,showStickerButton:true,showEmojiButton:true,systemFont:false,showPlusButton:true,showDownloadButton:true,showFavouritesButton:true,streamingPrivacy:false,streamingHideDetails:true,streamingHideInvites:true,streamingMuteSounds:true,streamingAuto:true,streamingQuiet:true,sensitiveMedia:true,spamFilter:true,messageRequests:true,renderEmbeds:true,gifAutoplay:false,emojiAnimations:true}
-if(!db.prepare('PRAGMA table_info(user_subscriptions)').all().some(column=>column.name==='cancel_at_end'))db.exec('ALTER TABLE user_subscriptions ADD COLUMN cancel_at_end INTEGER NOT NULL DEFAULT 0');
-db.exec('CREATE TABLE IF NOT EXISTS subscription_gift_credits(gift_id INTEGER PRIMARY KEY REFERENCES plus_gifts(id),user_id INTEGER NOT NULL REFERENCES users(id),period TEXT NOT NULL,starts_at TEXT NOT NULL,ends_at TEXT NOT NULL)');
-db.prepare("UPDATE user_subscriptions SET started_at=? WHERE status='active' AND (started_at IS NULL OR datetime(started_at) IS NULL)").run(new Date().toISOString());
-// Repair gift redemptions whose start date was accidentally moved to the end of the gifted period.
-db.prepare("UPDATE user_subscriptions SET started_at=strftime('%Y-%m-%dT%H:%M:%fZ',ends_at,CASE billing_period WHEN 'gift-year' THEN '-12 months' ELSE '-1 month' END) WHERE billing_period IN ('gift-month','gift-year') AND started_at IS NOT NULL AND ends_at IS NOT NULL AND started_at=ends_at").run();
-const subscriptionForUser=userId=>db.prepare("SELECT plan,status,billing_period AS billingPeriod,started_at AS startedAt,ends_at AS endsAt,cancel_at_end AS cancelAtEnd FROM user_subscriptions WHERE user_id=?").get(userId)||{plan:'plus',status:'inactive',billingPeriod:'monthly',startedAt:null,endsAt:null}
-const hasMootedPlus=userId=>{const subscription=subscriptionForUser(userId);return subscription.status==='active'&&(!subscription.endsAt||new Date(subscription.endsAt.endsWith("Z")?subscription.endsAt:`${subscription.endsAt}Z`)>new Date())}
-// One-time (19 Nov 2026): every non-staff account loses Mooted Plus. Previous rows are kept in
-// plus_revocation_backup so the change can be reviewed or restored; the migration never runs twice.
+const defaultSettings={profileTheme:defaultProfileTheme,colourTheme:null,customColourThemes:[],shortcuts:{},friendRequests:'everyone',groupInvites:'friends',directMessages:'everyone',showActivity:true,showMutualFriends:true,showRecentGames:true,profileVisibility:'communities',notifyMentions:true,notifyDMs:true,notifyReactions:true,notifyFriendRequests:true,notifyEvents:true,desktopNotifications:true,notificationSounds:true,emailNotifications:false,quietHours:false,compactMode:false,messageGroupSpacing:null,channelTypingDisplay:'avatars',showActiveNow:true,reducedMotion:false,followSystemMotion:true,composerFocusRing:false,announceMessageNotifications:false,chatMediaSaturation:100,chatFontSize:0,highContrast:false,underlineMessageLinks:false,dimStrikethrough:false,language:'English (UK)',timeFormat:'auto',dateFormat:'auto',profileTimeZone:'',profileTimeEnabled:false,inputMode:'voice-activity',pushToTalkKey:'Backquote',inputDevice:'Default',outputDevice:'Default',cameraDevice:'Default',inputVolume:100,outputVolume:100,noiseCancellation:true,echoCancellation:true,autoGainControl:true,cameraQuality:'1080p',screenShareQuality:'1080p',screenShareFrameRate:'30',mirrorCamera:true,aboutMe:'',accentColor:'#6c63ff',accentColorMode:'auto',developerMode:false,hardwareAcceleration:true,telemetry:false,showTabBar:true,allowedCallers:'everyone',dmPreviews:null,confirmCalls:false,confirmVoiceJoin:false,notificationTone:'',notificationVolume:100,showUnreadCount:true,showReactions:true,showDmBanners:true,spoilerDisplay:'click',hideBlockedMessages:false,convertEmoticons:false,stripLinkTracking:false,doubleClickMessages:false,trustAllLinks:false,spellcheck:true,showTimestampButton:true,showGifButton:true,showStickerButton:true,showEmojiButton:true,systemFont:false,showDownloadButton:true,showFavouritesButton:true,streamingPrivacy:false,streamingHideDetails:true,streamingHideInvites:true,streamingMuteSounds:true,streamingAuto:true,streamingQuiet:true,sensitiveMedia:true,spamFilter:true,messageRequests:true,renderEmbeds:true,gifAutoplay:false,emojiAnimations:true}
 db.exec('CREATE TABLE IF NOT EXISTS app_migrations(name TEXT PRIMARY KEY,ran_at TEXT NOT NULL)')
 installMemberReadStart(db)
 // Onboarding was removed. Setups that servers saved stay in their tables, but new members no longer start as "pending".
 db.exec('DROP TRIGGER IF EXISTS onboarding_member_join;DROP TRIGGER IF EXISTS onboarding_member_leave;')
-db.exec('CREATE TABLE IF NOT EXISTS plus_revocation_backup(user_id INTEGER NOT NULL,plan TEXT,status TEXT,billing_period TEXT,started_at TEXT,ends_at TEXT,cancel_at_end INTEGER,revoked_at TEXT NOT NULL)')
-if(!db.prepare('SELECT 1 FROM app_migrations WHERE name=?').get('revoke-plus-non-staff-2026-11-19'))db.transaction(()=>{
-  const now=new Date().toISOString(),backup=db.prepare('INSERT INTO plus_revocation_backup(user_id,plan,status,billing_period,started_at,ends_at,cancel_at_end,revoked_at) VALUES(?,?,?,?,?,?,?,?)'),revoke=db.prepare("UPDATE user_subscriptions SET status='inactive',ends_at=?,cancel_at_end=0,updated_at=CURRENT_TIMESTAMP WHERE user_id=?")
-  for(const row of db.prepare("SELECT s.*,u.id AS id,u.username,u.public_id,u.badges_json FROM user_subscriptions s JOIN users u ON u.id=s.user_id WHERE s.status='active'").all()){
-    if(hasStaffAccess(row))continue
-    backup.run(row.user_id,row.plan,row.status,row.billing_period,row.started_at,row.ends_at,row.cancel_at_end,now);revoke.run(now,row.user_id)
-  }
-  db.prepare('INSERT INTO app_migrations(name,ran_at) VALUES(?,?)').run('revoke-plus-non-staff-2026-11-19',now)
-})()
 // One-time (20 Nov 2026): usage analytics is now off by default. Older saves wrote every default into
 // settings_json, so a stored telemetry:true can't be told apart from a real opt-in; switch it off once.
 try{if(!db.prepare('SELECT 1 FROM app_migrations WHERE name=?').get('telemetry-default-off-2026-11-20'))db.transaction(()=>{
@@ -314,24 +295,18 @@ try{if(!db.prepare('SELECT 1 FROM app_migrations WHERE name=?').get('telemetry-d
   }
   db.prepare('INSERT INTO app_migrations(name,ran_at) VALUES(?,?)').run('telemetry-default-off-2026-11-20',new Date().toISOString())
 })()}catch(error){console.warn('Could not switch usage analytics off by default',error.message)}
-const plusSinceForUser=userId=>hasMootedPlus(userId)?subscriptionForUser(userId).startedAt:null;
-const imageExpiryForUser=(userId,files=[])=>files.length&&files.every(file=>file.mimetype.startsWith('video/'))?videoExpiry(hasMootedPlus(userId)):new Date(Date.now()+plusLimits(hasMootedPlus(userId)).imageRetentionDays*864e5).toISOString()
+const imageExpiry=(files=[])=>files.length&&files.every(file=>file.mimetype.startsWith('video/'))?videoExpiry():new Date(Date.now()+LIMITS.imageRetentionDays*864e5).toISOString()
 const videoRetention=installVideoRetention(db,{removeFile:url=>removeUnreferencedMedia(url),onChange:(table,id)=>{
  if(table==='direct_messages'){const row=db.prepare('SELECT conversation_id FROM direct_messages WHERE id=?').get(id);if(row)notifyDm(row.conversation_id)}
  else if(table==='personal_notes'){const row=db.prepare('SELECT user_id FROM personal_notes WHERE id=?').get(id);if(row)notifyUsers([row.user_id],{type:'notes-updated'})}
  else {const row=table==='community_messages'?db.prepare('SELECT ch.community_id FROM community_messages m JOIN community_channels ch ON ch.id=m.channel_id WHERE m.id=?').get(id):table==='community_forum_posts'?db.prepare('SELECT ch.community_id FROM community_forum_posts p JOIN community_channels ch ON ch.id=p.channel_id WHERE p.id=?').get(id):db.prepare('SELECT ch.community_id FROM community_forum_replies r JOIN community_forum_posts p ON p.id=r.post_id JOIN community_channels ch ON ch.id=p.channel_id WHERE r.id=?').get(id);if(row)notifyCommunity(row.community_id,{type:'communities-updated',communityId:row.community_id})}
 }})
-// Mooted Plus perks (see src/plus-perks.js). Banners and animated avatars/banners are free for everyone;
-// Discovery requirements are the same on every plan.
-const payingSubscription=userId=>Boolean(db.prepare("SELECT 1 FROM user_subscriptions WHERE user_id=? AND status='active' AND (provider_subscription_id<>'' OR billing_period IN ('monthly','yearly'))").get(userId))
-const plusEntitlements=userId=>{const active=hasMootedPlus(userId),limits=plusLimits(active);return {active,maxCommunities:limits.maxCommunities,personalImageRetentionDays:limits.imageRetentionDays,imageRetentionDays:limits.imageRetentionDays,mediaUploadMB:limits.mediaUploadMB,maxBioLength:limits.maxBioLength,maxMessageLength:limits.maxMessageLength,customThemes:active,billingGiftLinks:active&&payingSubscription(userId),discoveryMemberRequirement:20,discoveryAgeRequirementDays:7,profileBanner:true,profileBadge:active}}
-const messageLimitForUser=user=>user?.is_bot?BOT_MESSAGE_LENGTH:plusLimits(hasMootedPlus(user.id)).maxMessageLength
-const messageLengthError=(user,content)=>{const limit=messageLimitForUser(user);return String(content||'').length>limit?`Messages can be up to ${limit.toLocaleString('en-GB')} characters${limit<4000?' (4,000 with Mooted Plus)':''}.`:''}
+const messageLengthError=content=>String(content||'').length>LIMITS.maxMessageLength?`Messages can be up to ${LIMITS.maxMessageLength.toLocaleString('en-GB')} characters.`:''
 // Verifying a bot gives its owner the Bot Developer badge. Staff can also give or take it by hand, which is kept here.
 db.exec('CREATE TABLE IF NOT EXISTS user_badge_overrides(user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,badge TEXT NOT NULL,enabled INTEGER NOT NULL,PRIMARY KEY(user_id,badge))');
 const isBotDeveloper=id=>{const choice=db.prepare("SELECT enabled FROM user_badge_overrides WHERE user_id=? AND badge='bot-developer'").get(id);return choice?Boolean(choice.enabled):Boolean(db.prepare('SELECT 1 FROM developer_applications a JOIN developer_bots b ON b.application_id=a.id JOIN users u ON u.id=b.user_id WHERE a.owner_id=? AND a.deleted_at IS NULL AND u.bot_verified=1 LIMIT 1').get(id))};
 const savedBadges=row=>{try{const saved=JSON.parse(row?.badges_json||row?.badgesJson||'[]');return Array.isArray(saved)?saved:[]}catch{return []}}
-const userBadges=row=>{const saved=savedBadges(row),badges=saved.filter(badge=>givenBadges.includes(badge));if(row?.id&&isBotDeveloper(row.id))badges.push('bot-developer');if(row?.id&&hasMootedPlus(row.id))badges.push('plus');if(saved.includes(staffBadgeForShow)||hasStaffAccess(row)||liveStaffRecipients().includes(row?.id)||row?.is_bot&&row.bot_verified===OFFICIAL_LEVEL)badges.push('staff');return [...new Set(badges)]}
+const userBadges=row=>{const saved=savedBadges(row),badges=saved.filter(badge=>givenBadges.includes(badge));if(row?.id&&isBotDeveloper(row.id))badges.push('bot-developer');if(saved.includes(staffBadgeForShow)||hasStaffAccess(row)||liveStaffRecipients().includes(row?.id)||row?.is_bot&&row.bot_verified===OFFICIAL_LEVEL)badges.push('staff');return [...new Set(badges)]}
 // Profile banners (including animated ones) are free for everyone.
 // Profile decorations other people see.
 const decorationsFor=row=>{if(!PROFILE_DECORATIONS_ENABLED)return normaliseDecorations(null);let saved;try{saved=JSON.parse(row.settings_json||row.settingsJson||'{}').decorations}catch{}return normaliseDecorations(saved)}
@@ -419,7 +394,7 @@ const publicUser=row=>{
   if(!PROFILE_THEMES_ENABLED)settings.profileTheme=defaultProfileTheme;
   if(!PROFILE_DECORATIONS_ENABLED)delete settings.decorations;
   
-  return {id:row.id,bot:Boolean(row.is_bot),botVerified:Boolean(row.is_bot&&row.bot_verified),publicId:row.public_id,staffAccess:hasStaffAccess(row),email:row.email,username:row.username,displayName:row.display_name,createdAt:row.created_at,status:row.status||'online',customStatus:row.custom_status||'',pronouns:row.pronouns||'',theme:THEMES_ENABLED?(row.theme||'dark'):'dark',avatarUrl:row.avatar_url||'',badges:userBadges(row),plusSince:plusSinceForUser(row.id),decorations:decorationsFor(row),bannerUrl:profileBannerFor(row),localTimeOffset:profileLocalTimeFor(row),twoFactorEnabled:Boolean(row.totp_enabled),accountStatus:moderationFor(row.id)?.status||'active',subscription:subscriptionForUser(row.id),entitlements:plusEntitlements(row.id),settings};
+  return {id:row.id,bot:Boolean(row.is_bot),botVerified:Boolean(row.is_bot&&row.bot_verified),publicId:row.public_id,staffAccess:hasStaffAccess(row),email:row.email,username:row.username,displayName:row.display_name,createdAt:row.created_at,status:row.status||'online',customStatus:row.custom_status||'',pronouns:row.pronouns||'',theme:THEMES_ENABLED?(row.theme||'dark'):'dark',avatarUrl:row.avatar_url||'',badges:userBadges(row),decorations:decorationsFor(row),bannerUrl:profileBannerFor(row),localTimeOffset:profileLocalTimeFor(row),twoFactorEnabled:Boolean(row.totp_enabled),accountStatus:moderationFor(row.id)?.status||'active',settings};
 }
 const base32Alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
 const base32Encode=buffer=>{let bits='',out='';for(const byte of buffer)bits+=byte.toString(2).padStart(8,'0');for(let i=0;i<bits.length;i+=5)out+=base32Alphabet[parseInt(bits.slice(i,i+5).padEnd(5,'0'),2)];return out}
@@ -648,7 +623,7 @@ const notifyProfileUpdated=row=>{
 // Becoming or no longer being friends can change how much of a profile each side sees, so open views are refreshed.
 const notifyFriendProfiles=(one,two)=>{for(const [id,viewerId] of [[one,two],[two,one]]){const row=db.prepare('SELECT * FROM users WHERE id=? AND deleted_at IS NULL').get(id);if(row)notifyUsers([viewerId],{type:'profile-updated',userId:id,user:profileFor(row,viewerId)})}}
 // botVerified is 2 for the official Mooted account, which shows an Official tag instead of a bot one.
-const fullDmUser=row=>{const settings={...defaultSettings,...JSON.parse(row.settings_json||'{}')};return {id:row.id,bot:Boolean(row.is_bot),botVerified:row.is_bot&&row.bot_verified===OFFICIAL_LEVEL?OFFICIAL_LEVEL:Boolean(row.is_bot&&row.bot_verified),publicId:row.public_id,serverTag:serverTagFor(row.id),username:row.username,displayName:row.display_name,avatarUrl:row.avatar_url||'',badges:userBadges(row),plusSince:plusSinceForUser(row.id),decorations:decorationsFor(row),bannerUrl:profileBannerFor(row),localTimeOffset:profileLocalTimeFor(row),status:row.status==='invisible'?'offline':row.status||'online',customStatus:row.custom_status||'',pronouns:row.pronouns||'',profileLimited:false,createdAt:row.created_at,online:isConnected(row.id)&&row.status!=='invisible',mobile:onMobile(row.id,row.status),accentColor:safeAccent(settings.accentColor)||defaultSettings.accentColor,settings:{badgePreferences:normaliseBadgePreferences(settings.badgePreferences),profileTabs:normaliseProfileTabs(settings.profileTabs),profileTheme:PROFILE_THEMES_ENABLED?normaliseProfileTheme(settings.profileTheme):defaultProfileTheme,aboutMe:String(settings.aboutMe||''),accentColor:safeAccent(settings.accentColor)||defaultSettings.accentColor}}}
+const fullDmUser=row=>{const settings={...defaultSettings,...JSON.parse(row.settings_json||'{}')};return {id:row.id,bot:Boolean(row.is_bot),botVerified:row.is_bot&&row.bot_verified===OFFICIAL_LEVEL?OFFICIAL_LEVEL:Boolean(row.is_bot&&row.bot_verified),publicId:row.public_id,serverTag:serverTagFor(row.id),username:row.username,displayName:row.display_name,avatarUrl:row.avatar_url||'',badges:userBadges(row),decorations:decorationsFor(row),bannerUrl:profileBannerFor(row),localTimeOffset:profileLocalTimeFor(row),status:row.status==='invisible'?'offline':row.status||'online',customStatus:row.custom_status||'',pronouns:row.pronouns||'',profileLimited:false,createdAt:row.created_at,online:isConnected(row.id)&&row.status!=='invisible',mobile:onMobile(row.id,row.status),accentColor:safeAccent(settings.accentColor)||defaultSettings.accentColor,settings:{badgePreferences:normaliseBadgePreferences(settings.badgePreferences),profileTabs:normaliseProfileTabs(settings.profileTabs),profileTheme:PROFILE_THEMES_ENABLED?normaliseProfileTheme(settings.profileTheme):defaultProfileTheme,aboutMe:String(settings.aboutMe||''),accentColor:safeAccent(settings.accentColor)||defaultSettings.accentColor}}}
 if(!db.prepare('PRAGMA table_info(user_moderation)').all().some(c=>c.name==='restriction_expiries_json'))db.exec("ALTER TABLE user_moderation ADD COLUMN restriction_expiries_json TEXT NOT NULL DEFAULT '{}'");
 const moderationFor=userId=>effectiveModeration(db.prepare('SELECT * FROM user_moderation WHERE user_id=?').get(userId))
 setInterval(()=>expireRestrictions(db,notifyUsers),15000).unref();
@@ -766,7 +741,7 @@ installStaffAudit({app,db,currentUser});
 app.use('/api',(req,res,next)=>{const user=currentUser(req);if(!user||!['banned','suspended'].includes(moderationFor(user.id)?.status))return next();const allowed=(req.method==='GET'&&['/me','/account/standing','/account-switch'].includes(req.path))||(req.method==='POST'&&['/login','/logout','/account-switch/switch','/account-switch/remove'].includes(req.path))/* Appeals: their own support requests, and the bug board anyone can read. */||/^\/support\//i.test(req.path)||(req.method==='GET'&&/^\/bugs(?:\/|$)/i.test(req.path));if(allowed)return next();return res.status(403).json({error:'This account can only access its account status.'})});
 
 // Before every other direct message route, so a private chat can turn down what it does not support.
-const privateChats=installPrivateChats({app,db,requireUser,sessionHash:req=>tokenHash(req.cookies[cookieName]||''),notifyUsers,notifyDm,dmMembership,deletedDm,fileDir:communityUploadDir,hasMootedPlus,officialAccount,siteOrigin,onNotice:id=>emitMessageSound('dm',id),deleteMessage:message=>deleteDirectMessage(message)});
+const privateChats=installPrivateChats({app,db,requireUser,sessionHash:req=>tokenHash(req.cookies[cookieName]||''),notifyUsers,notifyDm,dmMembership,deletedDm,fileDir:communityUploadDir,officialAccount,siteOrigin,onNotice:id=>emitMessageSound('dm',id),deleteMessage:message=>deleteDirectMessage(message)});
 
 // Profiles of other people, server tags and mentions.
 const {knownUser,githubProfile}=registerPeople({
@@ -941,7 +916,7 @@ function storedMediaPath(directory,url){try{const relative=decodeURIComponent(St
 // Uploaded files: receiving, checking, storing and removing them.
 const {removeUnreferencedMedia,upload,purgeDiscardedUploads,communityBannerUpload,compressCommunityImage,communityIconUpload,communityMessageUpload,
  chatUploadError,expressionUpload,profileBannerSql,mediaReferenceColumns,trackDiscardedUpload}=installUploads({
- uploadDir,noteUploadDir,communityUploadDir,db,hasMootedPlus,videoRetention,storedMediaPath
+ uploadDir,noteUploadDir,communityUploadDir,db,videoRetention,storedMediaPath
 });
 
 // Making an account and signing in.
@@ -966,11 +941,6 @@ app.get('/api/friends/activity',requireUser,(req,res)=>{
  res.json({activities:[...groups.values()]});
 })
 
-// Your own Mooted Plus subscription.
-registerSubscription({
- db,app,subscriptionForUser,hasMootedPlus,plusSinceForUser,plusEntitlements,userBadges,publicUser,friendIds,communityPeerIds,notifyUsers,requireUser,
- later:{get addGiftTime(){return addGiftTime}}
-});
 
 installPresenceTimers(db);
 app.post('/api/me/voice-warning',requireUser,(req,res)=>{
@@ -985,7 +955,7 @@ app.post('/api/me/voice-warning',requireUser,(req,res)=>{
 
 // Your own account: profile, settings, password, two-factor and devices.
 registerAccount({
- db,app,production,siteOrigin,cookieName,normalize,tokenHash,defaultSettings,hasMootedPlus,plusEntitlements,invalidSetting,publicUser,base32Encode,
+ db,app,production,siteOrigin,cookieName,normalize,tokenHash,defaultSettings,invalidSetting,publicUser,base32Encode,
  sealTotp,totpStep,backupCodes,authFailures,accountNotice,confirmPassword,confirmIdentity,rememberDevice,tooManyCodes,checkSecondFactor,currentUser,
  socketClients,onMobile,friendIds,communityPeerIds,notifyUsers,notifyProfileUpdated,moderationFor,requireUser,usernameReservations,completeSignIn,
  later:{get botPresenceObserver(){return botPresenceObserver},get richPresence(){return richPresence}}
@@ -1053,13 +1023,13 @@ const ownedCommunity=(id,userId)=>db.prepare('SELECT * FROM communities WHERE id
 // Copying a server: templates and importing from Discord.
 const {channelMentionCount,communityTemplateSnapshot,createCommunityFromSnapshot,cleanAutomodSettings,communityNotificationDefaults,
  communityVerificationLevels,defaultNotificationLevel,validRoleEmoji,allowedMentionSql,channelUnreadCount}=installServerTemplates({
- db,uniquePublicId,inviteCode,defaultRolePermissions,app,normalize,plusEntitlements,notifyUsers,requireUser,denyRestricted,communitySummary,
+ db,uniquePublicId,inviteCode,defaultRolePermissions,app,normalize,notifyUsers,requireUser,denyRestricted,communitySummary,
  blockedCommunityName,auditCommunity
 });
 
 // The list of servers, reading them, Discovery and making a new one.
 const {inDiscovery,channelPosition,notifyChannelReads}=registerServerList({
- db,uniquePublicId,inviteCode,defaultRolePermissions,app,normalize,plusEntitlements,voiceRooms,notifyUsers,requireUser,denyRestricted,
+ db,uniquePublicId,inviteCode,defaultRolePermissions,app,normalize,voiceRooms,notifyUsers,requireUser,denyRestricted,
  communityMembership,communityPermissions,can,welcomeNewMember,communityIconUpload,compressCommunityImage,communityIdsForUser,communitySummary,
  denyPausedInvites,communityLiveCounts,blockedCommunityName,notifyCommunity,auditCommunity,channelMentionCount
 });
@@ -1072,13 +1042,13 @@ const {broadcastActivity,voiceRoomUserIds,activitySummary}=registerActivities({
 
 // Joining a server with an invite.
 registerJoining({
- db,app,normalize,plusEntitlements,currentUser,requireUser,communityMembership,can,welcomeNewMember,denyPermission,communitySummary,invitesPaused,
+ db,app,normalize,currentUser,requireUser,communityMembership,can,welcomeNewMember,denyPermission,communitySummary,invitesPaused,
  denyPausedInvites,communityLiveCounts,blockedCommunityName,notifyCommunity,auditCommunity
 });
 
 // Everything a member needs to open a server, and its audit log.
 registerServerDetails({
- db,defaultRolePermissions,app,defaultSettings,plusSinceForUser,userBadges,decorationsFor,profileBannerFor,profileLocalTimeFor,socketClients,onMobile,
+ db,defaultRolePermissions,app,defaultSettings,userBadges,decorationsFor,profileBannerFor,profileLocalTimeFor,socketClients,onMobile,
  voiceRooms,voiceActivities,stages,friendIds,profileVisibility,withoutLimitedDetails,smallCommunityPeerIds,requireUser,communityPermissions,
  categoryPermissions,communityRolePreviewPermissions,can,memberRank,denyPermission,communitySummary,channelMentionCount,activitySummary
 });
@@ -1090,13 +1060,13 @@ registerEvents({
 
 // Links that make a new server from a template.
 registerTemplateLinks({
- db,app,normalize,plusEntitlements,notifyUsers,requireUser,denyRestricted,can,denyPermission,communitySummary,auditCommunity,communityTemplateSnapshot,
+ db,app,normalize,notifyUsers,requireUser,denyRestricted,can,denyPermission,communitySummary,auditCommunity,communityTemplateSnapshot,
  createCommunityFromSnapshot
 });
 
 // Server settings, pictures, Discovery applications, leaving and handing over.
 registerServerSettings({
- communityUploadDir,db,app,normalize,plusEntitlements,currentCode,evictVoice,notifyUsers,requireUser,communityMembership,can,mayManageRole,
+ communityUploadDir,db,app,normalize,currentCode,evictVoice,notifyUsers,requireUser,communityMembership,can,mayManageRole,
  removeCommunityMember,denyPermission,storedMediaPath,purgeDiscardedUploads,communityIconUpload,communityBannerUpload,compressCommunityImage,
  offlineMembersLocked,communitySummary,blockedCommunityName,notifyCommunity,auditCommunity,disconnectCommunityVoice,ownedCommunity,cleanAutomodSettings,
  communityNotificationDefaults,communityVerificationLevels
@@ -1113,7 +1083,7 @@ const {forumChannel,forumPostJson,mayToggleChannelReaction}=registerChannels({
 });
 // Forum posts and replies.
 const {createForumPost,createForumReply}=registerForum({
- db,app,imageExpiryForUser,notifyUsers,requireUser,gifEmbedFromText,denyRestricted,communityMembership,can,memberActions,denyPermission,enforceAutomod,
+ db,app,imageExpiry,notifyUsers,requireUser,gifEmbedFromText,denyRestricted,communityMembership,can,memberActions,denyPermission,enforceAutomod,
  communityMessageUpload,chatUploadError,notifyCommunity,emitMessageSound,mayToggleChannelReaction,forumChannel,forumPostJson
 });
 
@@ -1161,7 +1131,7 @@ const {webhookUrl,webhookTarget,MAX_WEBHOOKS_PER_COMMUNITY,WEBHOOK_CHANNEL_KINDS
 
 // Messages in channels.
 const {channelViewerIds,deleteCommunityMessage,forwardIntoChannel,polls}=registerChannelMessages({
- db,app,imageExpiryForUser,messageLimitForUser,messageLengthError,currentUser,voiceModeration,stages,notifyVoiceRooms,notifyDm,dmMembership,deletedDm,
+ db,app,imageExpiry,messageLengthError,currentUser,voiceModeration,stages,notifyVoiceRooms,notifyDm,dmMembership,deletedDm,
  requireUser,safeKlipyUrl,gifEmbedFromText,denyRestricted,enforceMessageRateLimit,neutraliseEveryone,communityMembership,can,denyModeration2fa,
  memberActions,denyPermission,deniedMentionPermission,enforceAutomod,removeUnreferencedMedia,communityMessageUpload,chatUploadError,notifyCommunity,
  broadcastVoiceModeration,channelPosition,notifyChannelReads,voiceRoomUserIds,mayToggleChannelReaction,hydrateMessageEmojis,validateSentEmojis,
@@ -1175,16 +1145,15 @@ const {reports}=registerBlocking({
  later:{get profileBlog(){return profileBlog},get support(){return support}}
 });
 
-// Gift links.
-const {requireStaff,twitch,addGiftTime,richPresence,profileBlog,support,staffTools}=registerGifts({
- root,dataDir,db,app,production,authEmailEnabled,siteOrigin,cookieName,publicStatusOrigin,relayStatus,desktopReleaseDir,tokenHash,subscriptionForUser,
- hasMootedPlus,plusSinceForUser,userBadges,profileBannerFor,publicUser,totpKey,passkeys,accountNotice,confirmIdentity,currentUser,socketClients,
+// Staff notes and services.
+const {requireStaff,twitch,richPresence,profileBlog,support,staffTools}=registerStaffServices({
+ root,dataDir,db,app,production,authEmailEnabled,siteOrigin,cookieName,publicStatusOrigin,relayStatus,desktopReleaseDir,tokenHash, userBadges,profileBannerFor,publicUser,totpKey,passkeys,accountNotice,confirmIdentity,currentUser,socketClients,
  friendIds,communityPeerIds,notifyUsers,notifyDm,maySeeDetails,notifyProfileUpdated,moderationFor,officialAccount,retireAccount,requireUser,
  githubProfile,knownUser,denyRestricted,purgeDiscardedUploads,communityBannerUpload,compressCommunityImage,reports
 });
 // The staff dashboard.
 const {inboxRows,inboxChannels}=registerStaff({
- db,app,subscriptionForUser,hasMootedPlus,plusSinceForUser,plusEntitlements,isBotDeveloper,savedBadges,userBadges,profileBannerFor,socketClients,
+ db,app,isBotDeveloper,savedBadges,userBadges,profileBannerFor,socketClients,
  friendIds,communityPeerIds,notifyUsers,fullDmUser,moderationFor,requireUser,can,purgeDiscardedUploads,communitySummary,invitesPaused,notifyCommunity,
  auditCommunity,defaultNotificationLevel,allowedMentionSql,deleteCommunityMessage,reports,requireStaff,staffTools,
  later:{get deleteDirectMessage(){return deleteDirectMessage}}
@@ -1203,7 +1172,7 @@ registerDirectMessages({
 notifyDmCall=registerDmCalls(app,{db,requireUser,dmMembership,canSend:(id,userId)=>messageRequests.canSend(id,userId)&&!deletedDm(id)&&!personalNotes.is(id),calls:dmCalls,mayRing:(starterId,userId)=>{let allowed='everyone';try{allowed=JSON.parse(db.prepare('SELECT settings_json FROM users WHERE id=?').get(userId)?.settings_json||'{}').allowedCallers||'everyone'}catch{}return allowed==='everyone'||allowed==='friends'&&areFriends(starterId,userId)},participants:id=>[...(voiceRooms.get('dm:'+id)?.values()||[])].map(peer=>peer.participant),notifyUsers,dmMemberIds});
 // Messages in direct messages.
 const {deleteDirectMessage}=registerDirectMessageChat({
- db,app,imageExpiryForUser,messageLimitForUser,messageLengthError,dmCalls,notifyDm,dmMembership,requireUser,safeKlipyUrl,gifEmbedFromText,denyRestricted,
+ db,app,imageExpiry,messageLengthError,dmCalls,notifyDm,dmMembership,requireUser,safeKlipyUrl,gifEmbedFromText,denyRestricted,
  denyPermission,removeUnreferencedMedia,communityMessageUpload,chatUploadError,hydrateMessageEmojis,validateSentEmojis,forwardIntoChannel,
  messageRequests,privateChats
 });
@@ -1221,7 +1190,7 @@ app.get(['/roadmap','/changelog','/blog','/press','/partners'],(req,res)=>res.re
 registerDeveloperRoutes({app,db,requireUser,iconUpload:communityIconUpload,compressIcon:compressCommunityImage,onCreate:application=>botPlatform.createBot(application),onDelete:id=>{botPlatform.deleteApplication(id);oauthPlatform.revoke(id)},onChange:(id,before)=>botPlatform.syncApplication(id,before),onReplaced:url=>botPlatform.removeUnusedUpload(url)});
 const oauthPlatform=registerOAuthRoutes({app,db,requireUser,moderationFor,can,communityPermissions,notifyUsers,siteOrigin});
 const botPlatform=registerBotRoutes({member:{...memberActions,createForumPost,createForumReply},pollFor:polls.pollFor,voicePeers:()=>[...voicePeers.values()],webhooks:{url:webhookUrl,target:webhookTarget,max:MAX_WEBHOOKS_PER_COMMUNITY,kinds:WEBHOOK_CHANNEL_KINDS,user:webhookUser,limited:webhookLimited,picture:url=>url.startsWith(siteOrigin+'/')?url.slice(siteOrigin.length):'/api/image-proxy?url='+encodeURIComponent(url)},app,db,requireUser,can,communityPermissions,categoryPermissions,syncChannelWithCategory,keepChannelsSynced,mayManageRole,notifyCommunity,notifyUsers,notifyDm,dmMemberIds,emitMessageSound,usersBlocked,friendIds,defaultSettings,siteOrigin,uploadDir:communityUploadDir,uniquePublicId,enforceAutomod,deniedMentionPermission,moderationFor,iconUpload:communityIconUpload,compressIcon:compressCommunityImage,auditCommunity,memberRank,mayManageMember,disconnectChannel:channelId=>{for(const peer of [...voicePeers.values()])if(peer.channelId===channelId){peer.socket.send(JSON.stringify({type:'voice-force-state',action:'disconnect'}));leaveVoicePeer(peer.socket)}},disconnectVoice:(communityId,userId)=>{for(const socket of socketClients.get(userId)||[])if(socket.voicePeer?.communityId===communityId){socket.send(JSON.stringify({type:'voice-force-state',action:'disconnect'}));leaveVoicePeer(socket)}},isUserOnline:userId=>socketClients.has(userId)||Boolean(db.prepare('SELECT 1 FROM developer_bots WHERE user_id=? AND last_seen>? AND token_hash IS NOT NULL').get(userId,Date.now()-60000))});
-if(THEMES_ENABLED)registerThemeGallery({app,db,requireUser,requireStaff,hasPlus:hasMootedPlus,isStaff:hasStaffAccess,badName:name=>offensiveName(name)||blockedCommunityName(name)});
+if(THEMES_ENABLED)registerThemeGallery({app,db,requireUser,requireStaff,isStaff:hasStaffAccess,badName:name=>offensiveName(name)||blockedCommunityName(name)});
 registerAppDiscovery({app,db,requireUser,imageUpload:communityBannerUpload,compressImage:compressCommunityImage});
 registerBotVerification({app,db,requireUser,requireStaff,notify:id=>{const row=db.prepare('SELECT * FROM users WHERE id=?').get(id);notifyProfileUpdated(row)}});
 const botInactivity=installBotInactivity({db,siteOrigin,send:(userId,text)=>notifyDm(officialAccount.send(userId,text)),notify:id=>notifyProfileUpdated(db.prepare('SELECT * FROM users WHERE id=?').get(id))});
@@ -1246,7 +1215,6 @@ installAccountVerification({
   deleteAccount:retireAccount,
   deletionConflict:userId=>{
     if(db.prepare('SELECT 1 FROM communities WHERE owner_id=?').get(userId))return 'Transfer ownership of your servers before deleting your account.';
-    if(db.prepare("SELECT 1 FROM user_subscriptions WHERE user_id=? AND COALESCE(provider_subscription_id,'')<>''").get(userId))return 'Resolve your payment-provider subscription before deleting your account.';
     return null;
   },
 });

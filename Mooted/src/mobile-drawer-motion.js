@@ -10,7 +10,7 @@
 export const DRAWER_MOTION_CLASS = 'm3-drawer-motion';
 // Set while the moving content is a fullscreen view that hides the You bar, so the bar rides with the drawer.
 export const DRAWER_HIDES_YOU_CLASS = 'm3-drawer-hides-you';
-const CONTENT = ':scope>:is(.community-view,.dm-view,.notes-view,.friends-view,.discover-view,.mooted-forum,.voice-channel-view,.plus-reference,.mobile-you-page,.mobile-notifications-page,.mobile-navigation-toggle)';
+const CONTENT = ':scope>:is(.community-view,.dm-view,.notes-view,.friends-view,.discover-view,.mooted-forum,.voice-channel-view,.mobile-you-page,.mobile-notifications-page,.mobile-navigation-toggle)';
 const DRAWER = ':scope>:is(.server-rail,.dm-panel)';
 const PARALLAX = 0.28, EASE = 'cubic-bezier(.22,.9,.24,1)', MIN_MS = 160, MAX_MS = 320, FAILSAFE_MS = 700;
 

@@ -1,4 +1,5 @@
 // Your own account: profile, settings, password, two-factor and devices.
+import {LIMITS} from '../limits.js';
 import {THEMES_ENABLED,PROFILE_THEMES_ENABLED,PROFILE_DECORATIONS_ENABLED} from '../features.js';
 import {normaliseBadgePreferences} from '../badge-preferences.js';
 import {normaliseProfileTabs} from '../profile-tabs.js';
@@ -13,7 +14,7 @@ import QRCode from 'qrcode';
 import {registerPasskeys} from '../passkeys.js';
 
 export function registerAccount({
- db,app,production,siteOrigin,cookieName,normalize,tokenHash,defaultSettings,hasMootedPlus,plusEntitlements,invalidSetting,publicUser,base32Encode,
+ db,app,production,siteOrigin,cookieName,normalize,tokenHash,defaultSettings,invalidSetting,publicUser,base32Encode,
  sealTotp,totpStep,backupCodes,authFailures,accountNotice,confirmPassword,confirmIdentity,rememberDevice,tooManyCodes,checkSecondFactor,currentUser,
  socketClients,onMobile,friendIds,communityPeerIds,notifyUsers,notifyProfileUpdated,moderationFor,requireUser,usernameReservations,completeSignIn,later
 }){
@@ -33,7 +34,7 @@ export function registerAccount({
    if(req.body.profileTimeEnabled!==undefined)settings.profileTimeEnabled=Boolean(req.body.profileTimeEnabled)
    if(PROFILE_THEMES_ENABLED&&req.body.profileTheme!==undefined){if(!validProfileTheme(req.body.profileTheme))return res.status(400).json({error:'Choose a valid profile theme.'});settings.profileTheme=normaliseProfileTheme(req.body.profileTheme)}
    if(PROFILE_DECORATIONS_ENABLED&&req.body.decorations!==undefined){const saved=normaliseDecorations(settings.decorations),error=decorationsError(req.body.decorations);if(error)return res.status(400).json({error});settings.decorations=normaliseDecorations({...saved,...req.body.decorations})}
-   if(req.body.aboutMe!==undefined)settings.aboutMe=String(req.body.aboutMe).trim().slice(0,plusEntitlements(user.id).maxBioLength)
+   if(req.body.aboutMe!==undefined)settings.aboutMe=String(req.body.aboutMe).trim().slice(0,LIMITS.maxBioLength)
    if(req.body.accentColor!==undefined&&/^#[0-9a-f]{6}$/i.test(req.body.accentColor)&&req.body.accentColorMode!=='auto'){settings.accentColor=req.body.accentColor;settings.accentColorMode='manual'}
    if(displayName.length<2||displayName.length>32)return res.status(400).json({error:'Display name must be 2–32 characters.'})
    if(offensiveName(displayName))return res.status(400).json({error:offensiveNameMessage})
@@ -73,9 +74,6 @@ export function registerAccount({
    if(Object.hasOwn(req.body,'colourTheme'))req.body.colourTheme=cleanColourTheme(req.body.colourTheme);
    if(Object.hasOwn(req.body,'customColourThemes'))req.body.customColourThemes=req.body.customColourThemes.map(cleanColourTheme);
    if(Object.hasOwn(req.body,'profileTheme')&&!validProfileTheme(req.body.profileTheme))return res.status(400).json({error:'Choose a valid profile theme.'});
-   const oldThemes=JSON.parse(req.user.settings_json||'{}').customColourThemes||[];
-   const addsCustom=Array.isArray(req.body.customColourThemes)&&req.body.customColourThemes.some(theme=>!oldThemes.some(old=>JSON.stringify(old)===JSON.stringify(theme)));
-   if(!hasMootedPlus(req.user.id)&&(addsCustom||(req.body.colourTheme&&!matchingColourPreset(req.body.colourTheme))))return res.status(403).json({error:'Custom colour themes require Mooted Plus.'});
    if(req.body.colourTheme){const appearance=matchingColourPreset(req.body.colourTheme)?.appearance||req.body.colourTheme.appearance;if(appearance)db.prepare('UPDATE users SET theme=? WHERE id=?').run(appearance,req.user.id)}
    if(Object.hasOwn(req.body,'accentColor')&&req.body.accentColorMode!=='auto')req.body.accentColorMode='manual'
    if(req.body.accentColorMode==='auto')delete req.body.accentColor
@@ -90,7 +88,7 @@ export function registerAccount({
    const allowed=Object.keys(defaultSettings)
    // Store only values the user has actually set, so unset keys keep following defaultSettings.
    const current=JSON.parse(req.user.settings_json||'{}')
-   for(const key of allowed)if(Object.hasOwn(req.body,key))current[key]=key==='aboutMe'?String(req.body[key]).trim().slice(0,plusEntitlements(req.user.id).maxBioLength):key==='profileTheme'?normaliseProfileTheme(req.body[key]):key==='shortcuts'?Object.fromEntries(Object.entries(req.body[key])):req.body[key]
+   for(const key of allowed)if(Object.hasOwn(req.body,key))current[key]=key==='aboutMe'?String(req.body[key]).trim().slice(0,LIMITS.maxBioLength):key==='profileTheme'?normaliseProfileTheme(req.body[key]):key==='shortcuts'?Object.fromEntries(Object.entries(req.body[key])):req.body[key]
    db.prepare('UPDATE users SET settings_json=? WHERE id=?').run(JSON.stringify(current),req.user.id)
    if(req.body.showRecentGames===false)later.richPresence.forgetRecentGames(req.user.id)
    const updated=db.prepare('SELECT * FROM users WHERE id=?').get(req.user.id)

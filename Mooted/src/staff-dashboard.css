@@ -321,7 +321,6 @@
 .staff-panel :is(b,strong){color:var(--st-text)}
 .staff-panel a{color:var(--st-accent-text)}
 .staff-panel :is(article,.staff-direct-verification,.staff-gift-create,.staff-community-updates>form,.ms-staff>form,.desktop-release-live,.desktop-release-picked,.gift-period-group){margin:0 0 14px!important;padding:18px!important;border:1px solid var(--st-line)!important;border-radius:14px!important;background:var(--st-card)!important}
-.staff-panel .staff-gift-create article,.staff-panel .gift-group-links article{background:var(--st-raise)!important}
 .staff-panel :is(input:not([type=checkbox],[type=file]),:is(select,.mooted-select),textarea){width:100%;min-height:42px;height:auto;padding:9px 12px!important;border:1px solid var(--st-line)!important;border-radius:9px!important;background:var(--st-bg)!important;color:var(--st-text)!important;font-size:15px!important}
 .staff-panel :is(input,:is(select,.mooted-select),textarea):focus{border-color:var(--st-mark)!important}
 .staff-panel label{color:var(--st-soft)!important;font-size:14px!important;font-weight:600;letter-spacing:0!important}
@@ -351,12 +350,8 @@
 .staff-panel :is([role=alert],.server-dialog-error){color:var(--st-red-text)!important}
 .staff-panel .ms-staff>a{margin-bottom:16px}
 .staff-reach{margin:0 0 14px;color:var(--st-muted)}
-
-.staff-panel .gift-plan-grid article>span{display:block}
-.staff-panel .gift-plan-grid button{margin-top:14px!important}
 .staff-panel .verification-toolbar{margin-top:0}
 .staff-panel :is(form,.staff-gift-create)>p{margin:0 0 14px!important;font-size:14px!important}
-.staff-panel .gift-links-empty{padding:20px;border:0;text-align:center}
 
 /* Undo Mooted's general styles for footers and tick boxes */
 .staff-theme :is(.staff-report,.staff-dialog form,aside)>footer{width:auto;min-height:0;border-width:0;background:none}
@@ -441,7 +436,6 @@
  .staff-log summary{flex-wrap:wrap}
  .staff-log summary p{flex-basis:calc(100% - 40px)}
  .staff-log summary time{margin-left:28px}
- .staff-panel .gift-plan-grid{grid-template-columns:1fr}
 }
 
 /* The button in Mooted's settings that opens this dashboard */

@@ -24,17 +24,6 @@ export function installSchema({
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
   CREATE INDEX IF NOT EXISTS sessions_token_hash_idx ON sessions(token_hash);
-  CREATE TABLE IF NOT EXISTS user_subscriptions (
-    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-    plan TEXT NOT NULL DEFAULT 'plus',
-    status TEXT NOT NULL DEFAULT 'inactive',
-    billing_period TEXT NOT NULL DEFAULT 'monthly',
-    provider_customer_id TEXT NOT NULL DEFAULT '',
-    provider_subscription_id TEXT NOT NULL DEFAULT '',
-    started_at TEXT,
-    ends_at TEXT,
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  );
   CREATE TABLE IF NOT EXISTS friend_requests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     sender_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

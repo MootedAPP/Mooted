@@ -4,7 +4,6 @@
 .mooted-app[data-hide-gif-button] :is(.community-composer,.dm-composer) .composer-gif-button:not(.composer-sticker-button,.composer-timestamp-button),
 .mooted-app[data-hide-sticker-button] :is(.community-composer,.dm-composer) .composer-sticker-button,
 .mooted-app[data-hide-emoji-button] :is(.community-composer,.dm-composer) .composer-emoji-button,
-.mooted-app[data-hide-plus-button] .dm-nav-plus,
 .mooted-app[data-hide-favourites-button] .server-rail .favourites-rail-button,
 .mooted-app[data-hide-download-button] .server-rail .install-app-trigger{display:none!important}
 

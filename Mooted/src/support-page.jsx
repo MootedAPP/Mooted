@@ -50,7 +50,7 @@ const doors=[
  {category:'account',object:'account-security',title:'I can’t sign in',hint:'Passwords, codes and your email address',from:'#2d2690',to:'#7a70ff'},
  {category:'safety',object:'reporting',title:'Report something',hint:'A person, a server or something unsafe',from:'#8a1741',to:'#ff6a72'},
  {category:'technical',object:'technical',title:'Fix a problem',hint:'Messages, calls, notifications, the app',from:'#07544f',to:'#23b58f'},
- {category:'billing',object:'billing',title:'Plus and payments',hint:'Subscriptions, gifts and refunds',from:'#8a3712',to:'#ff9a4a'},
+ {category:'billing',object:'billing',title:'Donations',hint:'A donation you made on Ko-fi',from:'#8a3712',to:'#ff9a4a'},
  {category:'security',object:'moderation',title:'I’ve been hacked',hint:'Someone else is using your account',from:'#14347f',to:'#4b84ff'},
  {category:'appeal',object:'appeal',title:'Appeal a decision',hint:'Your account was limited',from:'#5a1f86',to:'#c665ee'},
 ];

@@ -34,9 +34,7 @@ export function ProfileBadge({src,label,note,onOpen}){
 // The badges someone shows, in their order: [id, picture, name, short line for its popup].
 export const profileBadgeList = (user,includeHidden=false) => {
  if(!Array.isArray(user?.badges)||!user.badges.length)return [];
- const since=user.plusSince||user.subscription?.startedAt;const validDate=since&&!Number.isNaN(new Date(since).getTime());
- const plusNote=validDate?'Subscriber since '+new Date(since).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Subscriber';
- const badges=[['staff','/staff-badge.svg','Mooted Staff','Part of the Mooted team'],['plus','/plus-badge.png','Mooted Plus',plusNote],['moderator','/moderator-badge.svg','Verified Moderator','Helps keep Mooted servers safe'],['bug-hunter-green','/bug-hunter-green.png','Bug Hunter','Finds bugs so we can fix them'],['bot-developer','/bot-developer-badge.svg','Verified Bot Developer','Made a verified bot']];
+ const badges=[['staff','/staff-badge.svg','Mooted Staff','Part of the Mooted team'],['moderator','/moderator-badge.svg','Verified Moderator','Helps keep Mooted servers safe'],['bug-hunter-green','/bug-hunter-green.png','Bug Hunter','Finds bugs so we can fix them'],['bot-developer','/bot-developer-badge.svg','Verified Bot Developer','Made a verified bot']];
  return orderedBadges(user.badges,user.settings?.badgePreferences,includeHidden).map(id=>badges.find(([badge])=>badge===id)).filter(Boolean);
 };
 

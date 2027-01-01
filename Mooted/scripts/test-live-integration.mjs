@@ -40,21 +40,11 @@ try{
   // Staff are named by public ID in MOOTED_PURPLE, so this account takes the ID the server was started with.
   const staffDb=new Database(path.join(fixture,'mooted.db'))
   try{staffDb.prepare("UPDATE users SET public_id='900000000001' WHERE username='morgan' COLLATE NOCASE").run()}finally{staffDb.close()}
-  const plusUser=(await (await api('/me',{cookie})).json()).user
-  const grantUrl=`/staff/users/${plusUser.id}/subscription`
-  assert.equal((await api(grantUrl,{cookie,method:'PATCH',body:{active:true}})).status,403)
-  assert.equal((await api(grantUrl,{cookie:staffCookie,method:'PATCH',body:{active:true,days:-1}})).status,400)
+  const liveUser=(await (await api('/me',{cookie})).json()).user
+  assert.equal(liveUser.entitlements,undefined);assert.equal(liveUser.subscription,undefined)
+  // The paid plan is gone: nothing about buying, gifting or managing it answers any more.
+  for(const [method,path,who] of [['GET','/me/subscription',cookie],['POST','/gifts/redeem',cookie],['GET','/gifts/inventory',cookie],['POST','/staff/gifts',staffCookie],['PATCH',`/staff/users/${liveUser.id}/subscription`,staffCookie],['POST',`/staff/users/${liveUser.id}/plus`,staffCookie],['POST','/webhooks/kofi',cookie]])assert.equal((await api(path,{cookie:who,method,...(method==='GET'?{}:{body:{}})})).status,404,path)
   assert.equal((await api('/me/banner',{cookie,method:'POST'})).status,400)
-  assert.equal((await api(grantUrl,{cookie:staffCookie,method:'PATCH',body:{active:true,days:30}})).status,200)
-  const plus=(await (await api('/me',{cookie})).json()).user
-  assert.ok(plus.badges.includes('plus'))
-  assert.equal(plus.entitlements.maxCommunities,20)
-  assert.equal(plus.entitlements.maxBioLength,300)
-  assert.equal(plus.entitlements.personalImageRetentionDays,14)
-  assert.equal(plus.entitlements.discoveryMemberRequirement,20)
-  assert.equal(plus.entitlements.maxMessageLength,4000)
-  assert.equal(plus.entitlements.mediaUploadMB,20)
-  assert.ok(new Date(plus.subscription.endsAt)>new Date())
   assert.equal((await api('/me',{cookie,method:'PATCH',body:{aboutMe:'x'.repeat(600)}})).status,200)
   assert.equal((await (await api('/me',{cookie})).json()).user.settings.aboutMe.length,300)
   const sharp=(await import('sharp')).default
@@ -62,60 +52,12 @@ try{
   const bannerResponse=await fetch(`http://127.0.0.1:${port}/api/me/banner`,{method:'POST',headers:{Cookie:cookie},body:form})
   assert.equal(bannerResponse.status,200)
   assert.ok((await bannerResponse.json()).user.bannerUrl.startsWith('/community-uploads/'))
-  assert.equal((await api(grantUrl,{cookie:staffCookie,method:'PATCH',body:{active:false}})).status,200)
-  const free=(await (await api('/me',{cookie})).json()).user
-  assert.equal(free.badges.includes('plus'),false)
-  assert.ok(free.bannerUrl,'Banners are free and stay when Plus ends')
-  assert.equal(free.entitlements.maxCommunities,10)
-  assert.equal(free.entitlements.maxMessageLength,1500)
-  assert.equal(free.entitlements.mediaUploadMB,5)
   assert.equal((await api('/settings',{cookie,method:'PATCH',body:{aboutMe:'x'.repeat(600)}})).status,200)
-  assert.equal((await (await api('/me',{cookie})).json()).user.settings.aboutMe.length,150)
-  assert.equal((await api(grantUrl,{cookie:staffCookie,method:'PATCH',body:{active:true}})).status,200)
-  assert.ok((await (await api('/me',{cookie})).json()).user.bannerUrl)
-  const testDb=new Database(path.join(fixture,'mooted.db'))
-  try{testDb.prepare("UPDATE user_subscriptions SET ends_at='2000-01-01T00:00:00.000Z' WHERE user_id=?").run(plusUser.id)}finally{testDb.close()}
-  const expired=(await (await api('/me',{cookie})).json()).user
-  assert.equal(expired.entitlements.active,false)
-  assert.equal(expired.badges.includes('plus'),false)
-  assert.ok(expired.bannerUrl,'Banners are free and stay when Plus expires')
-  assert.equal((await api('/me/banner',{cookie,method:'POST'})).status,400)
+  assert.equal((await (await api('/me',{cookie})).json()).user.settings.aboutMe.length,300)
   assert.equal((await api('/me/banner',{cookie,method:'DELETE'})).status,204)
-  assert.equal((await api(grantUrl,{cookie:staffCookie,method:'PATCH',body:{active:false}})).status,200)
-  console.log('Plus staff authorization, timed grants, badge, limits, banner upload, revocation, and profile validation passed.')
-  assert.equal((await api('/staff/gifts',{cookie,method:'POST',body:{period:'month'}})).status,403);
-  assert.equal((await api('/staff/gifts',{cookie:staffCookie,method:'POST',body:{period:'invalid'}})).status,400);
-  const monthGift=await api('/staff/gifts',{cookie:staffCookie,method:'POST',body:{period:'month'}});assert.equal(monthGift.status,201);const monthCode=(await monthGift.json()).gift;assert.match(monthCode.code,/^[A-Za-z0-9]{32}$/);const giftPreview=await api('/gifts/'+monthCode.code);assert.equal(giftPreview.status,200);assert.equal((await giftPreview.json()).redeemed,false);
-  assert.equal((await api('/gifts/redeem',{method:'POST',body:{code:monthCode.code}})).status,401);
-  assert.equal((await (await api('/gifts/'+monthCode.code)).json()).redeemed,false);
-  const attempts=await Promise.all([api('/gifts/redeem',{cookie:otherCookie,method:'POST',body:{code:monthCode.code}}),api('/gifts/redeem',{cookie:otherCookie,method:'POST',body:{code:monthCode.code}})]);assert.deepEqual(attempts.map(response=>response.status).sort(),[200,409]);
-  const monthEnd=(await (await api('/me',{cookie:otherCookie})).json()).user.subscription.endsAt;
-  const yearly=(await (await api('/staff/gifts',{cookie:staffCookie,method:'POST',body:{period:'year'}})).json()).gift;
-  const yearRedeemed=await api('/gifts/redeem',{cookie:otherCookie,method:'POST',body:{code:'[Gift](http://localhost/gift/'+yearly.code+')'}});assert.equal(yearRedeemed.status,200);const yearClaim=await yearRedeemed.json();assert.ok(new Date(yearClaim.endsAt)>new Date(monthEnd));
-  const persisted=(await (await api('/me',{cookie:otherCookie})).json()).user;assert.equal(persisted.subscription.endsAt,yearClaim.endsAt);assert.equal(persisted.subscription.status,'active');
-  assert.equal((await api('/staff/gifts/'+yearly.id,{cookie:staffCookie,method:'DELETE'})).status,409);
-  assert.equal((await api('/gifts/redeem',{cookie,method:'POST',body:{code:yearly.code}})).status,409);
-  const subscriptionPage=await api('/me/subscription',{cookie:otherCookie});assert.equal(subscriptionPage.status,200);const page=await subscriptionPage.json();assert.equal(page.credits.length,1);assert.equal(page.credits[0].period,'year');assert.equal(page.recurring,false);
-  assert.equal((await api('/me/subscription/cancel',{method:'POST'})).status,401);
-  assert.equal((await api('/me/subscription/cancel',{cookie:otherCookie,method:'POST'})).status,200);
-  const cancelled=(await (await api('/me/subscription',{cookie:otherCookie})).json());assert.equal(cancelled.subscription.cancelAtEnd,1);assert.equal(cancelled.subscription.endsAt,yearClaim.endsAt);assert.equal(cancelled.entitlements.active,true);assert.equal(cancelled.credits.length,1);
-  assert.equal((await (await api('/me/subscription',{cookie})).json()).credits.length,0);
-  assert.equal((await api('/me/subscription/resume',{method:'POST'})).status,401);
-  assert.equal((await api('/me/subscription/resume',{cookie:otherCookie,method:'POST'})).status,200);
-  const restored=(await (await api('/me/subscription',{cookie:otherCookie})).json());assert.equal(restored.subscription.cancelAtEnd,0);assert.equal(restored.subscription.endsAt,yearClaim.endsAt);assert.equal(restored.credits.length,1);
-  assert.equal((await api('/me/subscription/resume',{cookie:otherCookie,method:'POST'})).status,409);
-
-  const revoked=(await (await api('/staff/gifts',{cookie:staffCookie,method:'POST',body:{period:'month'}})).json()).gift;assert.equal((await api('/staff/gifts/'+revoked.id,{cookie:staffCookie,method:'DELETE'})).status,204);assert.equal((await api('/gifts/redeem',{cookie,method:'POST',body:{code:revoked.code}})).status,409);assert.equal((await api('/gifts/'+revoked.code)).status,404);assert.equal((await (await api('/gifts/'+monthCode.code)).json()).redeemed,true);
-  assert.equal((await api('/staff/gifts',{cookie})).status,403);const ownGifts=await api('/staff/gifts',{cookie:staffCookie});assert.equal((await ownGifts.json()).gifts.length,1);
-  assert.equal((await api('/staff/gifts/'+revoked.id+'/regenerate',{cookie,method:'POST'})).status,403);
-  assert.equal((await api('/staff/gifts/'+yearly.id+'/regenerate',{cookie:staffCookie,method:'POST'})).status,409);
-  const regenerated=await api('/staff/gifts/'+revoked.id+'/regenerate',{cookie:staffCookie,method:'POST'});assert.equal(regenerated.status,201);const replacement=(await regenerated.json()).gift;assert.notEqual(replacement.code,revoked.code);assert.equal(replacement.period,revoked.period);
-  assert.equal((await api('/gifts/'+revoked.code)).status,404);assert.equal((await api('/gifts/redeem',{cookie,method:'POST',body:{code:revoked.code}})).status,409);
-  assert.equal((await api('/gifts/'+replacement.code)).status,200);assert.equal((await api('/staff/gifts/'+revoked.id+'/regenerate',{cookie:staffCookie,method:'POST'})).status,409);
-  assert.equal((await (await api('/staff/gifts',{cookie:staffCookie})).json()).gifts.length,1);
-  assert.equal((await api('/staff/users/'+plusUser.id+'/badges',{cookie:staffCookie,method:'PATCH',body:{badges:['staff']}})).status,200);assert.equal((await api('/staff/gifts',{cookie,method:'POST',body:{period:'year'}})).status,403,'The staff badge is only a picture and gives no access');await api('/staff/users/'+plusUser.id+'/badges',{cookie:staffCookie,method:'PATCH',body:{badges:[]}});
+  assert.equal((await api('/staff/users/'+liveUser.id+'/badges',{cookie:staffCookie,method:'PATCH',body:{badges:['staff']}})).status,200);assert.equal((await api('/staff/users',{cookie})).status,403,'The staff badge is only a picture and gives no access');await api('/staff/users/'+liveUser.id+'/badges',{cookie:staffCookie,method:'PATCH',body:{badges:[]}});
   await new Promise(resolve=>setTimeout(resolve,350));
-  console.log('Staff month/year gifts, single-use redemption, membership extension, revocation and permission isolation passed.');
+  console.log('No paid plan, shared limits, banner upload and profile validation passed.');
 
   const connect=async cookie=>{
     const socket=new WebSocket(`ws://127.0.0.1:${port}/ws`,{headers:{Cookie:cookie}})
@@ -144,7 +86,7 @@ try{
   const otherUser=(await (await api('/me',{cookie:otherCookie})).json()).user
   const dmDb=new Database(path.join(fixture,'mooted.db'))
   // Friends, so the direct message is delivered straight away instead of waiting as a request.
-  try{dmDb.prepare('INSERT INTO friendships(user_one_id,user_two_id) VALUES(?,?)').run(...[plusUser.id,otherUser.id].sort((a,b)=>a-b));dmDb.prepare("INSERT INTO community_members(community_id,user_id,role) VALUES(?,?,'member')").run(communityId,otherUser.id);const everyone=dmDb.prepare("SELECT id FROM community_roles WHERE community_id=? AND name='@everyone'").get(communityId);dmDb.prepare('INSERT INTO community_member_roles(community_id,user_id,role_id) VALUES(?,?,?)').run(communityId,otherUser.id,everyone.id)}finally{dmDb.close()}
+  try{dmDb.prepare('INSERT INTO friendships(user_one_id,user_two_id) VALUES(?,?)').run(...[liveUser.id,otherUser.id].sort((a,b)=>a-b));dmDb.prepare("INSERT INTO community_members(community_id,user_id,role) VALUES(?,?,'member')").run(communityId,otherUser.id);const everyone=dmDb.prepare("SELECT id FROM community_roles WHERE community_id=? AND name='@everyone'").get(communityId);dmDb.prepare('INSERT INTO community_member_roles(community_id,user_id,role_id) VALUES(?,?,?)').run(communityId,otherUser.id,everyone.id)}finally{dmDb.close()}
   const dmResponse=await api('/dms',{cookie,method:'POST',body:{userId:otherUser.id}})
   assert.equal(dmResponse.status,201)
   const dmId=(await dmResponse.json()).id
@@ -202,7 +144,7 @@ try{
   const reactedReply=(await (await api(postUrl,{cookie})).json()).posts.find(item=>item.id===post.id).replies[0]
   assert.equal(reactedReply.reactions[0].count,1)
   assert.ok(reactedReply.reactions[0].reacted)
-  assert.equal(reactedReply.reactions[0].reactors[0].id,plusUser.id)
+  assert.equal(reactedReply.reactions[0].reactors[0].id,liveUser.id)
   assert.equal((await api(`/forum-posts/${post.id}/reactions`,{cookie,method:'PUT',body:{emoji:'🎉'}})).status,200)
   assert.equal((await api(`/forum-replies/${replyId}`,{cookie,method:'PATCH',body:{pinned:true}})).status,200)
   assert.ok((await (await api(postUrl,{cookie})).json()).posts.find(item=>item.id===post.id).replies[0].pinned)

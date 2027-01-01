@@ -272,10 +272,13 @@ export function eraseAccountData(db, user, directories, uniquePublicId, onErase,
     for (const table of accountIdTables) {
       if(existingTables.has(table))db.prepare(`DELETE FROM ${table} WHERE user_id=?`).run(user.id);
     }
-    db.prepare('DELETE FROM subscription_gift_credits WHERE user_id=? OR gift_id IN (SELECT id FROM plus_gifts WHERE creator_id=?)').run(user.id,user.id);
-    db.prepare('DELETE FROM plus_gifts WHERE creator_id=? OR (inventory_owner_id=? AND redeemed_by IS NULL)').run(user.id,user.id);
-    db.prepare('UPDATE plus_gifts SET redeemed_by=NULL,revoked_at=COALESCE(revoked_at,CURRENT_TIMESTAMP) WHERE redeemed_by=?').run(user.id);
-    db.prepare('UPDATE plus_gifts SET inventory_owner_id=NULL WHERE inventory_owner_id=?').run(user.id);
+    // Mooted used to have a paid plan with gift links. Older databases still hold its tables.
+    if(existingTables.has('subscription_gift_credits'))db.prepare('DELETE FROM subscription_gift_credits WHERE user_id=? OR gift_id IN (SELECT id FROM plus_gifts WHERE creator_id=?)').run(user.id,user.id);
+    if(existingTables.has('plus_gifts')){
+      db.prepare('DELETE FROM plus_gifts WHERE creator_id=? OR (inventory_owner_id=? AND redeemed_by IS NULL)').run(user.id,user.id);
+      db.prepare('UPDATE plus_gifts SET redeemed_by=NULL,revoked_at=COALESCE(revoked_at,CURRENT_TIMESTAMP) WHERE redeemed_by=?').run(user.id);
+      db.prepare('UPDATE plus_gifts SET inventory_owner_id=NULL WHERE inventory_owner_id=?').run(user.id);
+    }
     for(const table of ['verification_email_limits','pending_registrations']){
       if(existingTables.has(table))db.prepare(`DELETE FROM ${table} WHERE email=? COLLATE NOCASE`).run(user.email);
     }

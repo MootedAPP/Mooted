@@ -47,7 +47,6 @@ try{
  const register=async username=>{const response=await request('/api/register',{method:'POST',headers:{Origin:origin},body:{email:username+'@example.test',username,displayName:username,password:'Temporary-test-password-123!',birthday:'2000-01-01'}});assert.equal(response.status,202,await response.clone().text());assert.equal((await response.json()).requiresEmailVerification,true);const pendingCookie=response.headers.getSetCookie().find(value=>value.startsWith('mooted_registration=')).split(';')[0];assert.equal((await request('/api/me',{cookie:pendingCookie})).status,401);const emails=(await fs.readFile(mailLog,'utf8')).trim().split('\n').map(line=>JSON.parse(line));const code=emails.at(-1).text.match(/code is (\d{6})/)[1];const verified=await request('/api/register/verify',{method:'POST',cookie:pendingCookie,headers:{Origin:origin},body:{code}});assert.equal(verified.status,201,await verified.clone().text());const cookie=verified.headers.getSetCookie().find(value=>value.startsWith('mooted_session='));assert.match(cookie,/HttpOnly/i);assert.match(cookie,/Secure/i);assert.match(cookie,/SameSite=Lax/i);return {cookie:cookie.split(';')[0],user:(await verified.json()).user}};
  assert.equal((await request('/api/voice/config')).status,401);
  const alice=await register('releasealice'),bob=await register('releasebob');
- for(const account of [alice,bob]){assert.equal(account.user.entitlements.active,false,'New accounts start without Plus');assert.ok(!account.user.badges.includes('plus'));const response=await request('/api/me/subscription',{cookie:account.cookie});const data=await response.json();assert.notEqual(data.subscription.status,'active');assert.equal(data.recurring,false)}
  assert.ok((await (await request('/api/voice/config',{cookie:alice.cookie})).json()).iceServers.length);
  assert.equal((await request('/api/register',{method:'POST',headers:{Origin:'https://evil.example'},body:{}})).status,403,'Login/registration CSRF');
  assert.equal((await request('/api/me',{cookie:alice.cookie,method:'PATCH',headers:{Origin:'http://mooted.app'},body:{displayName:'Changed'}})).status,403,'Reject scheme downgrade');
@@ -213,6 +212,8 @@ try{
  assert.equal(clear.status,200);
  assert.equal((await dmPeer()).deleted,undefined,'Clearing a ban restores the profile');
  db.prepare("INSERT INTO account_violations(user_id,action,reason) VALUES(?,'warning','QA')").run(bob.user.id);
+ // Older databases still have the tables of the paid plan that was removed; deleting an account has to clear them too.
+ db.exec('CREATE TABLE plus_gifts(id INTEGER PRIMARY KEY,code TEXT,creator_id INTEGER NOT NULL REFERENCES users(id),period TEXT,redeemed_by INTEGER REFERENCES users(id),redeemed_at TEXT,revoked_at TEXT,inventory_owner_id INTEGER REFERENCES users(id));CREATE TABLE subscription_gift_credits(gift_id INTEGER PRIMARY KEY REFERENCES plus_gifts(id),user_id INTEGER NOT NULL REFERENCES users(id));CREATE TABLE user_subscriptions(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,status TEXT)');
  db.prepare("INSERT INTO plus_gifts(code,creator_id,period,redeemed_by,inventory_owner_id) VALUES('deletion-qa',?,'month',?,?)").run(bob.user.id,alice.user.id,bob.user.id);
  const exportPath='/api/me/data.pdf';
  // The export needs the password again and is requested with POST; the old GET link is refused.

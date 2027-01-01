@@ -1,7 +1,7 @@
 // A text channel: its messages, composer, search and member list.
 import React from 'react';
 import {createPortal} from 'react-dom';
-import {Slash, AtSign, ChevronDown, Hash, X, Users, MessageCircle, Search, Eye, Plus, MoreHorizontal, Crown, Pin, Forward, Clock3} from 'lucide-react';
+import {Slash, AtSign, ChevronDown, Hash, X, Users, MessageCircle, Search, Eye, Plus, MoreHorizontal, Pin, Forward, Clock3} from 'lucide-react';
 import {CommunityMembersPage} from '../lazy-parts.jsx';
 import {formatNumber} from '../numbers.js';
 import {matchCommandDraft} from '../command-structure.js';
@@ -49,8 +49,8 @@ import {useSheetDrag} from '../use-sheet-drag.js';
 import {TimestampButton, TimestampMenuItem} from '../timestamp-editor.jsx';
 import {VoiceMessageMenuItem, VoiceMessageRecorder, uploadVoiceMessage, useVoiceMessageShortcut} from '../voice-message.jsx';
 import {attachmentLabel} from '../voice-message-format.js';
-import {ComposerLengthCounter, messageLengthToast} from '../plus-ui.jsx';
-import {messageLimitFor} from '../plus-perks.js';
+import {ComposerLengthCounter, messageLengthToast} from '../composer-limits.jsx';
+import {LIMITS} from '../limits.js';
 import {useLiveEffect} from '../live-updates.js';
 import {groupCommunityMembers} from '../member-groups.js';
 import {MemberRows, GrowingGroups} from '../member-rows.jsx';
@@ -820,7 +820,7 @@ export function CommunityView({
     submittedDraft.current=draft;
     const commandMatch=content.match(/^\/([a-z][a-z0-9_-]*)(?:\s+([\s\S]*))?$/);
     const command=commandMatch&&applicationCommands.find(item=>item.name===commandMatch[1]&&(!selectedCommandApp||item.applicationId===selectedCommandApp))||commandMatch&&applicationCommands.find(item=>item.name===commandMatch[1]);
-    if(!command&&content.length>messageLimitFor(user)){submittedDraft.current=null;messageLengthToast(messageLimitFor(user));return;}
+    if(!command&&content.length>LIMITS.maxMessageLength){submittedDraft.current=null;messageLengthToast(LIMITS.maxMessageLength);return;}
     if(!command){
       const entry={key:clientId(),channelId:channel.id,content,reply:replyingTo,replyPing,createdAt:new Date().toISOString(),state:'sending'};
       stickMessagesToBottom.current=true;
@@ -990,7 +990,7 @@ export function CommunityView({
   };
   const stageImage = (file) => {
     if (!file) return;
-    const mediaError=chatMediaError(file,user);
+    const mediaError=chatMediaError(file);
     if(mediaError){window.dispatchEvent(new CustomEvent("mooted-toast",{detail:{title:"Can't attach this file",message:mediaError,tone:"warning"}}));if(imageInput.current)imageInput.current.value="";return;}
 
     setPendingImage(current=>appendAttachment(current,file));
@@ -999,7 +999,7 @@ export function CommunityView({
   };
   const uploadImage = async (file, filename = file?.name) => {
     if (!file || !channel) return;
-    const mediaError=chatMediaError(file,user);
+    const mediaError=chatMediaError(file);
     if(mediaError){window.dispatchEvent(new CustomEvent("mooted-toast",{detail:{title:"Can't attach this file",message:mediaError,tone:"warning"}}));if(imageInput.current)imageInput.current.value="";return;}
     setUploading(true);
     const draft = draftStore.read(), body = new FormData();
@@ -1614,7 +1614,7 @@ export function CommunityView({
               onEscape={()=>{if(!replyingTo)return false;setReplyingTo(null);return true}}
               onSubstitute={command=>substituteLastMessage('community:/api/community-messages',command)}
             />
-            {!activeSlashCommand && <ComposerLengthCounter value={draft} limit={messageLimitFor(user)} />}
+            {!activeSlashCommand && <ComposerLengthCounter value={draft} limit={LIMITS.maxMessageLength} />}
             {mentionOptions.length > 0 && (
               <div className="community-mention-picker">
                 {mentionOptions.map((option, index) => (
@@ -1705,14 +1705,6 @@ export function CommunityView({
                     Create poll
                   </button>
                 )}
-                <button
-                  type="button"
-                  disabled
-                  title="Gifts are not available yet"
-                >
-                  <Crown />
-                  Send a gift
-                </button>
               </div>
             )}
           </form>

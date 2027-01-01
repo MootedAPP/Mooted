@@ -35,8 +35,8 @@ import {isSticker} from '../stickers.js';
 import {MessageActionMenu, QuickReactions} from '../message-action-menu.jsx';
 import {ReactionSheet, useInstantReactions} from '../reactions.jsx';
 import {attachmentLabel} from '../voice-message-format.js';
-import {AttachmentExpired} from '../plus-ui.jsx';
-import {messageLimitFor} from '../plus-perks.js';
+import {AttachmentExpired} from '../composer-limits.jsx';
+import {LIMITS} from '../limits.js';
 import {loadGifFavourites, subscribeGifFavourites, setGifFavouriteLocally, isGifFavourite} from '../gif-favourites.js';
 import LinkPreviews from '../link-preview.jsx';
 import {MessageComponents, ThinkingIndicator, UsedCommand} from '../bot-interactions.jsx';
@@ -452,7 +452,7 @@ function CommunityMessageContent({
           </header>
         )}
         {editing ? (
-          <MessageEditor onMove={moveEdit} className="community-message-edit" emojis={customEmojis} members={members} channels={channels} roles={roles} massMentions={Boolean(permissions?.mentionEveryone)} maxLength={messageLimitFor(user)} value={content} original={message.content||""} onChange={setContent} onCancel={()=>{setContent(message.content||"");setEditing(false)}} onSave={async value=>{await saveMessageEdit(`${apiBase}/${message.id}`,value);await reload();setEditing(false)}}/>
+          <MessageEditor onMove={moveEdit} className="community-message-edit" emojis={customEmojis} members={members} channels={channels} roles={roles} massMentions={Boolean(permissions?.mentionEveryone)} maxLength={LIMITS.maxMessageLength} value={content} original={message.content||""} onChange={setContent} onCancel={()=>{setContent(message.content||"");setEditing(false)}} onSave={async value=>{await saveMessageEdit(`${apiBase}/${message.id}`,value);await reload();setEditing(false)}}/>
         ) : (
           <>
             {message.system?.type === "thinking" && !message.content && <ThinkingIndicator name={message.displayName} />}

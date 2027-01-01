@@ -52,7 +52,6 @@ export const StaffPage=lazyPart(()=>import('./app/staff-page.jsx'),'StaffPage');
 export const DeveloperPortal=lazyPart(developer,'DeveloperPortal');
 export const OAuthConnections=lazyPart(()=>import('./developer-oauth.jsx'),'OAuthConnections');
 export const WebhookSender=lazyPart(()=>import('./webhook-sender.jsx'),'WebhookSender');
-export const PlusPage=lazyPart(()=>import('./plus-page.jsx'),'PlusPage');
 export const CompanyPage=lazyPart(pages,'CompanyPage');
 export const DonationsPage=lazyPart(pages,'DonationsPage');
 export const HelpPage=lazyPart(pages,'HelpPage');
@@ -72,7 +71,6 @@ export const WebsitePage=lazyPart(website,'WebsitePage');
 export const InvitePage=lazyPart(()=>import('./invite-page.jsx'),'InvitePage');
 export const DownloadPage=lazyPart(()=>import('./download-page.jsx'),'DownloadPage');
 export const SharedThemePage=lazyPart(()=>import('./shared-theme-page.jsx'),'SharedThemePage');
-export const GiftClaimPage=lazyPart(()=>import('./gift-embed.jsx'),'GiftClaimPage');
 export const CommunityTemplatePage=lazyPart(()=>import('./app/template-page.jsx'),'CommunityTemplatePage');
 export const ReportDialog=lazyPart(()=>import('./report-dialog.jsx'),'ReportDialog',null);
 // Asks for the part this address needs while the page is still starting.

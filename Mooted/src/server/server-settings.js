@@ -1,8 +1,11 @@
 // Server settings, pictures, Discovery applications, leaving and handing over.
 import fs from 'node:fs';
 
+// What a server needs before it can ask to be in Discovery.
+const DISCOVERY_MEMBERS=20,DISCOVERY_AGE_DAYS=7;
+
 export function registerServerSettings({
- communityUploadDir,db,app,normalize,plusEntitlements,currentCode,evictVoice,notifyUsers,requireUser,communityMembership,can,mayManageRole,
+ communityUploadDir,db,app,normalize,currentCode,evictVoice,notifyUsers,requireUser,communityMembership,can,mayManageRole,
  removeCommunityMember,denyPermission,storedMediaPath,purgeDiscardedUploads,communityIconUpload,communityBannerUpload,compressCommunityImage,
  offlineMembersLocked,communitySummary,blockedCommunityName,notifyCommunity,auditCommunity,disconnectCommunityVoice,ownedCommunity,cleanAutomodSettings,
  communityNotificationDefaults,communityVerificationLevels
@@ -56,8 +59,8 @@ export function registerServerSettings({
 
  const discoveryEligibility=community=>{
    const memberCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE community_id=?').get(community.id).count
-   const entitlements=plusEntitlements(community.owner_id),settings=JSON.parse(community.settings_json||'{}'),ageReady=Date.now()-new Date(`${community.created_at}Z`).getTime()>=entitlements.discoveryAgeRequirementDays*24*60*60*1000
-   return {memberCount,memberRequirement:entitlements.discoveryMemberRequirement,memberReady:memberCount>=entitlements.discoveryMemberRequirement,ageRequirementDays:entitlements.discoveryAgeRequirementDays,ageReady,twoFactorReady:Boolean(settings.requireModerator2fa),safeEnvironment:true,contentReady:!blockedCommunityName(community.name),plus:Boolean(entitlements.active)}
+   const settings=JSON.parse(community.settings_json||'{}'),ageReady=Date.now()-new Date(`${community.created_at}Z`).getTime()>=DISCOVERY_AGE_DAYS*24*60*60*1000
+   return {memberCount,memberRequirement:DISCOVERY_MEMBERS,memberReady:memberCount>=DISCOVERY_MEMBERS,ageRequirementDays:DISCOVERY_AGE_DAYS,ageReady,twoFactorReady:Boolean(settings.requireModerator2fa),safeEnvironment:true,contentReady:!blockedCommunityName(community.name)}
  }
 
  app.get('/api/communities/:id/discovery-application',requireUser,(req,res)=>{

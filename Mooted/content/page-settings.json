@@ -20,6 +20,10 @@
       [
         "Donate",
         "/donate"
+      ],
+      [
+        "Funding Policy",
+        "/funding"
       ]
     ],
     "icon": "company",
@@ -43,6 +47,10 @@
       "contact"
     ],
     "links": [
+      [
+        "Funding Policy",
+        "/funding"
+      ],
       [
         "About Mooted",
         "/about"
@@ -113,7 +121,7 @@
   "guidelines": {
     "tag": "COMMUNITY GUIDELINES",
     "legal": true,
-    "updated": "8 November 2026",
+    "updated": "1 January 2027",
     "plain": "These guidelines are written in everyday language so they’re easy to follow. They form part of our [Terms of Service](/terms), so breaking them can lead to action on your account.",
     "actions": [
       [
@@ -174,7 +182,7 @@
   "privacy": {
     "tag": "PRIVACY POLICY",
     "legal": true,
-    "updated": "30 December 2026",
+    "updated": "1 January 2027",
     "plain": "We’ve written this policy in plain English so you can understand what happens to your information. It explains your rights under data protection law, but it doesn’t change them.",
     "icon": "privacy",
     "accent": "#8da8ff",
@@ -211,7 +219,7 @@
   "security": {
     "tag": "SECURITY",
     "legal": true,
-    "updated": "8 November 2026",
+    "updated": "1 January 2027",
     "plain": "This page explains, in plain English, how we protect Mooted and how to report a security problem to us. It isn’t a guarantee that Mooted is free of vulnerabilities.",
     "actions": [
       [
@@ -241,7 +249,7 @@
   "terms": {
     "tag": "TERMS OF SERVICE",
     "legal": true,
-    "updated": "29 December 2026",
+    "updated": "1 January 2027",
     "plain": "We’ve written these terms in plain English. They’re still a legal agreement between you and Mooted, so please read them. Nothing here takes away rights you have by law.",
     "icon": "terms",
     "accent": "#b49cff",
@@ -273,6 +281,42 @@
       [
         "Security",
         "/security"
+      ]
+    ]
+  },
+  "funding": {
+    "tag": "FUNDING POLICY",
+    "legal": true,
+    "updated": "1 January 2027",
+    "plain": "This page explains, in plain English, how Mooted is paid for. It sits alongside our [Terms of Service](/terms) and [Privacy Policy](/privacy), and doesn’t change your rights under them.",
+    "icon": "heart",
+    "accent": "#ff7997",
+    "accentRgb": "255,121,151",
+    "actions": [
+      [
+        "Support Mooted",
+        "/donate"
+      ],
+      [
+        "Print this policy",
+        "print"
+      ]
+    ],
+    "contacts": [
+      "contact"
+    ],
+    "links": [
+      [
+        "Donate",
+        "/donate"
+      ],
+      [
+        "About Mooted",
+        "/about"
+      ],
+      [
+        "Terms of Service",
+        "/terms"
       ]
     ]
   }

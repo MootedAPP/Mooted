@@ -9,10 +9,10 @@ import './theme-explore.css';
 
 const views=[['popular','Popular'],['new','New'],['dark','Dark'],['light','Light'],['mine','Yours']];
 /** Explore → Themes: colour themes that members published for everyone. */
-export function ThemeGallery({user,onUser,onOpenPlus}){
+export function ThemeGallery({user,onUser}){
  const [show,setShow]=React.useState('popular'),[query,setQuery]=React.useState(''),[search,setSearch]=React.useState(''),[version,setVersion]=React.useState(0);
  const [list,setList]=React.useState({themes:[],hasMore:false,staff:false}),[loading,setLoading]=React.useState(true),[error,setError]=React.useState(''),[busy,setBusy]=React.useState(null),[publishing,setPublishing]=React.useState(false);
- const plus=Boolean(user.entitlements?.active),current=user.settings?.colourTheme?.id,latest=React.useRef(0);
+ const current=user.settings?.colourTheme?.id,latest=React.useRef(0);
  React.useEffect(()=>{const timer=setTimeout(()=>setSearch(query.trim()),250);return()=>clearTimeout(timer)},[query]);
  React.useEffect(()=>{
   const abort=new AbortController();latest.current++;setLoading(true);setError('');
@@ -25,7 +25,6 @@ export function ThemeGallery({user,onUser,onOpenPlus}){
   try{const next=await loadGallery({show,q:search,offset:list.themes.length});if(request===latest.current)setList(now=>({...next,themes:[...now.themes,...next.themes.filter(item=>!now.themes.some(old=>old.id===item.id))]}))}catch(reason){fail(reason)}finally{setBusy(null)}
  };
  const use=async item=>{
-  if(!plus)return onOpenPlus?.();
   setBusy(item.id);
   try{onUser(await saveExploreTheme(item,user));setList(now=>({...now,themes:now.themes.map(old=>old.id===item.id&&!item.mine&&!savedThemesOf(user).some(theme=>theme.id===exploreThemeId(item.id))?{...old,uses:old.uses+1}:old)}));themeToast('Theme on',`${item.theme.name} is saved with your themes.`)}
   catch(reason){fail(reason)}finally{setBusy(null)}
@@ -36,7 +35,7 @@ export function ThemeGallery({user,onUser,onOpenPlus}){
   try{await unpublishTheme(item.id,!item.mine);setList(now=>({...now,themes:now.themes.filter(old=>old.id!==item.id)}))}catch(reason){fail(reason)}finally{setBusy(null)}
  };
  const report=item=>window.dispatchEvent(new CustomEvent('mooted-report-target',{detail:{title:'Report theme',targetName:item.author.displayName,targetContent:item.theme.name,reportedUserId:item.author.id,themeId:item.id}}));
- const publish=()=>plus?setPublishing(true):onOpenPlus?.();
+ const publish=()=>setPublishing(true);
  return <section className="discover-view theme-gallery" aria-label="Themes">
   <header className="discover-header">
    <DiscoveryPhoneHead/>

@@ -31,10 +31,7 @@ try{
  const db=new Database(path.join(data,'mooted.db'));db.pragma('busy_timeout = 5000');
  const makeStaff=c=>db.prepare(`UPDATE users SET public_id=CAST(900000000000+id AS TEXT) WHERE id=?`).run(c.user.id);
 
- // registration no longer grants permanent Plus.
- {const fresh=await register('fresh');const sub=await fresh.req('/api/me/subscription');assert.equal(sub.status,200);assert.notEqual(sub.json.subscription?.status??sub.json.status,'active','new accounts start without Plus');assert.equal(db.prepare("SELECT COUNT(*) AS n FROM user_subscriptions WHERE user_id=? AND status='active'").get(fresh.user.id).n,0);console.log('L2 no automatic Plus passes.')}
-
- // ordinary staff cannot change staff grants, take over accounts or mint unlimited Plus.
+ // Ordinary staff cannot change staff grants or take over accounts.
  {
   const admin=await register('admin'),rogue=await register('rogue'),colleague=await register('colleague'),sock=await register('sock'),victim=await register('victim');
   db.prepare('UPDATE users SET public_id=? WHERE id=?').run(adminId,admin.user.id);makeStaff(rogue);makeStaff(colleague);
@@ -76,16 +73,6 @@ try{
   assert.equal((await reset(admin,victim,{newPassword:'Admin-chosen-password-1'})).status,204,'administrators can still set a password');
   assert.equal(await login(victim.email,'Admin-chosen-password-1'),200);
   assert.equal((await admin.req(`/api/staff/users/${colleague.user.id}/sessions`,{method:'DELETE'})).status,204,'administrators act on staff');
-  // Plus: no self-grants, capped minting, minimised responses.
-  for(const [method,suffix,body] of [['POST','/plus',{action:'month'}],['PATCH','/subscription',{active:true}],['POST','/gifts',{period:'month',quantity:1}]])assert.equal((await rogue.req(`/api/staff/users/${rogue.user.id}${suffix}`,{method,body})).status,403,'self '+suffix);
-  const own=await rogue.req('/api/staff/gifts',{method:'POST',body:{period:'year'}});assert.equal(own.status,201);
-  assert.equal((await rogue.req('/api/gifts/redeem',{method:'POST',body:{code:own.json.gift.code}})).status,409,'staff cannot redeem their own gift');
-  assert.equal((await rogue.req(`/api/staff/users/${sock.user.id}/gifts`,{method:'POST',body:{period:'month',quantity:19}})).status,201);
-  assert.equal((await rogue.req(`/api/staff/users/${sock.user.id}/gifts`,{method:'POST',body:{period:'month',quantity:1}})).status,429,'daily gift cap');
-  assert.equal((await rogue.req('/api/staff/gifts',{method:'POST',body:{period:'month'}})).status,429);
-  assert.equal((await admin.req(`/api/staff/users/${sock.user.id}/gifts`,{method:'POST',body:{period:'month',quantity:20}})).status,201,'administrators are not capped');
-  assert.equal((await sock.req('/api/gifts/redeem',{method:'POST',body:{code:own.json.gift.code}})).status,200,'someone else redeems the staff gift');
-  for(const [method,suffix,body] of [['PATCH','/subscription',{active:true,days:30}],['POST','/plus',{action:'remove'}]]){const r=await rogue.req(`/api/staff/users/${victim.user.id}${suffix}`,{method,body});assert.equal(r.status,200);assert.equal(r.json.user.email,undefined,'no private account fields');assert.equal(r.json.user.twoFactorEnabled,undefined);assert.ok(r.json.subscription)}
   console.log('M3/L33 staff restrictions pass.');
  }
 

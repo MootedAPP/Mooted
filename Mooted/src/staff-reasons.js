@@ -3,9 +3,6 @@ const rules=['Spam or unwanted messages','Harassment or bullying','Hate speech',
 export const staffReasons={
  rules:[...rules,'Trying to get around a ban'],
  lift:['Appeal accepted','Done by mistake','Issue sorted out'],
- gift:['Giveaway or event prize','Thank you for helping','Making up for a problem','Support request'],
- plusEnd:['They asked for it','Given by mistake','Gift was misused'],
- plusBack:['They asked for it','Cancelled by mistake'],
  profile:['Offensive or hateful','Impersonation','Spam or advertising','Private information','They asked for it'],
  remove:[...rules,'Under the age limit','They asked for it']
 };

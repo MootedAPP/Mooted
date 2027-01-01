@@ -107,6 +107,10 @@
         [
           "Security",
           "/security"
+        ],
+        [
+          "Funding",
+          "/funding"
         ]
       ]
     ],

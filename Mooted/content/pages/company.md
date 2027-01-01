@@ -26,9 +26,14 @@ Button: Read the getting started guide | /getting-started
 
 ## How Mooted is funded
 
-Mooted doesn’t run adverts. Mooted Plus is an optional membership with extra features, sold a month at a time through Ko-fi. You can also support Mooted with an optional donation through Ko-fi.
+Mooted has no investors and isn’t run to make a profit. Nobody is paid from it, and there are no adverts, paid plans or data sales. Every feature is free for everyone.
 
-Button: Read about donations | /donate
+Running it still costs money, mostly for the server, the domain and sending emails. We rely on optional donations to help pay for that. Every donation goes back into Mooted.
+
+Having no investors means nobody can push us to add adverts, sell your data or put features behind a payment.
+
+Button: Read our Funding Policy | /funding
+Button: Support Mooted | /donate
 
 ## Get in touch
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import {createPortal} from 'react-dom';
-import {Inbox,ArrowLeft,ArrowRight,CircleHelp,Compass,Download,Layers,MoreHorizontal,Pin,PinOff,Plus,Search,Sparkles,Users,X} from 'lucide-react';
+import {Inbox,ArrowLeft,ArrowRight,CircleHelp,Compass,Download,Layers,MoreHorizontal,Pin,PinOff,Plus,Search,Users,X} from 'lucide-react';
 import './desktop-chat-tabs.css';
 import './desktop-tabs.css';
 import {ChannelIcon} from './channel-icon.jsx';
@@ -97,7 +97,7 @@ export function DesktopChatTabs({user,userId,current,communities,conversations,o
 function EntryFace({entry,community}){
  const image=entry.kind==='community'?community?community.iconUrl:entry.icon:entry.icon;
  if(image)return <img className="ctab-face" src={image} alt="" draggable={false}/>;
- if(entry.kind==='page')return <span className="ctab-face plain" aria-hidden="true">{entry.page==='discover'?<Compass/>:entry.page==='plus'?<Sparkles/>:entry.page==='requests'?<Inbox/>:<Users/>}</span>;
+ if(entry.kind==='page')return <span className="ctab-face plain" aria-hidden="true">{entry.page==='discover'?<Compass/>:entry.page==='requests'?<Inbox/>:<Users/>}</span>;
  return <span className="ctab-face" aria-hidden="true">{(community?.name||entry.subtitle||entry.label||'?').slice(0,entry.kind==='dm'?1:2).toUpperCase()}</span>;
 }
 

@@ -1,8 +1,9 @@
 // Links that make a new server from a template.
+import {LIMITS,serverLimitError} from '../limits.js';
 import crypto from 'node:crypto';
 
 export function registerTemplateLinks({
- db,app,normalize,plusEntitlements,notifyUsers,requireUser,denyRestricted,can,denyPermission,communitySummary,auditCommunity,communityTemplateSnapshot,
+ db,app,normalize,notifyUsers,requireUser,denyRestricted,can,denyPermission,communitySummary,auditCommunity,communityTemplateSnapshot,
  createCommunityFromSnapshot
 }){
  app.get('/api/communities/:id/templates',requireUser,(req,res)=>{
@@ -38,7 +39,7 @@ export function registerTemplateLinks({
    res.json({template:{...template,channels}})
  })
  app.post('/api/community-templates/:code/use',requireUser,(req,res)=>{
-   if(denyRestricted(req,res,'communities'))return;const template=db.prepare('SELECT * FROM community_templates WHERE code=?').get(String(req.params.code));if(!template)return res.status(404).json({error:'Template not found.'});const entitlements=plusEntitlements(req.user.id),count=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count;if(count>=entitlements.maxCommunities)return res.status(403).json({error:`You can be in up to ${entitlements.maxCommunities} servers${entitlements.active?'':' on Free (20 with Mooted Plus)'}. Leave a server to join or create another.`,code:'SERVER_LIMIT',limit:entitlements.maxCommunities})
+   if(denyRestricted(req,res,'communities'))return;const template=db.prepare('SELECT * FROM community_templates WHERE code=?').get(String(req.params.code));if(!template)return res.status(404).json({error:'Template not found.'});const count=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count;if(count>=LIMITS.maxCommunities)return res.status(403).json(serverLimitError)
    let created;try{created=createCommunityFromSnapshot(JSON.parse(template.snapshot_json||'{}'),req.user.id,req.body.name)}catch(error){return res.status(400).json({error:error.message||'Could not use this template.'})}db.prepare('UPDATE community_templates SET usage_count=usage_count+1 WHERE id=?').run(template.id);auditCommunity(created.id,req.user.id,'COMMUNITY_CREATE',created.name,`Created from template ${template.code}`);notifyUsers([req.user.id],{type:'communities-updated'});res.status(201).json({community:communitySummary(created,req.user.id)})
  })
 }

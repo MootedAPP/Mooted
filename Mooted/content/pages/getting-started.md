@@ -18,11 +18,11 @@ Open Settings from the account bar at the bottom of the app and choose Profile. 
 
 Go to the Friends area and add people by their username. Once they accept, you can send them a direct message, or start a group chat with up to 15 people. You can share images, videos, PDFs, GIFs and emoji, and format messages with Markdown.
 
-Note: Images are kept for 7 days, or 14 days with Mooted Plus. Videos are kept for 3 days, or 5 days with Plus. Save anything you want to keep.
+Note: Images are kept for 7 days and videos for 3 days. Save anything you want to keep.
 
 ## Join or create a community
 
-Communities are spaces for a group, organised into text channels, voice channels and forums. Join one with an invite link from someone you trust, or create your own. Free accounts can be in up to 10 communities, and Plus accounts up to 20.
+Communities are spaces for a group, organised into text channels, voice channels and forums. Join one with an invite link from someone you trust, or create your own. You can be in up to 20 communities.
 
 Read a community’s rules before you post, and look for an introductions channel to say hello.
 
@@ -36,7 +36,7 @@ Note: Calls are peer-to-peer, so other people in a call may be able to see your 
 
 - **Notifications:** choose what you’re notified about, mute busy conversations, and turn on push notifications.
 - **Privacy:** decide who can send you friend requests and direct messages, and keep messages from strangers in a separate requests inbox.
-- **Appearance:** choose a theme, or build your own colour theme with Plus.
+- **Appearance:** choose a theme, or build your own colour theme.
 - **Shortcuts:** set your own keyboard shortcuts.
 
 ## Put Mooted on your home screen
@@ -61,4 +61,4 @@ Check your spam folder and make sure you typed your email address correctly. You
 
 ## FAQ: Is Mooted free?
 
-Yes. Everything you need to chat, call and run a community is free. Mooted Plus is optional and adds extras. You can buy it a month at a time through Ko-fi, and it doesn’t renew.
+Yes. Every feature is free for everyone, and there are no paid plans. Mooted has no investors and isn’t run to make a profit, so we rely on optional [donations](/donate) to help pay for the server.

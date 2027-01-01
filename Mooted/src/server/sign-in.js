@@ -20,7 +20,6 @@ export function registerSignIn({
   const id=Number(result.lastInsertRowid),avatarUrl=defaultAvatarUrl(id);
   db.prepare('UPDATE users SET avatar_url=?,email_verified_at=CASE WHEN ? THEN CURRENT_TIMESTAMP ELSE email_verified_at END WHERE id=?').run(avatarUrl,Number(authEmailEnabled),id);
   later.homeServer.join(id);
-  // No automatic Plus: the 19 November migration revoked the beta grant, so new accounts start without it.
   return publicUser(db.prepare('SELECT * FROM users WHERE id=?').get(id));
  }});
 

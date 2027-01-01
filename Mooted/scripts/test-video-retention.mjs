@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import Database from 'better-sqlite3';
 import {videoExpiry,installVideoRetention} from '../src/video-retention.js';
 const now=Date.parse('2026-12-08T12:00:00Z');
-assert.equal(videoExpiry(false,now),'2026-12-11T12:00:00.000Z');
-assert.equal(videoExpiry(true,now),'2026-12-13T12:00:00.000Z');
+assert.equal(videoExpiry(now),'2026-12-11T12:00:00.000Z');
 const db=new Database(':memory:');
 for(const table of ['community_messages','direct_messages','personal_notes','community_forum_posts','community_forum_replies'])db.exec(`CREATE TABLE ${table}(id INTEGER PRIMARY KEY,image_url TEXT,image_expires_at TEXT,attachments_json TEXT DEFAULT '[]')`);
 const video='/community-uploads/sample.mp4',image='/community-uploads/keep.png',expiry='2026-12-11T12:00:00.000Z';
@@ -18,4 +17,4 @@ const mixed=db.prepare('SELECT * FROM community_messages').get();assert.equal(mi
 assert.equal(db.prepare('SELECT image_url FROM direct_messages').get().image_url,'');
 assert.equal(db.prepare('SELECT image_url FROM community_forum_posts').get().image_url,'');
 assert.deepEqual(removed,[video]);assert.equal(changes.length,3);db.close();
-console.log('Video retention: Free 3 days, Plus 5 days, expiry boundaries and mixed attachments passed');
+console.log('Video retention: 3 days, expiry boundaries and mixed attachments passed');

@@ -130,10 +130,9 @@ function AuthField({
 }
 
 export function AuthPage({ mode, invite = null }) {
-  const pendingGift=sessionStorage.getItem('mooted:pending-gift');
   const developerNext=new URLSearchParams(location.search).get('next');
   const installNext=developerNext?.startsWith('/channels/@me?')&&pendingBotInstall(new URLSearchParams(developerNext.split('?')[1]));
-  const destination=invite?'/channels/@me':pendingGift&&/^(?:[A-Za-z0-9]{32}|[A-Za-z0-9_-]{24})$/.test(pendingGift)?'/gift/'+pendingGift:developerNext&&(/^\/(?:developers|support|bugs)(?:[/?]|$)/.test(developerNext)||/^\/template\/[\w-]+$/.test(developerNext))?developerNext:installNext?developerNext:'/channels/@me';
+  const destination=invite?'/channels/@me':developerNext&&(/^\/(?:developers|support|bugs)(?:[/?]|$)/.test(developerNext)||/^\/template\/[\w-]+$/.test(developerNext))?developerNext:installNext?developerNext:'/channels/@me';
   const addingAccount=new URLSearchParams(location.search).get('addAccount')==='1';
   const register = mode === "register";
   const [recoveryOpen,setRecoveryOpen]=React.useState(false);

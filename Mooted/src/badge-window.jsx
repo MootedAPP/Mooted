@@ -10,7 +10,6 @@ import './badge-window.css';
 // How to get each badge: [text, button, what the button does]. Staff can't be unlocked, so it has no button.
 const ways={
  staff:['Only people who work on Mooted have this badge.'],
- plus:['Get Mooted Plus to have this badge.','See Mooted Plus',()=>window.dispatchEvent(new Event('mooted-open-badge-plus'))],
  moderator:['Apply to become a Verified Moderator. Staff read every application.','Apply','/moderators'],
  'bug-hunter-green':['Find bugs and report them. Staff give this badge to people who help us fix Mooted.','Report a bug','/bugs/new'],
  'bot-developer':['Make a bot and get it verified in the developer portal.','Open the developer portal','/developers/applications'],

@@ -48,8 +48,6 @@ if (typeof window !== "undefined" && navigator.clipboard && !window.__mootedClip
 }
 const incomingColourTheme=new URLSearchParams(location.search).get("theme");
 if(THEMES_ENABLED&&incomingColourTheme&&incomingColourTheme.length<=3000)sessionStorage.setItem("mooted:pending-theme",incomingColourTheme);
-const incomingGift=location.pathname.match(/^\/gift\/((?:[A-Za-z0-9]{32}|[A-Za-z0-9_-]{24}))$/)?.[1]||new URLSearchParams(location.search).get("gift");
-if(incomingGift)sessionStorage.setItem("mooted:pending-gift",incomingGift);
 if (typeof window !== "undefined" && !window.__mootedRateLimitFetch) {
   window.__mootedRateLimitFetch = true;
   const nativeFetch = window.fetch.bind(window);

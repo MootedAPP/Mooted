@@ -108,6 +108,10 @@ export const footer = {
         [
           "Security",
           "/security"
+        ],
+        [
+          "Funding",
+          "/funding"
         ]
       ]
     ],

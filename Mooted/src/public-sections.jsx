@@ -9,7 +9,7 @@ import './policy-page.css';
 import './help-page.css';
 
 // Page text lives in /content. This file only decides how that text is laid out.
-const groups=[['Mooted',[['Download','/download']]],['Resources',[['Help centre','/help'],['Getting started','/getting-started'],['Webhook sender','/webhooks']]],['Company',[['About us','/about'],['Donate','/donate']]],['Policies',[['Terms of Service','/terms'],['Privacy Policy','/privacy'],['Community guidelines','/guidelines'],['Security','/security']]]];
+const groups=[['Mooted',[['Download','/download']]],['Resources',[['Help centre','/help'],['Getting started','/getting-started'],['Webhook sender','/webhooks']]],['Company',[['About us','/about'],['Donate','/donate']]],['Policies',[['Terms of Service','/terms'],['Privacy Policy','/privacy'],['Community guidelines','/guidelines'],['Security','/security'],['Funding','/funding']]]];
 const pageIcons={book:BookOpen,history:CalendarClock,company:Building2,heart:Heart,download:Download,rocket:Rocket,guidelines:Users,help:LifeBuoy,press:Newspaper,map:Milestone,safety:ShieldCheck,security:Lock,activity:Activity,terms:Scale,privacy:FileText};
 const slug=(s,i)=>'section-'+i+'-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const pathOnly=href=>href.split(/[?#]/)[0];
@@ -139,6 +139,7 @@ const policyLinks=[
  ['/privacy','Privacy Policy'],
  ['/guidelines','Community Guidelines'],
  ['/security','Security'],
+ ['/funding','Funding Policy'],
 ];
 
 export function HelpPage({data,Link,footer}){
@@ -213,7 +214,7 @@ export function PolicyPage({data,path,Link,footer}){
        <ol>{sections.map(({id,title})=><li key={id}><a href={'#'+id}>{title}</a></li>)}</ol>
      </nav>
      <article className="policy-article" aria-label={data.title}>
-       {data.plain&&<p className="policy-summary">{data.plain}</p>}
+       {data.plain&&<p className="policy-summary"><Inline text={data.plain} Link={Link}/></p>}
        {sections.map(({id,title,text},index)=><section key={id} id={id}>
          <h2>{index+1}. {title}</h2>
          <Body text={text} Link={Link}/>

@@ -47,8 +47,6 @@ try{
  // Themes
  const theme=(name,colour,extra={})=>({id:'custom-'+name.toLowerCase().replace(/\W/g,''),name,colours:[colour,'#123456'],angle:90,intensity:60,appearance:'dark',...extra});
  const publish=(who,themeId)=>who.req('POST','/api/theme-gallery',{themeId}),gallery=async(who,query='')=>(await who.req('GET','/api/theme-gallery'+query)).json;
- ok(await publish(amy,'custom-dusk'),403);
- sql(db=>{for(const person of [amy,ben])db.prepare("INSERT INTO user_subscriptions(user_id,status,billing_period,started_at,ends_at) VALUES(?,'active','staff',datetime('now'),datetime('now','+30 days')) ON CONFLICT(user_id) DO UPDATE SET status='active',ends_at=excluded.ends_at").run(person.id)});
  const keep=async(who,themes)=>ok(await who.req('PATCH','/api/settings',{customColourThemes:themes}),200);
  const dusk=theme('Dusk','#aa3355'),day=theme('Day','#ffcc66',{appearance:'light'});await keep(amy,[dusk,day]);await keep(ben,[theme('Copy','#AA3355')]);
  ok(await publish(amy,'missing'),404);ok(await publish(amy,dusk.id),201);ok(await publish(amy,day.id),201);ok(await publish(ben,'custom-copy'),409);

@@ -206,7 +206,7 @@ check('L8 uploads are refused before processing',async()=>{
   const crowded=imageForm('crowded');for(let i=0;i<20;i++)crowded.append('extra'+i,'x');
   assert.equal((await bob.req('POST',`/api/channels/${main.channel}/messages/image`,crowded)).status,400,'too many fields');
   const long=imageForm('x'.repeat(20000));assert.equal((await bob.req('POST',`/api/channels/${main.channel}/messages/image`,long)).status,400,'oversized field');
-  const ok=await bob.req('POST',`/api/channels/${main.channel}/messages/image`,imageForm('é'.repeat(1400)));assert.equal(ok.status,201,'a long caption still fits'); // within the 1,500-character limit of an account without Plus
+  const ok=await bob.req('POST',`/api/channels/${main.channel}/messages/image`,imageForm('é'.repeat(1400)));assert.equal(ok.status,201,'a long caption still fits'); // within the 1,500-character limit
 });
 
 // only GIF provider hosts turn a .gif link into an inline image.

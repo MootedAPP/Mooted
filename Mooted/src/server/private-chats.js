@@ -7,7 +7,7 @@ import path from 'node:path';
 import {pipeline} from 'node:stream/promises';
 import {Transform} from 'node:stream';
 import {dmBlocked} from '../block-policy.js';
-import {mediaLimitMB} from '../chat-media.js';
+import {LIMITS} from '../limits.js';
 import {RECOVERY_LINK_MS} from '../private-recovery-link.js';
 import {MAX_PRIVATE_FILES} from '../private-chat-format.js';
 
@@ -28,7 +28,7 @@ export function lockedMessage(value){
  return text.length<=MAX_LOCKED?text:'';
 }
 
-export function installPrivateChats({app,db,requireUser,sessionHash,notifyUsers,notifyDm,dmMembership,deletedDm,fileDir,hasMootedPlus,officialAccount,siteOrigin,onNotice,deleteMessage,environment=process.env}){
+export function installPrivateChats({app,db,requireUser,sessionHash,notifyUsers,notifyDm,dmMembership,deletedDm,fileDir,officialAccount,siteOrigin,onNotice,deleteMessage,environment=process.env}){
  const enabled=privateChatsEnabled(environment);
  const columns=table=>new Set(db.prepare(`PRAGMA table_info(${table})`).all().map(column=>column.name));
  if(!columns('direct_messages').has('encrypted_json'))db.exec("ALTER TABLE direct_messages ADD COLUMN encrypted_json TEXT NOT NULL DEFAULT ''");
@@ -253,8 +253,8 @@ export function installPrivateChats({app,db,requireUser,sessionHash,notifyUsers,
   if(req.moderation?.restrictions?.messaging||dmBlocked(db,id,userId))return res.status(403).json({error:'Messages cannot be sent in this conversation.'});
   if(!req.is('application/octet-stream'))return res.status(400).json({error:'This file could not be read.'});
   if(db.prepare('SELECT COUNT(*) AS n FROM private_unsent_files WHERE user_id=? AND created_at>?').get(userId,Date.now()-36e5).n>=MAX_UNSENT_FILES)return res.status(429).json({error:'Too many files at once. Try again later.'});
-  // Every plan may send a 10 MB PDF, and the server cannot tell what a locked file is.
-  const limit=Math.max(10,mediaLimitMB(hasMootedPlus(userId)))*1024*1024+1024,folder=crypto.randomBytes(16).toString('hex'),url=`/community-uploads/${folder}/locked.bin`,file=path.join(fileDir,folder,'locked.bin');
+  // Everyone may send a 10 MB PDF, and the server cannot tell what a locked file is.
+  const limit=Math.max(10,LIMITS.mediaUploadMB)*1024*1024+1024,folder=crypto.randomBytes(16).toString('hex'),url=`/community-uploads/${folder}/locked.bin`,file=path.join(fileDir,folder,'locked.bin');
   if(Number(req.get('content-length'))>limit)return res.status(413).json({error:'This file is too large.'});
   // Counted before it arrives, so many uploads at once cannot slip past the limit.
   db.prepare('INSERT INTO private_unsent_files(url,user_id,conversation_id,created_at) VALUES(?,?,?,?)').run(url,userId,id,Date.now());

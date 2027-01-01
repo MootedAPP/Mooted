@@ -21,6 +21,10 @@ export const pages = {
       [
         "Donate",
         "/donate"
+      ],
+      [
+        "Funding Policy",
+        "/funding"
       ]
     ],
     "icon": "company",
@@ -40,7 +44,7 @@ export const pages = {
       ],
       [
         "How Mooted is funded",
-        "Mooted doesn’t run adverts. Mooted Plus is an optional membership with extra features, sold a month at a time through Ko-fi. You can also support Mooted with an optional donation through Ko-fi.\n\nButton: Read about donations | /donate"
+        "Mooted has no investors and isn’t run to make a profit. Nobody is paid from it, and there are no adverts, paid plans or data sales. Every feature is free for everyone.\n\nRunning it still costs money, mostly for the server, the domain and sending emails. We rely on optional donations to help pay for that. Every donation goes back into Mooted.\n\nHaving no investors means nobody can push us to add adverts, sell your data or put features behind a payment.\n\nButton: Read our Funding Policy | /funding\nButton: Support Mooted | /donate"
       ],
       [
         "Get in touch",
@@ -66,6 +70,10 @@ export const pages = {
     ],
     "links": [
       [
+        "Funding Policy",
+        "/funding"
+      ],
+      [
         "About Mooted",
         "/about"
       ],
@@ -79,19 +87,23 @@ export const pages = {
     "accent": "#ff7997",
     "accentRgb": "255,121,151",
     "title": "Support Mooted",
-    "intro": "If you’d like to support Mooted, you can make an optional donation through Ko-fi.",
+    "intro": "Mooted is free for everyone. It has no investors and isn’t run to make a profit, so we rely on donations to help keep it online.",
     "sections": [
       [
         "Make a donation",
-        "All donations go directly back into Mooted to help run and improve the app. You can choose how much to give on Ko-fi.\n\nButton: Donate on Ko-fi | https://ko-fi.com/moot"
+        "You can give any amount through Ko-fi. It’s completely optional, and a single small donation helps.\n\nButton: Donate on Ko-fi | https://ko-fi.com/moot"
       ],
       [
-        "What donations mean",
-        "Donations are voluntary and do not affect staff access or moderation decisions."
+        "Where the money goes",
+        "Donations help pay for what it takes to run Mooted:\n\n- **The server** that keeps chats, calls and communities working.\n- **The domain**, mooted.app.\n- **Emails**, such as sign-in codes and password resets.\n\nAnything left over goes back into running and improving Mooted. Nobody takes a profit from it. Our [Funding Policy](/funding) has the details."
       ],
       [
-        "Mooted Plus",
-        "Mooted Plus is an optional membership with bigger uploads that are kept longer, room for more servers, longer messages and About Me, custom themes and gift links for paying subscribers. You can buy it a month at a time from our [Ko-fi shop](https://ko-fi.com/moot/shop). It’s a one-off payment that doesn’t renew. Donations are separate from Mooted Plus."
+        "What you get for donating",
+        "Our thanks, and nothing else. A donation is a gift, not a purchase. It doesn’t unlock features, and it doesn’t affect staff access or moderation decisions. Everyone on Mooted gets the same features, whether or not they donate."
+      ],
+      [
+        "Why there are no investors or adverts",
+        "Mooted is independent. Nobody has bought a share of it, so nobody can push us to show adverts, sell your data or charge for features. That also means we depend on people who like Mooted to help cover the costs.\n\nMooted isn’t a registered charity, so donations don’t qualify for Gift Aid."
       ],
       [
         "Other ways to help",
@@ -182,11 +194,11 @@ export const pages = {
       ],
       [
         "Add friends and start chatting",
-        "Go to the Friends area and add people by their username. Once they accept, you can send them a direct message, or start a group chat with up to 15 people. You can share images, videos, PDFs, GIFs and emoji, and format messages with Markdown.\n\nNote: Images are kept for 7 days, or 14 days with Mooted Plus. Videos are kept for 3 days, or 5 days with Plus. Save anything you want to keep."
+        "Go to the Friends area and add people by their username. Once they accept, you can send them a direct message, or start a group chat with up to 15 people. You can share images, videos, PDFs, GIFs and emoji, and format messages with Markdown.\n\nNote: Images are kept for 7 days and videos for 3 days. Save anything you want to keep."
       ],
       [
         "Join or create a community",
-        "Communities are spaces for a group, organised into text channels, voice channels and forums. Join one with an invite link from someone you trust, or create your own. Free accounts can be in up to 10 communities, and Plus accounts up to 20.\n\nRead a community’s rules before you post, and look for an introductions channel to say hello."
+        "Communities are spaces for a group, organised into text channels, voice channels and forums. Join one with an invite link from someone you trust, or create your own. You can be in up to 20 communities.\n\nRead a community’s rules before you post, and look for an introductions channel to say hello."
       ],
       [
         "Talk face to face",
@@ -194,7 +206,7 @@ export const pages = {
       ],
       [
         "Set things up the way you like",
-        "- **Notifications:** choose what you’re notified about, mute busy conversations, and turn on push notifications.\n- **Privacy:** decide who can send you friend requests and direct messages, and keep messages from strangers in a separate requests inbox.\n- **Appearance:** choose a theme, or build your own colour theme with Plus.\n- **Shortcuts:** set your own keyboard shortcuts."
+        "- **Notifications:** choose what you’re notified about, mute busy conversations, and turn on push notifications.\n- **Privacy:** decide who can send you friend requests and direct messages, and keep messages from strangers in a separate requests inbox.\n- **Appearance:** choose a theme, or build your own colour theme.\n- **Shortcuts:** set your own keyboard shortcuts."
       ],
       [
         "Put Mooted on your home screen",
@@ -216,14 +228,14 @@ export const pages = {
       ],
       [
         "Is Mooted free?",
-        "Yes. Everything you need to chat, call and run a community is free. Mooted Plus is optional and adds extras. You can buy it a month at a time through Ko-fi, and it doesn’t renew."
+        "Yes. Every feature is free for everyone, and there are no paid plans. Mooted has no investors and isn’t run to make a profit, so we rely on optional [donations](/donate) to help pay for the server."
       ]
     ]
   },
   "guidelines": {
     "tag": "COMMUNITY GUIDELINES",
     "legal": true,
-    "updated": "8 November 2026",
+    "updated": "1 January 2027",
     "plain": "These guidelines are written in everyday language so they’re easy to follow. They form part of our [Terms of Service](/terms), so breaking them can lead to action on your account.",
     "actions": [
       [
@@ -270,7 +282,7 @@ export const pages = {
       ],
       [
         "Be honest about who you are",
-        "- Don’t impersonate other people, organisations, Mooted staff or verified bots in a way that misleads.\n- Don’t run scams, fake giveaways or phishing, or ask people for passwords, sign-in codes or bot tokens. Mooted staff will never ask you for these.\n- Don’t sell or trade accounts, invites or Plus gifts for money outside Mooted."
+        "- Don’t impersonate other people, organisations, Mooted staff or verified bots in a way that misleads.\n- Don’t run scams, fake giveaways or phishing, or ask people for passwords, sign-in codes or bot tokens. Mooted staff will never ask you for these.\n- Don’t sell or trade accounts or invites for money."
       ],
       [
         "No spam or harmful software",
@@ -373,8 +385,8 @@ export const pages = {
         "Download a copy of your data from Settings → Privacy, under Activity & data. You can delete your account from Settings, under Account. Deletion is scheduled 7 or 30 days ahead, so you can change your mind.\n\nButton: Email privacy@mooted.app | mailto:privacy@mooted.app"
       ],
       [
-        "Mooted Plus and gifts",
-        "Plus gives you images kept for 14 days instead of 7, videos kept for 5 days instead of 3, uploads up to 20 MB instead of 5 MB, a 300-character About Me instead of 150, custom themes, up to 20 servers instead of 10, messages up to 4,000 characters instead of 1,500 and a free 5-day Plus gift link on every billing date for paying subscribers. Profile banners and animated profile pictures and banners are free for everyone. You can see your membership in Settings → Subscriptions and any gifts in Settings → Gifts. To buy Plus, choose Get Plus on the Mooted Plus page. You pay on Ko-fi, then we email a claim link to the address you used there. Check your spam folder if you can’t see it."
+        "Limits and what Mooted costs",
+        "Mooted is free, and everyone gets the same features. Images are kept for 7 days and videos for 3 days. You can upload images and videos up to 5 MB, be in up to 20 servers, send messages of up to 1,500 characters and write an About Me of up to 300 characters. Custom themes, profile banners and animated profile pictures are free too. We rely on optional [donations](/donate) to help cover the costs, and our [Funding Policy](/funding) explains how that works."
       ],
       [
         "Building bots and apps",
@@ -415,7 +427,7 @@ export const pages = {
   "privacy": {
     "tag": "PRIVACY POLICY",
     "legal": true,
-    "updated": "30 December 2026",
+    "updated": "1 January 2027",
     "plain": "We’ve written this policy in plain English so you can understand what happens to your information. It explains your rights under data protection law, but it doesn’t change them.",
     "icon": "privacy",
     "accent": "#8da8ff",
@@ -453,7 +465,7 @@ export const pages = {
     "sections": [
       [
         "The short version",
-        "- We collect what we need to run your account, deliver your messages and keep Mooted safe.\n- We don’t sell your personal data, and we don’t show adverts.\n- You can choose to end-to-end encrypt a direct message with one other person. It’s optional and off by default. When it’s on, we can’t read your new messages there.\n- Voice and video calls are peer-to-peer. That keeps them off our servers, but other people in a call may see your IP address.\n- Images are removed after 7 days, or 14 days with Mooted Plus. Videos are removed after 3 days, or 5 days with Plus.\n- You can download a copy of your data and delete your account from Settings at any time.\n\nThe rest of this policy gives the full details."
+        "- We collect what we need to run your account, deliver your messages and keep Mooted safe.\n- We don’t sell your personal data, and we don’t show adverts.\n- You can choose to end-to-end encrypt a direct message with one other person. It’s optional and off by default. When it’s on, we can’t read your new messages there.\n- Voice and video calls are peer-to-peer. That keeps them off our servers, but other people in a call may see your IP address.\n- Images are removed after 7 days and videos after 3 days.\n- You can download a copy of your data and delete your account from Settings at any time.\n\nThe rest of this policy gives the full details."
       ],
       [
         "Who we are",
@@ -481,7 +493,7 @@ export const pages = {
       ],
       [
         "How we use your information, and our legal bases",
-        "Data protection law requires us to have a legal basis for each way we use personal data. Here’s what we do and why.\n\n- **To provide Mooted:** creating your account, delivering messages, running calls, showing profiles and communities, and providing Plus features. Legal basis: performing our contract with you (these [Terms](/terms)).\n- **To verify your email and secure your account:** sign-up codes, password resets, two-factor authentication, session management and rate limiting. Legal basis: our contract with you, and our legitimate interest in keeping Mooted secure.\n- **To send service emails:** verification codes, password reset links and account deletion notices. Legal basis: our contract with you.\n- **To send push notifications** you’ve turned on. Legal basis: your consent, which you can withdraw at any time by turning them off.\n- **To check your age:** using your date of birth to make sure you’re at least 13. Legal basis: our legitimate interest in protecting children, and legal obligations where they apply.\n- **To keep people safe:** reviewing reports, enforcing our rules, recording violations and preventing spam and abuse. Legal basis: our legitimate interest in keeping Mooted safe, and legal obligations where they apply.\n- **To run the developer platform:** reviewing bot verification applications and limiting API use. Legal basis: our contract with developers and our legitimate interest in keeping the platform safe.\n- **To fix problems and improve reliability:** investigating errors and bug reports. Legal basis: our legitimate interest in running a working service.\n- **To meet legal requirements:** responding to lawful requests and keeping records we’re required to keep. Legal basis: legal obligation.\n\nWe don’t use your messages for advertising. We don’t make decisions about you that have legal or similarly significant effects based only on automated processing. AutoMod, which can block messages, is set up and controlled by each community’s moderators."
+        "Data protection law requires us to have a legal basis for each way we use personal data. Here’s what we do and why.\n\n- **To provide Mooted:** creating your account, delivering messages, running calls, and showing profiles and communities. Legal basis: performing our contract with you (these [Terms](/terms)).\n- **To verify your email and secure your account:** sign-up codes, password resets, two-factor authentication, session management and rate limiting. Legal basis: our contract with you, and our legitimate interest in keeping Mooted secure.\n- **To send service emails:** verification codes, password reset links and account deletion notices. Legal basis: our contract with you.\n- **To send push notifications** you’ve turned on. Legal basis: your consent, which you can withdraw at any time by turning them off.\n- **To check your age:** using your date of birth to make sure you’re at least 13. Legal basis: our legitimate interest in protecting children, and legal obligations where they apply.\n- **To keep people safe:** reviewing reports, enforcing our rules, recording violations and preventing spam and abuse. Legal basis: our legitimate interest in keeping Mooted safe, and legal obligations where they apply.\n- **To run the developer platform:** reviewing bot verification applications and limiting API use. Legal basis: our contract with developers and our legitimate interest in keeping the platform safe.\n- **To fix problems and improve reliability:** investigating errors and bug reports. Legal basis: our legitimate interest in running a working service.\n- **To meet legal requirements:** responding to lawful requests and keeping records we’re required to keep. Legal basis: legal obligation.\n\nWe don’t use your messages for advertising. We don’t make decisions about you that have legal or similarly significant effects based only on automated processing. AutoMod, which can block messages, is set up and controlled by each community’s moderators."
       ],
       [
         "Who can see what you share",
@@ -489,11 +501,11 @@ export const pages = {
       ],
       [
         "Who we share information with",
-        "We don’t sell your personal information. We share it only in these situations:\n\n- **Resend** sends our emails, such as verification codes and password reset links. It receives your email address and the contents of the email.\n- **Our hosting provider** stores and runs Mooted. [Hosting provider and server location — to be confirmed]\n- **KLIPY** powers GIF search. When you search, our servers send KLIPY your search terms, not your account details. GIFs then load directly from KLIPY’s servers, so KLIPY can see your IP address when you view them.\n- **Push services** run by your browser or device maker, such as Apple, Google, Mozilla or Microsoft, deliver push notifications. A notification can include the chat name and the first line of a message. For private chats, it never includes what the message says.\n- **Ko-fi** handles donations you choose to make through our [donations page](/donate) and purchases of Mooted Plus. When you buy Plus, Ko-fi sends us the order and your email address so we can email you a link to claim it. We delete that email address from the order once the email is sent. Review Ko-fi’s privacy policy before sharing information there.\n- **Google** runs the STUN server used to connect calls, as described above.\n- **Websites you link to.** When you post a link, our server fetches the page to build a preview. The website sees our server’s request, not yours, but images in the preview may load from that website.\n- **Bot and app developers** receive the information their bot can access in the communities that added it. They are responsible for how they use it.\n- **Authorities**, when the law requires it, or when we believe in good faith that sharing is needed to prevent serious harm. We review each request carefully. Requests should be sent to legal@mooted.app.\n- **A future owner of Mooted**, if Mooted is reorganised, merged or sold. This policy would continue to protect your information."
+        "We don’t sell your personal information. We share it only in these situations:\n\n- **Resend** sends our emails, such as verification codes and password reset links. It receives your email address and the contents of the email.\n- **Our hosting provider** stores and runs Mooted. [Hosting provider and server location — to be confirmed]\n- **KLIPY** powers GIF search. When you search, our servers send KLIPY your search terms, not your account details. GIFs then load directly from KLIPY’s servers, so KLIPY can see your IP address when you view them.\n- **Push services** run by your browser or device maker, such as Apple, Google, Mozilla or Microsoft, deliver push notifications. A notification can include the chat name and the first line of a message. For private chats, it never includes what the message says.\n- **Ko-fi** handles donations you choose to make through our [donations page](/donate). Review Ko-fi’s privacy policy before sharing information there.\n- **Google** runs the STUN server used to connect calls, as described above.\n- **Websites you link to.** When you post a link, our server fetches the page to build a preview. The website sees our server’s request, not yours, but images in the preview may load from that website.\n- **Bot and app developers** receive the information their bot can access in the communities that added it. They are responsible for how they use it.\n- **Authorities**, when the law requires it, or when we believe in good faith that sharing is needed to prevent serious harm. We review each request carefully. Requests should be sent to legal@mooted.app.\n- **A future owner of Mooted**, if Mooted is reorganised, merged or sold. This policy would continue to protect your information."
       ],
       [
         "How long we keep information",
-        "- **Your account and profile:** for as long as your account exists.\n- **Messages and posts:** until you, a moderator or a community owner deletes them, or the conversation or community is deleted.\n- **Recently played games:** 30 days, or until you remove them or turn the feature off.\n- **Image and video attachments:** images are removed 7 days after posting, or 14 days if you have Plus. Videos are removed 3 days after posting, or 5 days if you have Plus. GIFs from GIF search don’t expire.\n- **Files in private chats:** until the message is deleted. They don’t expire like other attachments, because we can’t tell what kind of file they are.\n- **Unfinished sign-ups:** deleted after 24 hours. Email codes expire after 10 minutes.\n- **Sessions:** until you sign out, revoke the session, or it expires after 30 days.\n- **Bot event queues:** deleted after 7 days.\n- **After you delete your account:** see the next section.\n- **Backups:** [Backup retention period — to be confirmed]"
+        "- **Your account and profile:** for as long as your account exists.\n- **Messages and posts:** until you, a moderator or a community owner deletes them, or the conversation or community is deleted.\n- **Recently played games:** 30 days, or until you remove them or turn the feature off.\n- **Image and video attachments:** images are removed 7 days after posting, and videos 3 days after posting. GIFs from GIF search don’t expire.\n- **Files in private chats:** until the message is deleted. They don’t expire like other attachments, because we can’t tell what kind of file they are.\n- **Unfinished sign-ups:** deleted after 24 hours. Email codes expire after 10 minutes.\n- **Sessions:** until you sign out, revoke the session, or it expires after 30 days.\n- **Bot event queues:** deleted after 7 days.\n- **After you delete your account:** see the next section.\n- **Backups:** [Backup retention period — to be confirmed]"
       ],
       [
         "What happens when you delete your account",
@@ -529,7 +541,7 @@ export const pages = {
   "security": {
     "tag": "SECURITY",
     "legal": true,
-    "updated": "8 November 2026",
+    "updated": "1 January 2027",
     "plain": "This page explains, in plain English, how we protect Mooted and how to report a security problem to us. It isn’t a guarantee that Mooted is free of vulnerabilities.",
     "actions": [
       [
@@ -572,7 +584,7 @@ export const pages = {
       ],
       [
         "Protect your own account",
-        "- Use a password you don’t use anywhere else, and turn on two-factor authentication.\n- Review your active sessions now and then, and sign out of any you don’t recognise.\n- If you think someone has accessed your account, change your password and review your active sessions as soon as you can. If you’re locked out, use [password recovery](/forgot-password) or contact support.\n- Never share your password, sign-in codes or bot tokens. **Mooted staff will never ask for them.**\n- Be careful with links and downloads from people you don’t know, and with anyone offering free Plus, staff access or verification in return for your details."
+        "- Use a password you don’t use anywhere else, and turn on two-factor authentication.\n- Review your active sessions now and then, and sign out of any you don’t recognise.\n- If you think someone has accessed your account, change your password and review your active sessions as soon as you can. If you’re locked out, use [password recovery](/forgot-password) or contact support.\n- Never share your password, sign-in codes or bot tokens. **Mooted staff will never ask for them.**\n- Be careful with links and downloads from people you don’t know, and with anyone offering free gifts, staff access or verification in return for your details."
       ],
       [
         "Keep bots and apps secure",
@@ -596,7 +608,7 @@ export const pages = {
   "terms": {
     "tag": "TERMS OF SERVICE",
     "legal": true,
-    "updated": "29 December 2026",
+    "updated": "1 January 2027",
     "plain": "We’ve written these terms in plain English. They’re still a legal agreement between you and Mooted, so please read them. Nothing here takes away rights you have by law.",
     "icon": "terms",
     "accent": "#b49cff",
@@ -655,7 +667,7 @@ export const pages = {
       ],
       [
         "Your content",
-        "“Your content” means anything you post or upload: messages, forum posts, images, videos, PDFs, custom emoji, profile details, community settings and so on.\n\n**You own your content.** To run Mooted, we need your permission to handle it. So you give us a worldwide, non-exclusive, royalty-free licence to host, store, copy, process, adapt and display your content, only as needed to operate, protect and improve Mooted and to share it the way you choose. “Process” and “adapt” cover things like compressing media, creating thumbnails and link previews, and formatting messages for different screens.\n\nThis licence ends when your content is deleted from Mooted, except where:\n\n- other people have already received, forwarded or quoted it;\n- we need to keep it for a legal reason, or to deal with a report or abuse;\n- it remains for a limited time in backups before they are overwritten.\n\nYou confirm that you have the rights you need to share your content, and that sharing it doesn’t break the law or anyone else’s rights.\n\nPlease keep in mind:\n\n- Messages in a community can be read by anyone who has access to that channel. Direct messages and group chats can be read by everyone in them. Anyone who can see your content can copy it.\n- Image and video attachments are not kept forever. Images are removed 7 days after posting, or 14 days if you have Mooted Plus. Videos are removed 3 days after posting, or 5 days if you have Mooted Plus. Don’t use Mooted as your only copy of anything important."
+        "“Your content” means anything you post or upload: messages, forum posts, images, videos, PDFs, custom emoji, profile details, community settings and so on.\n\n**You own your content.** To run Mooted, we need your permission to handle it. So you give us a worldwide, non-exclusive, royalty-free licence to host, store, copy, process, adapt and display your content, only as needed to operate, protect and improve Mooted and to share it the way you choose. “Process” and “adapt” cover things like compressing media, creating thumbnails and link previews, and formatting messages for different screens.\n\nThis licence ends when your content is deleted from Mooted, except where:\n\n- other people have already received, forwarded or quoted it;\n- we need to keep it for a legal reason, or to deal with a report or abuse;\n- it remains for a limited time in backups before they are overwritten.\n\nYou confirm that you have the rights you need to share your content, and that sharing it doesn’t break the law or anyone else’s rights.\n\nPlease keep in mind:\n\n- Messages in a community can be read by anyone who has access to that channel. Direct messages and group chats can be read by everyone in them. Anyone who can see your content can copy it.\n- Image and video attachments are not kept forever. Images are removed 7 days after posting, and videos 3 days after posting. Don’t use Mooted as your only copy of anything important."
       ],
       [
         "Voice, video and screen sharing",
@@ -670,8 +682,8 @@ export const pages = {
         "We don’t read every message, and we aren’t required to monitor content, except where the law says we must. We act on reports from users, on what we see ourselves, and on some automated checks, such as filters for offensive usernames and community names.\n\nIf we believe you’ve broken these Terms or the Community guidelines, or the law requires it, we may:\n\n- remove content or a community;\n- record a violation on your account;\n- restrict features, for example creating new communities;\n- suspend your account for a period of time, or permanently;\n- remove a bot or app, or revoke its access.\n\nWe aim to act in proportion to what happened. You can see active restrictions on your account in Settings, under account standing. Where it’s lawful and safe, we’ll tell you what we did and why.\n\nIf you think we got it wrong, email contact@mooted.app with the subject “Review request”. Explain what happened and include any new information."
       ],
       [
-        "Mooted Plus and gifts",
-        "Mooted Plus is an optional membership with extra features: images kept for 14 days (instead of 7), videos kept for 5 days (instead of 3), uploads up to 20 MB (instead of 5 MB), an About Me of up to 300 characters (instead of 150), custom colour themes, room for 20 servers (instead of 10), messages of up to 4,000 characters (instead of 1,500), and one free 5-day Plus gift link on every billing date for paying subscribers (not for Plus received as a gift). Profile banners, including animated banners and animated profile pictures, are free for everyone.\n\n**You can buy Plus a month at a time through our [Ko-fi shop](https://ko-fi.com/moot/shop).** The price is shown there before you pay. It’s a one-off payment that doesn’t renew. After you pay, we email you a link to claim it, which works once. Mooted staff can also grant or remove Plus memberships and gifts. Free or gifted Plus:\n\n- has no cash value and can’t be exchanged for money;\n- may be changed or ended, and we’ll try to give reasonable notice before we end it for everyone;\n- can be revoked if it was obtained by fraud or by breaking these Terms.\n\nWhen Plus ends, you stay in the servers you’ve already joined, but Free limits apply to new ones. Your banner stays, because banners are free.\n\nTreat an unredeemed gift link like something of value, and only share it with the person it’s meant for.\n\nIf something goes wrong with a purchase or you’d like to ask for a refund, [contact support](/support/new). Nothing here affects your legal rights, including any right you have to cancel."
+        "What Mooted costs",
+        "Mooted is free. There are no paid plans, and everyone gets the same features and limits. Mooted has no investors and isn’t run to make a profit.\n\nWe may change limits, such as how large uploads can be or how long they’re kept, to keep Mooted running. We’ll try to give reasonable notice of a change that affects you."
       ],
       [
         "Bots, apps and the developer platform",
@@ -679,7 +691,7 @@ export const pages = {
       ],
       [
         "Third-party services and links",
-        "Some features rely on other companies. For example, GIF search is provided by KLIPY, push notifications are delivered through your browser or device’s push service, and emoji graphics come from Twemoji under the CC-BY 4.0 licence. Our [Privacy Policy](/privacy) explains what information these services receive.\n\nMessages can contain links to other websites. We don’t control those websites and aren’t responsible for them. Mooted may warn you before you leave for an external link.\n\nOptional donations are made through [Ko-fi](https://ko-fi.com/moot). Donations are separate from buying Mooted Plus. See [Support Mooted](/donate) for details."
+        "Some features rely on other companies. For example, GIF search is provided by KLIPY, push notifications are delivered through your browser or device’s push service, and emoji graphics come from Twemoji under the CC-BY 4.0 licence. Our [Privacy Policy](/privacy) explains what information these services receive.\n\nMessages can contain links to other websites. We don’t control those websites and aren’t responsible for them. Mooted may warn you before you leave for an external link.\n\nOptional donations are made through [Ko-fi](https://ko-fi.com/moot). A donation is a gift to help with running costs. It isn’t a purchase, and you don’t get features or anything else in return. See [Support Mooted](/donate) for details."
       ],
       [
         "Our intellectual property",
@@ -711,7 +723,7 @@ export const pages = {
       ],
       [
         "Governing law and disputes",
-        "[Governing law and jurisdiction — to be confirmed]\n\nIf you live in a country whose consumer protection laws give you extra rights, those rights still apply to you. If you have a problem with Mooted, please contact us first at legal@mooted.app so we can try to sort it out."
+        "These Terms are governed by the law of England and Wales. Any dispute about them can be brought in the courts of England and Wales. If you’re a consumer living in Scotland or Northern Ireland, you can also bring a claim in the courts there.\n\nIf you live in a country whose consumer protection laws give you extra rights, those rights still apply to you. If you have a problem with Mooted, please contact us first at legal@mooted.app so we can try to sort it out."
       ],
       [
         "General",
@@ -720,6 +732,83 @@ export const pages = {
       [
         "Contact",
         "Questions about these Terms: legal@mooted.app\n\nQuestions about your data: privacy@mooted.app\n\nEverything else, including support: contact@mooted.app\n\nButton: Email legal@mooted.app | mailto:legal@mooted.app\nButton: Read the Privacy Policy | /privacy"
+      ]
+    ],
+    "guides": []
+  },
+  "funding": {
+    "tag": "FUNDING POLICY",
+    "legal": true,
+    "updated": "1 January 2027",
+    "plain": "This page explains, in plain English, how Mooted is paid for. It sits alongside our [Terms of Service](/terms) and [Privacy Policy](/privacy), and doesn’t change your rights under them.",
+    "icon": "heart",
+    "accent": "#ff7997",
+    "accentRgb": "255,121,151",
+    "actions": [
+      [
+        "Support Mooted",
+        "/donate"
+      ],
+      [
+        "Print this policy",
+        "print"
+      ]
+    ],
+    "contacts": [
+      "contact"
+    ],
+    "links": [
+      [
+        "Donate",
+        "/donate"
+      ],
+      [
+        "About Mooted",
+        "/about"
+      ],
+      [
+        "Terms of Service",
+        "/terms"
+      ]
+    ],
+    "title": "Funding Policy",
+    "intro": "Mooted has no investors and isn’t run to make a profit. This page explains where our money comes from, what we spend it on, and what we won’t do to raise it.",
+    "sections": [
+      [
+        "The short version",
+        "- Mooted is free, and everyone gets the same features.\n- We have no investors and no owners taking a profit.\n- We rely on optional donations to help pay our running costs.\n- We don’t show adverts, and we don’t sell your data.\n- Donating doesn’t buy you features or special treatment."
+      ],
+      [
+        "Where our money comes from",
+        "Our only source of funding from the public is optional donations, made through [Ko-fi](https://ko-fi.com/moot). We don’t sell subscriptions, memberships, upgrades or anything else.\n\nNobody has invested in Mooted, and nobody has bought a share of it. That means no outside owner can push us to put profit before the people who use Mooted."
+      ],
+      [
+        "What donations pay for",
+        "Donations help cover what it costs to keep Mooted running:\n\n- **The server** that keeps chats, calls and communities working.\n- **The domain**, mooted.app.\n- **Emails**, such as sign-in codes and password resets.\n\nAnything left over goes back into running and improving Mooted. Nobody is paid a wage or takes a profit from it."
+      ],
+      [
+        "What donating does and doesn’t do",
+        "A donation is a gift, not a purchase. It’s always optional, and you can use every part of Mooted without giving anything.\n\nDonating doesn’t:\n\n- unlock features, higher limits or badges;\n- affect how we handle reports, bans or appeals;\n- give anyone a staff role, or a say in how Mooted is run;\n- give anyone access to other people’s information.\n\nPlease only give what you can comfortably afford. If you’re under 18, ask a parent or guardian first."
+      ],
+      [
+        "What we won’t do to raise money",
+        "- Show adverts on Mooted.\n- Sell or rent your personal information.\n- Charge for features that are free today."
+      ],
+      [
+        "Payments and refunds",
+        "Ko-fi and its payment providers handle donations. We never see your full card details. Ko-fi’s own terms and privacy policy apply when you donate there, and our [Privacy Policy](/privacy) explains how we look after information on Mooted.\n\nIf you donated by mistake, or something looks wrong, email contact@mooted.app and we’ll try to put it right. This doesn’t affect any rights you have by law."
+      ],
+      [
+        "Our status",
+        "Mooted isn’t a registered charity or a registered company. Donations don’t qualify for Gift Aid."
+      ],
+      [
+        "If this changes",
+        "If the way we fund Mooted changes, we’ll update this page and the date at the top. If it’s a big change, we’ll tell people on Mooted before it happens.\n\nButton: Support Mooted | /donate"
+      ],
+      [
+        "Questions",
+        "If you’d like to know more about how Mooted is funded, email contact@mooted.app."
       ]
     ],
     "guides": []
@@ -1221,8 +1310,8 @@ export const safetyGuides = [
         "Look at the actual destination, not just the link text. A lookalike domain, misleading subdomain or shortened URL may hide where you are going. Do not enter your Mooted password into a page simply because it displays the Mooted logo. Open the service directly when you are unsure."
       ],
       [
-        "Treat gifts as a product action",
-        "Mooted gift links can be claimed through the gift flow. You should not need to share your password, transfer money to a stranger, run a download or reveal an authenticator code to claim an ordinary gift. Check what you are redeeming and stop if the process asks for unrelated access."
+        "Mooted doesn’t give out gifts",
+        "Everything on Mooted is free, so there’s nothing to claim, win or unlock. If a message offers you a Mooted gift, a paid upgrade or a prize, it isn’t from us. Don’t sign in, send money, run a download or share a code to get it."
       ],
       [
         "If you already interacted",

@@ -1,4 +1,4 @@
-/* The sidebar row takes its size and colours from Friends and Mooted Plus (.sidebar-shortcut-icon rows). */
+/* The sidebar row takes its size and colours from Friends (.sidebar-shortcut-icon rows). */
 :root body .mooted-app .dm-nav>button>b.dm-nav-count,:root body .mooted-app .dm-nav>.message-requests-entry>b{display:grid;place-items:center;flex:none;box-sizing:border-box;min-width:18px;height:18px;margin-left:auto;padding:0 5px;border-radius:999px;background:#d83750;color:#fff;font-size:11px;font-weight:700;line-height:1}
 :root .mooted-app>.requests-page{grid-column:3 / -1!important;width:100%!important;max-width:none!important;min-width:0;justify-self:stretch;align-self:stretch;box-sizing:border-box}
 @media(max-width:767px){:root .mooted-app>.requests-page{grid-column:1 / -1!important}}

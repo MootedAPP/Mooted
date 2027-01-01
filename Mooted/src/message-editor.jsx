@@ -4,7 +4,7 @@ import {editStep,usesModifier} from './edit-last-message.js';
 import {shortcutCombo} from './shortcuts.js';
 import {CommunityComposerInput} from './community-composer-input.jsx';
 import {TimestampButton} from './timestamp-editor.jsx';
-import {ComposerLengthCounter} from './plus-ui.jsx';
+import {ComposerLengthCounter} from './composer-limits.jsx';
 import './message-editor.css';
 
 // Arrow keys still move the cursor inside a long message: they only leave it from its first or last line.

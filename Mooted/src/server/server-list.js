@@ -1,9 +1,10 @@
 // The list of servers, reading them, Discovery and making a new one.
+import {LIMITS,serverLimitError} from '../limits.js';
 import {registerServerFolders} from '../server-folders-api.js';
 import fs from 'node:fs';
 
 export function registerServerList({
- db,uniquePublicId,inviteCode,defaultRolePermissions,app,normalize,plusEntitlements,voiceRooms,notifyUsers,requireUser,denyRestricted,
+ db,uniquePublicId,inviteCode,defaultRolePermissions,app,normalize,voiceRooms,notifyUsers,requireUser,denyRestricted,
  communityMembership,communityPermissions,can,welcomeNewMember,communityIconUpload,compressCommunityImage,communityIdsForUser,communitySummary,
  denyPausedInvites,communityLiveCounts,blockedCommunityName,notifyCommunity,auditCommunity,channelMentionCount
 }){
@@ -81,7 +82,7 @@ export function registerServerList({
    if(!community||!inDiscovery(community))return res.status(404).json({error:'This community is not available in Discovery.'})
    if(db.prepare('SELECT 1 FROM community_bans WHERE community_id=? AND user_id=?').get(community.id,req.user.id))return res.status(403).json({error:'You are banned from this community.'})
    if(denyPausedInvites(req,res,community))return
-   if(!db.prepare('SELECT 1 FROM community_members WHERE community_id=? AND user_id=?').get(community.id,req.user.id)){const entitlements=plusEntitlements(req.user.id),communityCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count;if(communityCount>=entitlements.maxCommunities)return res.status(403).json({error:`You can be in up to ${entitlements.maxCommunities} servers${entitlements.active?'':' on Free (20 with Mooted Plus)'}. Leave a server to join or create another.`,code:'SERVER_LIMIT',limit:entitlements.maxCommunities})}
+   if(!db.prepare('SELECT 1 FROM community_members WHERE community_id=? AND user_id=?').get(community.id,req.user.id)){const communityCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count;if(communityCount>=LIMITS.maxCommunities)return res.status(403).json(serverLimitError)}
    const joinedNow=db.prepare("INSERT OR IGNORE INTO community_members (community_id,user_id,role) VALUES (?,?,'member')").run(community.id,req.user.id).changes>0
    const everyone=db.prepare("SELECT id FROM community_roles WHERE community_id=? AND name='@everyone'").get(community.id)
    if(everyone)db.prepare('INSERT OR IGNORE INTO community_member_roles(community_id,user_id,role_id) VALUES(?,?,?)').run(community.id,req.user.id,everyone.id)
@@ -93,8 +94,8 @@ export function registerServerList({
 
  app.post('/api/communities',requireUser,(req,res)=>communityIconUpload.single('icon')(req,res,async error=>{
    if(denyRestricted(req,res,'communities')){if(req.file)fs.rm(req.file.path,{force:true},()=>{});return}
-   const entitlements=plusEntitlements(req.user.id),communityCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count
-   if(communityCount>=entitlements.maxCommunities){if(req.file)fs.rm(req.file.path,{force:true},()=>{});return res.status(403).json({error:`You can be in up to ${entitlements.maxCommunities} servers${entitlements.active?'':' on Free (20 with Mooted Plus)'}. Leave a server to join or create another.`,code:'SERVER_LIMIT',limit:entitlements.maxCommunities})}
+   const communityCount=db.prepare('SELECT COUNT(*) AS count FROM community_members WHERE user_id=?').get(req.user.id).count
+   if(communityCount>=LIMITS.maxCommunities){if(req.file)fs.rm(req.file.path,{force:true},()=>{});return res.status(403).json(serverLimitError)}
    if(error?.code==='LIMIT_FILE_SIZE')return res.status(413).json({error:'Community icons must be 3 MB or smaller.'})
    if(error)return res.status(400).json({error:'Choose a JPG, JPEG, or PNG icon.'})
    const name=normalize(req.body.name)

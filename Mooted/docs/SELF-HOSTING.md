@@ -38,7 +38,7 @@ Nobody is staff until you say so. Usernames, badges and the database never give 
 - **Calls:** people connect to each other directly. Add a TURN relay (`MOOTED_TURN_URLS` or the Cloudflare settings) for networks where that fails.
 - **A starting server:** set `MOOTED_HOME_INVITE` to an invite code and every new account joins that server.
 - **Bug reports as GitHub issues:** set `GITHUB_ISSUES_REPO` and `GITHUB_ISSUES_TOKEN`. The issue follows the report: edits, status changes and removals are copied, but not names, comments or files. Closing or reopening the issue on GitHub changes the report within a minute: closed becomes Fixed, closed as not planned or as a duplicate becomes Won’t fix, and reopened becomes Confirmed.
-- **GitHub, Twitch, game search, GIFs, support by email and Ko-fi** each need their own keys.
+- **GitHub, Twitch, game search, GIFs and support by email** each need their own keys.
 
 ## Before you invite people
 

@@ -23,8 +23,6 @@
   .server-button.home>.home-friend-request-badge{display:none!important}
   .server-button.home>.home-unread-badge{position:absolute;right:-4px;bottom:-4px;z-index:2;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;display:grid;place-items:center;border:3px solid var(--ct-solid,var(--theme-rail,#16131b));border-radius:10px;background:#f23f43;color:#fff;font-size:11px;font-weight:800;line-height:1;pointer-events:none}
 
-  /* Task 24: no Mooted Plus row under "Messages". */
-  .dm-panel .dm-nav>.dm-nav-plus{display:none!important}
 
   /* Task 15: DM header. Back, avatar, bold name with chevron, then round call buttons. */
   .dm-view.dm-view.dm-view-rich>header :is(.dm-status,.dm-header-pin,.mobile-search-launch,.notification-inbox-trigger,button[aria-label="Toggle profile panel"],button[aria-label="Add people to group"],button[title="Members"]){display:none!important}

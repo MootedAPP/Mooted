@@ -27,14 +27,10 @@ export const plural=(count,word)=>`${Number(count).toLocaleString('en-GB')} ${wo
 export const standings={active:'Good standing',restricted:'Restricted',suspended:'Suspended',banned:'Banned'};
 export const moderationNames={restrictMessaging:'Stop messaging',restrictCommunities:'Stop creating servers',suspend:'Suspend',ban:'Ban',clear:'Restore account',unrestrict:'Remove all restrictions',unrestrictMessaging:'Allow messaging',unrestrictCommunities:'Allow creating servers'};
 const pastActions={restrictMessaging:'stopped messaging for',restrictCommunities:'stopped server creation for',suspend:'suspended',ban:'banned',clear:'restored',unrestrict:'removed all restrictions from',unrestrictMessaging:'allowed messaging for',unrestrictCommunities:'allowed server creation for'};
-const plusActions={month:'added a month of Plus to',year:'added a year of Plus to',cancel:'cancelled Plus at expiry for',resume:'undid the Plus cancellation for',remove:'removed Plus from'};
 // Turns a log entry into a sentence. The person who did it is shown separately.
 export function describeAction({method,route,details={},targetName}){
  const who=targetName||(details.target?`#${details.target}`:''),is=(verb,path)=>method===verb&&route==='/api/staff/'+path;
  if(is('POST','users/:id/moderation'))return `${pastActions[details.action]||'changed the standing of'} ${who}`;
- if(is('POST','users/:id/plus'))return `${plusActions[details.action]||'changed Plus for'} ${who}`;
- if(is('PATCH','users/:id/subscription'))return `${details.active?'gave Plus to':'removed Plus from'} ${who}`;
- if(is('POST','users/:id/gifts'))return `added ${plural(details.quantity||1,'gift')} for ${who}`;
  if(is('PUT','users/:id/stonks')&&!('level' in details))return typeof details.stonks==='number'?`set ${who} to ${details.stonks.toLocaleString('en-GB')} ${details.stonks===1?'stonk':'stonks'}`:`reset ${who} to the stonks they earned`;
  if(is('PUT','users/:id/stonks'))return details.level?`gave ${who} the size ${details.level} Stonks badge`:`removed the Stonks badge staff gave ${who}`;
  if(is('PATCH','users/:id/badges'))return `changed the badges of ${who}`;
@@ -58,7 +54,6 @@ export function describeAction({method,route,details={},targetName}){
  if(is('POST','moderator-applications/:id/decision'))return `${details.status==='accepted'?'accepted':'declined'} moderator application #${details.target}`;
  if(is('POST','moderator-applications/:id/messages'))return `${details.internal?'added a note to':'asked a question about'} moderator application #${details.target}`;
  if(is('POST','community-updates'))return 'sent an announcement';
- if(is('POST','gifts'))return 'created a Plus gift';
  if(is('POST','support/tickets/:id/messages'))return `answered support request #${details.target}`;
  if(is('PATCH','support/tickets/:id'))return details.status?`marked support request #${details.target} as ${details.status}`:`updated support request #${details.target}`;
  if(route.startsWith('/api/staff/support/macros'))return `${({POST:'added',PATCH:'edited',DELETE:'deleted'})[method]||'changed'} a saved reply`;

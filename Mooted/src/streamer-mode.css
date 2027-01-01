@@ -1,7 +1,7 @@
 /* Streamer mode (streamer-mode.js). Invite links are blurred in chat-prefs.css. */
 .streaming-hide-details [data-private]{-webkit-text-security:disc!important;user-select:none!important}
 .streaming-hide-details :is(img,svg)[data-private]{filter:blur(14px)!important}
-.streaming-hide-details .backup-code-list,.streaming-hide-details :is(.gift-inventory,.billing-page) :is(input[readonly],code){filter:blur(7px);user-select:none}
+.streaming-hide-details .backup-code-list{filter:blur(7px);user-select:none}
 :root .streamer-mode-button{position:relative;color:#c79bff!important}
 :root .streamer-mode-button::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#f23f43}
 .streamer-mode-status{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:10px;background:rgb(145 70 255 / 16%)}

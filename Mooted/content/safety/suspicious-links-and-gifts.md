@@ -10,9 +10,9 @@ An offer that expires immediately, a threat of sudden account deletion or a dema
 
 Look at the actual destination, not just the link text. A lookalike domain, misleading subdomain or shortened URL may hide where you are going. Do not enter your Mooted password into a page simply because it displays the Mooted logo. Open the service directly when you are unsure.
 
-## Treat gifts as a product action
+## Mooted doesn’t give out gifts
 
-Mooted gift links can be claimed through the gift flow. You should not need to share your password, transfer money to a stranger, run a download or reveal an authenticator code to claim an ordinary gift. Check what you are redeeming and stop if the process asks for unrelated access.
+Everything on Mooted is free, so there’s nothing to claim, win or unlock. If a message offers you a Mooted gift, a paid upgrade or a prize, it isn’t from us. Don’t sign in, send money, run a download or share a code to get it.
 
 ## If you already interacted
 

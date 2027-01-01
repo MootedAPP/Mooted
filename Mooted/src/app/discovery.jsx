@@ -151,7 +151,7 @@ export function DiscoverySidebar() {
   );
 }
 
-export function DiscoveryView({ onOpen, loadCommunities, user, onUser, onOpenPlus }) {
+export function DiscoveryView({ onOpen, loadCommunities, user, onUser }) {
  const phone=useMobileAppSheet();
  const [surface]=useDiscoverySurface();
   const [communities, setCommunities] = React.useState([]),
@@ -214,7 +214,7 @@ export function DiscoveryView({ onOpen, loadCommunities, user, onUser, onOpenPlu
     onOpen(community.id);
   };
   if(surface==='apps')return <AppDiscoveryGallery/>;
-  if(surface==='themes'&&THEMES_ENABLED)return <ThemeGallery user={user} onUser={onUser} onOpenPlus={onOpenPlus}/>;
+  if(surface==='themes'&&THEMES_ENABLED)return <ThemeGallery user={user} onUser={onUser}/>;
   // On phones the preview is a sheet over the whole app, bottom bar included.
   const placePreview = (node) => (phone ? createPortal(node, document.body) : node);
   const closePreview = (

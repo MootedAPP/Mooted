@@ -4,7 +4,7 @@ import {openRecoveryLink} from '../private-recovery-link.js';
 import React from 'react';
 import {botInstallChatUrl} from '../bot-install-links.js';
 import {
-  AuthPage, BugsPage, CommunityTemplatePage, DeveloperPortal, DownloadPage, GiftClaimPage, InvitePage, ModeratorsPage, MootedApp,
+  AuthPage, BugsPage, CommunityTemplatePage, DeveloperPortal, DownloadPage, InvitePage, ModeratorsPage, MootedApp,
   PasswordRecoveryPage, ReportDialog, SafetyLibrary, SharedThemePage, StaffPage, StatusPage, SupportPage, WebhookSender, WebsitePage,
   bugsTitle, safetyTitle, supportTitle, websiteTitle,
 } from '../lazy-parts.jsx';
@@ -75,7 +75,7 @@ export function Router() {
   }, []);
   React.useEffect(() => {
     let current = true;
-    const inApp = /^\/(channels|login|register|forgot-password|reset-password|status|webhooks|moderators|developers|mootedstaff|invite|template|theme|gift)(\/|$)/.test(route);
+    const inApp = /^\/(channels|login|register|forgot-password|reset-password|status|webhooks|moderators|developers|mootedstaff|invite|template|theme)(\/|$)/.test(route);
     const titled = isPage(route,"/support") ? supportTitle : isPage(route,"/bugs") ? bugsTitle : isPage(route,"/safety") ? safetyTitle : inApp ? null : websiteTitle;
     titled?.(route).then(title => { if (current && title) document.title = title; }, () => {});
     document.title = isPage(route,"/support") ? "Support | Mooted" : isPage(route,"/bugs") ? "Bug Reports | Mooted" : route === "/moderators" ? "Verified Moderators | Mooted" : isPage(route,"/safety") ? "Safety Library | Mooted" : route === "/status" ? "Service Status | Mooted" : route === "/webhooks" ? "Webhook Sender | Mooted" : route.startsWith("/mootedstaff/") ? "Staff Dashboard | Mooted" : route.startsWith("/developers") ? "Developer Portal | Mooted" : route.startsWith("/channels")
@@ -97,7 +97,7 @@ export function Router() {
   return (
     <div className="route-shell" key={route}>
       <BadgeWindow/>
-      { route==="/moderators"?<ModeratorsPage Link={SiteLink} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : isPage(route,"/support")?<SupportPage path={route} Link={SiteLink} go={goTo} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : isPage(route,"/bugs")?<BugsPage path={route} Link={SiteLink} go={goTo} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : isPage(route,"/safety")?<SafetyLibrary path={route} Link={SiteLink} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : route==="/status"?<StatusPage Link={SiteLink}/> : route==="/download"?<DownloadPage Link={SiteLink} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : route==="/webhooks"?<WebhookSender Link={SiteLink}/> : /^\/mootedstaff\/dashboard\/[^/]+$/.test(route) ? <StaffPage accountId={route.split('/').at(-1)}/> : THEMES_ENABLED && /^\/theme\/[a-f0-9]{12}$/.test(route) ? <SharedThemePage code={route.split("/").at(-1)}/> : /^\/developers(?:\/|$)/.test(route) ? <DeveloperPortal path={route} onNavigate={goTo}/> : /^\/gift\/(?:[A-Za-z0-9]{32}|[A-Za-z0-9_-]{24})$/.test(route) ? <GiftClaimPage code={route.split("/").at(-1)}/> : route.startsWith("/channels") ? (
+      { route==="/moderators"?<ModeratorsPage Link={SiteLink} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : isPage(route,"/support")?<SupportPage path={route} Link={SiteLink} go={goTo} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : isPage(route,"/bugs")?<BugsPage path={route} Link={SiteLink} go={goTo} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : isPage(route,"/safety")?<SafetyLibrary path={route} Link={SiteLink} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : route==="/status"?<StatusPage Link={SiteLink}/> : route==="/download"?<DownloadPage Link={SiteLink} footer={<SiteFooter description={homepageFooterDescription} homepage/>}/> : route==="/webhooks"?<WebhookSender Link={SiteLink}/> : /^\/mootedstaff\/dashboard\/[^/]+$/.test(route) ? <StaffPage accountId={route.split('/').at(-1)}/> : THEMES_ENABLED && /^\/theme\/[a-f0-9]{12}$/.test(route) ? <SharedThemePage code={route.split("/").at(-1)}/> : /^\/developers(?:\/|$)/.test(route) ? <DeveloperPortal path={route} onNavigate={goTo}/> : route.startsWith("/channels") ? (
         <MootedApp />
       ) : templateMatch ? (
         <CommunityTemplatePage code={templateMatch[1]} />

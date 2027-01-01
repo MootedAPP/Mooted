@@ -104,9 +104,9 @@ vm.runInNewContext(source.slice(source.indexOf("app.post('/api/account/2fa/setup
 const result={status(code){this.code=code;return this},json(){return this}};
 await setup({user:{totp_enabled:1}},result);
 assert.equal(result.code,409,'Existing 2FA cannot be disabled through setup');
-assert.ok(!source.slice(source.indexOf('const requireGiftStaff='),source.indexOf('\n',source.indexOf('const requireGiftStaff='))).includes('badges'),'Presentation badges cannot grant staff gifts');
+assert.ok(!source.slice(source.indexOf('const requireStaff='),source.indexOf('\n',source.indexOf('const requireStaff='))).includes('badges'),'Presentation badges cannot open staff tools');
 db.close();
-console.log('Legacy management hierarchy, privilege escalation, role assignment, 2FA reset and gift authorization checks passed.');
+console.log('Legacy management hierarchy, privilege escalation, role assignment, 2FA reset and staff authorization checks passed.');
 
 const middleware=[];
 vm.runInNewContext(source.slice(source.indexOf('// Reject cross-site cookie-authenticated writes'),source.indexOf("app.use('/api',liveInvalidationMiddleware")),{app:{use:(_path,handler)=>middleware.push(handler)},clientKey,cookieName:'session',validRequestOrigin,production:false,siteOrigin:'https://mooted.example',URL,Date,setInterval:()=>({unref(){}})});

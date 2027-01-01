@@ -5,7 +5,7 @@ const PAGE=24,PER_PERSON=10;
 // Two themes that look the same share this, whatever they are called and whoever made them.
 const look=theme=>JSON.stringify([theme.colours.map(colour=>colour.toLowerCase()),theme.angle,theme.intensity,theme.appearance||'dark']);
 const presetLooks=new Set(colourPresets.map(look));
-export function registerThemeGallery({app,db,requireUser,requireStaff,hasPlus,isStaff,badName}){
+export function registerThemeGallery({app,db,requireUser,requireStaff,isStaff,badName}){
  db.exec(`CREATE TABLE IF NOT EXISTS published_themes(
    id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
    source_id TEXT NOT NULL,name TEXT NOT NULL,theme_json TEXT NOT NULL,look TEXT NOT NULL UNIQUE,appearance TEXT NOT NULL,
@@ -30,7 +30,6 @@ export function registerThemeGallery({app,db,requireUser,requireStaff,hasPlus,is
 
  // Publishes one of the member's own saved themes, or updates it when it is published already.
  app.post('/api/theme-gallery',requireUser,(req,res)=>{
-  if(!hasPlus(req.user.id))return res.status(403).json({error:'Publishing themes is part of Mooted Plus.'});
   const saved=savedThemes(req.user).find(theme=>theme?.id===req.body?.themeId);
   if(!saved||!validColourTheme(saved))return res.status(404).json({error:'Save this theme before publishing it.'});
   if(saved.id.startsWith('explore-'))return res.status(400).json({error:'This theme came from Explore, so it’s already there.'});
