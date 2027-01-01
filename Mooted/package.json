@@ -28,7 +28,7 @@
     "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {
-    "@fontsource/noto-sans": "^5.3.1",
+    "@fontsource/noto-sans": "^6.0.1",
     "@matrix-org/matrix-sdk-crypto-wasm": "19.3.1",
     "@twemoji/parser": "^17.0.2",
     "@vitejs/plugin-react": "^6.4.0",
