@@ -3,7 +3,7 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths-ignore: ['Mooted-Linux/**', 'Mooted-Desktop/**']
+    paths-ignore: ['Mooted-Linux/**', 'Mooted-Desktop/**', 'Mooted-Android/**']
   pull_request:
   workflow_dispatch:
 permissions:

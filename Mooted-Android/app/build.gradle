@@ -1,0 +1,46 @@
+plugins { id 'com.android.application' }
+
+// The signing key lives in keystore.properties and mooted-release.jks. Neither may ever be shared or committed.
+def signingFile = rootProject.file('keystore.properties')
+def signingValues = new Properties()
+if (signingFile.exists()) signingFile.withInputStream { signingValues.load(it) }
+
+android {
+    namespace = 'app.mooted.android'
+    compileSdk = 36
+    buildToolsVersion = '36.1.0'
+
+    defaultConfig {
+        applicationId = 'app.mooted.android'
+        minSdk = 24
+        targetSdk = 36
+        // Raise both for every release: Android refuses to install an older versionCode over a newer one.
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+    signingConfigs {
+        if (signingFile.exists()) release {
+            storeFile = rootProject.file(signingValues['storeFile'])
+            storePassword = signingValues['storePassword']
+            keyAlias = signingValues['keyAlias']
+            keyPassword = signingValues['storePassword']
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (signingFile.exists()) signingConfig = signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+    testImplementation 'junit:junit:4.13.2'
+}

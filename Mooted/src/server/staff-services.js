@@ -5,6 +5,7 @@ import {registerStaffStatistics} from '../staff-statistics-api.js';
 import {registerStaffDashboard} from '../staff-dashboard-api.js';
 import {registerDataBackup} from '../data-backup.js';
 import {registerDesktopReleases} from '../desktop-releases-api.js';
+import {registerAndroidReleases} from '../android-releases-api.js';
 import {installCaseFiles} from '../case-files.js';
 import {registerSupport} from '../support-api.js';
 import {sendAccountEmail} from '../email-verification.js';
@@ -42,6 +43,7 @@ export function registerStaffServices({
  registerStaffDashboard({app,db,describeAction:staffTools.describe,currentUser,hasStaffAccess,requireUser,requireStaff,root,moderationFor,notifyUsers,socketClients,retireAccount,clearPasskeys:passkeys.clear,mailEnabled:authEmailEnabled,siteOrigin});
  registerDataBackup({app,db,dataDir,requireUser,requireStaff,confirmIdentity,accountNotice,sealsTwoFactor:Boolean(totpKey)});
  registerDesktopReleases({app,requireUser,requireStaff,releaseDir:desktopReleaseDir});
+ registerAndroidReleases({app,requireUser,requireStaff,releaseDir:desktopReleaseDir});
  // Support requests (/support) and the public bug board (/bugs).
  const caseFiles=installCaseFiles({db,dataDir});
  const support=registerSupport({app,db,fileReport:reports.fromSupport,currentUser,requireUser,requireStaff,moderationFor,notifyUsers,files:caseFiles,sendEmail:sendAccountEmail,mailEnabled:authEmailEnabled||!production&&Boolean(process.env.MOOTED_RESEND_URL)/* a stand-in, in tests */,siteOrigin,production});

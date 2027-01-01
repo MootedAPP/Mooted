@@ -1404,6 +1404,8 @@ export function MootedApp() {
       );
       if (channel) {
         initialRouteLoading.current=false;
+        // Opened from a phone notification: show the chat itself, not the channel list.
+        if(pushRoute.current.has('pushChannel')){pushRoute.current.delete('pushChannel');window.dispatchEvent(new Event('mooted-mobile-open-chat'))}
         document.title = `${pingPrefix}Mooted | #${channel.name} | ${communityDetail.community.name}`;
         history.replaceState(
           history.state || {},

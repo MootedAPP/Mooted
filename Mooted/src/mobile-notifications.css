@@ -39,3 +39,9 @@
 .mobile-push-help>p{margin:14px 0 0}
 .mobile-push-help>p[role=alert]{color:#ff8d96}
 @media(prefers-reduced-motion:reduce){.mobile-push-help>summary>svg{transition:none}}
+/* The one-time offer to turn on notifications (mobile-notifications.jsx). It floats above every phone screen. */
+.mobile-push-prompt{position:fixed;z-index:160000;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;margin:auto;width:min(420px,calc(100% - 24px));box-sizing:border-box;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;background:var(--ct-solid,var(--theme-panel,#23212c));color:var(--ct-text,var(--theme-text,#eeebf5));border:1px solid var(--ct-border,var(--theme-border,#474151));border-radius:14px;box-shadow:0 12px 30px #0005}
+.mobile-push-prompt p{margin:4px 0;font-size:13px;line-height:1.4}
+.mobile-push-prompt .mobile-push-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.mobile-push-prompt button{border:0;border-radius:8px;padding:9px 12px;background:#383541;color:#fff;font:inherit;font-weight:700}
+.mobile-push-prompt button:last-child{background:#625bea}

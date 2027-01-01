@@ -106,6 +106,12 @@ export function installMobilePush({app,db,requireUser,sessionHash,can,blocked,mo
     res.status(204).end();
   });
 
+  // Mentions are stored as ids. Alerts show names instead, and only names of people in that chat or server.
+  const withNames=(text,person,role=()=>null)=>String(text||'')
+    .replace(/<@!?(\d+)>/g,(_,id)=>'@'+(person(id)?.name||'someone'))
+    .replace(/<@&(\d+)>/g,(_,id)=>'@'+(role(id)?.name||'role'))
+    .replace(/<#\d+>/g,'#channel');
+
   function audience(event){
     if(event.kind==='friend'){
       const request=db.prepare('SELECT sender_id,receiver_id FROM friend_requests WHERE id=?').get(event.source_id);
@@ -118,7 +124,7 @@ export function installMobilePush({app,db,requireUser,sessionHash,can,blocked,mo
       const members=db.prepare("SELECT user_id,request_state FROM direct_conversation_members WHERE conversation_id=? AND muted=0 AND request_state IN ('accepted','pending')").all(message.conversation_id);
       const ids=members.filter(row=>row.request_state==='accepted').map(row=>row.user_id);
       const requests={ids:members.filter(row=>row.request_state==='pending').map(row=>row.user_id),title:'Message request',body:'You have a new message request.',icon:'/mooted-home-icon-192.png',url:'/channels/@me'};
-      const text=firstLine(message.content)||(isVoiceMessage(message.image_url)?'Sent a voice message.':'Sent an attachment.');
+      const text=firstLine(withNames(message.content,id=>db.prepare('SELECT u.display_name AS name FROM users u JOIN direct_conversation_members m ON m.user_id=u.id WHERE m.conversation_id=? AND (u.id=? OR u.public_id=?)').get(message.conversation_id,Number(id),id)))||(isVoiceMessage(message.image_url)?'Sent a voice message.':'Sent an attachment.');
       // Group chats show the group's name and picture; the sender goes in the message line.
       if(message.is_group){const title=message.group_name||db.prepare('SELECT GROUP_CONCAT(u.display_name, ", ") AS names FROM direct_conversation_members m JOIN users u ON u.id=m.user_id WHERE m.conversation_id=?').get(message.conversation_id)?.names||'Group chat';return {sender:message.user_id,ids,requests,chat:`dm:${message.conversation_id}`,setting:'notifyDMs',title:String(title).slice(0,80),icon:message.group_avatar||'/mooted-home-icon-192.png',body:`${message.display_name||message.username}: ${text}`.slice(0,200),url:`/channels/@me?pushDm=${message.conversation_id}`};}
       if(message.is_bot&&message.bot_verified===2)return {sender:message.user_id,ids,chat:`dm:${message.conversation_id}`,setting:'notifyDMs',title:message.display_name,icon:message.avatar_url,body:text.replaceAll('**',''),url:`/channels/@me?pushDm=${message.conversation_id}`};
@@ -144,7 +150,9 @@ export function installMobilePush({app,db,requireUser,sessionHash,can,blocked,mo
         const prefs=JSON.parse(row?.settings_json||'{}'),channel=prefs.channelOptions?.[message.channel_id]||{};
         return !prefs.mute&&channel.muteUntil!==1&&Number(channel.muteUntil||0)<=Date.now()&&(channel.notificationLevel&&channel.notificationLevel!=='inherit'?channel.notificationLevel:prefs.notificationLevel||(quiet?'nothing':'mentions'))!=='nothing';
       }).map(user=>user.id);
-    return {sender:message.user_id,ids,chat:`channel:${message.channel_id}`,setting:'notifyMentions',title:`${message.server_name} - #${message.channel_name}`,icon:message.server_icon,body:firstLine(message.content)||'You were mentioned in a server.',url:`/channels/${message.server_public}/${message.channel_public}`};
+    return {sender:message.user_id,ids,chat:`channel:${message.channel_id}`,setting:'notifyMentions',title:`${message.server_name} - #${message.channel_name}`,icon:message.server_icon,body:firstLine(withNames(message.content,
+      id=>db.prepare('SELECT u.display_name AS name FROM users u JOIN community_members m ON m.user_id=u.id WHERE m.community_id=? AND (u.id=? OR u.public_id=?)').get(message.community_id,Number(id),id),
+      id=>db.prepare('SELECT name FROM community_roles WHERE community_id=? AND id=?').get(message.community_id,Number(id))))||'You were mentioned in a server.',url:`/channels/${message.server_public}/${message.channel_public}?pushChannel=1`};
   }
 
   // A temporary push-service error may be retried; events are dropped after three attempts or one day.

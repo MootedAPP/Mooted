@@ -105,7 +105,7 @@ npm version 1.0.1 --no-git-tag-version   # installed apps only update to a highe
 npm run dist
 ```
 
-Then publish it from the staff dashboard (https://mooted.app/mootedstaff/dashboard/account → **Desktop app**):
+Then publish it from the staff dashboard (https://mooted.app/mootedstaff/dashboard/account → **Apps** → **Windows**):
 drop the four files from `dist\` (`Mooted-Setup-<version>.exe`, `.exe.blockmap`, `.msi` and `latest.yml`) and press
 **Upload and publish**. The panel uploads them in 8 MB chunks (Cloudflare refuses bodies over 100 MB), and the server
 checks the installer against `latest.yml` (size and sha512), refuses a version older than the live one, moves the

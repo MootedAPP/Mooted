@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Mooted logo: one half, then the same half mirrored. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="160dp" android:height="160dp" android:viewportWidth="700" android:viewportHeight="700">
+    <group android:translateX="-277" android:translateY="-290">
+        <path android:fillColor="#ffffff" android:pathData="M331 450C331 421 355 399 386 399C402 399 414 404 426 414L601 559C612 568 617 577 617 590V712C617 723 608 731 598 731C592 731 587 729 582 726L508 669C500 662 493 655 482 655C468 655 457 667 457 682V860C457 872 448 881 437 881C431 881 425 879 420 875L347 823C337 815 331 805 331 794Z" />
+    </group>
+    <group android:scaleX="-1" android:translateX="977" android:translateY="-290">
+        <path android:fillColor="#ffffff" android:pathData="M331 450C331 421 355 399 386 399C402 399 414 404 426 414L601 559C612 568 617 577 617 590V712C617 723 608 731 598 731C592 731 587 729 582 726L508 669C500 662 493 655 482 655C468 655 457 667 457 682V860C457 872 448 881 437 881C431 881 425 879 420 875L347 823C337 815 331 805 331 794Z" />
+    </group>
+</vector>

@@ -51,6 +51,11 @@ db.prepare("INSERT INTO direct_messages(conversation_id,user_id,content,image_ur
 for(let waited=0;waited<5000&&by(2).length<2;waited+=100)await new Promise(resolve=>setTimeout(resolve,100));
 assert.match(by(2)[1].body,/Sent a voice message\./,'Voice messages are named in the notification');
 assert.equal(JSON.stringify(by(3)).includes('secret'),false);
+// Mentions read as names, and somebody outside the chat is not named.
+db.prepare("INSERT INTO users(id,public_id,username,display_name) VALUES(5,'1005','outsider','Outsider')").run();
+db.prepare("INSERT INTO direct_messages(conversation_id,user_id,content) VALUES(10,1,'<@1002> and <@2> ask <@1005> in <#7>')").run();
+for(let waited=0;waited<5000&&by(2).length<3;waited+=100)await new Promise(resolve=>setTimeout(resolve,100));
+assert.match(by(2)[2].body,/@Friend and @Friend ask @someone in #channel/);
 assert.equal(by(4).length,0,'Ignored requests get nothing');
 // Sleeping Android phones only get urgent messages straight away.
 assert.equal(by(2)[0].options.urgency,'high');assert.ok(by(2)[0].options.TTL>=3600);assert.equal('silent' in by(2)[0],false);

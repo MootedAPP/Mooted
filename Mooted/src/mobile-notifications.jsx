@@ -41,7 +41,8 @@ function AndroidNotificationHelp(){
 
 export function MobileNotifications({userId,prompt=false,Toggle}){
   const platform=pushPlatform();
-  const seenKey=`mooted:${platform}-push-prompt:${userId}`;
+  // -2: the first prompt was invisible on phones for a while, yet counted as seen, so everyone is offered it once more.
+  const seenKey=`mooted:${platform}-push-prompt-2:${userId}`;
   const [visible,setVisible]=React.useState(false);
   const [enabled,setEnabled]=React.useState(false);
   const [silent,setSilent]=React.useState(false);

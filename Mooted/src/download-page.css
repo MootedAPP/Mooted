@@ -91,6 +91,7 @@
 
 .md-mobile-copy > p { color: #ede8ff; font-size: 16px; margin: 0 0 26px; }
 .md-mobile-copy .md-actions { justify-content: center; }
+.md-mobile-copy > .md-android-help { margin: 20px 0 0; font-size: 14px; }
 .md-mobile-copy .md-secondary { min-height: 46px; border-color: #eee8ff80; color: #fff; }
 
 .md-questions {

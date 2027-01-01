@@ -20,7 +20,7 @@ builds both packages, installs them and opens them. Open the repository's **Acti
 
 1. Raise `version` in `package.json` and `package-lock.json`, and push.
 2. Download and unzip **Mooted-Linux** from the Actions run.
-3. In Mooted, open Staff dashboard › Desktop app › Linux and drop in all three files.
+3. In Mooted, open Staff dashboard › Apps › Linux and drop in all three files.
 
 Installed apps check for updates 15 seconds after starting and every 4 hours. The AppImage replaces its own file. The .deb
 installs only when the user asks for it, because the system asks for their password.

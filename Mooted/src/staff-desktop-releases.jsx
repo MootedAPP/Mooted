@@ -1,7 +1,8 @@
-// Staff dashboard › Desktop app: upload a Windows or Linux build (its dist folder after `npm run dist`) and publish it as the
+// Staff dashboard › Apps: upload a Windows or Linux build (its dist folder after `npm run dist`) and publish it as the
 // update feed for installed apps and the /download page. Server side: src/desktop-releases-api.js.
 import React from 'react';
-import {Upload, CheckCircle, Circle, Download, Monitor, Terminal} from 'lucide-react';
+import {Upload, CheckCircle, Circle, Download, Monitor, Terminal, Smartphone} from 'lucide-react';
+import {StaffAndroidReleases} from './staff-android-releases.jsx';
 import './staff-desktop-releases.css';
 
 const CHUNK_BYTES = 8 * 1024 * 1024;
@@ -20,6 +21,8 @@ const PLATFORMS = {
   },
 };
 
+const TABS = {...PLATFORMS, android: {label: 'Android', Icon: Smartphone}};
+
 async function request(url, options = {}) {
   const response = await fetch(url, options);
   const data = await response.json().catch(() => ({}));
@@ -35,9 +38,9 @@ export function StaffDesktopReleases() {
   const [platform, setPlatform] = React.useState('windows');
   const [busy, setBusy] = React.useState(false);
   return <div className="staff-desktop-platforms">
-    <div className="desktop-release-tabs" role="tablist" aria-label="Platform">{Object.entries(PLATFORMS).map(([id, {label, Icon}]) =>
+    <div className="desktop-release-tabs" role="tablist" aria-label="Platform">{Object.entries(TABS).map(([id, {label, Icon}]) =>
       <button key={id} type="button" role="tab" id={'desktop-release-tab-' + id} aria-selected={platform === id} aria-controls="desktop-release-panel" disabled={busy && platform !== id} title={busy && platform !== id ? 'Wait for the upload to finish' : undefined} onClick={() => setPlatform(id)}><Icon aria-hidden="true"/>{label}</button>)}</div>
-    <div role="tabpanel" id="desktop-release-panel" aria-labelledby={'desktop-release-tab-' + platform}><PlatformReleases key={platform} platform={platform} onBusy={setBusy}/></div>
+    <div role="tabpanel" id="desktop-release-panel" aria-labelledby={'desktop-release-tab-' + platform}>{platform === 'android' ? <StaffAndroidReleases onBusy={setBusy}/> : <PlatformReleases key={platform} platform={platform} onBusy={setBusy}/>}</div>
   </div>;
 }
 

@@ -9,6 +9,8 @@ import {securityEvent,addressPrefix} from './src/security-log.js';
 import {effectiveModeration,expireRestrictions} from './src/moderation-state.js';
 import {browserSessionVault} from './src/browser-session-vault.js';
 import {installMobilePush} from './src/mobile-push.js';
+import {installAndroidAppLink} from './src/server/android-app.js';
+import {androidRelease} from './src/android-releases-api.js';
 import {installApiIngressLimits,installApiSessionProtection,clientKey} from './src/api-protection.js';
 import {createRefusalGuard,ownAddress} from './src/refusal-guard.js';
 import {installAccountVerification} from './src/account-verification.js';
@@ -263,10 +265,15 @@ app.use('/community-uploads',express.static(communityUploadDir,{fallthrough:fals
 // Desktop apps: installers and the auto-update feeds (latest.yml for Windows, latest-linux.yml for Linux), uploaded to <data dir>/desktop on the host.
 // The feeds must not be cached, or installed apps would miss a new release; installer names include the version.
 const desktopReleaseDir=path.join(dataDir,'desktop')
-// /desktop/download (or ?format=msi, ?platform=linux, ?platform=linux&format=deb) sends people to the current installer
+// /desktop/download (or ?format=msi, ?platform=linux, ?platform=linux&format=deb, ?platform=android) sends people to the current installer
 // named in the feed, so the download page
 // never needs editing for a release. 404 until a release has been uploaded.
 app.get('/desktop/download',(req,res)=>{
+  if(req.query.platform==='android'){
+    const release=androidRelease(desktopReleaseDir)
+    if(!release)return res.status(404).json({error:'No Android release is available yet.'})
+    return res.set('Cache-Control','no-store').redirect(302,'/desktop/'+encodeURIComponent(release.file))
+  }
   const linux=req.query.platform==='linux'
   let installer=''
   try{installer=(fs.readFileSync(path.join(desktopReleaseDir,linux?'latest-linux.yml':'latest.yml'),'utf8').match(linux?/^path:\s*['"]?([A-Za-z0-9._-]+\.AppImage)['"]?\s*$/m:/^path:\s*['"]?([A-Za-z0-9._-]+\.exe)['"]?\s*$/m)||[])[1]||''}catch{}
@@ -276,7 +283,7 @@ app.get('/desktop/download',(req,res)=>{
   res.set('Cache-Control','no-store')
   res.redirect(302,'/desktop/'+encodeURIComponent(installer))
 })
-app.use('/desktop',express.static(desktopReleaseDir,{fallthrough:false,index:false,dotfiles:'deny',setHeaders:(res,file)=>{res.set('X-Content-Type-Options','nosniff');res.set('Cache-Control',/\.ya?ml$/i.test(file)?'no-cache':'public, max-age=3600')}}))
+app.use('/desktop',express.static(desktopReleaseDir,{fallthrough:false,index:false,dotfiles:'deny',setHeaders:(res,file)=>{res.set('X-Content-Type-Options','nosniff');res.set('Cache-Control',/\.(?:ya?ml|json)$/i.test(file)?'no-cache':'public, max-age=3600')}}))
 
 const normalize=value=>String(value||'').trim()
 const tokenHash=token=>crypto.createHash('sha256').update(token).digest('hex')
@@ -1224,6 +1231,7 @@ installAccountVerification({
 const liveWindow=20000;
 const userViewingChat=(userId,key)=>{for(const socket of socketClients.get(userId)||[])if(socket.readyState===1&&socket.activeChat?.key===key&&Date.now()-socket.activeChat.at<liveWindow)return true;return false};
 const userAppVisible=userId=>{for(const socket of socketClients.get(userId)||[])if(socket.readyState===1&&socket.appVisibleAt&&Date.now()-socket.appVisibleAt<liveWindow)return true;return false};
+installAndroidAppLink(app);
 installMobilePush({app,db,requireUser,can,moderationFor,viewingChat:userViewingChat,appVisible:userAppVisible,sessionHash:req=>tokenHash(req.cookies[cookieName]||''),blocked:(sender,recipient)=>usersBlocked(db,sender,recipient)});
 app.use('/api',(req,res)=>res.status(404).json({error:'API route not found.'}));
 if(production){

@@ -28,10 +28,11 @@
 <p>
   <a href="https://mooted.app/download?platform=windows"><img alt="Windows" src="https://img.shields.io/badge/Windows-5247E6?style=for-the-badge&logo=data:image/svg%2bxml%3Bbase64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoMTF2MTFIMHpNMTMgMGgxMXYxMUgxM3pNMCAxM2gxMXYxMUgwek0xMyAxM2gxMXYxMUgxM3oiLz48L3N2Zz4=" height="40"></a>
   <a href="https://mooted.app/download?platform=linux"><img alt="Linux" src="https://img.shields.io/badge/Linux-5247E6?style=for-the-badge&logo=linux&logoColor=white" height="40"></a>
+  <a href="https://mooted.app/download?platform=android"><img alt="Android" src="https://img.shields.io/badge/Android-5247E6?style=for-the-badge&logo=android&logoColor=white" height="40"></a>
   <a href="https://mooted.app/login"><img alt="Open in your browser" src="https://img.shields.io/badge/Browser-5247E6?style=for-the-badge" height="40"></a>
 </p>
 
-On a phone, open [mooted.app](https://mooted.app) and add it to your home screen.
+On an iPhone or iPad, open [mooted.app](https://mooted.app) and add it to your home screen.
 
 ## What you get
 
@@ -85,8 +86,9 @@ Copy the `MOOTED_PURPLE=...` line the command prints into `.env` in the `Mooted`
 | [`Mooted`](Mooted) | The web client and server |
 | [`Mooted-Desktop`](Mooted-Desktop) | The Windows app |
 | [`Mooted-Linux`](Mooted-Linux) | The Linux app |
+| [`Mooted-Android`](Mooted-Android) | The Android app |
 
-The desktop apps open the website in their own window and add things like the tray, notifications and push-to-talk. Inside `Mooted`:
+The desktop apps open the website in their own window and add things like the tray, notifications and push-to-talk. The Android app opens it full screen through Chrome. Inside `Mooted`:
 
 | Path | What it is |
 | --- | --- |

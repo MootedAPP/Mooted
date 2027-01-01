@@ -1,4 +1,4 @@
-// Staff dashboard › Desktop app: publish a Windows or Linux release without touching the host's file system.
+// Staff dashboard › Apps: publish a Windows or Linux release without touching the host's file system.
 // Files are uploaded in chunks (Cloudflare refuses request bodies over 100 MB; the installers are ~120 MB) into
 // <release dir>/.staging (Linux: .staging-linux), which /desktop never serves (dotfiles are denied). Publishing checks
 // the installers against the update feed (size and sha512), moves them into place and writes the feed last, so no

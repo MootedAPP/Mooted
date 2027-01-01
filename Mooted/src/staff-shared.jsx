@@ -59,6 +59,7 @@ export function describeAction({method,route,details={},targetName}){
  if(route.startsWith('/api/staff/support/macros'))return `${({POST:'added',PATCH:'edited',DELETE:'deleted'})[method]||'changed'} a saved reply`;
  if(is('PATCH','bugs/:id'))return details.status?`marked bug #${details.target} as “${bugStatus(details.status)?.label||details.status}”`:`updated bug #${details.target}`;
  if(is('POST','bugs/flags/:id/resolve'))return 'handled a flag on the bug board';
+ if(route.startsWith('/api/staff/desktop-releases/android'))return 'worked on an Android app release';
  if(route.startsWith('/api/staff/desktop-releases'))return 'worked on a desktop app release';
  if(route.startsWith('/api/staff/status'))return 'updated the service status';
  if(is('POST','backup'))return 'made a full backup of Mooted’s data';

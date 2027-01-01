@@ -16,6 +16,11 @@ The `package-lock.json` in each folder records every dependency and its licence.
 - **web-push** and **lightningcss** are MPL-2.0.
 - **@matrix-org/matrix-sdk-crypto-wasm** (Apache-2.0) does the encryption for private chats. It includes a WebAssembly file that is sent to browsers.
 
+## Android app
+
+- **Android Browser Helper** (`com.google.androidbrowserhelper`) and the AndroidX libraries it uses, Apache-2.0. They are downloaded when the app is built and are part of the APK.
+- **Gradle Wrapper** (`Mooted-Android/gradle/wrapper`), Apache-2.0.
+
 ## External services
 
 KLIPY, Resend, IGDB, Twitch, Cloudflare, GitHub and Ko-fi are optional integrations with their own terms. Each needs your own credentials.

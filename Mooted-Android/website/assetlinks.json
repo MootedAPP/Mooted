@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.mooted.android",
+      "sha256_cert_fingerprints": ["05:B7:4A:86:8C:EE:40:01:FB:9D:D4:5F:02:4E:3A:C6:28:F3:49:A4:7B:C5:8B:11:42:58:6B:55:FA:EA:50:1B"]
+    }
+  }
+]
