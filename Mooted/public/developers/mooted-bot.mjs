@@ -36,10 +36,18 @@ export class MootedBot {
  modal(customId,handler){this.modalHandlers.push({key:customId,handler});return this}
  on(type,listener){const list=this.listeners.get(type)||[];list.push(listener);this.listeners.set(type,list);return this}
  async emit(type,data){for(const listener of this.listeners.get(type)||[])try{await listener(data)}catch(error){if(type!=='error')await this.emit('error',error)}}
- async request(path,{method='GET',body,signal,idempotencyKey}={}){for(let attempt=0;attempt<4;attempt++){const response=await fetch(this.baseUrl+'/api/v1'+path,{method,signal,headers:{Authorization:'Bot '+this.token,...(body?{'Content-Type':'application/json'}:{}),...(idempotencyKey?{'Idempotency-Key':idempotencyKey}:{})},...(body?{body:JSON.stringify(body)}:{})});const data=response.status===204?null:await response.json();if(response.status===429&&attempt<3){await new Promise(resolve=>setTimeout(resolve,Math.max(1,Number(response.headers.get('Retry-After'))||1)*1000));continue}if(!response.ok){const error=new Error(data?.error||'Mooted API request failed');error.status=response.status;error.code=data?.code;throw error}return data}}
+ async request(path,{method='GET',body,form,signal,idempotencyKey}={}){for(let attempt=0;attempt<4;attempt++){const response=await fetch(this.baseUrl+'/api/v1'+path,{method,signal,headers:{Authorization:'Bot '+this.token,...(body?{'Content-Type':'application/json'}:{}),...(idempotencyKey?{'Idempotency-Key':idempotencyKey}:{})},...(form?{body:form}:body?{body:JSON.stringify(body)}:{})});const data=response.status===204?null:await response.json();if(response.status===429&&attempt<3){await new Promise(resolve=>setTimeout(resolve,Math.max(1,Number(response.headers.get('Retry-After'))||1)*1000));continue}if(!response.ok){const error=new Error(data?.error||'Mooted API request failed');error.status=response.status;error.code=data?.code;throw error}return data}}
 
  // ---- Messages
  send(channelId,content,options={}){return this.request(`/channels/${channelId}/messages`,{method:'POST',body:messageBody(content,options),idempotencyKey:crypto.randomUUID()})}
+ // Upload a picture and send it: image is a Buffer, Uint8Array or Blob (PNG, JPEG, WebP or GIF).
+ sendImage(channelId,image,{content,filename,...options}={}){
+  const head=image instanceof Uint8Array?Buffer.from(image.buffer,image.byteOffset,Math.min(12,image.byteLength)):null;
+  const type=head?(head[0]===0xff?'image/jpeg':head.toString('latin1',0,3)==='GIF'?'image/gif':head.toString('latin1',8,12)==='WEBP'?'image/webp':'image/png'):image.type||'image/png';
+  const form=new FormData();form.append('image',head?new Blob([image],{type}):image,filename||'image.'+type.split('/')[1].replace('jpeg','jpg'));
+  for(const [key,value] of Object.entries(messageBody(content,options)))if(key!=='ephemeral')form.append(key,typeof value==='object'?JSON.stringify(value):String(value));
+  return this.request(`/channels/${channelId}/messages/image`,{method:'POST',form,idempotencyKey:crypto.randomUUID()});
+ }
  edit(channelId,messageId,content,options={}){return this.request(`/channels/${channelId}/messages/${messageId}`,{method:'PATCH',body:messageBody(content,options)})}
  delete(channelId,messageId){return this.request(`/channels/${channelId}/messages/${messageId}`,{method:'DELETE'})}
  message(channelId,messageId){return this.request(`/channels/${channelId}/messages/${messageId}`)}

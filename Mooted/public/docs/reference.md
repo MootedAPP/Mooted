@@ -64,6 +64,7 @@ Every public endpoint at a glance. Select one for parameters, examples and error
 | GET | `/api/v1/channels/{channelId}/messages` | Read message history | Permission: viewChannel + readHistory · Intent: Message Content |
 | GET | `/api/v1/channels/{channelId}/messages/{messageId}` | Get a message | Permission: viewChannel + readHistory |
 | POST | `/api/v1/channels/{channelId}/messages` | Send a message | Permission: viewChannel + sendMessages |
+| POST | `/api/v1/channels/{channelId}/messages/image` | Send an image | Permission: viewChannel + sendMessages + attachFiles |
 | PATCH | `/api/v1/channels/{channelId}/messages/{messageId}` | Edit a message | Permission: viewChannel + sendMessages |
 | DELETE | `/api/v1/channels/{channelId}/messages/{messageId}` | Delete a message | Permission: viewChannel; manageMessages to delete other people’s messages |
 | PUT | `/api/v1/channels/{channelId}/messages/{messageId}/reactions/{emoji}` | Add a reaction | Permission: viewChannel + addReactions |

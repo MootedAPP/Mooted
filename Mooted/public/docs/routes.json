@@ -348,6 +348,18 @@
     "url": "/docs/messages/#create-message"
   },
   {
+    "id": "create-image-message",
+    "method": "POST",
+    "path": "/api/v1/channels/{channelId}/messages/image",
+    "title": "Send an image",
+    "group": "messages",
+    "auth": "bot",
+    "permission": "viewChannel + sendMessages + attachFiles",
+    "intent": null,
+    "scope": null,
+    "url": "/docs/messages/#create-image-message"
+  },
+  {
     "id": "edit-message",
     "method": "PATCH",
     "path": "/api/v1/channels/{channelId}/messages/{messageId}",

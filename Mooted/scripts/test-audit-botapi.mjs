@@ -401,6 +401,71 @@ try{
   console.log('replayed codes revoke their tokens, grants revoke open consents, CORS is limited to token and bearer routes; unknown command permissions are closed.');
  }
 
+ // ---- Image messages: a bot uploads a picture under the same rules as its text messages.
+ {
+  const dev=await register('imgdev'),community=await makeCommunity(dev,'Image community'),artist=await makeBot(dev,'Image bot'),plain=await makeBot(dev,'No files bot');
+  ok(await install(dev,artist,community,['viewChannel','readHistory','sendMessages','attachFiles']),2,'install image bot');
+  const channel=community.text.id,route=`/channels/${channel}/messages/image`,folder=path.join(fixture,'data','community-uploads');
+  const files=async()=>(await fs.readdir(folder,{recursive:true,withFileTypes:true})).filter(entry=>entry.isFile()).length;
+  const settled=async(count,what)=>{for(let n=0;n<40&&await files()!==count;n++)await pause(50);assert.equal(await files(),count,what)};
+  const draw=(colour,format='png')=>sharp({create:{width:64,height:32,channels:3,background:colour}})[format]().toBuffer();
+  const post=async(token,fields={},data,type='image/png',headers={})=>{const form=new FormData();for(const [key,value] of Object.entries(fields))form.append(key,value);for(const part of data===undefined?[]:Array.isArray(data)?data:[data])form.append('image',new Blob([part],{type}),'card.png');return parse(await fetch(origin+'/api/v1'+route,{method:'POST',headers:{...(token?{Authorization:'Bot '+token}:{}),...headers},body:form}))};
+  const red=await draw('#aa3311'),blue=await draw('#1133aa');
+
+  const sent=ok(await post(artist.token,{},red),201,'a picture on its own');
+  assert.equal(sent.content,'');assert.equal(sent.author.id,artist.userId);assert.match(sent.attachments[0].url,/^https?:\/\/.+\/community-uploads\//);
+  const shown=await fetch(origin+new URL(sent.attachments[0].url).pathname);assert.equal(shown.status,200);assert.match(shown.headers.get('content-type'),/^image\//);await shown.arrayBuffer();
+  const seen=ok(await call(dev,`/api/channels/${channel}/messages`),200,'people see it').messages.find(item=>item.id===sent.id);
+  assert.ok(seen.imageUrl.startsWith('/community-uploads/'));assert.deepEqual(JSON.parse(seen.attachmentsJson),[seen.imageUrl]);assert.ok(Date.parse(seen.imageExpiresAt)>Date.now(),'the picture has an expiry date');
+  const full=ok(await post(artist.token,{content:'Welcome!',replyToId:String(sent.id),embeds:JSON.stringify([{title:'Rules'}]),components:JSON.stringify([{type:1,components:[{type:2,style:1,label:'Hi',custom_id:'hi'}]}]),allowed_mentions:'{"parse":[]}'},blue),201,'a picture with everything');
+  assert.equal(full.replyToId,sent.id);assert.equal(full.embeds[0].title,'Rules');assert.equal(full.components.length,1);
+  ok(await bot(artist.token,`/channels/${channel}/messages/${full.id}`,'PATCH',{content:'',embeds:[],components:[]}),200,'an image message may lose its text');
+
+  // The same key sends once and keeps one file; another picture under that key is a conflict.
+  const key={'Idempotency-Key':'image-1'},first=ok(await post(artist.token,{content:'Once'},red,'image/png',key),201,'first send'),kept=await files();
+  assert.equal(ok(await post(artist.token,{content:'Once'},red,'image/png',key),200,'repeat').id,first.id);await settled(kept,'the repeated upload is removed');
+  ok(await post(artist.token,{content:'Once'},blue,'image/png',key),409,'same key, other picture');await settled(kept,'the refused upload is removed');
+
+  // The JavaScript client.
+  const {MootedBot}=await import('../public/developers/mooted-bot.mjs'),client=new MootedBot({token:artist.token,baseUrl:origin});
+  for(const format of ['png','jpeg','webp','gif']){const message=await client.sendImage(channel,await draw('#22aa55',format),{content:'From the client: '+format});assert.equal(message.attachments.length,1);assert.equal(message.content,'From the client: '+format)}
+
+  // Refused uploads leave nothing behind.
+  const before=await files();
+  ok(await post(null,{},red),401,'no token');
+  ok(await post(plain.token,{},red),403,'a bot that is not installed');
+  ok(await post(artist.token,{content:'No picture'}),400,'no image');
+  ok(await bot(artist.token,route,'POST',{content:'JSON'}),400,'a JSON body');
+  ok(await post(artist.token,{},[red,blue]),400,'two images');
+  ok(await post(artist.token,{},Buffer.from('not a picture')),400,'not a picture');
+  ok(await post(artist.token,{},Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>')),400,'an SVG called a PNG');
+  ok(await post(artist.token,{},Buffer.from('%PDF-1.4'),'application/pdf'),400,'a PDF');
+  ok(await post(artist.token,{},Buffer.concat([red,Buffer.alloc(5*1024*1024)])),413,'over the size limit');
+  ok(await post(artist.token,{embeds:'{'},red),400,'embeds that are not JSON');
+  ok(await post(artist.token,{content:'x'.repeat(4001)},red),400,'text that is too long');
+  ok(await post(artist.token,{replyToId:'999999'},red),400,'unknown reply target');
+  await settled(before,'refused uploads are removed');
+
+  // People's uploads share that code: one refused halfway must not stop the server.
+  const forum=ok(await call(dev,`/api/communities/${community.id}/channels`,'POST',{name:'pictures',kind:'forum'}),2,'forum'),forumId=forum.id??forum.channel?.id;
+  const person=async(url,parts)=>{const form=new FormData();form.append('title','Pictures');for(const [data,type] of parts)form.append('image',new Blob([data],{type}),'file');return parse(await fetch(origin+url,{method:'POST',headers:{Cookie:dev.cookie,Origin:origin},body:form}))};
+  ok(await person(`/api/channels/${channel}/messages/image`,[[red,'image/png'],['x','application/x-msdownload']]),400,'a refused second attachment');
+  ok(await person(`/api/channels/${channel}/messages/image`,Array(11).fill([red,'image/png'])),400,'too many attachments');
+  ok(await person(`/api/channels/${forumId}/forum-posts/image`,[[red,'image/png'],[blue,'image/png']]),400,'two pictures in a forum post');
+  ok(await call(dev,'/api/me'),200,'the server is still running');await settled(before,'refused attachments are removed');
+
+  // Attach files is needed, and slowmode applies.
+  const set=(name,value)=>sql(db=>{const row=db.prepare('SELECT r.id,r.permissions_json AS held FROM bot_installations i JOIN community_roles r ON r.id=i.role_id WHERE i.application_id=?').get(artist.app.id);db.prepare('UPDATE community_roles SET permissions_json=? WHERE id=?').run(JSON.stringify({...JSON.parse(row.held),[name]:value}),row.id);db.prepare('UPDATE community_roles SET permissions_json=json_set(permissions_json,?,json(?)) WHERE id=?').run('$.'+name,String(value),community.everyone.id)});
+  set('attachFiles',false);ok(await post(artist.token,{},red),403,'without Attach files');ok(await bot(artist.token,`/channels/${channel}/messages`,'POST',{content:'Text still works'}),201,'text without Attach files');set('attachFiles',true);
+  sql(db=>db.prepare('UPDATE community_channels SET slowmode=600 WHERE id=?').run(channel));const slow=await post(artist.token,{},red);ok(slow,429,'slowmode');assert.ok(Number(slow.headers.get('retry-after'))>0);sql(db=>db.prepare('UPDATE community_channels SET slowmode=0 WHERE id=?').run(channel));
+  await settled(before,'uploads refused by permissions or slowmode are removed');
+
+  // Deleting the message removes its picture; a flood of pictures is slowed down.
+  ok(await bot(artist.token,`/channels/${channel}/messages/${first.id}`,'DELETE'),204,'delete');
+  let limited;for(let n=0;n<31&&limited?.status!==429;n++)limited=await post(artist.token);ok(limited,429,'the image budget');assert.ok(Number(limited.headers.get('retry-after'))>0);
+  console.log('Bot image messages: uploads, permissions, limits, retries and clean-up work.');
+ }
+
  await replayCheck;
  console.log('re-reading delivered events is budgeted; continuing from the cursor always works.');
  console.log('Audit regression tests for the bot API passed.');

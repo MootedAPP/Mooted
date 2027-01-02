@@ -4157,6 +4157,211 @@
         }
       }
     },
+    "/api/v1/channels/{channelId}/messages/image": {
+      "post": {
+        "operationId": "create-image-message",
+        "summary": "Send an image",
+        "description": "Uploads a picture and sends it as a message, such as a welcome card your bot has drawn. Send the request as `multipart/form-data`, not JSON. Images are kept for 7 days, the same as pictures people send; to show one for longer, host it yourself and use an embed. Slowmode, AutoMod and mention permissions apply. An Idempotency-Key works as it does for text messages. Message object: id, channelId, content, embeds, components (always an array), attachments ([{url}] for an uploaded image; empty without the Message Content intent), pinned, reactions ([{emoji, count, me}]), createdAt, updatedAt, replyToId, author {id, publicId, username, displayName, avatarUrl, bannerUrl, bot}, mentions (the users mentioned in the content, whichever form was used) and mentionRoleIds. A repeated Idempotency-Key returns 200 with the original message.",
+        "tags": [
+          "Messages"
+        ],
+        "security": [
+          {
+            "botToken": []
+          }
+        ],
+        "x-permissions": "viewChannel + sendMessages + attachFiles",
+        "x-intent": null,
+        "x-scope": null,
+        "x-rate-limit": "Counts toward the bot REST budget: 120 requests per minute, or 1200 per minute for verified bots (Mooted staff can raise a bot's budget). Check the X-RateLimit-* headers and wait Retry-After seconds after a 429.",
+        "externalDocs": {
+          "url": "https://mooted.app/docs/messages/#create-image-message"
+        },
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "description": "Channel ID from GET /communities/{communityId}/channels.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Any unique value for this message, such as a UUID. Kept for 24 hours.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 200,
+                  "channelId": 100,
+                  "content": "Welcome, Sam!",
+                  "embeds": [],
+                  "components": [],
+                  "attachments": [
+                    {
+                      "url": "https://mooted.app/community-uploads/3f2b6c1e9d4a4e0b8c510d7a2e6b9f10/welcome.webp"
+                    }
+                  ],
+                  "pinned": false,
+                  "createdAt": "2026-11-08 12:00:00",
+                  "updatedAt": null,
+                  "replyToId": null,
+                  "author": {
+                    "id": 321,
+                    "publicId": "104857600321",
+                    "username": "orbit#0001",
+                    "displayName": "Orbit",
+                    "avatarUrl": "https://mooted.app/community-uploads/orbit.png",
+                    "bot": 1
+                  },
+                  "mentions": [],
+                  "mentionRoleIds": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No image, more than one, a file that is not a supported picture, text over 4,000 characters, invalid embeds, components or allowed_mentions, a reply target from another channel, or a non-text channel.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_TOKEN: The Authorization header is missing, malformed, or the token was reset or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "MISSING_PERMISSIONS: The bot cannot view or post in this channel, lacks Attach files, or tried to mention @everyone or roles without permission. Blocked by the community’s AutoMod rules. BOT_SUSPENDED: The bot or its owner is suspended.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency-Key was already used with a different message or picture.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "The message created with this Idempotency-Key was deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The image is over 5 MB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Channel slowmode is active, or the bot sent more than 30 images in a minute. Wait Retry-After seconds. REST budget exceeded. Wait Retry-After seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "image"
+                ],
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "One PNG, JPEG, WebP or GIF, up to 5 MB."
+                  },
+                  "content": {
+                    "type": "string",
+                    "maxLength": 4000,
+                    "description": "Message text. Markdown and mentions (<@userId>, <@&roleId>) are supported."
+                  },
+                  "embeds": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Embed"
+                    },
+                    "maxItems": 10,
+                    "description": "Rich embeds, as JSON text."
+                  },
+                  "replyToId": {
+                    "type": "integer",
+                    "description": "Reply to a message in the same channel."
+                  },
+                  "components": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Component"
+                    },
+                    "maxItems": 5,
+                    "description": "Action rows with buttons or menus, as JSON text."
+                  },
+                  "allowed_mentions": {
+                    "type": "object",
+                    "description": "Who the message may notify, as JSON text."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/channels/{channelId}/messages/{messageId}/reactions/{emoji}": {
       "put": {
         "operationId": "add-reaction",

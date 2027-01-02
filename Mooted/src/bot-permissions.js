@@ -2,7 +2,7 @@ export const BOT_PERMISSION_GROUPS=[
  {name:'General',permissions:[['administrator','Administrator'],['manageCommunity','Manage community'],['viewAuditLog','View audit log'],['createInvites','Create invites']]},
  {name:'Channels and roles',permissions:[['viewChannel','View channels'],['manageChannels','Manage channels and categories'],['manageRoles','Manage roles'],['manageWebhooks','Manage webhooks'],['manageExpressions','Manage emojis and stickers']]},
  {name:'Members',permissions:[['kickMembers','Kick members'],['banMembers','Ban and unban members'],['moderateMembers','Time out members'],['manageNicknames','Manage nicknames']]},
- {name:'Messages',permissions:[['readHistory','Read message history'],['sendMessages','Send messages'],['addReactions','Add reactions'],['manageMessages','Manage messages'],['pinMessages','Pin messages'],['createPolls','Create polls']]},
+ {name:'Messages',permissions:[['readHistory','Read message history'],['sendMessages','Send messages'],['attachFiles','Attach files'],['addReactions','Add reactions'],['manageMessages','Manage messages'],['pinMessages','Pin messages'],['createPolls','Create polls']]},
  {name:'Forums, events and voice',permissions:[['createForumPosts','Create forum posts'],['sendForumMessages','Reply in forum posts'],['manageForumPosts','Manage forum posts'],['createEvents','Create events'],['manageEvents','Manage events'],['moveMembers','Move members in voice']]}
 ];
 export const BOT_PERMISSION_LABELS=Object.fromEntries(BOT_PERMISSION_GROUPS.flatMap(group=>group.permissions));

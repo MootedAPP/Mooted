@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 import {spawn} from 'node:child_process';
 import {ENDPOINTS} from './api-reference.mjs';
 
@@ -48,7 +49,7 @@ try{
   const endpoint=byId[endpointId];assert.ok(endpoint,'Unknown endpoint '+endpointId);
   const url=endpoint.path.replace(/:([A-Za-z]+)/g,(_,name)=>{assert.ok(params[name]!==undefined,`${endpointId} needs ${name}`);return encodeURIComponent(params[name])})+query;
   const auth={bot:{Authorization:'Bot '+token},none:{},webhook:{},'oauth-client':credential?{Authorization:'Basic '+Buffer.from(credential).toString('base64')}:{},'oauth-bearer':credential?{Authorization:'Bearer '+credential}:{}}[endpoint.auth];
-  const response=await raw(url,{method:endpoint.method,headers:{...auth,...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})});
+  const response=await raw(url,{method:endpoint.method,headers:{...auth,...(body!==undefined&&!endpoint.form?{'Content-Type':'application/json'}:{}),...headers},...(body!==undefined?{body:endpoint.form?body:JSON.stringify(body)}:{})});
   const textBody=await response.text(),expected=status??endpoint.response.status;
   assert.equal(response.status,expected,`${endpoint.method} ${url} (${endpointId}) returned ${response.status}: ${textBody.slice(0,400)}`);
   if(expected===204)assert.equal(textBody,'',endpointId+' should not return a body');
@@ -100,6 +101,8 @@ try{
  const sent=await api('create-message',{params:{channelId:text.id},body:{content:'Coverage hello',embeds:[{title:'Coverage',description:'Embed check'}]},headers:{'Idempotency-Key':'coverage-1'}});
  assert.equal(sent.author.id,me.id);
  const replay=await api('create-message',{params:{channelId:text.id},body:{content:'Coverage hello',embeds:[{title:'Coverage',description:'Embed check'}]},headers:{'Idempotency-Key':'coverage-1'},status:200});assert.equal(replay.id,sent.id);
+ const card=new FormData();card.append('image',new Blob([await sharp({create:{width:40,height:20,channels:3,background:'#7755cc'}}).png().toBuffer()],{type:'image/png'}),'card.png');card.append('content','Coverage card');
+ const pictured=await api('create-image-message',{params:{channelId:text.id},body:card});assert.equal(pictured.content,'Coverage card');assert.equal(pictured.attachments.length,1);await api('delete-message',{params:{channelId:text.id,messageId:pictured.id}});
  const history=await api('list-messages',{params:{channelId:text.id},query:'?limit=5'});assert.equal(history.messages[0].content,'Coverage hello');
  assert.equal((await api('get-message',{params:{channelId:text.id,messageId:sent.id}})).id,sent.id);
  const edited=await api('edit-message',{params:{channelId:text.id,messageId:sent.id},body:{content:'Coverage edited'}});assert.equal(edited.content,'Coverage edited');

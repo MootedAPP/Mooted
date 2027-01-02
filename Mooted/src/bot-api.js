@@ -18,12 +18,16 @@ import {registerBotCommands} from './bot-commands.js';
 import {registerBotEvents,channelPermissionSql} from './bot-events.js';
 import {registerBotModeration} from './bot-moderation.js';
 import {reactionEmojiName,repairNamedReactions,resolveReactionEmoji} from './reaction-emoji.js';
+import {LIMITS} from './limits.js';
 import crypto from 'node:crypto';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 
-export function registerBotRoutes({app,db,requireUser,can,communityPermissions,categoryPermissions,syncChannelWithCategory,keepChannelsSynced,mayManageRole,notifyCommunity,notifyUsers,notifyDm,dmMemberIds,emitMessageSound=()=>{},usersBlocked,friendIds,defaultSettings={},siteOrigin='https://mooted.app',uploadDir,uniquePublicId,enforceAutomod,deniedMentionPermission,moderationFor,iconUpload,compressIcon,isUserOnline,auditCommunity,memberRank,mayManageMember,disconnectVoice,disconnectChannel,webhooks,member={},pollFor,voicePeers=()=>[]}){
+// Image messages a bot can send per minute, on top of its REST budget: each one is stored and compressed.
+const IMAGES_PER_MINUTE=30;
+
+export function registerBotRoutes({app,db,requireUser,can,communityPermissions,categoryPermissions,syncChannelWithCategory,keepChannelsSynced,mayManageRole,notifyCommunity,notifyUsers,notifyDm,dmMemberIds,emitMessageSound=()=>{},usersBlocked,friendIds,defaultSettings={},siteOrigin='https://mooted.app',uploadDir,uniquePublicId,enforceAutomod,deniedMentionPermission,moderationFor,iconUpload,messageImageUpload,imageExpiry,compressIcon,isUserOnline,auditCommunity,memberRank,mayManageMember,disconnectVoice,disconnectChannel,webhooks,member={},pollFor,voicePeers=()=>[]}){
  const columns=new Set(db.prepare('PRAGMA table_info(users)').all().map(column=>column.name));if(!columns.has('is_bot'))db.exec('ALTER TABLE users ADD COLUMN is_bot INTEGER NOT NULL DEFAULT 0');
  db.exec(`CREATE TABLE IF NOT EXISTS developer_bots(application_id TEXT PRIMARY KEY REFERENCES developer_applications(id),user_id INTEGER NOT NULL UNIQUE REFERENCES users(id),token_hash TEXT UNIQUE,public INTEGER NOT NULL DEFAULT 0,message_content INTEGER NOT NULL DEFAULT 0,last_seen INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
  CREATE TABLE IF NOT EXISTS bot_installations(application_id TEXT NOT NULL REFERENCES developer_applications(id),community_id INTEGER NOT NULL REFERENCES communities(id) ON DELETE CASCADE,role_id INTEGER REFERENCES community_roles(id),permissions_json TEXT NOT NULL,installed_by INTEGER NOT NULL REFERENCES users(id),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(application_id,community_id));
@@ -185,14 +189,15 @@ export function registerBotRoutes({app,db,requireUser,can,communityPermissions,c
  class HttpError extends Error{constructor(status,message,extra={}){super(message);this.status=status;this.extra=extra}}
  const fail=(res,error)=>{if(error instanceof HttpError)return res.status(error.status).json({error:error.message,...error.extra});throw error};
  // Validates content, embeds, components and allowed_mentions. With `current` (an edit), fields left out keep their value.
- const prepareMessage=(body={},current=null)=>{
+ // A message with an uploaded image needs no content or embeds.
+ const prepareMessage=(body={},current=null,hasImage=Boolean(current?.image_url))=>{
   let embeds,components,allowed;
   try{embeds=Object.hasOwn(body,'embeds')?validateEmbeds(body.embeds??[]):current?readEmbeds(current.embeds_json):[]}catch(error){throw new HttpError(400,error.message)}
   try{components=Object.hasOwn(body,'components')?validateComponents(body.components):current?readComponents(current.components_json):[]}catch(error){throw new HttpError(400,error.message)}
   try{allowed=validateAllowedMentions(body.allowed_mentions)}catch(error){throw new HttpError(400,error.message)}
   if(body.content!==undefined&&body.content!==null&&typeof body.content!=='string'&&typeof body.content!=='number')throw new HttpError(400,'content must be a string.');
   const content=String(body.content??current?.content??'').trim();
-  if((!content&&!embeds.length)||content.length>4000)throw new HttpError(400,components.length&&!content&&!embeds.length?'Messages with components also need content or embeds.':'Provide content (up to 4000 characters) or embeds.');
+  if((!content&&!embeds.length&&!hasImage)||content.length>4000)throw new HttpError(400,components.length&&!content&&!embeds.length?'Messages with components also need content or embeds.':'Provide content (up to 4000 characters) or embeds.');
   return {content,embeds,components,allowed};
  };
  const moderatedText=message=>[message.content,...message.embeds.flatMap(e=>[e.title,e.description,e.url,e.author?.name,e.footer?.text,...(e.fields||[]).flatMap(f=>[f.name,f.value])]),...componentText(message.components)].filter(Boolean).join('\n');
@@ -213,7 +218,7 @@ export function registerBotRoutes({app,db,requireUser,can,communityPermissions,c
   const denied=mentionDenied(bot,channel,message);if(denied){res.status(403).json(editing?{error:'Missing mention permission.'}:{error:`Missing permission: ${denied}`});return false}
   return true;
  };
- const insertChannelMessage=(bot,channel,message,replyToId=null)=>Number(db.prepare('INSERT INTO community_messages(channel_id,user_id,content,reply_to_id,reply_ping,embeds_json,components_json,allowed_mentions_json) VALUES(?,?,?,?,0,?,?,?)').run(channel.id,bot.user_id,message.content,replyToId,JSON.stringify(message.embeds),JSON.stringify(message.components),storedMentions(message,{communityId:channel.community_id})).lastInsertRowid);
+ const insertChannelMessage=(bot,channel,message,replyToId=null)=>Number(db.prepare('INSERT INTO community_messages(channel_id,user_id,content,reply_to_id,reply_ping,embeds_json,components_json,allowed_mentions_json,image_url,image_expires_at,attachments_json) VALUES(?,?,?,?,0,?,?,?,?,?,?)').run(channel.id,bot.user_id,message.content,replyToId,JSON.stringify(message.embeds),JSON.stringify(message.components),storedMentions(message,{communityId:channel.community_id}),message.image?.url||'',message.image?.expiresAt||'',JSON.stringify(message.image?[message.image.url]:[])).lastInsertRowid);
  const updateChannelMessage=(row,message,communityId)=>{db.prepare('UPDATE community_messages SET content=?,embeds_json=?,components_json=?,allowed_mentions_json=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(message.content,JSON.stringify(message.embeds),JSON.stringify(message.components),message.allowed?storedMentions(message,{communityId}):row.allowed_mentions_json,row.id)};
  const messageRow=id=>db.prepare('SELECT * FROM community_messages WHERE id=?').get(Number(id));
  const api={reactionEmoji,grant,installed,abs,userJson,bannerFor,authorFor,mentionsIn,messageJson,getChannel,broadcast,HttpError,fail,prepareMessage,checkChannelPost,insertChannelMessage,updateChannelMessage,messageRow,storedMentions,moderatedText,uninstall,installations,botRow,summary,privilegedAllowed,readsContent,removeUnusedUpload};
@@ -239,16 +244,39 @@ export function registerBotRoutes({app,db,requireUser,can,communityPermissions,c
  app.get('/api/v1/communities',(req,res)=>res.json({communities:installations(req.bot.application_id).filter(item=>db.prepare('SELECT 1 FROM community_members WHERE community_id=? AND user_id=?').get(item.communityId,req.bot.user_id)).map(item=>({...item,iconUrl:abs(item.iconUrl)}))}));
  app.get('/api/v1/communities/:communityId/channels',(req,res)=>res.json({channels:db.prepare('SELECT id,community_id AS communityId,name,kind,topic,category_id AS categoryId,position,slowmode FROM community_channels WHERE community_id=? ORDER BY position,id').all(Number(req.params.communityId)).filter(channel=>grant(req.bot,channel.communityId,'viewChannel',channel.id)).map(channel=>({...channel,private:permissions.isPrivate(channel),permissionOverwrites:permissions.channelOverwrites(channel.id)}))}));
  app.get('/api/v1/channels/:channelId/messages',(req,res)=>{const channel=getChannel(req,res,'readHistory');if(!channel)return;const limit=Math.max(1,Math.min(100,Number(req.query.limit)||50)),before=Number(req.query.before)||Number.MAX_SAFE_INTEGER,content=readsContent(req.bot);res.json({messages:db.prepare('SELECT * FROM community_messages WHERE channel_id=? AND id<? ORDER BY id DESC LIMIT ?').all(channel.id,before,limit).map(row=>messageJson(row,{communityId:channel.community_id,content:content||row.user_id===req.bot.user_id,botUserId:req.bot.user_id}))})});
- const sendMessage=(req,res)=>{try{
-  const channel=getChannel(req,res,'sendMessages');if(!channel)return;if(channel.kind!=='text')return res.status(400).json({error:'Messages require a text channel.'});
-  const message=prepareMessage(req.body);const replyToId=Number(req.body.replyToId)||null;
+ const textChannel=(req,res)=>{const channel=getChannel(req,res,'sendMessages');if(!channel)return null;if(channel.kind!=='text'){res.status(400).json({error:'Messages require a text channel.'});return null}return channel};
+ const sendMessage=(req,res,image=null)=>{try{
+  const channel=textChannel(req,res);if(!channel)return;
+  const message={...prepareMessage(req.body,null,Boolean(image)),image};const replyToId=Number(req.body.replyToId)||null;
   if(!checkChannelPost(res,req.bot,channel,message))return;
   if(replyToId&&!db.prepare('SELECT 1 FROM community_messages WHERE id=? AND channel_id=?').get(replyToId,channel.id))return res.status(400).json({error:'Reply target must be in this channel.'});
-  const nonce=String(req.headers['idempotency-key']||'').slice(0,100),hashed={channelId:channel.id,content:message.content,replyToId,embeds:message.embeds,...(message.components.length?{components:message.components}:{})},bodyHash=crypto.createHash('sha256').update(JSON.stringify(hashed)).digest('hex');
+  const nonce=String(req.headers['idempotency-key']||'').slice(0,100),hashed={channelId:channel.id,content:message.content,replyToId,embeds:message.embeds,...(message.components.length?{components:message.components}:{}),...(image?{image:image.sha256}:{})},bodyHash=crypto.createHash('sha256').update(JSON.stringify(hashed)).digest('hex');
   if(nonce){const old=db.prepare('SELECT * FROM bot_nonces WHERE application_id=? AND nonce=?').get(req.bot.application_id,nonce);if(old){if(old.body_hash!==bodyHash)return res.status(409).json({error:'Idempotency key already used with different content.'});const saved=messageRow(old.message_id);return saved?res.json(messageJson(saved,{communityId:channel.community_id})):res.status(410).json({error:'Original message was deleted.'})}}
   const id=db.transaction(()=>{const id=insertChannelMessage(req.bot,channel,message,replyToId);if(nonce)db.prepare('INSERT INTO bot_nonces(application_id,nonce,body_hash,message_id) VALUES(?,?,?,?)').run(req.bot.application_id,nonce,bodyHash,id);return id})();broadcast(channel);res.status(201).json(messageJson(messageRow(id),{communityId:channel.community_id}));
  }catch(error){fail(res,error)}};
- app.post('/api/v1/channels/:channelId/messages',sendMessage);
+ app.post('/api/v1/channels/:channelId/messages',(req,res)=>sendMessage(req,res));
+ // An image sent as multipart/form-data. Access is checked before the file is accepted and again once it has arrived.
+ const mayAttach=(req,res)=>{const channel=textChannel(req,res);if(!channel)return false;if(grant(req.bot,channel.community_id,'attachFiles',channel.id))return true;res.status(403).json({error:'Missing permission: attachFiles',code:'MISSING_PERMISSIONS'});return false};
+ const imageBudget=new Map();setInterval(()=>{for(const [key,budget] of imageBudget)if(budget.reset<=Date.now())imageBudget.delete(key)},60000).unref();
+ app.post('/api/v1/channels/:channelId/messages/image',(req,res,next)=>{
+  if(!mayAttach(req,res))return;
+  if(!req.is('multipart/form-data'))return res.status(400).json({error:'Send the picture as multipart/form-data, in a field named image.'});
+  const now=Date.now(),key=req.bot.application_id,budget=imageBudget.get(key)?.reset>now?imageBudget.get(key):{count:0,reset:now+60000};imageBudget.set(key,budget);
+  if(++budget.count>IMAGES_PER_MINUTE){const retryAfter=Math.ceil((budget.reset-now)/1000);res.set('Retry-After',String(retryAfter));return res.status(429).json({error:`Bots can send ${IMAGES_PER_MINUTE} images per minute.`,retryAfter})}
+  messageImageUpload(req,res,error=>{try{
+   const file=req.file;
+   if(error?.code==='LIMIT_FIELD_VALUE')return res.status(400).json({error:'Form fields can be up to 16 KB.'});
+   if(error||!file){const large=error?.code==='LIMIT_FILE_SIZE';return res.status(large?413:400).json({error:large?`Images can be up to ${LIMITS.mediaUploadMB} MB.`:'Send one PNG, JPEG, WebP or GIF picture in a field named image.'})}
+   // Form fields are text, so the structured ones arrive as JSON. A refused request removes the file (see uploads.js).
+   const body={...req.body};
+   for(const field of ['embeds','components','allowed_mentions'])if(body[field]!==undefined)try{body[field]=JSON.parse(body[field])}catch{return res.status(400).json({error:field+' must be JSON.'})}
+   req.body=body;if(!mayAttach(req,res))return;
+   const image={url:'/community-uploads/'+file.filename,expiresAt:imageExpiry([file]),sha256:file.sha256};
+   sendMessage(req,res,image);
+   // A repeated Idempotency-Key answers with the first message, so this copy is not needed.
+   if(res.statusCode===200)fs.rm(file.path,{force:true},()=>{});
+  }catch(problem){next(problem)}});
+ });
  app.patch('/api/v1/channels/:channelId/messages/:messageId',(req,res)=>{try{const channel=getChannel(req,res,'sendMessages');if(!channel)return;const row=db.prepare('SELECT * FROM community_messages WHERE id=? AND channel_id=? AND user_id=?').get(Number(req.params.messageId),channel.id,req.bot.user_id);if(!row)return res.status(404).json({error:'You can only edit your own messages.'});const message=prepareMessage(req.body,row);if(!checkChannelPost(res,req.bot,channel,message,{slowmode:false,editing:true}))return;updateChannelMessage(row,message,channel.community_id);broadcast(channel);res.json(messageJson(messageRow(row.id),{communityId:channel.community_id}))}catch(error){fail(res,error)}});
  app.delete('/api/v1/channels/:channelId/messages/:messageId',(req,res)=>{const channel=getChannel(req,res);if(!channel)return;const message=db.prepare('SELECT * FROM community_messages WHERE id=? AND channel_id=?').get(Number(req.params.messageId),channel.id);if(!message)return res.status(404).json({error:'Message not found.'});if(message.user_id!==req.bot.user_id&&!grant(req.bot,channel.community_id,'manageMessages',channel.id))return res.status(403).json({error:'Missing Manage Messages permission.'});db.prepare('DELETE FROM community_messages WHERE id=?').run(message.id);broadcast(channel,[message.id]);res.status(204).end()});
  app.put('/api/v1/channels/:channelId/messages/:messageId/reactions/:emoji',(req,res)=>{const channel=getChannel(req,res,'addReactions');if(!channel)return;const emoji=reactionEmoji(req.params.emoji,channel,req.bot.user_id);if(!emoji)return res.status(400).json({error:'Unknown emoji. Send an emoji such as 👍, a name such as :thumbsup:, or the name of a custom emoji this bot can use.'});if(!db.prepare('SELECT 1 FROM community_messages WHERE id=? AND channel_id=?').get(Number(req.params.messageId),channel.id))return res.status(404).json({error:'Message not found.'});db.prepare('INSERT OR IGNORE INTO community_message_reactions(message_id,user_id,emoji) VALUES(?,?,?)').run(Number(req.params.messageId),req.bot.user_id,emoji);broadcast(channel);res.status(204).end()});

@@ -38,6 +38,7 @@ for(const endpoint of ENDPOINTS){
  assert.ok(op,endpoint.id+' in OpenAPI');assert.ok(op.responses[endpoint.response.status],endpoint.id+' success status in OpenAPI');
  assert.ok(op.parameters.every(p=>p.in!=='path'||p.required));
  if(endpoint.params.some(p=>p.in==='body'))assert.ok(op.requestBody,endpoint.id+' JSON body in OpenAPI');
+ if(endpoint.form)assert.ok(op.requestBody.content['multipart/form-data']&&block.includes('image=@welcome.png'),endpoint.id+' is documented as a form');
  assert.ok(search.some(item=>item.url.endsWith('#'+endpoint.id)),endpoint.id+' searchable');
  assert.ok(read('public/llms.txt').includes(endpoint.method+' '+openApiPath(endpoint.path)),endpoint.id+' in llms.txt');
  assert.ok(read('public/llms-full.txt').includes('`'+endpoint.method+' '+openApiPath(endpoint.path)+'`'),endpoint.id+' in llms-full.txt');

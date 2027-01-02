@@ -51,6 +51,7 @@ bot.command('signup', 'Join a cup', interaction => interaction.reply('Signed up 
 | Method | Calls |
 | --- | --- |
 | `send(channelId, content, { replyToId, embeds, components, allowedMentions })` | Send a message (adds an Idempotency-Key) |
+| `sendImage(channelId, image, { content, filename, replyToId, embeds, components, allowedMentions })` | Upload a picture (a Buffer, Uint8Array or Blob) and send it |
 | `edit(channelId, messageId, content, { embeds, components })` | Edit a message |
 | `message(channelId, messageId)` | Get one message |
 | `dm(userId, content, options)` / `editDm(...)` / `deleteDm(...)` | Direct messages |

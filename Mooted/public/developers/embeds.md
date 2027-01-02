@@ -22,6 +22,8 @@ Send an embed with `POST /api/v1/channels/{channelId}/messages`, using your exis
 
 Edit with `PATCH /api/v1/channels/{channelId}/messages/{messageId}`. Omitted embeds stay unchanged; `embeds: []` clears them, provided content remains. Both API history and chat message responses include `embeds`.
 
+To upload a picture instead of linking to one, send it as `multipart/form-data` to `POST /api/v1/channels/{channelId}/messages/image`, or use `bot.sendImage(channelId, buffer, { content: 'Welcome!' })`.
+
 With the JavaScript SDK:
 
 ```js

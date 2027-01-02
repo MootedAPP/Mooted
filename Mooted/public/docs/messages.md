@@ -256,6 +256,89 @@ Message object: id, channelId, content, embeds, components (always an array), at
 | 429 |  | Channel slowmode is active. Wait Retry-After seconds. |
 | 429 |  | REST budget exceeded. Wait Retry-After seconds. |
 
+## Send an image
+
+`POST /api/v1/channels/{channelId}/messages/image`
+
+Uploads a picture and sends it as a message, such as a welcome card your bot has drawn. Send the request as `multipart/form-data`, not JSON. Images are kept for 7 days, the same as pictures people send; to show one for longer, host it yourself and use an embed. Slowmode, AutoMod and mention permissions apply. An Idempotency-Key works as it does for text messages.
+
+- **Credential:** Bot token (`Authorization: Bot $TOKEN`)
+- **Permission:** viewChannel + sendMessages + attachFiles
+- **Rate limit:** Counts toward the bot REST budget: 120 requests per minute, or 1200 per minute for verified bots (Mooted staff can raise a bot's budget). Check the X-RateLimit-* headers and wait Retry-After seconds after a 429.
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| channelId | path | integer | Yes | Channel ID from GET /communities/{communityId}/channels. |
+| image | body | file | Yes | One PNG, JPEG, WebP or GIF, up to 5 MB. |
+| content | body | string | No | Message text. Markdown and mentions (<@userId>, <@&roleId>) are supported. Up to 4000 characters |
+| embeds | body | Embed[] | No | Rich embeds, as JSON text. Up to 10 items |
+| replyToId | body | integer | No | Reply to a message in the same channel. |
+| components | body | Component[] | No | Action rows with buttons or menus, as JSON text. Up to 5 items |
+| allowed_mentions | body | object | No | Who the message may notify, as JSON text. |
+| Idempotency-Key | header | string | No | Any unique value for this message, such as a UUID. Kept for 24 hours. Up to 100 characters |
+
+### Example request
+
+```bash
+curl -X POST "https://mooted.app/api/v1/channels/100/messages/image" \
+  -H "Authorization: Bot $TOKEN" \
+  -H "Idempotency-Key: 3f2b6c1e-9d4a-4e0b-8c51-0d7a2e6b9f10" \
+  -F "image=@welcome.png" \
+  -F "content=Welcome, Sam!"
+```
+
+### Example response
+
+```
+HTTP 201
+
+{
+  "id": 200,
+  "channelId": 100,
+  "content": "Welcome, Sam!",
+  "embeds": [],
+  "components": [],
+  "attachments": [
+    {
+      "url": "https://mooted.app/community-uploads/3f2b6c1e9d4a4e0b8c510d7a2e6b9f10/welcome.webp"
+    }
+  ],
+  "pinned": false,
+  "createdAt": "2026-11-08 12:00:00",
+  "updatedAt": null,
+  "replyToId": null,
+  "author": {
+    "id": 321,
+    "publicId": "104857600321",
+    "username": "orbit#0001",
+    "displayName": "Orbit",
+    "avatarUrl": "https://mooted.app/community-uploads/orbit.png",
+    "bot": 1
+  },
+  "mentions": [],
+  "mentionRoleIds": []
+}
+```
+
+Message object: id, channelId, content, embeds, components (always an array), attachments ([{url}] for an uploaded image; empty without the Message Content intent), pinned, reactions ([{emoji, count, me}]), createdAt, updatedAt, replyToId, author {id, publicId, username, displayName, avatarUrl, bannerUrl, bot}, mentions (the users mentioned in the content, whichever form was used) and mentionRoleIds. A repeated Idempotency-Key returns 200 with the original message.
+
+### Errors
+
+| Status | Code | When |
+| --- | --- | --- |
+| 400 |  | No image, more than one, a file that is not a supported picture, text over 4,000 characters, invalid embeds, components or allowed_mentions, a reply target from another channel, or a non-text channel. |
+| 401 | `INVALID_TOKEN` | The Authorization header is missing, malformed, or the token was reset or revoked. |
+| 403 | `MISSING_PERMISSIONS` | The bot cannot view or post in this channel, lacks Attach files, or tried to mention @everyone or roles without permission. |
+| 403 |  | Blocked by the community’s AutoMod rules. |
+| 403 | `BOT_SUSPENDED` | The bot or its owner is suspended. |
+| 409 |  | Idempotency-Key was already used with a different message or picture. |
+| 410 |  | The message created with this Idempotency-Key was deleted. |
+| 413 |  | The image is over 5 MB. |
+| 429 |  | Channel slowmode is active, or the bot sent more than 30 images in a minute. Wait Retry-After seconds. |
+| 429 |  | REST budget exceeded. Wait Retry-After seconds. |
+
 ## Edit a message
 
 `PATCH /api/v1/channels/{channelId}/messages/{messageId}`
@@ -795,7 +878,7 @@ HTTP 204 No Content
 
 ## Embeds
 
-Send up to 10 embeds per message. An embed needs a title, description, image or at least one field. All embeds in a message share a 6,000 character limit: titles and author names up to 256, descriptions up to 4,096, footer text up to 2,048, up to 25 fields (name 256, value 1,024). `color` is a number from 0 to 16777215. Links may be HTTP or HTTPS; images and icons must be HTTPS. People can click user mentions in embed descriptions and field values to open a profile, and click displayed images or thumbnails to open the image viewer. External images still require the viewer’s image-loading consent.
+Send up to 10 embeds per message. An embed needs a title, description, image or at least one field. All embeds in a message share a 6,000 character limit: titles and author names up to 256, descriptions up to 4,096, footer text up to 2,048, up to 25 fields (name 256, value 1,024). `color` is a number from 0 to 16777215. Links may be HTTP or HTTPS; images and icons must be HTTPS. People can click user mentions in embed descriptions and field values to open a profile, and click displayed images or thumbnails to open the image viewer. To upload a picture instead of linking to one, use [Send an image](#create-image-message).
 
 ```json
 {

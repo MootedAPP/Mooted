@@ -6,12 +6,13 @@
 // scripts/test-bot-api-coverage.mjs calls every endpoint below with only its documented credential and checks
 // the live response against the documented example, so the docs and the code cannot drift apart silently.
 import {BOT_PERMISSION_GROUPS,BOT_PERMISSION_LABELS} from '../src/bot-permissions.js';
+import {LIMITS as ACCOUNT_LIMITS} from '../src/limits.js';
 import {OAUTH_SCOPES} from '../src/oauth-api.js';
 import {POLL_DURATIONS,POLL_LIMITS} from '../src/polls-api.js';
 
 export const BASE_URL='https://mooted.app';
 export const API_BASE=BASE_URL+'/api/v1';
-export const LIMITS={rest:120,restVerified:1200,pollsPerBot:2,pollsPerOwner:10,pollsPerMinute:300,replayEvents:10000,replayMinutes:10,appsPerCommunity:50,pollTimeoutSeconds:25,webhookPerMinute:30,webhooksPerCommunity:15,oauthPerMinute:100,eventRetentionDays:7,bulkDelete:100,maxTimeoutDays:28,commands:100,commandOptions:10,interactionMinutes:15,componentAckSeconds:15,interactionCalls:25,followUps:5};
+export const LIMITS={rest:120,restVerified:1200,pollsPerBot:2,pollsPerOwner:10,pollsPerMinute:300,replayEvents:10000,replayMinutes:10,appsPerCommunity:50,pollTimeoutSeconds:25,webhookPerMinute:30,webhooksPerCommunity:15,oauthPerMinute:100,eventRetentionDays:7,bulkDelete:100,imagesPerMinute:30,maxTimeoutDays:28,commands:100,commandOptions:10,interactionMinutes:15,componentAckSeconds:15,interactionCalls:25,followUps:5};
 export {BOT_PERMISSION_GROUPS,BOT_PERMISSION_LABELS,OAUTH_SCOPES};
 
 // How each credential is sent. Every endpoint names exactly one of these.
@@ -244,6 +245,11 @@ export const ENDPOINTS=[
   params:[P.channelId,...contentBody,{name:'Idempotency-Key',in:'header',type:'string',required:false,description:'Any unique value for this message, such as a UUID. Kept for 24 hours.',max:100}],
   example:{content:'Registration is open!',components:[registerRow],allowed_mentions:{parse:[]}},response:{status:201,body:interactionMessage},note:messageFields+' A repeated Idempotency-Key returns 200 with the original message.',
   errors:[[400,'','No content or embeds, content over 4,000 characters, invalid embeds, components or allowed_mentions (the message says what is wrong), a reply target from another channel, or a non-text channel.'],missing('The bot cannot view or post in this channel, or tried to mention @everyone or roles without permission.'),[403,'','Blocked by the community’s AutoMod rules.'],[409,'','Idempotency-Key was already used with a different body.'],[410,'','The message created with this Idempotency-Key was deleted.'],[429,'','Channel slowmode is active. Wait Retry-After seconds.']]},
+ {id:'create-image-message',group:'messages',method:'POST',path:'/api/v1/channels/:channelId/messages/image',auth:'bot',title:'Send an image',permission:'viewChannel + sendMessages + attachFiles',form:true,
+  description:`Uploads a picture and sends it as a message, such as a welcome card your bot has drawn. Send the request as \`multipart/form-data\`, not JSON. Images are kept for ${ACCOUNT_LIMITS.imageRetentionDays} days, the same as pictures people send; to show one for longer, host it yourself and use an embed. Slowmode, AutoMod and mention permissions apply. An Idempotency-Key works as it does for text messages.`,
+  params:[P.channelId,b('image','file',true,`One PNG, JPEG, WebP or GIF, up to ${ACCOUNT_LIMITS.mediaUploadMB} MB.`),contentBody[0],{...contentBody[1],description:'Rich embeds, as JSON text.'},contentBody[2],{...componentsParam,description:'Action rows with buttons or menus, as JSON text.'},{...allowedMentions,description:'Who the message may notify, as JSON text.'},{name:'Idempotency-Key',in:'header',type:'string',required:false,description:'Any unique value for this message, such as a UUID. Kept for 24 hours.',max:100}],
+  example:{image:'@welcome.png',content:'Welcome, Sam!'},response:{status:201,body:{...message,content:'Welcome, Sam!',attachments:[{url:'https://mooted.app/community-uploads/3f2b6c1e9d4a4e0b8c510d7a2e6b9f10/welcome.webp'}]}},note:messageFields+' A repeated Idempotency-Key returns 200 with the original message.',
+  errors:[[400,'','No image, more than one, a file that is not a supported picture, text over 4,000 characters, invalid embeds, components or allowed_mentions, a reply target from another channel, or a non-text channel.'],missing('The bot cannot view or post in this channel, lacks Attach files, or tried to mention @everyone or roles without permission.'),[403,'','Blocked by the community’s AutoMod rules.'],[409,'','Idempotency-Key was already used with a different message or picture.'],[410,'','The message created with this Idempotency-Key was deleted.'],[413,'',`The image is over ${ACCOUNT_LIMITS.mediaUploadMB} MB.`],[429,'',`Channel slowmode is active, or the bot sent more than ${LIMITS.imagesPerMinute} images in a minute. Wait Retry-After seconds.`]]},
  {id:'edit-message',group:'messages',method:'PATCH',path:'/api/v1/channels/:channelId/messages/:messageId',auth:'bot',title:'Edit a message',permission:'viewChannel + sendMessages',
   description:'Edits a message the bot sent. Bots cannot edit other people’s messages. Fields you leave out keep their current value; send `components: []` to remove all components.',
   params:[P.channelId,P.messageId,contentBody[0],contentBody[1],componentsParam,allowedMentions],
